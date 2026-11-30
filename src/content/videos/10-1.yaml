@@ -1,0 +1,29 @@
+# Videos of lesson 10.1 (graphs, level curves and sections; domain; limits in two variables). Every id verified by
+# oEmbed on 2026-11-30 (HTTP 200, title and channel as below); durations from the watch page (lengthSeconds: 474 and
+# 338), descriptions read there. No Hebrew video on level curves or two-variable limits was found (a Hebrew search
+# returned course sheets only). Khan Academy's "Contour plots" (WsZj5Rb6do8, 200) was also verified; the lesson keeps two.
+- id: v-10-1-bazett-contour
+  youtubeId: acdX4YamDtU
+  title: Visualizing Multi-variable Functions with Contour Plots
+  channel: Dr. Trefor Bazett
+  lang: en
+  captions: []
+  start: 0
+  minutes: 8
+  why: >-
+    לפי התיאור: הגרף של פונקציה כמו $f(x,y)=x^2+y^2$ הוא משטח במרחב, וקווי גובה, שמצוירים במישור של הקלטים, נותנים
+    תמונה שטוחה שממנה משרטטים את הגרף. השוו לאיור 10.1א ולסעיף "קווי גובה".
+  verified: '2026-11-30'
+- id: v-10-1-bazett-paths
+  youtubeId: hxrnjxth8sA
+  title: Limits are...weird...for multi-variable functions | Limits along paths
+  channel: Dr. Trefor Bazett
+  lang: en
+  captions: []
+  start: 0
+  minutes: 6
+  why: >-
+    לפי התיאור: במשתנה אחד מתקרבים רק משמאל ומימין, ובשני משתנים מכל כיוון. שני מסלולים עם גבולות שונים מוכיחים שאין
+    גבול, אבל גם מסלולים רבים שמסכימים לא מוכיחים שיש. השוו לאיור 10.1ג ולסעיפים "שני מסלולים, שני גבולות" ו"כל
+    הישרים מסכימים".
+  verified: '2026-11-30'

@@ -6,7 +6,7 @@
   truth: >-
     $f_x$ היא הנגזרת לפי $x$ כש-$y$ קבוע: כל איבר נגזר לפי $x$ בלבד, ו-$y$ מתנהג כמו מספר. $f_y$ היא שאלה אחרת, עם
     תשובה אחרת בדרך כלל.
-  remedy: { lesson: '10.2', label: 'נגזרת חלקית: משתנה אחד זז, השאר קבועים' }
+  remedy: { lesson: '10.2', anchor: partial-def, label: 'נגזרת חלקית: משתנה אחד זז, השאר קבועים' }
 
 - id: MC-c10-mixed-term-constant
   title: מוחקים כל איבר שמופיע בו המשתנה האחר
@@ -15,7 +15,7 @@
   truth: >-
     $y$ קבוע, אבל $x$ באותו איבר עדיין משתנה: $4xy^3$ הוא "מספר כפול $x$", ונגזרתו לפי $x$ היא $4y^3$. רק איבר שאין בו
     $x$ כלל, כמו $y^2$, נגזר ל-0.
-  remedy: { lesson: '10.2', label: 'נגזרת חלקית: y קבוע הוא מקדם, לא אפס' }
+  remedy: { lesson: '10.2', anchor: partial-recipe, label: 'נגזרת חלקית: y קבוע הוא מקדם, לא אפס' }
 
 - id: MC-c10-partial-chain-inner
   title: שוכחים את הנגזרת הפנימית בנגזרת חלקית
@@ -23,7 +23,7 @@
     $\frac{\partial}{\partial y}e^{xy}=e^{xy}$, כמו הנגזרת של $e^y$.
   truth: >-
     כלל השרשרת של משתנה אחד חל גם כאן, עם $x$ קבוע: $\frac{\partial}{\partial y}e^{xy}=e^{xy}\cdot\frac{\partial(xy)}{\partial y}=xe^{xy}$.
-  remedy: { lesson: '10.2', label: 'נגזרת חלקית של הרכבה: הנגזרת הפנימית' }
+  remedy: { lesson: '10.2', anchor: partial-rules, label: 'נגזרת חלקית של הרכבה: הנגזרת הפנימית' }
 
 - id: MC-c10-partial-along-level
   title: מבלבלים בין הכיוון שבו קו הגובה נמתח לבין הכיוון שבו הפונקציה משתנה
@@ -32,7 +32,7 @@
   truth: >-
     לאורך קו גובה $T$ קבועה. כשקווי הגובה הם ישרים אנכיים, $T$ קבועה כשזזים **אנכית** ($y$ משתנה), ולכן $T_y=0$;
     כשזזים אופקית חוצים קווי גובה, ו-$T_x$ היא קצב השינוי.
-  remedy: { lesson: '10.2', label: 'נגזרת חלקית מתוך קווי גובה' }
+  remedy: { lesson: '10.2', anchor: partial-contours, label: 'נגזרת חלקית מתוך קווי גובה' }
 
 - id: MC-c10-nonunit-direction
   title: מחשבים נגזרת כיוונית עם וקטור שאינו וקטור יחידה
@@ -41,7 +41,7 @@
   truth: >-
     כיוון מיוצג על ידי וקטור יחידה, $\hat u=\frac{(3,4)}{5}$. וקטור באורך $L$ נותן מספר גדול פי $L$, ולכן תוצאה שתלויה
     באורך החץ ולא רק בכיוון שלו.
-  remedy: { lesson: '10.2', label: 'נגזרת כיוונית: מנרמלים את הכיוון' }
+  remedy: { lesson: '10.2', anchor: unit-direction, label: 'נגזרת כיוונית: מנרמלים את הכיוון' }
 
 - id: MC-c10-directional-sign
   title: חושבים שהנגזרת הכיוונית אינה תלויה בכיוון ההליכה לאורך הישר
@@ -49,7 +49,7 @@
     $D_{-\hat u}f=D_{\hat u}f$: הולכים על אותו ישר, ולכן קצב השינוי זהה.
   truth: >-
     הליכה בכיוון ההפוך הופכת עלייה לירידה: $D_{-\hat u}f=\nabla f\cdot(-\hat u)=-D_{\hat u}f$.
-  remedy: { lesson: '10.2', label: 'נגזרת כיוונית בכיוון ההפוך' }
+  remedy: { lesson: '10.2', anchor: opposite-direction, label: 'נגזרת כיוונית בכיוון ההפוך' }
 
 - id: MC-c10-partial-product-rule
   title: שוכחים את כלל המכפלה כשהמשתנה מופיע בשני גורמים
@@ -57,7 +57,7 @@
     $\frac{\partial}{\partial y}\big(y\cos(xy)\big)=\cos(xy)$, כאילו $\cos(xy)$ קבוע בגזירה לפי $y$.
   truth: >-
     גם $\cos(xy)$ תלוי ב-$y$, ולכן צריך כלל מכפלה: $\cos(xy)+y\cdot\big(-x\sin(xy)\big)$.
-  remedy: { lesson: '10.2', label: 'נגזרות מסדר שני: כלל המכפלה' }
+  remedy: { lesson: '10.2', anchor: second-partials, label: 'נגזרות מסדר שני: כלל המכפלה' }
 
 - id: MC-c10-mixed-order-matters
   title: חושבים שסדר הגזירה משנה את הנגזרת המעורבת
@@ -66,4 +66,4 @@
   truth: >-
     כשהנגזרות השניות של $f$ רציפות (כמו בכל פונקציה אלמנטרית בתחום ההגדרה שלה), $f_{xy}=f_{yx}$. לכן חישוב שנותן שתי
     תוצאות שונות מכיל טעות, וזו בדיקה מהירה לכל חישוב של נגזרות מעורבות.
-  remedy: { lesson: '10.2', label: 'שוויון הנגזרות המעורבות' }
+  remedy: { lesson: '10.2', anchor: mixed-equal, label: 'שוויון הנגזרות המעורבות' }

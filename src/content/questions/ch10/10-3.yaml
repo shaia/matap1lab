@@ -13,16 +13,16 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      כותבים $f(x_0+h,y_0+k)=f(x_0,y_0)+ah+bk+\psi(h,k)$. מתי $f$ דיפרנציאבילית ב-$(x_0,y_0)$?
+      כותבים $f(x_0+h,y_0+k)=f(x_0,y_0)+ph+qk+\psi(h,k)$. מתי $f$ דיפרנציאבילית ב-$(x_0,y_0)$?
     choices:
-      - text: 'כשיש מספרים $a,b$ שעבורם $\frac{\psi}{\sqrt{h^2+k^2}}\to0$ כש-$(h,k)\to(0,0)$'
+      - text: 'כשיש מספרים $p,q$ שעבורם $\frac{\psi}{\sqrt{h^2+k^2}}\to0$ כש-$(h,k)\to(0,0)$'
         correct: true
         feedback: >-
-          נכון. השארית קטנה **יותר מהמרחק** לנקודה, ולכן המישור $z=f(x_0,y_0)+a(x-x_0)+b(y-y_0)$ הוא קירוב טוב ליד
-          הנקודה. אז בהכרח $a=f_x$ ו-$b=f_y$.
-      - text: 'כשיש מספרים $a,b$ שעבורם $\psi\to0$ כש-$(h,k)\to(0,0)$'
+          נכון. השארית קטנה **ביחס למרחק** לנקודה, ולכן המישור $z=f(x_0,y_0)+p(x-x_0)+q(y-y_0)$ הוא קירוב טוב ליד
+          הנקודה. אז בהכרח $p=f_x$ ו-$q=f_y$.
+      - text: 'כשיש מספרים $p,q$ שעבורם $\psi\to0$ כש-$(h,k)\to(0,0)$'
         feedback: >-
-          $\psi\to0$ מתקיים לכל פונקציה רציפה ולכל בחירה של $a,b$, ולכן הוא לא אומר כלום על קירוב לינארי. צריך
+          $\psi\to0$ מתקיים לכל פונקציה רציפה ולכל בחירה של $p,q$, ולכן הוא לא אומר כלום על קירוב לינארי. צריך
           $\frac{\psi}{\sqrt{h^2+k^2}}\to0$.
         misconception: MC-c10-remainder-only-to-zero
       - text: 'כשהנגזרות החלקיות $f_x$ ו-$f_y$ קיימות בנקודה'
@@ -71,7 +71,7 @@ questions:
           נכון. המישור $8(x-1)+3(y-2)-(z-7)=0$, והמקדמים של $x,y,z$ הם הנורמל: $(f_x,f_y,-1)$.
       - text: '$(8,3,0)$'
         feedback: >-
-          זה הגרדיאנט $\nabla f$, וקטור אופקי שמאונך לקו הגובה במישור $xy$. המישור המשיק נטוי, והנורמל שלו צריך רכיב $z$.
+          זה הגרדיאנט $\nabla f$ עם רכיב $z$ אפס: וקטור אופקי, ומישור שהנורמל שלו אופקי הוא מישור אנכי. המישור המשיק נטוי, והנורמל שלו צריך רכיב $z$.
         misconception: MC-c10-grad-is-normal-to-graph
       - text: '$(8,3,7)$'
         feedback: >-
@@ -79,7 +79,7 @@ questions:
         misconception: MC-c10-tangent-plane-base
       - text: '$(1,2,7)$'
         feedback: 'זה וקטור המקום של נקודת ההשקה, לא נורמל. הנורמל נקבע מהנגזרות החלקיות.'
-        misconception: MC-c10-grad-is-normal-to-graph
+        misconception: MC-c1-plane-coefficients
 
   - id: Q-10.3-partials-origin
     type: numeric
@@ -100,17 +100,17 @@ questions:
     objectives: [OBJ-10.3-1]
     level: mid
     prompt: >-
-      תהי $f(x,y)=xy^2$, והנקודה $(1,2)$, שבה $f=4$, $f_x=4$, $f_y=4$. כתבו את השארית
-      $\psi(h,k)=f(1+h,2+k)-4-4h-4k$ כנוסחה ב-$h$ וב-$k$.
-    answer: 'k^2 + 4*h*k + h*k^2'
-    answerTex: '$\psi(h,k)=k^2+4hk+hk^2$'
+      תהי $f(x,y)=xy^2$, והנקודה $(2,1)$, שבה $f=2$, $f_x=1$, $f_y=4$. כתבו את השארית
+      $\psi(h,k)=f(2+h,1+k)-2-h-4k$ כנוסחה ב-$h$ וב-$k$.
+    answer: '2*k^2 + 2*h*k + h*k^2'
+    answerTex: '$\psi(h,k)=2k^2+2hk+hk^2$'
     variables: [h, k]
     correctFeedback: >-
-      נכון. $(1+h)(2+k)^2=(1+h)(4+4k+k^2)=4+4h+4k+k^2+4hk+hk^2$. כל איבר בשארית הוא מסדר שני לפחות ב-$(h,k)$, ולכן
+      נכון. $(2+h)(1+k)^2=(2+h)(1+2k+k^2)=2+4k+2k^2+h+2hk+hk^2$. כל איבר בשארית הוא מסדר שני לפחות ב-$(h,k)$, ולכן
       $\frac{\psi}{\sqrt{h^2+k^2}}\to0$: $f$ דיפרנציאבילית בנקודה.
     wrongFeedback: >-
-      פתחו את $(1+h)(2+k)^2$ לגמרי, ואז החסירו $4+4h+4k$.
-    hints: ['$(2+k)^2=4+4k+k^2$; כפלו ב-$(1+h)$.']
+      פתחו את $(2+h)(1+k)^2$ לגמרי, ואז החסירו $2+h+4k$.
+    hints: ['$(1+k)^2=1+2k+k^2$; כפלו ב-$(2+h)$.']
 
   - id: Q-10.3-remainder-check
     type: twotier
@@ -131,7 +131,7 @@ questions:
     reasons:
       - text: 'המנה $\frac{\psi}{\sqrt{h^2+k^2}}=\sqrt{h^2+k^2}$ שואפת ל-0'
         correct: true
-        feedback: 'בדיוק: זו בדיוק ההגדרה.'
+        feedback: 'נכון: זו ההגדרה.'
       - text: '$\psi=h^2+k^2\to0$'
         feedback: >-
           זה נכון אבל לא מספיק: גם עם $a=1$, $b=0$ השארית $h^2+k^2-h$ שואפת ל-0, ו-$z=x$ אינו המישור המשיק. התנאי הוא על
@@ -170,7 +170,7 @@ questions:
     level: mid
     prompt: >-
       גליל ברדיוס $r=2$ ובגובה $h=5$ (בסנטימטרים) מתרחב: הרדיוס גדל ב-$0.01$ והגובה ב-$0.02$. העריכו בעזרת הדיפרנציאל
-      את השינוי בנפח $V=\pi r^2h$, בסמ"ק. (אפשר לכתוב תשובה עם pi.)
+      את השינוי בנפח $V=\pi r^2h$, בסמ"ק. (אפשר לכתוב ערך מדויק, כמו 3π/4.)
     answer: 0.879645943005
     tolerance: 0.001
     correctFeedback: >-
@@ -238,7 +238,7 @@ questions:
     type: twotier
     objectives: [OBJ-10.3-3, OBJ-10.3-1]
     qualitative: true
-    level: exam
+    level: mid
     prompt: >-
       נכון או לא נכון: $f(x,y)=\sqrt{x^2+y^2}$ דיפרנציאבילית בראשית.
     choices:
@@ -260,7 +260,7 @@ questions:
         misconception: MC-c10-continuity-implies-differentiable
       - text: '$f$ אינה רציפה בראשית'
         feedback: '$f$ רציפה: $f$ היא המרחק מהראשית, והוא שואף ל-0. הבעיה היא החוד, לא קפיצה.'
-        misconception: MC-c10-continuity-implies-differentiable
+        misconception: MC-c10-corner-is-discontinuity
 
   - id: Q-10.3-gas-error
     type: numeric
@@ -285,3 +285,24 @@ questions:
       - value: 0.6
         feedback: 'זו רק התרומה של $V$. גם $T$ נמדד עם שגיאה, ותורם $0.1\cdot3=0.3$.'
         misconception: MC-c10-differential-one-term
+
+  - id: Q-10.3-dir-formula
+    type: numeric
+    objectives: [OBJ-10.3-3]
+    level: exam
+    prompt: >-
+      תהי $f(x,y)=\frac{x^3+y^3}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$, ו-$f(0,0)=0$. אז $f_x(0,0)=f_y(0,0)=1$. חשבו **לפי ההגדרה** את
+      הנגזרת הכיוונית $D_{\hat u}f(0,0)$ בכיוון $\hat u=\left(\frac{1}{\sqrt2},\frac{1}{\sqrt2}\right)$.
+    answer: 0.707106781187
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{\sqrt2}{2}$. $f(t\hat u)=\frac{2t^3/(2\sqrt2)}{t^2}=\frac{t}{\sqrt2}$, ולכן מנת ההפרשים $\frac{f(t\hat u)-0}{t}=\frac{1}{\sqrt2}$.
+      הנוסחה $\nabla f\cdot\hat u$ הייתה נותנת $\sqrt2$: היא נכשלת, ולכן $f$ אינה דיפרנציאבילית בראשית.
+    wrongFeedback: >-
+      הציבו $(x,y)=\left(\frac{t}{\sqrt2},\frac{t}{\sqrt2}\right)$ ב-$f$, ומצאו את הגבול של $\frac{f(t\hat u)-f(0,0)}{t}$ כש-$t\to0$.
+    commonWrong:
+      - value: 1.41421356237
+        feedback: >-
+          זה $\nabla f\cdot\hat u=\frac{1}{\sqrt2}+\frac{1}{\sqrt2}$. הנוסחה מובטחת רק לפונקציה דיפרנציאבילית, וכאן היא לא. לפי
+          ההגדרה יוצא $\frac{\sqrt2}{2}$, חצי מזה.
+        misconception: MC-c10-dirderiv-formula-always

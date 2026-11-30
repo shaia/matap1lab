@@ -1,0 +1,29 @@
+# Videos of lesson 10.8 (absolute extrema on a closed bounded region). Every id verified by oEmbed on 2026-11-30 (HTTP 200,
+# title and channel as below); durations from the watch page (lengthSeconds: 908 and 765), descriptions read there. No
+# Hebrew video on the topic was found (YouTube searches for "קיצון מוחלט בתחום סגור", "נקודות קיצון פונקציה של שני
+# משתנים תחום סגור", "אינפי 2 קיצון מוחלט" returned nothing relevant).
+- id: v-10-8-bazett-boundaries
+  youtubeId: '-whpNWJoEyk'
+  title: Multivariable Optimization with Boundaries
+  channel: Dr. Trefor Bazett
+  lang: en
+  captions: []
+  start: 0
+  minutes: 15
+  why: >-
+    לפי התיאור: בתחום סגור וחסום המקסימום והמינימום מתקבלים בפנים, בנקודות קריטיות, או על השפה, והסרטון מלמד לטפל
+    בשפה. בסרטון את הנקודות שבפנים מסווגים במבחן הנגזרות השניות; אצלנו מספיק להשוות ערכים. השוו לסעיף "האלגוריתם: פנים
+    ושפה".
+  verified: '2026-11-30'
+- id: v-10-8-matt-triangle
+  youtubeId: 8TkK3T_W8Bc
+  title: Absolute Extrema on a Closed Region | Multivariable Calculus (14.7c)
+  channel: Dr. Matt Teaches Math
+  lang: en
+  captions: []
+  start: 0
+  minutes: 13
+  why: >-
+    לפי התיאור: ההגדרות של מקסימום ומינימום מוחלטים, ודוגמה מלאה על תחום משולש סגור (Stewart, Calculus, מהדורה 9,
+    סעיף 14.7, תרגיל 34). השוו לדוגמה של המשולש באיור 10.8א.
+  verified: '2026-11-30'

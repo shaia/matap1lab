@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 10.1 figure: <Spread figure={MapLab} figureProps={{ mode, f, … }}>.
+ * mode: levels, slices, domain, paths. The props, step keys, task ids and the data-* hooks for e2e specs are documented at the
+ * top of MapLab.tsx; the preset ids are those of the registries GR, DM and LM in src/math/levels.ts.
+ */
+import MapLab, { type MapLabProps } from './MapLab';
+type Props = MapLabProps;
+---
+
+<MapLab client:visible {...Astro.props} />

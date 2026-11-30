@@ -1,0 +1,30 @@
+# Videos of lesson 10.7 (critical points, second-order Taylor, the second-derivative test). Every id verified by oEmbed on
+# 2026-11-30 (HTTP 200, title and channel as below); durations from the watch page (lengthSeconds: 712 and 643). The
+# content is from the chapter lists and transcript summaries on rosetta.to (read on 2026-11-30). No Hebrew video on the
+# topic was found (searches for Hebrew lectures on extrema of two variables and the second-derivative test).
+- id: v-10-7-khan-test
+  youtubeId: m1FhUjMMv30
+  title: Second partial derivative test
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 12
+  why: >-
+    לפי תקציר התמליל: פונקציה עם שלוש נקודות קריטיות (אוכף בראשית ושני מינימומים), ואז דוגמה שבה המקדם של $xy$ גדל
+    והמינימום הופך לאוכף, אף שהנגזרות השניות הטהורות לא משתנות: בדיוק שאלת החיזוי. בסוף המבחן עם
+    $f_{xx}f_{yy}-f_{xy}^2$. השוו לאיור 10.7א ולסעיף "מבחן הנגזרות השניות".
+  verified: '2026-11-30'
+- id: v-10-7-khan-intuition
+  youtubeId: sJo7D74PAak
+  title: Second partial derivative test intuition
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 11
+  why: >-
+    לפי פרקי הסרטון ותקציר התמליל: למה הנוסחה נראית כך. $f_{xx}$ ו-$f_{yy}$ מודדים את הקמירות בחתכים לאורך הצירים, ו-$f_{xy}$
+    מודד את מה שקורה בכיוונים האלכסוניים, כמו ב-$xy$ (אוכף, אף ש-$f_{xx}=f_{yy}=0$). הסרטון לא משלים לריבוע; ההשלמה
+    לריבוע בסעיף "מבחן הנגזרות השניות".
+  verified: '2026-11-30'

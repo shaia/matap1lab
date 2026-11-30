@@ -1,0 +1,29 @@
+# Videos of lesson 10.6 (implicit functions). Every id verified by oEmbed on 2026-11-30 (HTTP 200, title and channel as
+# below); durations from the watch page (lengthSeconds: 807 and 456), descriptions read there. No Hebrew video on the
+# topic was found (searches for Hebrew lectures on the implicit function theorem); the Technion's "42 - The implicit
+# function theorem" (bk9IKHS5KbY) is a 36-minute English lecture of the international school with a proof-first angle.
+- id: v-10-6-breen-implicit
+  youtubeId: rsskwNy6ZXQ
+  title: Multivariable implicit differentiation
+  channel: Joe Breen Math
+  lang: en
+  captions: []
+  start: 0
+  minutes: 14
+  why: >-
+    לפי הכותרת והתיאור ("Explaining the weird-looking implicit differentiation formulas that arise in multivariable
+    calculus"): הסבר לנוסחאות הגזירה הסתומה בכמה משתנים, $-\frac{F_x}{F_y}$ ו-$-\frac{F_x}{F_z}$, ולמינוס שבהן. השוו לסעיף
+    "הנוסחה: מינוס המנה של הנגזרות החלקיות".
+  verified: '2026-11-30'
+- id: v-10-6-chasnov-triple
+  youtubeId: uK-tSnrwpxM
+  title: 'Triple product rule: the ideal gas law | Lecture 16 | Vector Calculus for Engineers'
+  channel: Jeffrey Chasnov
+  lang: en
+  captions: []
+  start: 0
+  minutes: 8
+  why: >-
+    לפי הכותרת והתיאור ("Demonstration of the triple product rule ... for the ideal gas law"): המרצה בודק את כלל המכפלה
+    המשולשת על חוק הגזים האידיאליים, ומקבל מינוס 1. השוו לסעיף "נגזרות חלקיות אינן שברים".
+  verified: '2026-11-30'

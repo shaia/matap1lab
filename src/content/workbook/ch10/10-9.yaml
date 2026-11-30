@@ -1,0 +1,492 @@
+# Workbook of lesson 10.9 — Lagrange multipliers.
+# Objectives (src/course.ts):
+#   OBJ-10.9-1  find a constrained extremum by Lagrange multipliers and interpret the condition geometrically
+#   OBJ-10.9-2  solve constrained extremum problems from geometry and physics
+#   OBJ-10.9-3  use Lagrange multipliers with two constraints
+# Order of knowledge: chapters 1–9 and 10.1–10.9 (no line or multiple integrals, no Jacobian).
+# Every number recomputed with sympy in screens/tools/lesson-10-9.py.
+lesson: '10.9'
+practice:
+  - id: W-10.9-01
+    level: basic
+    objectives: [OBJ-10.9-1]
+    prompt: >-
+      מצאו בכופלי לגרנז׳ את הערך הגדול ביותר ואת הקטן ביותר של $f(x,y)=x+y$ על האליפסה $x^2+4y^2=4$, ובאילו נקודות הם
+      מתקבלים.
+    answer: >-
+      המקסימום $f=\sqrt5$ ב-$\left(\frac{4}{\sqrt5},\frac{1}{\sqrt5}\right)$, והמינימום $f=-\sqrt5$ בנקודה הנגדית.
+    solution:
+      - kind: idea
+        text: >-
+          האליפסה סגורה וחסומה, ולכן יש מקסימום ומינימום, והם בין הפתרונות של מערכת לגרנז׳. מבטאים את $x$ ואת $y$ בעזרת
+          $\lambda$ ומציבים באילוץ.
+      - kind: computation
+        text: >-
+          $\nabla f=(1,1)$, $\nabla g=(2x,8y)$ עם $g=x^2+4y^2-4$. $\nabla g=\vec0$ רק בראשית, שאינה על האליפסה. המערכת:
+          $1=2\lambda x$, $1=8\lambda y$, $x^2+4y^2=4$.
+      - kind: step
+        text: >-
+          מהמשוואה הראשונה $\lambda\ne0$, ולכן מותר לחלק בו: $x=\frac{1}{2\lambda}$, $y=\frac{1}{8\lambda}$.
+      - kind: computation
+        text: >-
+          באילוץ: $\frac{1}{4\lambda^2}+\frac{4}{64\lambda^2}=\frac{5}{16\lambda^2}=4$, כלומר $\lambda^2=\frac{5}{64}$,
+          $\lambda=\pm\frac{\sqrt5}{8}$.
+      - kind: computation
+        text: >-
+          עם $\lambda=\frac{\sqrt5}{8}$: $x=\frac{4}{\sqrt5}$, $y=\frac{1}{\sqrt5}$, ו-$f=\frac{5}{\sqrt5}=\sqrt5\approx2.236$. עם
+          $\lambda=-\frac{\sqrt5}{8}$ הנקודה הנגדית, ו-$f=-\sqrt5$.
+      - kind: check
+        text: >-
+          הנקודה על האליפסה: $\frac{16}{5}+\frac45=4$ ✓. ועם $X=x$, $Y=2y$ (אז $X^2+Y^2=4$): $x+y=(1,\tfrac12)\cdot(X,Y)\le\sqrt{1+\frac14}\cdot2=\sqrt5$ ✓.
+      - kind: result
+        text: >-
+          המקסימום $f=\sqrt5$ ב-$\left(\frac{4}{\sqrt5},\frac{1}{\sqrt5}\right)$; המינימום $f=-\sqrt5$ ב-$\left(-\frac{4}{\sqrt5},-\frac{1}{\sqrt5}\right)$.
+
+  - id: W-10.9-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.9-1]
+    prompt: >-
+      שלוש נקודות $P$, $Q$, $R$ על עקום $g(x,y)=0$. בכל אחת מהן $\nabla g=(1,3)$, ו-$\nabla f$ הוא:
+      ב-$P$: $(2,1)$; ב-$Q$: $(-2,-6)$; ב-$R$: $(0,0)$.
+
+
+      (א) באילו מהנקודות מתקיים $\nabla f=\lambda\nabla g$, ומה $\lambda$ שם?
+
+
+      (ב) ב-$P$: לאיזה כיוון לאורך העקום $f$ עולה?
+    answer: >-
+      (א) ב-$Q$ ($\lambda=-2$) וב-$R$ ($\lambda=0$); ב-$P$ לא. (ב) בכיוון $(3,-1)$: שם קצב השינוי $\frac{5}{\sqrt{10}}>0$.
+    solution:
+      - kind: idea
+        text: >-
+          שני וקטורים במישור מקבילים בדיוק כשהדטרמיננטה שלהם (שיעור 1.5) אפס. כיוון משיק לעקום מאונך ל-$\nabla g$, וקצב
+          השינוי של $f$ בכיוון יחידה $\hat u$ הוא $\nabla f\cdot\hat u$ (שיעור 10.3).
+      - kind: computation
+        text: >-
+          (א) ב-$P$: $\left|\begin{smallmatrix}2&1\\1&3\end{smallmatrix}\right|=6-1=5\ne0$: לא מקבילים. ב-$Q$: $(-2,-6)=-2\,(1,3)$,
+          כלומר $\lambda=-2$. ב-$R$: $(0,0)=0\cdot(1,3)$, כלומר $\lambda=0$.
+      - kind: step
+        text: >-
+          ב-$Q$ וב-$R$ המערכת מתקיימת: הן מועמדות לקיצון. מועמד, לא בהכרח קיצון: צריך להשוות ערכים.
+      - kind: computation
+        text: >-
+          (ב) הכיוון $(3,-1)$ מאונך ל-$(1,3)$, ולכן משיק לעקום. וקטור היחידה בכיוונו $\frac{1}{\sqrt{10}}(3,-1)$, וקצב
+          השינוי של $f$ בכיוון הזה $\frac{(2,1)\cdot(3,-1)}{\sqrt{10}}=\frac{5}{\sqrt{10}}>0$.
+      - kind: step
+        text: >-
+          לכן לאורך העקום, בכיוון $(3,-1)$, $f$ עולה, ובכיוון ההפוך $(-3,1)$ היא יורדת. $P$ אינה קיצון של $f$ על העקום.
+      - kind: check
+        text: >-
+          לפי התנאי של לגרנז׳, בנקודת קיצון הקצב לאורך העקום אפס. ב-$Q$: $(-2,-6)\cdot(3,-1)=-6+6=0$ ✓, וב-$P$: $(2,1)\cdot(3,-1)=5\ne0$ ✓.
+      - kind: result
+        text: >-
+          מועמדות: $Q$ עם $\lambda=-2$ ו-$R$ עם $\lambda=0$. ב-$P$, $f$ עולה בכיוון $(3,-1)$ לאורך העקום.
+
+  - id: W-10.9-03
+    level: basic
+    objectives: [OBJ-10.9-2]
+    prompt: >-
+      חקלאית גודרת שטח מלבני לאורך קיר ארוך. לצד שלאורך הקיר אין צורך בגדר, ולשלושת הצדדים האחרים יש לה 20 מטר
+      גדר. מה השטח הגדול ביותר שאפשר לגדר, ובאילו מימדים? פתרו בכופלי לגרנז׳, ובדקו בהצבה.
+    answer: >-
+      הצד שלאורך הקיר $x=10$ מ׳, שני הצדדים הניצבים לו $y=5$ מ׳; השטח 50 מ״ר.
+    solution:
+      - kind: idea
+        text: >-
+          $x$ הצד שלאורך הקיר ו-$y$ כל אחד משני הצדדים הניצבים לו. ממקסמים את השטח $f=xy$ תחת האילוץ $x+2y=20$.
+      - kind: computation
+        text: >-
+          $\nabla f=(y,x)$, $\nabla g=(1,2)$. המערכת: $y=\lambda$, $x=2\lambda$, $x+2y=20$.
+      - kind: computation
+        text: >-
+          מציבים: $2\lambda+2\lambda=20$, ולכן $\lambda=5$, $x=10$, $y=5$, והשטח $50$.
+      - kind: step
+        text: >-
+          האם זה מקסימום? המשתנים אי-שליליים, ולכן הנקודה $(x,y)$ על הקטע של הישר בין $(20,0)$ ל-$(0,10)$, כולל שני
+          הקצוות: קבוצה סגורה וחסומה במובן של שיעור 10.8, ולכן יש עליה מקסימום. לקטע יש נקודות קצה, והן מועמדות (שלב 4
+          במתכון): בשתיהן השטח 0. לכן המקסימום הוא 50, במועמד שבפנים.
+      - kind: check
+        text: >-
+          בהצבה: $x=20-2y$, $f=(20-2y)y=20y-2y^2$, והנגזרת $20-4y$ מתאפסת ב-$y=5$, עם $f=50$ ✓.
+      - kind: result
+        text: >-
+          $10\times5$ מטר, בשטח 50 מ״ר.
+
+  - id: W-10.9-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.9-1]
+    prompt: >-
+      סטודנטית חיפשה את המקסימום ואת המינימום של $f(x,y)=x^2+3y^2$ על המעגל $x^2+y^2=4$. היא כתבה: "$2x=2\lambda x$, ולכן
+      $\lambda=1$. מהמשוואה השנייה, $6y=2y$, כלומר $y=0$, והנקודות $(\pm2,0)$. בשתיהן $f=4$, ולכן $f$ קבועה על המעגל, והמקסימום
+      והמינימום שניהם 4." מצאו את הטעות, ופתרו נכון.
+    answer: >-
+      היא חילקה ב-$x$ ואיבדה את המקרה $x=0$. המקסימום 12 ב-$(0,\pm2)$, והמינימום 4 ב-$(\pm2,0)$.
+    solution:
+      - kind: idea
+        text: >-
+          לא מחלקים במשתנה שעשוי להתאפס. מעבירים אגף ומפרקים לגורמים, ובודקים כל גורם לחוד.
+      - kind: step
+        text: >-
+          הטעות: מ-$2x=2\lambda x$ היא חילקה ב-$x$. זה מותר רק כש-$x\ne0$, והמקרה $x=0$ אבד.
+      - kind: computation
+        text: >-
+          נכון: $2x=2\lambda x$ שקולה ל-$x(1-\lambda)=0$, ו-$6y=2\lambda y$ שקולה ל-$y(3-\lambda)=0$.
+      - kind: computation
+        text: >-
+          אם $x=0$: מהאילוץ $y=\pm2$, ואז $\lambda=3$. $f(0,\pm2)=12$. אם $x\ne0$: $\lambda=1$, ואז $y\cdot2=0$, $y=0$, $x=\pm2$.
+          $f(\pm2,0)=4$.
+      - kind: step
+        text: >-
+          המעגל סגור וחסום, ולכן המקסימום הוא 12, ב-$(0,\pm2)$, והמינימום 4, ב-$(\pm2,0)$. $f$ אינה קבועה.
+      - kind: check
+        text: >-
+          על המעגל $x^2=4-y^2$, ולכן $f=4+2y^2$, עם $y^2$ בין 0 ל-4: בין 4 ל-12 ✓.
+      - kind: result
+        text: >-
+          הטעות: חלוקה ב-$x$. המקסימום 12 ב-$(0,\pm2)$, המינימום 4 ב-$(\pm2,0)$.
+
+  - id: W-10.9-05
+    level: mid
+    objectives: [OBJ-10.9-2]
+    prompt: >-
+      מצאו את הנקודות של האליפסה $x^2+xy+y^2=3$ הקרובות ביותר לראשית ואת הרחוקות ביותר ממנה, ואת המרחקים.
+    answer: >-
+      הקרובות $\pm(1,1)$, במרחק $\sqrt2$; הרחוקות $\pm\left(\sqrt3,-\sqrt3\right)$, במרחק $\sqrt6$.
+    solution:
+      - kind: idea
+        text: >-
+          ממזערים וממקסמים את ריבוע המרחק $f=x^2+y^2$, ובסוף מוציאים שורש. את $\lambda$ מסלקים בכפל בהצלבה, בלי לחלק.
+      - kind: computation
+        text: >-
+          $\nabla f=(2x,2y)$, $\nabla g=(2x+y,\ x+2y)$. המערכת: $2x=\lambda(2x+y)$, $2y=\lambda(x+2y)$, $x^2+xy+y^2=3$.
+      - kind: computation
+        text: >-
+          הגרדיאנטים מקבילים כש-$f_xg_y-f_yg_x=0$: $2x(x+2y)-2y(2x+y)=2x^2-2y^2=0$, כלומר $y=\pm x$. ($\nabla g=\vec0$ רק
+          בראשית, שאינה על העקום.)
+      - kind: computation
+        text: >-
+          $y=x$: $3x^2=3$, הנקודות $\pm(1,1)$, עם $f=2$ ו-$\lambda=\frac23$. $y=-x$: $x^2=3$, הנקודות $\pm\left(\sqrt3,-\sqrt3\right)$,
+          עם $f=6$ ו-$\lambda=2$.
+      - kind: step
+        text: >-
+          האליפסה סגורה וחסומה, ולכן הקטן מבין הערכים, $f=2$, הוא המינימום, והגדול, $f=6$, הוא המקסימום. המרחקים: $\sqrt2$
+          ו-$\sqrt6$.
+      - kind: check
+        text: >-
+          בקואורדינטות קוטביות: $r^2\left(1+\cos\theta\sin\theta\right)=3$, כלומר $r^2=\frac{3}{1+\frac12\sin2\theta}$, שנע בין
+          $\frac{3}{3/2}=2$ ל-$\frac{3}{1/2}=6$ ✓.
+      - kind: result
+        text: >-
+          הקרובות ביותר $\pm(1,1)$, במרחק $\sqrt2$; הרחוקות ביותר $\pm\left(\sqrt3,-\sqrt3\right)$, במרחק $\sqrt6$.
+
+  - id: W-10.9-06
+    level: mid
+    objectives: [OBJ-10.9-3]
+    prompt: >-
+      המישור $x+y+z=1$ חותך את הפרבולואיד $z=x^2+y^2$ בעקום סגור. מצאו בכופלי לגרנז׳ עם שני אילוצים את הנקודה הגבוהה
+      ביותר ואת הנמוכה ביותר על העקום.
+    answer: >-
+      הנמוכה ביותר ב-$x=y=\frac{\sqrt3-1}{2}$, בגובה $z=2-\sqrt3$; הגבוהה ביותר ב-$x=y=-\frac{1+\sqrt3}{2}$, בגובה $z=2+\sqrt3$.
+    solution:
+      - kind: idea
+        text: >-
+          $f=z$, $g=x^2+y^2-z$, $h=x+y+z-1$, וכופל לכל אילוץ: $\nabla f=\lambda\nabla g+\mu\nabla h$.
+      - kind: computation
+        text: >-
+          $\nabla f=(0,0,1)$, $\nabla g=(2x,2y,-1)$, $\nabla h=(1,1,1)$. רכיב-רכיב: $0=2\lambda x+\mu$, $0=2\lambda y+\mu$,
+          $1=-\lambda+\mu$.
+      - kind: step
+        text: >-
+          קודם, התנאי: $\nabla g$ ו-$\nabla h$ מקבילים רק אם $(2x,2y,-1)$ כפולה של $(1,1,1)$, כלומר $x=y=-\frac12$, ואז $z=x^2+y^2=\frac12$
+          ו-$x+y+z=-\frac12\ne1$: נקודה כזו אינה על העקום, ואין מועמדים נוספים. עכשיו המערכת: אם $\lambda=0$, השתיים הראשונות
+          נותנות $\mu=0$ והשלישית $\mu=1$: סתירה. לכן $\lambda\ne0$, ומחיסור שתי הראשונות
+          $2\lambda(x-y)=0$, כלומר $x=y$.
+      - kind: computation
+        text: >-
+          מציבים בשני האילוצים: $z=2x^2$ ו-$2x+2x^2=1$, כלומר $x^2+x-\frac12=0$, ו-$x=\frac{-1\pm\sqrt3}{2}$.
+      - kind: computation
+        text: >-
+          $z=1-2x=2\mp\sqrt3$. עם $x=\frac{\sqrt3-1}{2}\approx0.37$: $z=2-\sqrt3\approx0.27$. עם $x=-\frac{1+\sqrt3}{2}\approx-1.37$:
+          $z=2+\sqrt3\approx3.73$.
+      - kind: check
+        text: >-
+          ההיטל של העקום על מישור $xy$: $x^2+y^2=1-x-y$, כלומר המעגל $\left(x+\frac12\right)^2+\left(y+\frac12\right)^2=\frac32$.
+          בפרמטריזציה שלו $z=1-x-y=2-\sqrt{\tfrac32}\,(\cos t+\sin t)=2-\sqrt3\cos\left(t-\frac\pi4\right)$, שנע בין
+          $2-\sqrt3$ ל-$2+\sqrt3$ ✓.
+      - kind: result
+        text: >-
+          הנמוכה $\left(\frac{\sqrt3-1}{2},\frac{\sqrt3-1}{2},2-\sqrt3\right)$, הגבוהה $\left(-\frac{1+\sqrt3}{2},-\frac{1+\sqrt3}{2},2+\sqrt3\right)$.
+
+  - id: W-10.9-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.9-1]
+    prompt: >-
+      העקום הוא הענף הימני של ההיפרבולה $xy=1$, כלומר $x>0$.
+
+
+      (א) פתרו את מערכת לגרנז׳ ל-$f(x,y)=x+y$ על הענף. האם יש ל-$f$ מקסימום? מינימום?
+
+
+      (ב) פתרו את מערכת לגרנז׳ ל-$f(x,y)=x-y$ על אותו ענף. מה פירוש התוצאה?
+    answer: >-
+      (א) המועמד היחיד $(1,1)$ עם $f=2$: זה המינימום, ומקסימום אין. (ב) למערכת אין פתרון, ול-$f$ אין על הענף לא מקסימום
+      ולא מינימום.
+    solution:
+      - kind: idea
+        text: >-
+          הענף אינו חסום, ולכן משפט הקיום לא מבטיח כלום: אחרי שמוצאים את המועמדים בודקים מה קורה ל-$f$ רחוק על הענף. על
+          הענף $y=\frac1x$, ולכן $f$ לאורכו היא פונקציה של משתנה אחד.
+      - kind: computation
+        text: >-
+          (א) $\nabla f=(1,1)$, $\nabla g=(y,x)$. המערכת: $1=\lambda y$, $1=\lambda x$, $xy=1$. לכן $\lambda\ne0$ ו-$x=y$, ועם
+          $x>0$: $(1,1)$, $f=2$.
+      - kind: step
+        text: >-
+          על הענף $f=x+\frac1x$, שגדלה בלי גבול כש-$x\to\infty$ וכש-$x\to0^+$. לכן אין מקסימום, והערך הקטן ביותר מתקבל
+          במועמד היחיד: המינימום 2.
+      - kind: computation
+        text: >-
+          (ב) $\nabla f=(1,-1)$: המערכת $1=\lambda y$, $-1=\lambda x$, $xy=1$. מחיבור שתי הראשונות $\lambda(x+y)=0$, ו-$\lambda\ne0$,
+          ולכן $y=-x$. אבל אז $xy=-x^2<0$, ולא 1: אין פתרון.
+      - kind: step
+        text: >-
+          על הענף $f=x-\frac1x$, פונקציה עולה שמקבלת כל ערך ממשי. אין לה קיצון, ובאמת למערכת אין פתרון. (ו-$\nabla g=\vec0$
+          רק בראשית, שאינה על הענף.)
+      - kind: check
+        text: >-
+          (א) $\left(\sqrt x-\frac{1}{\sqrt x}\right)^2\ge0$ נותן $x+\frac1x\ge2$, עם שוויון ב-$x=1$ ✓. (ב) $\left(x-\frac1x\right)'=1+\frac{1}{x^2}>0$ ✓.
+      - kind: result
+        text: >-
+          (א) המינימום 2 ב-$(1,1)$, בלי מקסימום. (ב) אין מועמדים ואין קיצון.
+
+  - id: W-10.9-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-10.9-2]
+    prompt: >-
+      אור עובר מהנקודה $A=(0,a)$, באוויר, אל הנקודה $B=(L,-b)$, במים, כש-$a,b,L>0$ וציר $x$ הוא פני המים. המהירות
+      באוויר $v_1$ ובמים $v_2$. האור חוצה את פני המים בנקודה $(p,0)$, ונסמן $q=L-p$. לפי עיקרון פרמה, האור בוחר את המסלול
+      שזמן המעבר בו קטן ביותר:
+
+      $$T=\frac{\sqrt{a^2+p^2}}{v_1}+\frac{\sqrt{b^2+q^2}}{v_2} ,\qquad p+q=L .$$
+
+
+      (א) כתבו את מערכת לגרנז׳ ל-$T(p,q)$ תחת האילוץ $p+q=L$.
+
+
+      (ב) נסמן ב-$\theta_1$ וב-$\theta_2$ את הזוויות של שני קטעי המסלול עם האנך לפני המים. הראו שבפתרון
+      $\frac{\sin\theta_1}{v_1}=\frac{\sin\theta_2}{v_2}$ (חוק סנל).
+
+
+      (ג) מה יוצא כש-$v_1=v_2$?
+    answer: >-
+      (א) $\frac{p}{v_1\sqrt{a^2+p^2}}=\lambda$, $\frac{q}{v_2\sqrt{b^2+q^2}}=\lambda$, $p+q=L$. (ב) $\sin\theta_1=\frac{p}{\sqrt{a^2+p^2}}$
+      ו-$\sin\theta_2=\frac{q}{\sqrt{b^2+q^2}}$. (ג) $\theta_1=\theta_2$: קו ישר.
+    solution:
+      - kind: idea
+        text: >-
+          שני משתנים, $p$ ו-$q$, ואילוץ לינארי. $\nabla g=(1,1)$, ולכן התנאי של לגרנז׳ אומר ששתי הנגזרות החלקיות של $T$
+          שוות (לאותו $\lambda$).
+      - kind: computation
+        text: >-
+          (א) $T_p=\frac{p}{v_1\sqrt{a^2+p^2}}$ ו-$T_q=\frac{q}{v_2\sqrt{b^2+q^2}}$ (כלל השרשרת על השורש). המערכת:
+          $T_p=\lambda$, $T_q=\lambda$, $p+q=L$.
+      - kind: step
+        text: >-
+          (ב) בקטע מ-$A$ אל $(p,0)$ ההתקדמות האופקית $p$ והאורך $\sqrt{a^2+p^2}$. הזווית עם האנך היא $\theta_1$, ולכן
+          במשולש ישר הזווית $\sin\theta_1=\frac{p}{\sqrt{a^2+p^2}}$. באותו אופן $\sin\theta_2=\frac{q}{\sqrt{b^2+q^2}}$.
+      - kind: step
+        text: >-
+          לכן $T_p=\frac{\sin\theta_1}{v_1}$ ו-$T_q=\frac{\sin\theta_2}{v_2}$, ומהמערכת שניהם $\lambda$: $\frac{\sin\theta_1}{v_1}=\frac{\sin\theta_2}{v_2}$.
+      - kind: step
+        text: >-
+          למה זה מינימום: על האילוץ $q=L-p$, ו-$\frac{dT}{dp}=\frac{\sin\theta_1}{v_1}-\frac{\sin\theta_2}{v_2}$. הנגזרת של
+          $\sin\theta_1=\frac{p}{\sqrt{a^2+p^2}}$ לפי $p$ היא $\frac{a^2}{\left(a^2+p^2\right)^{3/2}}>0$, ולכן $\sin\theta_1$ עולה עם $p$. באותו
+          אופן $\sin\theta_2$ עולה עם $q=L-p$, כלומר יורדת כש-$p$ גדל. לכן $\frac{dT}{dp}$ עולה: ב-$p=0$ היא
+          $-\frac{\sin\theta_2}{v_2}<0$, ב-$p=L$ היא $\frac{\sin\theta_1}{v_1}>0$, והיא מתאפסת פעם אחת. שם המינימום.
+      - kind: computation
+        text: >-
+          (ג) אם $v_1=v_2$, אז $\sin\theta_1=\sin\theta_2$, וכששתי הזוויות חדות $\theta_1=\theta_2$: האור לא נשבר, והמסלול קו ישר
+          מ-$A$ אל $B$.
+      - kind: check
+        text: >-
+          (ג) בקו הישר מ-$(0,a)$ אל $(L,-b)$ נקודת החצייה היא $p=\frac{aL}{a+b}$, ושם $\frac{p}{a}=\frac{q}{b}=\frac{L}{a+b}$, כלומר
+          $\tan\theta_1=\tan\theta_2$ ✓: אותה זווית. ובמים האור איטי יותר ($v_2<v_1$), ולכן $\sin\theta_2<\sin\theta_1$: הקרן
+          נשברת אל האנך, כמו שרואים בכוס מים.
+      - kind: result
+        text: >-
+          $T_p=T_q=\lambda$, כלומר $\frac{\sin\theta_1}{v_1}=\frac{\sin\theta_2}{v_2}$; כש-$v_1=v_2$ המסלול ישר.
+
+  - id: W-10.9-09
+    level: exam
+    objectives: [OBJ-10.9-2]
+    prompt: >-
+      תיבה שפאותיה מקבילות למישורי הצירים חסומה באליפסואיד $x^2+\frac{y^2}{4}+\frac{z^2}{9}=1$: הקודקודים שלה בנקודות
+      $(\pm x,\pm y,\pm z)$ על האליפסואיד, עם $x,y,z>0$.
+
+
+      (א) כתבו את הנפח $V$ של התיבה, ומצאו בכופלי לגרנז׳ את הנפח הגדול ביותר.
+
+
+      (ב) איזה חלק מנפח האליפסואיד, $\frac43\pi\cdot1\cdot2\cdot3$, ממלאת התיבה הגדולה ביותר?
+    answer: >-
+      (א) $V=8xyz$; המקסימום ב-$\left(\frac{1}{\sqrt3},\frac{2}{\sqrt3},\frac{3}{\sqrt3}\right)$, $V=\frac{16}{\sqrt3}=\frac{16\sqrt3}{3}\approx9.24$.
+      (ב) $\frac{2\sqrt3}{3\pi}\approx0.368$.
+    solution:
+      - kind: idea
+        text: >-
+          אילוץ אחד בשלושה משתנים: $\nabla V=\lambda\nabla g$, ארבע משוואות. כופלים כל משוואה במשתנה שלה כדי לקבל
+          באגף שמאל אותו ביטוי, $8xyz$.
+      - kind: computation
+        text: >-
+          (א) $V=2x\cdot2y\cdot2z=8xyz$, $g=x^2+\frac{y^2}{4}+\frac{z^2}{9}-1$. המערכת: $8yz=2\lambda x$, $8xz=\frac{\lambda y}{2}$,
+          $8xy=\frac{2\lambda z}{9}$.
+      - kind: computation
+        text: >-
+          כופלים ב-$x$, ב-$y$ וב-$z$: $8xyz=2\lambda x^2=\frac{\lambda y^2}{2}=\frac{2\lambda z^2}{9}$. כאן $8xyz>0$, ולכן $\lambda\ne0$,
+          ומחלקים ב-$2\lambda$: $x^2=\frac{y^2}{4}=\frac{z^2}{9}$.
+      - kind: computation
+        text: >-
+          שלושת האיברים של האילוץ שווים, וסכומם 1: כל אחד $\frac13$. לכן $x=\frac{1}{\sqrt3}$, $y=\frac{2}{\sqrt3}$, $z=\frac{3}{\sqrt3}=\sqrt3$,
+          ו-$V=8\cdot\frac{6}{3\sqrt3}=\frac{16}{\sqrt3}\approx9.24$.
+      - kind: step
+        text: >-
+          למה זה מקסימום: על החלק של האליפסואיד שבו $x,y,z\ge0$ (קבוצה סגורה וחסומה) $V$ רציפה ומקבלת מקסימום. כשאחד
+          המשתנים 0 הנפח 0, ולכן המקסימום בנקודה פנימית, שבה המערכת מתקיימת, והפתרון החיובי שלה יחיד.
+      - kind: computation
+        text: >-
+          (ב) נפח האליפסואיד $8\pi$, והיחס $\frac{16/\sqrt3}{8\pi}=\frac{2}{\sqrt3\,\pi}=\frac{2\sqrt3}{3\pi}\approx0.368$.
+      - kind: check
+        text: >-
+          כדור היחידה ($a=b=c=1$) נותן באותה דרך קובייה עם $x=y=z=\frac{1}{\sqrt3}$, ויחס $\frac{8/(3\sqrt3)}{4\pi/3}=\frac{2}{\sqrt3\,\pi}$:
+          אותו יחס ✓. מתיחה של הצירים מכפילה את שני הנפחים באותו גורם.
+      - kind: result
+        text: >-
+          $V_{\max}=\frac{16\sqrt3}{3}\approx9.24$, בערך $36.8\%$ מנפח האליפסואיד.
+
+  - id: W-10.9-10
+    level: exam
+    objectives: [OBJ-10.9-1, OBJ-10.9-2]
+    prompt: >-
+      מצאו את המקסימום ואת המינימום של $f(x,y)=2x^2+y^2-y$ בעיגול $x^2+y^2\le1$. את השפה טפלו בכופלי לגרנז׳.
+    answer: >-
+      המקסימום $f=\frac94$ ב-$\left(\pm\frac{\sqrt3}{2},-\frac12\right)$; המינימום $f=-\frac14$ ב-$\left(0,\frac12\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          המתכון של שיעור 10.8: נקודות קריטיות בפנים, הקיצון על השפה (כאן בכופלי לגרנז׳), והשוואה של כל המועמדים. העיגול
+          סגור וחסום, ולכן המקסימום והמינימום קיימים.
+      - kind: computation
+        text: >-
+          בפנים: $f_x=4x=0$, $f_y=2y-1=0$, הנקודה $\left(0,\frac12\right)$, בתוך העיגול, עם $f=\frac14-\frac12=-\frac14$.
+      - kind: computation
+        text: >-
+          השפה $g=x^2+y^2-1=0$: $4x=2\lambda x$ ו-$2y-1=2\lambda y$. הראשונה שקולה ל-$x(2-\lambda)=0$.
+      - kind: computation
+        text: >-
+          אם $x=0$: $y=\pm1$, עם $f(0,1)=0$ ו-$f(0,-1)=2$. אם $\lambda=2$: $2y-1=4y$, כלומר $y=-\frac12$, ו-$x=\pm\frac{\sqrt3}{2}$,
+          עם $f=2\cdot\frac34+\frac14+\frac12=\frac94$.
+      - kind: step
+        text: >-
+          ערכי $f$ במועמדים: $f=-\frac14$, $f=0$, $f=2$ ו-$f=\frac94$. המקסימום $f=\frac94$ והמינימום $f=-\frac14$.
+      - kind: check
+        text: >-
+          על השפה $x^2=1-y^2$, ולכן $f=2-y^2-y$ עם $y\in[-1,1]$: פרבולה עם קודקוד ב-$y=-\frac12$, שבו $\frac94$, ובקצוות $2$
+          ו-$0$ ✓.
+      - kind: result
+        text: >-
+          המקסימום $f=\frac94$ ב-$\left(\pm\frac{\sqrt3}{2},-\frac12\right)$, המינימום $f=-\frac14$ ב-$\left(0,\frac12\right)$.
+
+challenge:
+  - id: W-10.9-c1
+    stars: 1
+    objectives: [OBJ-10.9-2]
+    prompt: >-
+      הראו שמכל המשולשים החסומים במעגל ברדיוס $R$, למשולש שווה הצלעות ההיקף הגדול ביותר.
+
+
+      הדרכה: תארו משולש חסום בעזרת שלוש הזוויות המרכזיות $\alpha,\beta,\gamma\ge0$ שהצלעות נשענות עליהן, עם
+      $\alpha+\beta+\gamma=2\pi$. הראו שצלע שנשענת על זווית מרכזית $\alpha$ באורך $2R\sin\frac\alpha2$, ומצאו את המקסימום של
+      ההיקף בכופלי לגרנז׳.
+    answer: >-
+      $P=2R\left(\sin\frac\alpha2+\sin\frac\beta2+\sin\frac\gamma2\right)$; המקסימום $3\sqrt3\,R$ ב-$\alpha=\beta=\gamma=\frac{2\pi}{3}$.
+    solution:
+      - kind: idea
+        text: >-
+          ההיקף הוא פונקציה של שלוש זוויות עם אילוץ לינארי אחד. הקבוצה $\alpha,\beta,\gamma\ge0$, $\alpha+\beta+\gamma=2\pi$ היא
+          משולש במישור $\alpha+\beta+\gamma=2\pi$, סגור וחסום, ולכן יש מקסימום. בנקודות שבהן שלוש הזוויות חיוביות (משולשים
+          אמיתיים) אפשר לזוז קצת בכל כיוון על המישור בלי לצאת מהקבוצה, ושם המקסימום מקיים את תנאי לגרנז׳. בנקודות השפה
+          של הקבוצה אחת הזוויות 0 (שני קודקודים מתלכדים), ושם בודקים בנפרד, כמו נקודות קצה.
+      - kind: computation
+        text: >-
+          צלע שמחברת שתי נקודות על המעגל, בזווית מרכזית $\alpha$ ביניהן: לפי חוק הקוסינוסים אורכה בריבוע
+          $2R^2-2R^2\cos\alpha=4R^2\sin^2\frac\alpha2$, ולכן היא $2R\sin\frac\alpha2$. ההיקף:
+          $P=2R\left(\sin\frac\alpha2+\sin\frac\beta2+\sin\frac\gamma2\right)$.
+      - kind: computation
+        text: >-
+          $\nabla P=R\left(\cos\frac\alpha2,\cos\frac\beta2,\cos\frac\gamma2\right)$ ו-$\nabla g=(1,1,1)$, ולכן
+          $\cos\frac\alpha2=\cos\frac\beta2=\cos\frac\gamma2=\frac\lambda R$.
+      - kind: step
+        text: >-
+          חצאי הזוויות בקטע $[0,\pi]$, וקוסינוס יורד שם, ולכן ערכים שווים של קוסינוס פירושם זוויות שוות:
+          $\alpha=\beta=\gamma=\frac{2\pi}{3}$. ההיקף שם $2R\cdot3\sin\frac\pi3=3\sqrt3\,R\approx5.20R$.
+      - kind: step
+        text: >-
+          השפה: אם $\gamma=0$, שני קודקודים מתלכדים, ו-$P=2R\left(\sin\frac\alpha2+\sin\left(\pi-\frac\alpha2\right)\right)=4R\sin\frac\alpha2\le4R$,
+          פחות מ-$3\sqrt3\,R$. לכן המקסימום הוא במשולש שווה הצלעות.
+      - kind: check
+        text: >-
+          משולש ישר זווית חסום (היתר קוטר, $\gamma=\pi$, $\alpha=\beta=\frac\pi2$): $P=2R\left(2\cdot\frac{\sqrt2}{2}+1\right)=\left(2\sqrt2+2\right)R\approx4.83R$,
+          פחות מ-$5.20R$ ✓.
+      - kind: result
+        text: >-
+          ההיקף המקסימלי $3\sqrt3\,R$, במשולש שווה הצלעות.
+    source:
+      name: 'G. Strang, E. Herman, Calculus Volume 3 (OpenStax)'
+      year: 2016
+      problem: 'Section 4.8 (Lagrange Multipliers), exercise 384; the hint with the central angles added'
+      url: https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers#fs-id1167793298519
+      verified: '2026-11-30'
+      adapted: true
+
+  - id: W-10.9-c2
+    stars: 1
+    objectives: [OBJ-10.9-1, OBJ-10.9-2]
+    prompt: >-
+      מצאו את הנקודה של העקום $x^3-y^3=1$ הרחוקה ביותר מהישר $y=x$, ואת המרחק. האם יש נקודה קרובה ביותר?
+    answer: >-
+      $\left(2^{-1/3},-2^{-1/3}\right)$, במרחק $2^{1/6}\approx1.12$. נקודה קרובה ביותר אין: המרחק שואף ל-0 רחוק על העקום.
+    solution:
+      - kind: idea
+        text: >-
+          המרחק מ-$(x,y)$ לישר $x-y=0$ הוא $\frac{|x-y|}{\sqrt2}$. על העקום $x^3>y^3$, ולכן $x>y$: ממקסמים את $f=x-y$ תחת
+          האילוץ $g=x^3-y^3-1=0$.
+      - kind: computation
+        text: >-
+          $\nabla f=(1,-1)$, $\nabla g=\left(3x^2,-3y^2\right)$. המערכת: $1=3\lambda x^2$, $1=3\lambda y^2$. לכן $x^2=y^2$, ומאחר
+          ש-$x\ne y$: $y=-x$. ($\nabla g=\vec0$ רק בראשית, שאינה על העקום.)
+      - kind: computation
+        text: >-
+          באילוץ: $2x^3=1$, $x=2^{-1/3}$, והנקודה $\left(2^{-1/3},-2^{-1/3}\right)\approx(0.79,-0.79)$. שם $x-y=2^{2/3}$, והמרחק
+          $\frac{2^{2/3}}{2^{1/2}}=2^{1/6}\approx1.12$.
+      - kind: step
+        text: >-
+          העקום אינו חסום. $x-y=\frac{x^3-y^3}{x^2+xy+y^2}=\frac{1}{x^2+xy+y^2}$, ורחוק על העקום המכנה גדל, כך ש-$x-y\to0$: יש
+          ערכים קטנים כרצוננו, ואין מינימום. מכיוון שהמרחק חיובי ושואף ל-0 בשני הקצוות, יש לו מקסימום, והוא במועמד היחיד.
+      - kind: check
+        text: >-
+          בלי חשבון: עם $u=x-y>0$ ו-$p=xy$, $x^3-y^3=u\left(u^2+3p\right)=1$, ו-$(x+y)^2=u^2+4p\ge0$ נותן $p\ge-\frac{u^2}{4}$. לכן
+          $1\ge u\left(u^2-\frac34u^2\right)=\frac{u^3}{4}$, כלומר $u\le4^{1/3}=2^{2/3}$, עם שוויון כש-$x+y=0$ ✓.
+      - kind: result
+        text: >-
+          הרחוקה ביותר $\left(2^{-1/3},-2^{-1/3}\right)$, במרחק $2^{1/6}$; קרובה ביותר אין.
+    source:
+      name: 'G. Strang, E. Herman, Calculus Volume 3 (OpenStax)'
+      year: 2016
+      problem: 'Section 4.8 (Lagrange Multipliers), exercise 373; the question about the nearest point added'
+      url: https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers#fs-id1167793363126
+      verified: '2026-11-30'
+      adapted: true

@@ -66,7 +66,7 @@ questions:
         feedback: 'בדיוק. ומכאן גם העובדה מהתיכון שהרדיוס מאונך למשיק.'
       - text: 'הגרדיאנט משיק לקו הגובה, ו-$(1,2)$ מקביל לגרדיאנט'
         feedback: >-
-          לאורך קו הגובה $f$ קבועה, ולכן $\nabla f\cdot\vec r\,'=0$: הגרדיאנט **מאונך** לקו הגובה, לא משיק לו.
+          לאורך קו הגובה $f$ קבועה, ולכן הנגזרת הכיוונית בכיוון המשיק לו היא 0: הגרדיאנט **מאונך** לקו הגובה, לא משיק לו.
         misconception: MC-c10-gradient-along-level
       - text: 'כל וקטור מהראשית לנקודה מאונך לכל עקום שעובר בה'
         feedback: 'זה נכון למעגל סביב הראשית בלבד. על הישר $y=2x$, למשל, הווקטור $(1,2)$ דווקא משיק.'
@@ -89,6 +89,10 @@ questions:
         feedback: >-
           $x+2y+3z=0$ עובר דרך הראשית, לא דרך נקודת ההשקה. בדיקה: $(1,1,1)$ צריכה לקיים את משוואת המישור.
         misconception: MC-c10-tangent-plane-base
+      - value: 12
+        feedback: >-
+          $12$ הוא האגף הימני של $2x+4y+6z=12$, המישור עם הנורמל $\nabla F=(2,4,6)$ כמו שהוא. השאלה כותבת את המישור עם
+          הנורמל $(1,2,3)$, חצי ממנו: מחלקים את כל המשוואה ב-2, גם את האגף הימני, ומקבלים $d=6$.
 
   - id: Q-10.4-hiker
     type: mc
@@ -109,13 +113,13 @@ questions:
         misconception: MC-c10-gradient-sign
       - text: 'בכיוון $\frac{(1,-1)}{\sqrt2}$'
         feedback: >-
-          הכיוון הזה מאונך לגרדיאנט, כלומר משיק לקו הגובה: בו הגובה לא משתנה ברגע הראשון.
+          הכיוון הזה מאונך לגרדיאנט, כלומר משיק לקו הגובה: בו קצב השינוי של הגובה אפס.
         misconception: MC-c10-gradient-along-level
       - text: 'בכיוון $\frac{(-2,-1)}{\sqrt5}$, ישר אל הפסגה'
         feedback: >-
           זה הכיוון לפסגה $(0,0)$, אבל לא הכיוון התלול ביותר: $\nabla h\cdot\frac{(-2,-1)}{\sqrt5}=\frac{60}{\sqrt5}\approx26.8$,
           פחות מ-$|\nabla h|=20\sqrt2\approx28.3$.
-        misconception: MC-c10-max-rate-sum
+        misconception: MC-c10-steepest-toward-summit
 
   - id: Q-10.4-descent
     type: numeric
@@ -162,7 +166,7 @@ questions:
     type: mc
     objectives: [OBJ-10.4-2]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       במפת קווי גובה של $f$ (הקווים $f=1,2,3$) הנקודה $P$ נמצאת על הקו $f=2$. הקו $f=3$ עובר צפונית ל-$P$, והקו $f=1$
       דרומית לה. איזה תיאור מתאים ל-$\nabla f(P)$?
@@ -195,20 +199,20 @@ questions:
       - text: 'המישור $z=0$'
         feedback: >-
           $z=0$ מאונך ל-$(0,0,1)$, אבל הנורמל כאן הוא $\nabla F=(2,2,0)$. המישור $z=0$ חותך את המשטח במעגל, לא משיק לו.
-        misconception: MC-c10-grad-is-normal-to-graph
+        misconception: MC-c10-section-plane-tangent
       - text: 'המישור $x+y=0$'
         feedback: 'הנורמל נכון אבל המישור לא עובר דרך $(1,1,0)$: $1+1\ne0$.'
         misconception: MC-c10-tangent-plane-base
       - text: 'אין מישור משיק, כי אי אפשר לכתוב שם את $z$ כפונקציה של $x,y$'
         feedback: >-
           משטח גובה עם $\nabla F\ne0$ יש לו מישור משיק גם כשהוא לא גרף של $z$. כאן $\nabla F=(2,2,0)\ne0$.
-        misconception: MC-c10-grad-is-normal-to-graph
+        misconception: MC-c10-tangent-plane-needs-graph
 
   - id: Q-10.4-graph-level
     type: mc
     objectives: [OBJ-10.4-3]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       את הגרף $z=g(x,y)$ אפשר לראות כמשטח הגובה $F(x,y,z)=g(x,y)-z=0$. איזה נורמל נותנת הנוסחה של משטחי גובה?
     choices:
@@ -229,17 +233,43 @@ questions:
     level: exam
     prompt: >-
       הטמפרטורה סביב גוף חם היא $T(x,y)=100e^{-(x^2+2y^2)}$. חרק בנקודה $(1,1)$ זז לכיוון הראשית. מהו קצב השינוי של
-      הטמפרטורה ליחידת מרחק בכיוון הזה? (אפשר לכתוב ביטוי, למשל עם sqrt ו-e.)
+      הטמפרטורה ליחידת מרחק בכיוון הזה? (אפשר לכתוב ערך מדויק, כמו 3√2·e^2.)
     answer: 21.122864195
     tolerance: 0.001
     correctFeedback: >-
       נכון, $300\sqrt2\,e^{-3}\approx21.1$. $\nabla T=100e^{-(x^2+2y^2)}(-2x,-4y)=100e^{-3}(-2,-4)$, הכיוון לראשית הוא
       $\hat u=\frac{(-1,-1)}{\sqrt2}$, ו-$D_{\hat u}T=100e^{-3}\cdot\frac{2+4}{\sqrt2}$. החיובי: החרק מתחמם.
     wrongFeedback: >-
-      חשבו את $\nabla T(1,1)$ בכלל השרשרת, את וקטור היחידה מ-$(1,1)$ לראשית, והכפילו סקלרית.
+      חשבו את $\nabla T(1,1)$ (בכל נגזרת חלקית, כלל השרשרת של משתנה אחד), את וקטור היחידה מ-$(1,1)$ לראשית, והכפילו סקלרית.
     commonWrong:
       - value: 29.872241021
         feedback: >-
           $600e^{-3}$ הוא $\nabla T\cdot(-1,-1)$: הווקטור לראשית באורך $\sqrt2$, ולא וקטור יחידה.
         misconception: MC-c10-nonunit-direction
     hints: ['הכיוון מ-$(1,1)$ אל הראשית הוא $(-1,-1)$. מה האורך שלו?']
+
+  - id: Q-10.4-plane-distance
+    type: numeric
+    objectives: [OBJ-10.4-3, OBJ-10.4-2]
+    level: exam
+    prompt: >-
+      הנקודה $(1,2,1)$ נמצאת על המשטח $x^2+y^2+2z^2=7$. מצאו את המישור המשיק למשטח בנקודה הזו, ואת המרחק של המישור
+      מהראשית. (אפשר לכתוב שבר.)
+    answer: 2.3333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac73$. $\nabla F=(2x,2y,4z)=(2,4,4)$, מקביל ל-$(1,2,2)$, והמישור דרך $(1,2,1)$ הוא $x+2y+2z=7$. המרחק
+      מהראשית למישור $ax+by+cz=d$ הוא $\frac{|d|}{\sqrt{a^2+b^2+c^2}}=\frac{7}{\sqrt{1+4+4}}=\frac73$.
+    wrongFeedback: >-
+      שני שלבים: המישור המשיק, עם הנורמל $\nabla F(1,2,1)$ ודרך הנקודה; ואז המרחק של מישור מהראשית, משיעור 1.3.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          מרחק 0 פירושו מישור שעובר בראשית, כמו $x+2y+2z=0$. אבל המישור המשיק עובר בנקודת ההשקה: $1+4+2=7$, לא 0.
+        misconception: MC-c10-tangent-plane-base
+      - value: 1.1666666667
+        feedback: >-
+          $\frac76$ מתקבל מהמשוואה $2x+4y+4z=7$: נורמל $(2,4,4)$ עם האגף הימני של המישור המחולק. המשוואה הזו לא עוברת בנקודה
+          ($2+8+4=14$). עם הנורמל $(2,4,4)$ המישור הוא $2x+4y+4z=14$, והמרחק שוב $\frac{14}{6}=\frac73$.
+        misconception: MC-c10-tangent-plane-base
+    hints: ['הנורמל הוא $\nabla F(1,2,1)$, והמישור עובר בנקודה. אחר כך: מרחק מהראשית למישור.']

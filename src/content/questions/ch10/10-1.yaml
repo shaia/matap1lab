@@ -24,12 +24,14 @@ questions:
         misconception: MC-c10-level-vs-section
       - text: 'הנקודה $(0,0)$ בלבד'
         feedback: >-
-          הנקודה $(0,0)$ היא קו הגובה של הערך המרבי, $f=10$. לערך 6, שקטן מ-10, יש עקום שלם של נקודות.
-        misconception: MC-c10-level-vs-section
+          הנקודה $(0,0)$ היא קו הגובה של הערך המרבי, $f=10$. לערך 6, שקטן מ-10, אגף ימין של $x^2+4y^2=10-c$ חיובי, ויש
+          עקום שלם של נקודות.
+        misconception: MC-c10-level-degenerate
       - text: 'הקבוצה הריקה'
         feedback: >-
-          קו הגובה ריק רק כש-$c>10$, כי $f\le10$ בכל מקום. ל-$c=6$ יש פתרונות, למשל $(2,0)$.
-        misconception: MC-c10-level-vs-section
+          קו הגובה ריק רק כש-$c>10$, כי $f\le10$ בכל מקום. אם קיבלתם $x^2+4y^2=-4$, העברתם אגף עם סימן הפוך: הנכון הוא
+          $x^2+4y^2=10-6=4$. ל-$c=6$ יש פתרונות, למשל $(2,0)$.
+        misconception: MC-c10-level-degenerate
 
   - id: Q-10.1-level-value
     type: numeric
@@ -91,7 +93,7 @@ questions:
         feedback: 'שם $y-x^2<0$, ולוגריתם של מספר שלילי אינו מוגדר. בדקו נקודה, למשל $(0,1)$: $\ln1=0$, מוגדר.'
         misconception: MC-c10-domain-boundary
       - text: 'כל המישור'
-        feedback: 'ב-$(0,-1)$, למשל, הארגומנט $-1$, ו-$\ln(-1)$ אינו מוגדר.'
+        feedback: 'ב-$(0,-1)$, למשל, הארגומנט הוא מינוס 1, ו-$\ln(-1)$ אינו מוגדר.'
         misconception: MC-c10-domain-boundary
 
   - id: Q-10.1-paths
@@ -161,7 +163,7 @@ questions:
       - text: 'מעגלים סביב הראשית'
         feedback: >-
           מעגלים מתקבלים מ-$x^2+y^2=c$. המינוס לפני $y^2$ הופך את המעגלים להיפרבולות.
-        misconception: MC-c10-contour-spacing
+        misconception: MC-c2-conic-by-sign
       - text: 'הפרבולות $z=x^2$ ו-$z=-y^2$'
         feedback: >-
           אלה החתכים של הגרף עם המישורים האנכיים $y=0$ ו-$x=0$, לא קווי גובה. הם מראים שבראשית הגרף עולה בכיוון $x$
@@ -198,8 +200,8 @@ questions:
     objectives: [OBJ-10.1-2]
     level: mid
     prompt: >-
-      תחום ההגדרה של $f(x,y)=\sqrt{9-x^2-y^2}+\sqrt{x^2+y^2-4}$ הוא צורה במישור. מה השטח שלה? (אפשר לכתוב תשובה עם
-      pi.)
+      תחום ההגדרה של $f(x,y)=\sqrt{9-x^2-y^2}+\sqrt{x^2+y^2-4}$ הוא צורה במישור. מה השטח שלה? (אפשר לכתוב ערך מדויק,
+      כמו 5π/4.)
     answer: 15.707963267949
     tolerance: 0.001
     correctFeedback: >-
@@ -259,10 +261,10 @@ questions:
   - id: Q-10.1-parabola-path
     type: numeric
     objectives: [OBJ-10.1-3]
-    level: exam
+    level: mid
     prompt: >-
       תהי $f(x,y)=\frac{x^2y}{x^4+y^2}$. לאורך כל ישר $y=mx$ מתקיים $f\to0$ כש-$x\to0$. חשבו את הערך של $f$ לאורך הפרבולה
-      $y=x^2$ (עבור $x\ne0$). מה המסקנה על הגבול בראשית?
+      $y=x^2$ (עבור $x\ne0$).
     answer: 0.5
     tolerance: 0.001
     correctFeedback: >-
@@ -276,3 +278,33 @@ questions:
           0 הוא הגבול לאורך הישרים. לאורך הפרבולה $y=x^2$ המונה והמכנה מאותו סדר, $x^4$, והערך קבוע: $\frac12$.
         misconception: MC-c10-lines-enough
     hints: ['במסלול $y=x^2$, באיזו חזקה של $x$ מתנהגים המונה והמכנה?']
+
+  - id: Q-10.1-cubic-path
+    type: numeric
+    objectives: [OBJ-10.1-3]
+    level: exam
+    prompt: >-
+      תהי $g(x,y)=\frac{x^3y}{x^6+y^2}$ כש-$(x,y)\ne(0,0)$. לאורך כל ישר $y=mx$ וגם לאורך כל פרבולה $y=kx^2$ מתקיים $g\to0$
+      כש-$x\to0$. מצאו מסלול מהצורה $y=kx^n$ שלאורכו $g$ קבועה ושונה מאפס, וחשבו את הערך הקבוע של $g$ לאורך המסלול
+      $y=2x^n$ עם ה-$n$ הזה.
+    answer: 0.4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. כדי שהמונה והמכנה יהיו מאותה חזקה צריך $y^2$ מאותו סדר כמו $x^6$, כלומר $n=3$. לאורך $y=kx^3$:
+      $g=\frac{kx^6}{x^6+k^2x^6}=\frac{k}{1+k^2}$, ועם $k=2$: $\frac25=0.4$. לאורך הישרים והפרבולות הגבול 0, ולאורך $y=2x^3$
+      הערך $0.4$: לפונקציה אין גבול בראשית.
+    wrongFeedback: >-
+      איזה $n$ הופך את $y^2$ לאותה חזקה של $x$ כמו $x^6$? הציבו $y=2x^n$ עם ה-$n$ הזה, וזכרו לרבע גם את המקדם 2.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          0 הוא הגבול לאורך הישרים והפרבולות. מסלולים שמסכימים אינם מוכיחים גבול: לאורך $y=2x^3$ המונה והמכנה מאותה חזקה,
+          $x^6$, והערך קבוע, $\frac25$.
+        misconception: MC-c10-lines-enough
+      - value: 0.666667
+        feedback: >-
+          $\frac23$ מתקבל כששוכחים לרבע את המקדם: $y^2=\left(2x^3\right)^2=4x^6$, ולכן המכנה $x^6+4x^6=5x^6$ והערך $\frac25$.
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא הערך לאורך $y=x^3$ ($k=1$). כאן $k=2$: $\frac{k}{1+k^2}=\frac25$.
+    hints: ['השוו חזקות: לאורך $y=kx^n$, המונה $kx^{3+n}$ והמכנה $x^6+k^2x^{2n}$. איזה $n$ משווה ביניהן?']

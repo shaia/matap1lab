@@ -1,0 +1,526 @@
+# Workbook of lesson 10.2 — partial and directional derivatives, second-order partials.
+# Objectives (src/course.ts):
+#   OBJ-10.2-1  compute partial derivatives and read them as slopes of sections
+#   OBJ-10.2-2  compute a directional derivative from the definition and from the gradient
+#   OBJ-10.2-3  compute second-order partials and check that the mixed ones agree
+# Order of knowledge: chapters 1–9 and 10.1–10.2 (D_û f = ∇f·û for functions with continuous partials, stated; no
+# tangent plane, no chain rule in several variables, no steepest ascent). Every number recomputed with sympy in
+# screens/tools/lesson-10-2.py.
+lesson: '10.2'
+practice:
+  - id: W-10.2-01
+    level: basic
+    objectives: [OBJ-10.2-1]
+    prompt: >-
+      חשבו את שתי הנגזרות החלקיות של כל פונקציה.
+
+
+      (א) $f(x,y)=x^4y-3x^2y^3+5y$.
+
+
+      (ב) $g(x,y)=e^{x/y}$ (כש-$y\ne0$).
+
+
+      (ג) $k(x,y)=\ln\left(x^2+3y\right)$ (כש-$x^2+3y>0$).
+    answer: >-
+      (א) $f_x=4x^3y-6xy^3$, $f_y=x^4-9x^2y^2+5$. (ב) $g_x=\frac{1}{y}e^{x/y}$, $g_y=-\frac{x}{y^2}e^{x/y}$. (ג)
+      $k_x=\frac{2x}{x^2+3y}$, $k_y=\frac{3}{x^2+3y}$.
+    solution:
+      - kind: idea
+        text: >-
+          בגזירה לפי משתנה אחד, השני הוא מספר קבוע. כללי הגזירה של שיעור 5.3 חלים כמו שהם, וגם הנגזרת הפנימית של כלל
+          השרשרת.
+      - kind: computation
+        text: >-
+          (א) לפי $x$: $x^4y\mapsto4x^3y$, $(-3x^2y^3)\mapsto-6xy^3$, ו-$5y\mapsto0$ (אין בו $x$). לפי $y$: $x^4y\mapsto x^4$,
+          $(-3x^2y^3)\mapsto-9x^2y^2$, $5y\mapsto5$.
+      - kind: computation
+        text: >-
+          (ב) הביטוי הפנימי הוא $\frac xy$. לפי $x$, עם $y$ קבוע, $\frac xy=\frac1y\cdot x$ ונגזרתו $\frac1y$, ולכן
+          $g_x=\frac1y\,e^{x/y}$. לפי $y$, עם $x$ קבוע, $\frac xy=x\cdot y^{-1}$ ונגזרתו $x\cdot\left(-y^{-2}\right)=-\frac{x}{y^2}$, ולכן
+          $g_y=-\frac{x}{y^2}\,e^{x/y}$.
+      - kind: computation
+        text: >-
+          (ג) $(\ln w)'=\frac{w'}{w}$ עם $w=x^2+3y$: לפי $x$, $w_x=2x$; לפי $y$, $w_y=3$. לכן $k_x=\frac{2x}{x^2+3y}$
+          ו-$k_y=\frac{3}{x^2+3y}$.
+      - kind: check
+        text: >-
+          ב-(ב), בנקודה $(0,1)$: $g(x,1)=e^x$, והנגזרת שלה ב-0 היא 1, ובנוסחה $g_x(0,1)=\frac11e^0=1$ ✓. ו-$g(0,y)=1$ קבועה,
+          ובנוסחה $g_y(0,y)=0$ ✓.
+      - kind: result
+        text: >-
+          (א) $f_x=4x^3y-6xy^3$, $f_y=x^4-9x^2y^2+5$; (ב) $g_x=\frac1ye^{x/y}$, $g_y=-\frac{x}{y^2}e^{x/y}$; (ג)
+          $k_x=\frac{2x}{x^2+3y}$, $k_y=\frac{3}{x^2+3y}$.
+
+  - id: W-10.2-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.2-1]
+    prompt: >-
+      על פונקציה $f(x,y)$ ידוע רק דבר אחד: החתך של הגרף שלה במישור $x=2$ הוא העקום $z=3y^2-y+4$.
+
+
+      (א) חשבו את $f(2,1)$ ואת $f_y(2,1)$.
+
+
+      (ב) האם אפשר לדעת מזה את $f_x(2,1)$? הסבירו, ותנו דוגמה.
+    answer: >-
+      (א) $f(2,1)=6$, $f_y(2,1)=5$. (ב) לא: $f_x$ היא השיפוע של חתך אחר, $y=1$, שעליו לא נאמר דבר. למשל
+      $3y^2-y+4+(x-2)$ ו-$3y^2-y+4-5(x-2)$ נותנות את אותו חתך $x=2$, עם $f_x(2,1)=1$ ו-$f_x(2,1)=-5$.
+    solution:
+      - kind: idea
+        text: >-
+          החתך $x=2$ הוא $f$ כש-$x$ קבוע, 2, ו-$y$ משתנה: ממנו יודעים את הערכים על הישר $x=2$ ואת $f_y$ שם. $f_x$ דורשת
+          תנועה בכיוון $x$, מחוץ לישר הזה.
+      - kind: computation
+        text: >-
+          (א) $f(2,1)=3-1+4=6$. $f_y(2,y)$ היא הנגזרת של החתך לפי $y$: $6y-1$, וב-$y=1$ זה 5.
+      - kind: step
+        text: >-
+          (ב) $f_x(2,1)$ היא השיפוע של החתך $y=1$, כלומר של $f(x,1)$ כפונקציה של $x$. מהחתך $x=2$ ידועה רק נקודה אחת
+          עליו, $(2,1,6)$, ונקודה אחת לא קובעת שיפוע.
+      - kind: computation
+        text: >-
+          דוגמה: $f_1=3y^2-y+4+(x-2)$ ו-$f_2=3y^2-y+4-5(x-2)$. ב-$x=2$ שתיהן $3y^2-y+4$, אבל $(f_1)_x=1$ ו-$(f_2)_x=-5$.
+      - kind: check
+        text: >-
+          לשתי הפונקציות של הדוגמה $f_y=6y-1$, ו-$f_y(2,1)=5$, כמו ב-(א) ✓.
+      - kind: result
+        text: >-
+          $f(2,1)=6$, $f_y(2,1)=5$; את $f_x(2,1)$ אי אפשר לדעת מהחתך $x=2$.
+
+  - id: W-10.2-03
+    level: basic
+    objectives: [OBJ-10.2-2]
+    prompt: >-
+      חשבו את הנגזרת הכיוונית של $f(x,y)=3x^2-2xy$ בנקודה $(1,2)$ בכיוון הווקטור $(-1,1)$. האם $f$ עולה או יורדת
+      בכיוון הזה?
+    answer: >-
+      $D_{\hat u}f(1,2)=-2\sqrt2\approx-2.83$: $f$ יורדת.
+    solution:
+      - kind: idea
+        text: >-
+          לפולינום $D_{\hat u}f=\nabla f\cdot\hat u$, עם $\hat u$ וקטור יחידה בכיוון הנתון.
+      - kind: computation
+        text: >-
+          $f_x=6x-2y$ ו-$f_y=-2x$, ולכן $\nabla f(1,2)=(6-4,\ -2)=(2,-2)$.
+      - kind: computation
+        text: >-
+          $|(-1,1)|=\sqrt2$, ולכן $\hat u=\frac{(-1,1)}{\sqrt2}$, ו-$D_{\hat u}f(1,2)=\frac{2\cdot(-1)+(-2)\cdot1}{\sqrt2}=-\frac{4}{\sqrt2}=-2\sqrt2$.
+      - kind: check
+        text: >-
+          לפי ההגדרה: על הקו $x=1-\frac{t}{\sqrt2}$, $y=2+\frac{t}{\sqrt2}$, ו-$\varphi(t)=3x^2-2xy$. בכלל השרשרת והמכפלה
+          $\varphi'(0)=6\cdot1\cdot\left(-\frac{1}{\sqrt2}\right)-2\left[\left(-\frac{1}{\sqrt2}\right)\cdot2+1\cdot\frac{1}{\sqrt2}\right]=-\frac{6}{\sqrt2}+\frac{2}{\sqrt2}=-\frac{4}{\sqrt2}$ ✓.
+      - kind: result
+        text: >-
+          $D_{\hat u}f(1,2)=-2\sqrt2$; $f$ יורדת בכיוון הזה.
+
+  - id: W-10.2-04
+    level: mid
+    objectives: [OBJ-10.2-2]
+    prompt: >-
+      $f(x,y)=x^3+y^2$, הנקודה $(1,1)$ והכיוון $\hat u=(0.6,\ 0.8)$.
+
+
+      (א) כתבו את $\varphi(t)=f\left((1,1)+t\hat u\right)$ וחשבו את $D_{\hat u}f(1,1)$ לפי ההגדרה.
+
+
+      (ב) חשבו את מנת ההפרשים $\frac{\varphi(0.1)-\varphi(0)}{0.1}$ והשוו.
+
+
+      (ג) בדקו את (א) בעזרת הגרדיאנט.
+    answer: >-
+      (א) $\varphi(t)=(1+0.6t)^3+(1+0.8t)^2$, $D_{\hat u}f(1,1)=3.4$. (ב) $\approx3.574$. (ג) $\nabla f(1,1)=(3,2)$,
+      $(3,2)\cdot(0.6,0.8)=3.4$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי ההגדרה הנגזרת הכיוונית היא $\varphi'(0)$: מציבים את הקו $x=1+0.6t$, $y=1+0.8t$ בפונקציה, ומקבלים פונקציה של
+          $t$ בלבד.
+      - kind: computation
+        text: >-
+          (א) $\varphi(t)=(1+0.6t)^3+(1+0.8t)^2$. בכלל השרשרת $\varphi'(t)=3(1+0.6t)^2\cdot0.6+2(1+0.8t)\cdot0.8$, ולכן
+          $\varphi'(0)=1.8+1.6=3.4$.
+      - kind: computation
+        text: >-
+          (ב) $\varphi(0.1)=1.06^3+1.08^2=1.191016+1.1664=2.357416$ ו-$\varphi(0)=2$, ולכן מנת ההפרשים
+          $\frac{0.357416}{0.1}\approx3.574$.
+      - kind: step
+        text: >-
+          מנת ההפרשים גדולה מ-3.4 בכ-$0.17$: זה מיתר, לא משיק, והוא מתקרב לנגזרת כשהצעד קטן.
+      - kind: computation
+        text: >-
+          (ג) $\nabla f=\left(3x^2,\ 2y\right)$, ב-$(1,1)$ זה $(3,2)$, ו-$(3,2)\cdot(0.6,0.8)=1.8+1.6=3.4$ ✓.
+      - kind: check
+        text: >-
+          $\hat u$ באמת וקטור יחידה: $0.36+0.64=1$ ✓. בלי זה ההגדרה הייתה נותנת מספר אחר.
+      - kind: result
+        text: >-
+          $D_{\hat u}f(1,1)=3.4$; מנת ההפרשים עם $0.1$ היא בערך $3.574$.
+
+  - id: W-10.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.2-2]
+    prompt: >-
+      מטפסת עומדת על מדרון חלק. כשהיא הולכת מזרחה הקרקע עולה בשיפוע 2, וכשהיא הולכת צפונה הקרקע יורדת בשיפוע 1. ($x$
+      מזרחה, $y$ צפונה; השיפוע הוא גובה ליחידת מרחק אופקי.)
+
+
+      (א) מה השיפוע כשהיא הולכת מערבה? ודרומה?
+
+
+      (ב) מה השיפוע כשהיא הולכת לצפון-מזרח?
+
+
+      (ג) באילו כיוונים השביל אופקי ברגע היציאה?
+    answer: >-
+      (א) מערבה $D=-2$, דרומה $D=1$. (ב) $\frac{1}{\sqrt2}\approx0.71$. (ג) $\pm\frac{(1,2)}{\sqrt5}$.
+    solution:
+      - kind: idea
+        text: >-
+          השיפוע מזרחה הוא $f_x=2$ והשיפוע צפונה הוא $f_y=-1$, כלומר $\nabla f=(2,-1)$. במדרון חלק $D_{\hat u}f=\nabla f\cdot\hat u$.
+      - kind: computation
+        text: >-
+          (א) מערבה $\hat u=(-1,0)$: $D=-2$, הקרקע יורדת. דרומה $\hat u=(0,-1)$: $D=1$, הקרקע עולה. (הכיוון ההפוך הופך את
+          הסימן.)
+      - kind: computation
+        text: >-
+          (ב) צפון-מזרח $\hat u=\frac{(1,1)}{\sqrt2}$: $D=\frac{2-1}{\sqrt2}=\frac{1}{\sqrt2}\approx0.71$.
+      - kind: computation
+        text: >-
+          (ג) צריך $\nabla f\cdot\hat u=2u_1-u_2=0$, כלומר $u_2=2u_1$: הווקטור $(1,2)$ והפוכו, אחרי נרמול
+          $\hat u=\pm\frac{(1,2)}{\sqrt5}$.
+      - kind: check
+        text: >-
+          מדרון שהוא מישור, $f=2x-y$, נותן בדיוק את שני השיפועים האלה. לאורך הקו צפון-מזרחה $x=y=\frac{t}{\sqrt2}$, ושם
+          $f=\frac{2t}{\sqrt2}-\frac{t}{\sqrt2}=\frac{t}{\sqrt2}$: שיפוע $\frac{1}{\sqrt2}$ ✓. ב-(ג), $(2,-1)\cdot(1,2)=0$ ✓.
+          (שימו לב: שיפוע בכיוון אלכסוני יכול גם להיות גדול משני השיפועים, כמו בשאלת החיזוי של השיעור.)
+      - kind: result
+        text: >-
+          (א) מערבה מינוס 2, דרומה 1; (ב) $\frac{1}{\sqrt2}$; (ג) $\pm\frac{(1,2)}{\sqrt5}$.
+
+  - id: W-10.2-06
+    level: mid
+    objectives: [OBJ-10.2-3]
+    prompt: >-
+      חשבו את ארבע הנגזרות החלקיות מסדר שני של $f(x,y)=x\sin y+y^2\cos x$, ובדקו ש-$f_{xy}=f_{yx}$. מה הערך של $f_{xy}$
+      בנקודה $(0,\pi)$?
+    answer: >-
+      $f_{xx}=-y^2\cos x$, $f_{xy}=f_{yx}=\cos y-2y\sin x$, $f_{yy}=-x\sin y+2\cos x$; $f_{xy}(0,\pi)=-1$.
+    solution:
+      - kind: idea
+        text: >-
+          קודם הנגזרות הראשונות, אחר כך גוזרים כל אחת שוב לפי כל משתנה. $f_{xy}=(f_x)_y$ ו-$f_{yx}=(f_y)_x$ מחושבות בנפרד,
+          והשוויון ביניהן הוא הבדיקה.
+      - kind: computation
+        text: >-
+          $f_x=\sin y-y^2\sin x$ ו-$f_y=x\cos y+2y\cos x$.
+      - kind: computation
+        text: >-
+          $f_{xx}=-y^2\cos x$, $f_{xy}=\left(\sin y-y^2\sin x\right)_y=\cos y-2y\sin x$.
+      - kind: computation
+        text: >-
+          $f_{yx}=\left(x\cos y+2y\cos x\right)_x=\cos y-2y\sin x$, $f_{yy}=-x\sin y+2\cos x$.
+      - kind: computation
+        text: >-
+          $f_{xy}(0,\pi)=\cos\pi-2\pi\sin0=-1$.
+      - kind: check
+        text: >-
+          $f_{xy}=f_{yx}$ ✓, כמו שהמשפט מבטיח. ובדרך אחרת ל-$f_{xy}(0,\pi)$: על הישר $x=0$, $f_x(0,y)=\sin y-y^2\sin0=\sin y$,
+          והנגזרת שלה לפי $y$ היא $\cos y$, שב-$y=\pi$ שווה $-1$ ✓.
+      - kind: result
+        text: >-
+          $f_{xx}=-y^2\cos x$, $f_{xy}=f_{yx}=\cos y-2y\sin x$, $f_{yy}=-x\sin y+2\cos x$; $f_{xy}(0,\pi)=-1$.
+
+  - id: W-10.2-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.2-1, OBJ-10.2-2]
+    prompt: >-
+      נכון או לא נכון? נמקו, או תנו דוגמה נגדית. בכל הסעיפים $f$ פולינום בשני משתנים.
+
+
+      (א) אם $f_x(x,y)=0$ בכל נקודה של המישור, אז $f$ תלויה רק ב-$y$.
+
+
+      (ב) אם $f_x(a)=0$ ו-$f_y(a)=0$, אז $f(a)$ גדול מכל הערכים של $f$ בנקודות קרובות ל-$a$, או קטן מכולם.
+
+
+      (ג) אם $f_x(a)>0$ ו-$f_y(a)>0$, אז $D_{\hat u}f(a)>0$ לכל וקטור יחידה $\hat u$ ששני רכיביו חיוביים.
+
+
+      (ד) $D_{-\hat\imath}f=-f_x$.
+    answer: >-
+      (א) נכון. (ב) לא נכון: $f=xy$ ב-$(0,0)$. (ג) נכון. (ד) נכון.
+    solution:
+      - kind: idea
+        text: >-
+          נגזרת חלקית היא נגזרת של חתך, ולכן עובדות על פונקציות של משתנה אחד עוברות לחתכים. נגזרת כיוונית היא
+          $\nabla f\cdot\hat u$.
+      - kind: step
+        text: >-
+          (א) נכון. לכל $y_0$ קבוע, לחתך $x\mapsto f(x,y_0)$ יש נגזרת 0 בכל מקום, ולכן הוא קבוע (שיעור 5.5). כלומר
+          $f(x,y_0)=f(0,y_0)$ לכל $x$: הערך תלוי רק ב-$y_0$.
+      - kind: computation
+        text: >-
+          (ב) לא נכון. ל-$f=xy$: $f_x=y$ ו-$f_y=x$, שתיהן 0 בראשית, ו-$f(0,0)=0$. אבל על הישר $y=x$, $f=x^2>0$, ועל הישר
+          $y=-x$, $f=-x^2<0$, קרוב לראשית כמה שרוצים: ליד הראשית יש ערכים גדולים מ-$f(0,0)$ וגם קטנים ממנו.
+      - kind: step
+        text: >-
+          (ג) נכון. $D_{\hat u}f(a)=f_x(a)u_1+f_y(a)u_2$, סכום של שתי מכפלות של מספרים חיוביים.
+      - kind: step
+        text: >-
+          (ד) נכון. $D_{-\hat\imath}f=\nabla f\cdot(-1,0)=-f_x$: בכיוון מערב השינוי הפוך לשינוי בכיוון מזרח.
+      - kind: check
+        text: >-
+          ב-(ב), במספרים: $f(0.1,\,0.1)=0.01>0$ ו-$f(0.1,\,-0.1)=-0.01<0$ ✓. ובחתכים של $xy$ לאורך הצירים, $f(x,0)=0$
+          ו-$f(0,y)=0$, הכול שטוח: הנגזרות החלקיות רואות רק את שני הכיוונים האלה, ולכן אינן מספיקות כדי להכריע. (בשאלות
+          כאלה עוסק שיעור 10.7.)
+      - kind: result
+        text: >-
+          (א) נכון; (ב) לא נכון ($xy$ בראשית); (ג) נכון; (ד) נכון.
+
+  - id: W-10.2-08
+    level: exam
+    objectives: [OBJ-10.2-1, OBJ-10.2-2, OBJ-10.2-3]
+    prompt: >-
+      הטמפרטורה על לוח מתכת היא $T(x,y)=30+x^2y-y^3$ (מעלות; $x,y$ בסנטימטרים). נמלה נמצאת בנקודה $(1,2)$.
+
+
+      (א) מה הטמפרטורה בנקודה, ובאיזה קצב היא משתנה כשהנמלה זזה מזרחה ($x$ גדל)? צפונה ($y$ גדל)? מערבה?
+
+
+      (ב) באיזה קצב היא משתנה כשהנמלה זזה ישר אל הנקודה $(4,6)$?
+
+
+      (ג) באילו כיוונים הטמפרטורה לא משתנה ברגע היציאה?
+
+
+      (ד) חשבו את $T_{xy}$ ואת $T_{yx}$.
+    answer: >-
+      (א) $T=24$; מזרחה 4, צפונה מינוס 11, מערבה מינוס 4 מעלות לסנטימטר. (ב) $D_{\hat u}T=-\frac{32}{5}=-6.4$ מעלות לסנטימטר. (ג)
+      $\pm\frac{(11,4)}{\sqrt{137}}$. (ד) $T_{xy}=T_{yx}=2x$.
+    solution:
+      - kind: idea
+        text: >-
+          קצב השינוי בכיוון הוא נגזרת כיוונית: מזרחה וצפונה הן הנגזרות החלקיות, ובכל כיוון אחר $\nabla T\cdot\hat u$ ($T$
+          פולינום).
+      - kind: computation
+        text: >-
+          (א) $T(1,2)=30+2-8=24$. $T_x=2xy$ ו-$T_y=x^2-3y^2$, ולכן $\nabla T(1,2)=(4,\ 1-12)=(4,-11)$: מזרחה $T_x=4$, צפונה
+          $T_y=-11$, ומערבה $D_{-\hat\imath}T=-T_x=-4$ מעלות לסנטימטר.
+      - kind: computation
+        text: >-
+          (ב) הכיוון אל $(4,6)$ הוא $(4,6)-(1,2)=(3,4)$, באורך 5, ולכן $\hat u=\left(\frac35,\frac45\right)$ ו-
+          $D_{\hat u}T=\frac{4\cdot3-11\cdot4}{5}=-\frac{32}{5}$.
+      - kind: computation
+        text: >-
+          (ג) $4u_1-11u_2=0$: הווקטור $(11,4)$ והפוכו. אורכו $\sqrt{121+16}=\sqrt{137}$, ולכן $\hat u=\pm\frac{(11,4)}{\sqrt{137}}$.
+      - kind: computation
+        text: >-
+          (ד) $T_{xy}=(2xy)_y=2x$ ו-$T_{yx}=\left(x^2-3y^2\right)_x=2x$.
+      - kind: check
+        text: >-
+          (ב) בין מינוס 11 ל-4, ושלילי כי הרכיב הצפוני של הכיוון גדול והטמפרטורה יורדת מהר צפונה ✓. (ג) $(4,-11)\cdot(11,4)=44-44=0$ ✓.
+          (ד) שוות, כמו שצריך לפולינום ✓.
+      - kind: result
+        text: >-
+          $T=24$; $T_x=4$, $T_y=-11$, מערבה מינוס 4; $D_{\hat u}T=-6.4$ מעלות לסנטימטר; $\pm\frac{(11,4)}{\sqrt{137}}$; $T_{xy}=T_{yx}=2x$.
+
+  - id: W-10.2-09
+    level: exam
+    objectives: [OBJ-10.2-3]
+    prompt: >-
+      $u(x,t)$ הוא ההעתק של מיתר בנקודה $x$ ברגע $t$, ומשוואת הגלים למיתר הזה היא $u_{tt}=4u_{xx}$.
+
+
+      (א) הראו ש-$u(x,t)=\sin(x-2t)+(x+2t)^3$ מקיימת את המשוואה.
+
+
+      (ב) בדקו ש-$u_{xt}=u_{tx}$ לפונקציה של (א).
+
+
+      (ג) הראו שכל פונקציה $u=F(x-2t)$, כש-$F$ פונקציה של משתנה אחד שגזירה פעמיים, מקיימת את המשוואה.
+    answer: >-
+      (א) $u_{xx}=-\sin(x-2t)+6(x+2t)$, $u_{tt}=-4\sin(x-2t)+24(x+2t)=4u_{xx}$. (ב)
+      $u_{xt}=u_{tx}=2\sin(x-2t)+12(x+2t)$. (ג) $u_{xx}=F''(x-2t)$, $u_{tt}=4F''(x-2t)$.
+    solution:
+      - kind: idea
+        text: >-
+          גוזרים פעמיים לפי $x$ (כש-$t$ קבוע) ופעמיים לפי $t$ (כש-$x$ קבוע), ומשווים. הנגזרת הפנימית של $x-2t$ היא 1 לפי
+          $x$ ומינוס 2 לפי $t$.
+      - kind: computation
+        text: >-
+          (א) $u_x=\cos(x-2t)+3(x+2t)^2$ ו-$u_{xx}=-\sin(x-2t)+6(x+2t)$.
+      - kind: computation
+        text: >-
+          $u_t=-2\cos(x-2t)+6(x+2t)^2$ (כל נגזרת פנימית לפי $t$ מוסיפה גורם $\pm2$) ו-$u_{tt}=-4\sin(x-2t)+24(x+2t)$.
+      - kind: step
+        text: >-
+          $4u_{xx}=-4\sin(x-2t)+24(x+2t)=u_{tt}$ ✓.
+      - kind: computation
+        text: >-
+          (ב) $u_{xt}=\left(\cos(x-2t)+3(x+2t)^2\right)_t=2\sin(x-2t)+12(x+2t)$, ו-$u_{tx}=\left(-2\cos(x-2t)+6(x+2t)^2\right)_x=2\sin(x-2t)+12(x+2t)$.
+      - kind: computation
+        text: >-
+          (ג) בכלל השרשרת של משתנה אחד: $u_x=F'(x-2t)$, $u_{xx}=F''(x-2t)$; $u_t=-2F'(x-2t)$, $u_{tt}=4F''(x-2t)=4u_{xx}$.
+      - kind: check
+        text: >-
+          $\sin(x-2t)$ הוא מקרה פרטי של (ג), עם $F=\sin$ ✓. המשמעות: הצורה $F$ זזה ימינה במהירות 2 בלי להשתנות, גל.
+          ו-$(x+2t)^3$ הוא גל שזז שמאלה.
+      - kind: result
+        text: >-
+          $u_{tt}=4u_{xx}$ לפונקציה של (א) ולכל $F(x-2t)$; $u_{xt}=u_{tx}=2\sin(x-2t)+12(x+2t)$.
+
+  - id: W-10.2-10
+    level: exam
+    objectives: [OBJ-10.2-1, OBJ-10.2-3]
+    prompt: >-
+      הפוטנציאל של מטען נקודתי בראשית הוא (עד כדי קבוע) $V(x,y,z)=\frac{1}{\sqrt{x^2+y^2+z^2}}$, מחוץ לראשית.
+
+
+      (א) חשבו את $V_x$ ואת $V_{xx}$.
+
+
+      (ב) מהסימטריה של $V$ כתבו את $V_{yy}$ ואת $V_{zz}$, והראו ש-$V$ מקיימת את משוואת לפלס $V_{xx}+V_{yy}+V_{zz}=0$.
+
+
+      (ג) חשבו את $V_{xy}$ ואת $V_{yx}$.
+    answer: >-
+      (א) $V_x=-\frac{x}{r^3}$, $V_{xx}=\frac{2x^2-y^2-z^2}{r^5}$, כש-$r=\sqrt{x^2+y^2+z^2}$. (ב) הסכום $\frac{0}{r^5}=0$. (ג)
+      $V_{xy}=V_{yx}=\frac{3xy}{r^5}$.
+    solution:
+      - kind: idea
+        text: >-
+          כותבים $V=\left(x^2+y^2+z^2\right)^{-1/2}$ וגוזרים בכלל השרשרת; הנגזרת הפנימית לפי $x$ היא $2x$. מסמנים
+          $r=\sqrt{x^2+y^2+z^2}$ כדי לקצר.
+      - kind: computation
+        text: >-
+          (א) $V_x=-\frac12\left(x^2+y^2+z^2\right)^{-3/2}\cdot2x=-\frac{x}{r^3}$.
+      - kind: computation
+        text: >-
+          $V_{xx}$ בכלל המכפלה. כאן $r_x=\frac{x}{r}$ (כמו $V$, גוזרים $\left(x^2+y^2+z^2\right)^{1/2}$ בכלל השרשרת), ולכן
+          $\left(r^{-3}\right)_x=-3r^{-4}\cdot r_x=-3r^{-4}\cdot\frac{x}{r}=-\frac{3x}{r^5}$:
+          $V_{xx}=-\frac{1}{r^3}+x\cdot\frac{3x}{r^5}=\frac{3x^2-r^2}{r^5}=\frac{2x^2-y^2-z^2}{r^5}$.
+      - kind: step
+        text: >-
+          (ב) $V$ לא משתנה כשמחליפים את תפקידי $x$, $y$, $z$, ולכן $V_{yy}=\frac{2y^2-x^2-z^2}{r^5}$ ו-$V_{zz}=\frac{2z^2-x^2-y^2}{r^5}$.
+          בסכום המונה הוא $(2-1-1)\left(x^2+y^2+z^2\right)=0$.
+      - kind: computation
+        text: >-
+          (ג) $V_{xy}=\left(-x\,r^{-3}\right)_y=-x\cdot\left(-\frac{3y}{r^5}\right)=\frac{3xy}{r^5}$, ומהצד השני
+          $V_{yx}=\left(-y\,r^{-3}\right)_x=\frac{3xy}{r^5}$.
+      - kind: check
+        text: >-
+          מנות הפרשים בנקודה $(1,2,2)$, שבה $r=3$: הנוסחאות נותנות $V_x=-\frac{1}{27}\approx-0.037037$
+          ו-$V_{xx}=-\frac{6}{243}=-\frac{2}{81}\approx-0.024691$. עם צעד $0.001$ בכיוון $x$:
+          $\frac{V(1.001,2,2)-V(1,2,2)}{0.001}\approx-0.037049$ ✓, ו-$\frac{V(1.001,2,2)-2V(1,2,2)+V(0.999,2,2)}{0.001^2}\approx-0.024691$ ✓.
+      - kind: result
+        text: >-
+          $V_x=-\frac{x}{r^3}$, $V_{xx}=\frac{2x^2-y^2-z^2}{r^5}$, $V_{xx}+V_{yy}+V_{zz}=0$, $V_{xy}=V_{yx}=\frac{3xy}{r^5}$.
+
+challenge:
+  - id: W-10.2-c1
+    stars: 1
+    objectives: [OBJ-10.2-1, OBJ-10.2-3]
+    prompt: >-
+      תהי $f(x,y)=\frac{xy\left(y^2-x^2\right)}{x^2+y^2}$ כש-$(x,y)\ne(0,0)$, ו-$f(0,0)=0$.
+
+
+      (א) חשבו לפי ההגדרה את $f_x(0,y)$ לכל $y$, ואת $f_y(x,0)$ לכל $x$.
+
+
+      (ב) הסיקו את $f_{xy}(0,0)=\left(f_x\right)_y(0,0)$ ואת $f_{yx}(0,0)=\left(f_y\right)_x(0,0)$. האם הן שוות?
+
+
+      (ג) מחוץ לראשית $f_{xy}=f_{yx}=\frac{\left(y^2-x^2\right)\left(x^4+10x^2y^2+y^4\right)}{\left(x^2+y^2\right)^3}$ (אין צורך לגזור). למה
+      התוצאה של (ב) אינה סותרת את המשפט על שוויון הנגזרות המעורבות?
+    answer: >-
+      (א) $f_x(0,y)=y$, $f_y(x,0)=-x$. (ב) $f_{xy}(0,0)=1$, $f_{yx}(0,0)=-1$: שונות. (ג) $f_{xy}$ אינה רציפה בראשית: על
+      ציר $x$ היא מינוס 1 ועל ציר $y$ היא 1, ולכן אין לה גבול שם, ותנאי המשפט לא מתקיים.
+    solution:
+      - kind: idea
+        text: >-
+          בראשית הנוסחה של $f$ לא חלה, ולכן גוזרים לפי ההגדרה: מנת הפרשים במשתנה אחד. נגזרת חלקית לפי $x$ לאורך ציר $y$
+          כולו נותנת פונקציה של $y$, ואותה גוזרים שוב.
+      - kind: computation
+        text: >-
+          (א) כש-$y\ne0$: $f(0,y)=0$, ולכן $\frac{f(h,y)-f(0,y)}{h}=\frac{y\left(y^2-h^2\right)}{h^2+y^2}\to\frac{y\cdot y^2}{y^2}=y$
+          כש-$h\to0$. ב-$y=0$: $f(h,0)=0$, ולכן $f_x(0,0)=0$. בשני המקרים $f_x(0,y)=y$.
+      - kind: computation
+        text: >-
+          באותו אופן, כש-$x\ne0$: $\frac{f(x,k)-f(x,0)}{k}=\frac{x\left(k^2-x^2\right)}{x^2+k^2}\to\frac{-x^3}{x^2}=-x$, וגם
+          $f_y(0,0)=0$. לכן $f_y(x,0)=-x$ לכל $x$.
+      - kind: computation
+        text: >-
+          (ב) $f_{xy}(0,0)$ היא הנגזרת לפי $y$ של $f_x(0,y)=y$ ב-$y=0$: 1. $f_{yx}(0,0)$ היא הנגזרת לפי $x$ של $f_y(x,0)=-x$
+          ב-$x=0$: מינוס 1. הן **שונות**.
+      - kind: step
+        text: >-
+          (ג) המשפט דורש ש-$f_{xy}$ ו-$f_{yx}$ יהיו רציפות בסביבה של הנקודה. על ציר $x$ ($y=0$, $x\ne0$) הנוסחה נותנת
+          $\frac{-x^2\cdot x^4}{x^6}=-1$, ועל ציר $y$ היא נותנת $\frac{y^2\cdot y^4}{y^6}=1$. שני מסלולים עם גבולות שונים
+          (שיעור 10.1): ל-$f_{xy}$ אין גבול בראשית, היא לא רציפה שם, והמשפט לא חל.
+      - kind: check
+        text: >-
+          על הישר $y=x$ הנוסחה של (ג) נותנת 0, ערך שלישי: עוד סימן שאין גבול. ובדיקה של (א): $f(0,y)=0$ ו-$f(x,0)=0$, ולכן
+          $f_x(0,0)=f_y(0,0)=0$, וזה מתאים ל-$y=0$ בנוסחה $f_x(0,y)=y$ ✓.
+      - kind: result
+        text: >-
+          $f_{xy}(0,0)=1\ne-1=f_{yx}(0,0)$, כי הנגזרות המעורבות אינן רציפות בראשית.
+    source:
+      name: 'City University London, Sheet 2: partial derivatives (O. Castro-Alvaredo)'
+      year: 2009
+      problem: 'Problem 5 (show that f_xy(0,0) ≠ f_yx(0,0)); parts (a) and (c) added'
+      url: https://www.staff.city.ac.uk/o.castro-alvaredo/teaching/sheet2.pdf
+      verified: '2026-11-30'
+      adapted: true
+
+  - id: W-10.2-c2
+    stars: 1
+    objectives: [OBJ-10.2-1, OBJ-10.2-3]
+    prompt: >-
+      (א) הראו ש-$z=xe^y+ye^x$ מקיימת את המשוואה
+
+      $$\frac{\partial^3z}{\partial x^3}+\frac{\partial^3z}{\partial y^3}=x\,\frac{\partial^3z}{\partial x\,\partial y^2}+y\,\frac{\partial^3z}{\partial x^2\,\partial y} .$$
+
+
+      (ב) לפונקציה של שני משתנים שכל הנגזרות החלקיות שלה מסדר שלישי רציפות, כמה נגזרות מסדר שלישי יכולות להיות שונות זו
+      מזו? למה?
+    answer: >-
+      (א) שני האגפים שווים ל-$ye^x+xe^y$. (ב) ארבע: $z_{xxx}$, $z_{xxy}$, $z_{xyy}$, $z_{yyy}$; מה שקובע הוא כמה פעמים
+      גוזרים לפי $x$ (0 עד 3), לא הסדר.
+    solution:
+      - kind: idea
+        text: >-
+          גוזרים לפי ההגדרה של נגזרת חלקית, פעם אחרי פעם. לפי שוויון הנגזרות המעורבות (כשהן רציפות) הסדר לא משנה, ולכן
+          בכל נגזרת מסדר שלישי חשוב רק כמה פעמים גוזרים לפי כל משתנה.
+      - kind: computation
+        text: >-
+          (א) לפי $x$: $z_x=e^y+ye^x$, $z_{xx}=ye^x$, $z_{xxx}=ye^x$. לפי $y$: $z_y=xe^y+e^x$, $z_{yy}=xe^y$, $z_{yyy}=xe^y$.
+          אגף שמאל: $ye^x+xe^y$.
+      - kind: computation
+        text: >-
+          $\frac{\partial^3z}{\partial x\,\partial y^2}$: גוזרים את $z_{yy}=xe^y$ לפי $x$ ומקבלים $e^y$.
+          $\frac{\partial^3z}{\partial x^2\,\partial y}$: גוזרים את $z_y=xe^y+e^x$ פעמיים לפי $x$: $e^y+e^x$, ואחר כך $e^x$. אגף ימין:
+          $x\cdot e^y+y\cdot e^x$, שווה לאגף שמאל ✓.
+      - kind: step
+        text: >-
+          (ב) כל נגזרת מסדר שלישי היא שלוש גזירות, כל אחת לפי $x$ או לפי $y$: $2^3=8$ סדרים. כשהנגזרות המעורבות רציפות,
+          אפשר להחליף שתי גזירות סמוכות בלי לשנות את התוצאה, ולכן כל הסדרים עם אותו מספר של גזירות לפי $x$ נותנים אותו
+          דבר. המספר הזה הוא 0, 1, 2 או 3: לכל היותר ארבע נגזרות שונות.
+      - kind: check
+        text: >-
+          ב-(א), בדרך אחרת: שני האגפים לינאריים ב-$z$, ולכן אפשר לבדוק כל איבר לחוד. ל-$z_1=xe^y$: $(z_1)_{xxx}=0$,
+          $(z_1)_{yyy}=xe^y$, $\left((z_1)_{yy}\right)_x=e^y$, $\left((z_1)_{xx}\right)_y=0$, ולכן משמאל $xe^y$ ומימין $x\cdot e^y+y\cdot0$ ✓.
+          ל-$z_2=ye^x$ התפקידים מתחלפים: משמאל $ye^x$ ומימין $x\cdot0+y\cdot e^x$ ✓.
+      - kind: result
+        text: >-
+          (א) שני האגפים $ye^x+xe^y$; (ב) ארבע: $z_{xxx}$, $z_{xxy}$, $z_{xyy}$, $z_{yyy}$.
+    source:
+      name: 'Occidental College, Math 212 Multivariable Calculus (R. Buckmire), Quiz 4'
+      year: 2006
+      problem: 'Problem 1; part (b) added'
+      url: https://sites.oxy.edu/ron/math/212/06/quiz/QUIZ04.pdf
+      verified: '2026-11-30'
+      adapted: true
