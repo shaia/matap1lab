@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 11.1 / 11.6 figure: <Spread figure={FieldLab} figureProps={{ mode, f, … }}>.
+ * mode: arrows, flow, probe. The props, step keys, task ids and the data-* hooks for e2e specs are documented at the top
+ * of FieldLab.tsx; the preset ids are those of the registry VF in src/math/vfields.ts.
+ */
+import FieldLab, { type FieldLabProps } from './FieldLab';
+type Props = FieldLabProps;
+---
+
+<FieldLab client:visible {...Astro.props} />

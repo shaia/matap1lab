@@ -22,7 +22,7 @@ questions:
           אוסף את כל הקירובים האלה לווקטור אחד.
       - text: 'העמודה ה-$i$ של $J$ היא $\nabla F_i(\vec a)$'
         feedback: >-
-          אז $J\Delta\vec x$ היה מערבב רכיבים: השורה הראשונה הייתה $\partial_xF_1\Delta x+\partial_xF_2\Delta y$, שאינו
+          אז $J\Delta\vec x$ היה מערבב רכיבים: השורה הראשונה הייתה $\frac{\partial F_1}{\partial x}\Delta x+\frac{\partial F_2}{\partial x}\Delta y$, שאינו
           השינוי של אף רכיב. בשורה ה-$i$ נמצאות הנגזרות של $F_i$.
         misconception: MC-c11-jacobian-transpose
       - text: '$J$ הוא מספר: $\frac{\partial(F_1,F_2)}{\partial(x,y)}$'
@@ -61,7 +61,7 @@ questions:
     tolerance: 0.001
     correctFeedback: >-
       נכון. $\det\begin{pmatrix}\cos\theta&-r\sin\theta\\ \sin\theta&r\cos\theta\end{pmatrix}=r\cos^2\theta+r\sin^2\theta=r$,
-      בלי תלות ב-$\theta$. לכן $dx\,dy=r\,dr\,d\theta$.
+      בלי תלות ב-$\theta$. לכן תא קוטבי קטן שטחו $\approx r\,\Delta r\,\Delta\theta$.
     wrongFeedback: >-
       כתבו את מטריצת הנגזרות של $(r,\theta)\mapsto(x,y)$ וחשבו את הדטרמיננטה; $\theta$ יתבטל.
     commonWrong:
@@ -83,7 +83,8 @@ questions:
     correctFeedback: >-
       נכון. השורה של $z$ היא $(0,0,1)$, ולכן הדטרמיננטה היא היעקוביאן הקוטבי $r=2$. הגובה $z=5$ אינו משפיע.
     wrongFeedback: >-
-      פתחו את הדטרמיננטה מסדר 3 לפי השורה של $z$, $(0,0,1)$: נשאר היעקוביאן של הקוטביות.
+      פתחו את הדטרמיננטה מסדר 3 לפי השורה הראשונה. האיבר השלישי בה 0, ובשני המינורים האחרים השורה התחתונה $(0,1)$
+      משאירה רק את $r\cos\theta$ ואת $\sin\theta$: נשאר היעקוביאן של הקוטביות.
     commonWrong:
       - value: 1
         feedback: >-
@@ -169,7 +170,7 @@ questions:
           זה מקרי לקוטביות. בכדוריות היעקוביאן $r^2\sin\theta$, ובהעתקה $(2u+v,u+3v)$ הוא 5 בכל מקום. היעקוביאן הוא מקדם
           שינוי השטח של התא, ולא אורך של וקטור.
         misconception: MC-c11-jacobian-matrix-vs-det
-      - text: 'הוא לא באמת גדל: $dx\,dy=dr\,d\theta$, והגורם $r$ הוא רק מוסכמה'
+      - text: 'הוא לא באמת גדל: השטח של תא קטן הוא $\Delta r\,\Delta\theta$, והגורם $r$ הוא רק מוסכמה'
         feedback: >-
           ליד הראשית תא $\Delta r\times\Delta\theta$ הוא משולש זעיר, ורחוק ממנה הוא רצועה רחבה. בלי הגורם $r$ השטחים
           היו יוצאים שגויים.
@@ -220,9 +221,9 @@ questions:
     reasons:
       - text: 'מקדם השטח הוא הערך המוחלט של היעקוביאן; הסימן מראה רק היפוך של הכיוון'
         correct: true
-        feedback: 'בדיוק. כך גם $dx\,dy=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv$.'
+        feedback: 'בדיוק. כך גם בתא קטן: שטח התמונה $\approx\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\Delta u\,\Delta v$.'
       - text: 'היעקוביאן שלילי, ולכן השטחים מוכפלים ב-$-1$ והופכים לשליליים'
-        feedback: 'אין שטח שלילי: הריבוע $[0,1]^2$ עובר לעצמו, ושטחו 1 לפני ואחרי.'
+        feedback: 'אין שטח שלילי: הריבוע $0\le u,v\le1$ עובר לעצמו, ושטחו 1 לפני ואחרי.'
         misconception: MC-c11-jacobian-sign-area
       - text: 'היעקוביאן לא קשור לשטח, רק לכיוון'
         feedback: >-
@@ -276,8 +277,7 @@ questions:
     objectives: [OBJ-11.3-1, OBJ-11.3-3]
     level: exam
     prompt: >-
-      ברביע הראשון מגדירים $u=\frac{y}{x}$, $v=xy$. ההעתקה ההפוכה היא $x=\sqrt{v/u}$, $y=\sqrt{uv}$ (לפי סיכומי ההרצאות,
-      עמ׳ 76). פי כמה גדל (או קטן) שטח של תא קטן $\Delta u\,\Delta v$ סביב $(u,v)=(2,8)$ כשעוברים ממנו לתא במישור
+      ברביע הראשון מגדירים $u=\frac{y}{x}$, $v=xy$. ההעתקה ההפוכה היא $x=\sqrt{v/u}$, $y=\sqrt{uv}$ (לפי סיכומי ההרצאות). פי כמה גדל (או קטן) שטח של תא קטן $\Delta u\,\Delta v$ סביב $(u,v)=(2,8)$ כשעוברים ממנו לתא במישור
       $xy$? כלומר, חשבו $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$ שם.
     answer: 0.25
     tolerance: 0.001

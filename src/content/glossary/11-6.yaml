@@ -25,3 +25,46 @@
     הדיברגנץ של הגרדיאנט: $\nabla\cdot\nabla f=f_{xx}+f_{yy}+f_{zz}$. בניגוד לרוטור של גרדיאנט, הוא אינו אפס באופן
     כללי.
   lesson: '11.6'
+- id: outflow
+  term: זרימה החוצה
+  en: net outflow through a closed curve
+  symbol: '\oint_C\vec F\cdot\hat n\,ds'
+  definition: >-
+    כמה זורם החוצה דרך עקום סגור $C$ ביחידת זמן, פחות מה שנכנס: האינטגרל הקווי לפי אורך (שיעור 11.4) של הרכיב
+    $\vec F\cdot\hat n$ של השדה בכיוון הנורמל היוצא $\hat n$. רק הרכיב הניצב לעקום חוצה אותו.
+  lesson: '11.6'
+- id: source-point
+  term: מקור
+  en: source (of a flow)
+  definition: >-
+    מקום שממנו זורם החוצה יותר משנכנס: הזרימה החוצה מכל עיגול קטן סביבו חיובית, והדיברגנץ שם חיובי.
+  lesson: '11.6'
+- id: sink-point
+  term: בור
+  en: sink (of a flow)
+  definition: >-
+    מקום שאליו נכנס יותר משיוצא: הזרימה החוצה מכל עיגול קטן סביבו שלילית, והדיברגנץ שם שלילי.
+  lesson: '11.6'
+- id: circulation
+  term: סירקולציה
+  en: circulation
+  symbol: '\oint_C\vec F\cdot d\vec r'
+  definition: >-
+    האינטגרל הקווי של שדה סביב עקום סגור, $\oint_C\vec F\cdot d\vec r$ (שיעור 11.4), נגד כיוון השעון אם לא נאמר אחרת: כמה
+    השדה "דוחף" לאורך העקום, מסביב. סירקולציה ליחידת שטח סביב עיגול קטן היא הרוטור.
+  lesson: '11.6'
+- id: paddle-wheel
+  term: גלגל משוטים
+  en: paddle wheel
+  definition: >-
+    גלגל קטן עם להבים שמניחים בזורם, וציר שלו קבוע במקום. הוא מסתובב כשהזרם דוחף צד אחד שלו יותר מהצד שמולו. במישור
+    הוא מסתובב במהירות זוויתית $\frac12\left(Q_x-P_y\right)$, חצי מהרוטור; חיובי פירושו נגד כיוון השעון.
+  lesson: '11.6'
+- id: incompressible-flow
+  term: זרימה שאינה נדחסת
+  en: incompressible flow
+  symbol: '\nabla\cdot\vec v=0'
+  definition: >-
+    זרימה ששדה המהירות שלה מקיים $\nabla\cdot\vec v=0$ בכל נקודה: מכל נפח קטן יוצא בדיוק מה שנכנס, כמו במים, שכמעט אי
+    אפשר לדחוס.
+  lesson: '11.6'

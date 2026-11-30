@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 11.2 figure: <Spread figure={PatchLab} figureProps={{ mode, f, … }}>.
+ * mode: grid, normal. The props, step keys, task ids and the data-* hooks for e2e specs are documented at the top of
+ * PatchLab.tsx; the preset ids are those of the registry PS in src/math/paramsurf.ts.
+ */
+import PatchLab, { type PatchLabProps } from './PatchLab';
+type Props = PatchLabProps;
+---
+
+<PatchLab client:visible {...Astro.props} />

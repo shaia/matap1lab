@@ -1,0 +1,537 @@
+# Workbook of lesson 11.6 — divergence and curl.
+# Objectives (src/course.ts):
+#   OBJ-11.6-1  compute the divergence and the curl of a vector field
+#   OBJ-11.6-2  read divergence as a source and curl as rotation, on flow fields
+#   OBJ-11.6-3  use the identities: the curl of a gradient is zero and the divergence of a curl is zero
+# Order of knowledge: chapters 1–10 and 11.1–11.6 (no flux or surface integrals, no divergence theorem, no Stokes, no
+# Green). Every number recomputed with sympy in screens/tools/lesson-11-6.py.
+lesson: '11.6'
+practice:
+  - id: W-11.6-01
+    level: basic
+    objectives: [OBJ-11.6-1]
+    prompt: >-
+      $\vec F(x,y,z)=\big(x^3-yz,\ 2xy+z^2,\ xyz\big)$. חשבו את $\nabla\cdot\vec F$ ואת $\nabla\times\vec F$, ואת ערכיהם
+      בנקודה $(1,2,-1)$.
+    answer: >-
+      $\nabla\cdot\vec F=3x^2+2x+xy$, ובנקודה $7$. $\nabla\times\vec F=\big(xz-2z,\ -y-yz,\ 2y+z\big)$, ובנקודה $(1,0,3)$.
+    solution:
+      - kind: idea
+        text: >-
+          דיברגנץ: $P_x+Q_y+R_z$, כל רכיב לפי המשתנה שלו. רוטור: $\big(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y\big)$.
+      - kind: computation
+        text: >-
+          $P=x^3-yz$, $Q=2xy+z^2$, $R=xyz$. אז $P_x=3x^2$, $Q_y=2x$, $R_z=xy$, ולכן $\nabla\cdot\vec F=3x^2+2x+xy$. בנקודה
+          $(1,2,-1)$: $3+2+2=7$.
+      - kind: computation
+        text: >-
+          $R_y-Q_z=xz-2z$. $P_z-R_x=-y-yz$. $Q_x-P_y=2y-(-z)=2y+z$.
+      - kind: computation
+        text: >-
+          בנקודה: $R_y-Q_z=-1+2=1$, $P_z-R_x=-2+2=0$, $Q_x-P_y=4-1=3$. כלומר $\nabla\times\vec F(1,2,-1)=(1,0,3)$.
+      - kind: check
+        text: >-
+          הדיברגנץ של הרוטור צריך להיות $0$: $\left(xz-2z\right)_x+\left(-y-yz\right)_y+\left(2y+z\right)_z=z+(-1-z)+1=0$ ✓.
+      - kind: result
+        text: >-
+          $\nabla\cdot\vec F(1,2,-1)=7$, $\nabla\times\vec F(1,2,-1)=(1,0,3)$.
+
+  - id: W-11.6-02
+    level: basic
+    objectives: [OBJ-11.6-1, OBJ-11.6-2]
+    prompt: >-
+      לכל אחד מהשדות במישור חשבו את $\nabla\cdot\vec F$ ואת $Q_x-P_y$, ותארו איפה יש מקורות או בורות, ואיפה גלגל משוטים
+      מסתובב ולאיזה כיוון.
+
+
+      (א) $\vec F=\big(x^2,\ -2xy\big)$
+
+
+      (ב) $\vec F=\big(x-y,\ x+y\big)$
+    answer: >-
+      (א) דיברגנץ $0$ (אין מקורות), $Q_x-P_y=-2y$: עם כיוון השעון מעל ציר $x$, נגד כיוון השעון מתחתיו, ולא מסתובב על
+      הציר. (ב) דיברגנץ $2$ (מקור בכל נקודה), $Q_x-P_y=2$ (נגד כיוון השעון בכל נקודה, בקצב 1).
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את שני המספרים, ואז קוראים את הסימן שלהם: דיברגנץ חיובי פירושו מקור, רוטור חיובי סיבוב נגד כיוון השעון,
+          והגלגל מסתובב בחצי מהרוטור.
+      - kind: computation
+        text: >-
+          (א) $P=x^2$, $Q=-2xy$. $P_x+Q_y=2x-2x=0$: בשום מקום אין מקור או בור. $Q_x-P_y=-2y-0=-2y$.
+      - kind: step
+        text: >-
+          כש-$y>0$ הרוטור שלילי: הגלגל מסתובב עם כיוון השעון, בקצב $|y|$, מהר יותר ככל שמתרחקים מציר $x$. כש-$y<0$ הוא
+          מסתובב נגד כיוון השעון, ועל ציר $x$ עצמו הוא לא מסתובב.
+      - kind: computation
+        text: >-
+          (ב) $P=x-y$, $Q=x+y$. $P_x+Q_y=1+1=2$: מקור בכל נקודה. $Q_x-P_y=1-(-1)=2$: הגלגל מסתובב נגד כיוון השעון בקצב
+          $1$ בכל נקודה.
+      - kind: check
+        text: >-
+          (ב) הוא סכום של $(x,y)$, עם דיברגנץ $2$ ורוטור $0$, ו-$(-y,x)$, עם דיברגנץ $0$ ורוטור $2$, ושני המספרים מתחברים ✓.
+          זה הזרם שמסתובב החוצה בספירלה.
+      - kind: result
+        text: >-
+          (א) $\nabla\cdot\vec F=0$, $Q_x-P_y=-2y$. (ב) $\nabla\cdot\vec F=2$, $Q_x-P_y=2$.
+
+  - id: W-11.6-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.6-1, OBJ-11.6-3]
+    prompt: >-
+      $f$ פונקציה סקלרית ו-$\vec F$ שדה וקטורי במרחב, עם נגזרות חלקיות שניות רציפות. לכל ביטוי קבעו אם יש לו משמעות, ואם
+      יש, האם הוא פונקציה סקלרית או שדה וקטורי. אילו מהם אפס תמיד?
+
+
+      (א) $\nabla\cdot f$ (ב) $\nabla\times\left(\nabla\cdot\vec F\right)$ (ג) $\nabla\left(\nabla\cdot\vec F\right)$
+      (ד) $\nabla\cdot\left(\nabla\times\vec F\right)$ (ה) $\nabla\cdot\left(\nabla f\right)$ (ו) $\nabla\times\left(\nabla f\right)$
+    answer: >-
+      (א), (ב) חסרי משמעות. (ג) שדה וקטורי. (ד) פונקציה סקלרית, תמיד $0$. (ה) פונקציה סקלרית, הלפלסיאן, לא תמיד $0$. (ו)
+      שדה וקטורי, תמיד $\vec0$.
+    solution:
+      - kind: idea
+        text: >-
+          $\nabla\cdot$ פועל על שדה וקטורי ונותן פונקציה סקלרית; $\nabla\times$ פועל על שדה וקטורי ונותן שדה וקטורי; $\nabla$
+          פועל על פונקציה סקלרית ונותן שדה וקטורי. בודקים מה כל ביטוי מקבל.
+      - kind: step
+        text: >-
+          (א) $f$ סקלרית, ודיברגנץ מוגדר רק לשדה: חסר משמעות. (ב) $\nabla\cdot\vec F$ סקלרית, ורוטור מוגדר רק לשדה: חסר
+          משמעות.
+      - kind: step
+        text: >-
+          (ג) $\nabla\cdot\vec F$ סקלרית, והגרדיאנט שלה שדה וקטורי. אין סיבה שיהיה אפס: ל-$\vec F=\left(x^2,0,0\right)$ הוא
+          $(2,0,0)$.
+      - kind: step
+        text: >-
+          (ד) $\nabla\times\vec F$ שדה, והדיברגנץ שלו סקלרי, ותמיד $0$: הנגזרות המעורבות מתקזזות בזוגות.
+      - kind: step
+        text: >-
+          (ה) הלפלסיאן $f_{xx}+f_{yy}+f_{zz}$, פונקציה סקלרית, לא תמיד אפס: ל-$f=x^2$ הוא $2$. (ו) שדה וקטורי, תמיד $\vec0$:
+          הרוטור של גרדיאנט.
+      - kind: check
+        text: >-
+          כמו המכפלה הסקלרית (שיעור 1.2) והמכפלה הווקטורית (שיעור 1.4): $\nabla\cdot$ נותן מספר בכל נקודה, ו-$\nabla\times$
+          נותן וקטור ✓.
+      - kind: result
+        text: >-
+          חסרי משמעות: (א), (ב). תמיד אפס: (ד) ו-(ו). (ג) ו-(ה) בעלי משמעות ולא תמיד אפס.
+
+  - id: W-11.6-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.6-2, OBJ-11.6-1]
+    prompt: >-
+      בתעלה ישרה בין הקירות $y=-1$ ו-$y=1$ זורמים מים במהירות $\vec v=\big(1-y^2,\ 0\big)$: מהר באמצע ולאט ליד הקירות.
+
+
+      (א) האם הזרימה אינה נדחסת?
+
+
+      (ב) חשבו את $Q_x-P_y$. באיזה קצב ולאיזה כיוון מסתובב גלגל משוטים קטן ב-$y=\frac12$, ב-$y=0$ וב-$y=-\frac12$?
+
+
+      (ג) הסבירו את הכיוון ב-$y=\frac12$ בלי נוסחה, לפי המהירות של המים משני צדי הגלגל.
+    answer: >-
+      (א) כן, $\nabla\cdot\vec v=0$. (ב) $Q_x-P_y=2y$: ב-$y=\frac12$ נגד כיוון השעון בקצב $\frac12$, ב-$y=0$ לא מסתובב,
+      ב-$y=-\frac12$ עם כיוון השעון בקצב $\frac12$. (ג) מתחת לגלגל המים מהירים יותר.
+    solution:
+      - kind: idea
+        text: >-
+          קווי הזרימה ישרים, אבל המהירות משתנה בניצב להם. הרוטור מודד את ההבדל הזה, והגלגל מסתובב בחצי מהרוטור.
+      - kind: computation
+        text: >-
+          (א) $P=1-y^2$, $Q=0$. $P_x+Q_y=0+0=0$: הזרימה אינה נדחסת.
+      - kind: computation
+        text: >-
+          (ב) $Q_x-P_y=0-(-2y)=2y$. הגלגל מסתובב בקצב $\frac12\cdot2y=y$. ב-$y=\frac12$: $\frac12$, חיובי, נגד כיוון השעון.
+          ב-$y=0$: $0$. ב-$y=-\frac12$: $-\frac12$, עם כיוון השעון.
+      - kind: step
+        text: >-
+          (ג) ב-$y=\frac12$ הצד התחתון של הגלגל קרוב יותר לאמצע התעלה, והמים שם זורמים ימינה מהר יותר מהמים שמעל הגלגל.
+          קצה תחתון שנדחף ימינה יותר מהקצה העליון מסובב את הגלגל נגד כיוון השעון.
+      - kind: check
+        text: >-
+          הסימטריה: התעלה סימטרית ביחס ל-$y=0$, ולכן הגלגלים ב-$y=\pm\frac12$ מסתובבים באותו קצב בכיוונים הפוכים, ובאמצע,
+          שם המהירות מרבית ו-$P_y=0$, הגלגל עומד ✓.
+      - kind: result
+        text: >-
+          (א) $\nabla\cdot\vec v=0$. (ב) $Q_x-P_y=2y$; הגלגל: $\frac12$ נגד כיוון השעון, $0$, ו-$\frac12$ עם כיוון השעון.
+
+  - id: W-11.6-05
+    level: mid
+    objectives: [OBJ-11.6-1, OBJ-11.6-2]
+    prompt: >-
+      לכל מספר ממשי $n$ נתון השדה הרדיאלי $\vec F=r^n\,(x,\ y)$ במישור בלי הראשית, כאשר $r=\sqrt{x^2+y^2}$.
+
+
+      (א) חשבו את $\nabla\cdot\vec F$ ואת $Q_x-P_y$.
+
+
+      (ב) לאיזה $n$ אין לשדה מקורות מחוץ לראשית? מה אז המהירות $|\vec F|$?
+
+
+      (ג) הסבירו בלי חישוב של נגזרות למה בזרימה רדיאלית בלי מקורות המהירות חייבת לרדת כמו $\frac1r$: מה עובר בכל
+      רגע דרך מעגל ברדיוס $\rho$ סביב הראשית?
+    answer: >-
+      (א) $\nabla\cdot\vec F=(n+2)r^n$, $Q_x-P_y=0$. (ב) $n=-2$, $|\vec F|=\frac1r$. (ג) דרך המעגל עובר $|\vec F|\cdot2\pi \rho$,
+      וזה צריך להיות אותו מספר לכל $\rho$.
+    solution:
+      - kind: idea
+        text: >-
+          כמו בדוגמה עם $r^n(-y,x)$ בשיעור: $\left(r^n\right)_x=n\,x\,r^{n-2}$ ו-$\left(r^n\right)_y=n\,y\,r^{n-2}$, ומכפלה
+          נגזרת בכלל המכפלה.
+      - kind: computation
+        text: >-
+          (א) $P=x\,r^n$: $P_x=r^n+x\cdot n\,x\,r^{n-2}$. $Q=y\,r^n$: $Q_y=r^n+y\cdot n\,y\,r^{n-2}$. בסכום:
+          $2r^n+n\left(x^2+y^2\right)r^{n-2}=(n+2)\,r^n$.
+      - kind: computation
+        text: >-
+          $Q_x=y\cdot n\,x\,r^{n-2}$ ו-$P_y=x\cdot n\,y\,r^{n-2}$, ולכן $Q_x-P_y=0$: לשדה רדיאלי כזה אין סיבוב.
+      - kind: step
+        text: >-
+          (ב) $(n+2)r^n=0$ לכל $r>0$ רק כש-$n=-2$: השדה $\frac{(x,y)}{x^2+y^2}$ של השיעור. המהירות
+          $r^n\sqrt{x^2+y^2}=r^{n+1}=\frac1r$.
+      - kind: step
+        text: >-
+          (ג) השדה ניצב למעגל $r=\rho$, ולכן דרך המעגל יוצא $|\vec F|\cdot2\pi \rho$ ביחידת זמן. בין שני מעגלים, $\rho_1<\rho_2$, אין
+          מקורות, ולכן מה שיוצא מהפנימי חייב לצאת גם מהחיצוני: $|\vec F|\cdot2\pi \rho$ קבוע, כלומר $|\vec F|$ הפוך ל-$\rho$.
+      - kind: check
+        text: >-
+          $n=0$ נותן $(x,y)$ עם דיברגנץ $2$, כמו בשיעור ✓. ו-$n=-2$: $|\vec F|\cdot2\pi \rho =\frac1\rho\cdot2\pi \rho =2\pi$, הזרימה החוצה
+          של איור 11.6א סביב הראשית ✓.
+      - kind: result
+        text: >-
+          $\nabla\cdot\vec F=(n+2)r^n$, $Q_x-P_y=0$; בלי מקורות מחוץ לראשית רק כש-$n=-2$, ואז $|\vec F|=\frac1r$.
+
+  - id: W-11.6-06
+    level: mid
+    objectives: [OBJ-11.6-3, OBJ-11.6-1]
+    prompt: >-
+      (א) תהי $f=x^2y\,z^3$. חשבו את $\nabla f$ ואת $\nabla\times\nabla f$ רכיב אחרי רכיב.
+
+
+      (ב) יהי $\vec G=\big(x^2z,\ yz^2,\ xy^2\big)$. חשבו את $\nabla\times\vec G$, ואחר כך את $\nabla\cdot\left(\nabla\times\vec G\right)$.
+
+
+      (ג) בכל אחד מהסעיפים: אילו שתי נגזרות התקזזו?
+    answer: >-
+      (א) $\nabla f=\big(2xyz^3,\ x^2z^3,\ 3x^2yz^2\big)$, $\nabla\times\nabla f=\vec0$. (ב)
+      $\nabla\times\vec G=\big(2xy-2yz,\ x^2-y^2,\ 0\big)$, $\nabla\cdot\left(\nabla\times\vec G\right)=0$.
+    solution:
+      - kind: idea
+        text: >-
+          שתי הזהויות נובעות משוויון הנגזרות המעורבות. כאן רואים את זה בפועל: כל רכיב מתאפס כהפרש של שני ביטויים שווים.
+      - kind: computation
+        text: >-
+          (א) $f_x=2xyz^3$, $f_y=x^2z^3$, $f_z=3x^2yz^2$.
+      - kind: computation
+        text: >-
+          רכיב ראשון: $(f_z)_y-(f_y)_z=3x^2z^2-3x^2z^2=0$. שני: $(f_x)_z-(f_z)_x=6xyz^2-6xyz^2=0$. שלישי:
+          $(f_y)_x-(f_x)_y=2xz^3-2xz^3=0$.
+      - kind: computation
+        text: >-
+          (ב) $P=x^2z$, $Q=yz^2$, $R=xy^2$. $R_y-Q_z=2xy-2yz$. $P_z-R_x=x^2-y^2$. $Q_x-P_y=0-0=0$.
+      - kind: computation
+        text: >-
+          $\nabla\cdot\left(\nabla\times\vec G\right)=\left(2xy-2yz\right)_x+\left(x^2-y^2\right)_y+0_z=2y-2y=0$.
+      - kind: step
+        text: >-
+          (ג) ב-(א): $f_{zy}=f_{yz}$, $f_{xz}=f_{zx}$, $f_{yx}=f_{xy}$. ב-(ב): $R_{yx}=R_{xy}=2y$ התקזזו ($2y$ מ-$R_{yx}$ ו-$-2y$
+          מ-$-R_{xy}$); $Q_{zx}=Q_{xz}=0$ ו-$P_{zy}=P_{yz}=0$ כאן.
+      - kind: result
+        text: >-
+          $\nabla\times\nabla f=\vec0$ ו-$\nabla\cdot\left(\nabla\times\vec G\right)=0$, כפי שהזהויות מבטיחות.
+
+  - id: W-11.6-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.6-3]
+    prompt: >-
+      לכל אחד מהשדות במרחב קבעו, בעזרת הזהויות בלבד: האם **ייתכן** שהוא שדה גרדיאנט, והאם **ייתכן** שהוא הרוטור של שדה
+      כלשהו. כשהזהות לא שוללת, אמרו זאת, ואם אתם מוצאים פוטנציאל, כתבו אותו.
+
+
+      (א) $\big(yz,\ xz,\ xy\big)$ (ב) $\big(x,\ y,\ z\big)$ (ג) $\big(-y,\ x,\ 0\big)$ (ד) $\big(x^2,\ 0,\ z\big)$
+    answer: >-
+      (א) רוטור $\vec0$, דיברגנץ $0$: לא נשלל אף אחד; זה $\nabla(xyz)$. (ב) גרדיאנט של $\frac{x^2+y^2+z^2}{2}$; דיברגנץ $3$,
+      ולכן אינו רוטור. (ג) רוטור $(0,0,2)$, ולכן אינו גרדיאנט; דיברגנץ $0$, לא נשלל. (ד) גרדיאנט של
+      $\frac{x^3}{3}+\frac{z^2}{2}$; דיברגנץ $2x+1$, ולכן אינו רוטור.
+    solution:
+      - kind: idea
+        text: >-
+          גרדיאנט חייב רוטור $\vec0$, ורוטור חייב דיברגנץ $0$. כשהתנאי נכשל, התשובה "לא". כשהוא מתקיים, הזהות לבדה לא
+          מוכיחה "כן": לגרדיאנט מחפשים פוטנציאל (שיעור 11.5).
+      - kind: computation
+        text: >-
+          (א) $\nabla\times=\big(x-x,\ y-y,\ z-z\big)=\vec0$ ו-$\nabla\cdot=0+0+0=0$. פוטנציאל: $(xyz)_x=yz$, $(xyz)_y=xz$,
+          $(xyz)_z=xy$, ולכן זה $\nabla(xyz)$. היותו רוטור לא נשלל.
+      - kind: computation
+        text: >-
+          (ב) $\nabla\times=\vec0$, וזה $\nabla\left(\frac{x^2+y^2+z^2}{2}\right)$. $\nabla\cdot=3\ne0$: אינו רוטור של שום שדה.
+      - kind: computation
+        text: >-
+          (ג) $\nabla\times=\big(0-0,\ 0-0,\ 1-(-1)\big)=(0,0,2)\ne\vec0$: אינו גרדיאנט. $\nabla\cdot=0$: היותו רוטור לא נשלל.
+      - kind: computation
+        text: >-
+          (ד) $\nabla\times=\big(0-0,\ 0-0,\ 0-0\big)=\vec0$, וזה $\nabla\left(\frac{x^3}{3}+\frac{z^2}{2}\right)$. $\nabla\cdot=2x+1$,
+          שונה מאפס למשל בראשית: אינו רוטור.
+      - kind: check
+        text: >-
+          כל פוטנציאל נבדק בגזירה חזרה: למשל $\nabla\left(\frac{x^3}{3}+\frac{z^2}{2}\right)=\left(x^2,0,z\right)$ ✓.
+      - kind: result
+        text: >-
+          גרדיאנטים: (א), (ב), (ד); לא גרדיאנט: (ג). לא רוטורים: (ב), (ד); ב-(א) וב-(ג) הזהות לא שוללת.
+
+  - id: W-11.6-08
+    level: exam
+    objectives: [OBJ-11.6-1, OBJ-11.6-2]
+    prompt: >-
+      שדה המהירות של זרימה שאינה נדחסת במרחב הוא $\vec v=\big(xy,\ yz,\ R(x,y,z)\big)$, ו-$R=0$ על המישור $z=0$.
+
+
+      (א) מצאו את $R$.
+
+
+      (ב) חשבו את $\nabla\times\vec v$.
+
+
+      (ג) גלגל משוטים קטן בנקודה $(1,1,1)$, עם ציר אנכי (בכיוון $\hat k$). באיזה קצב ולאיזה כיוון הוא מסתובב, כשמסתכלים
+      מלמעלה?
+
+
+      (ד) באיזה כיוון כדאי להציב את הציר כדי שהגלגל יסתובב הכי מהר, ובאיזה קצב?
+    answer: >-
+      (א) $R=-yz-\frac{z^2}{2}$. (ב) $\nabla\times\vec v=\big(-y-z,\ 0,\ -x\big)$. (ג) $-\frac12$: עם כיוון השעון, בקצב
+      $\frac12$. (ד) בכיוון $\frac{(-2,0,-1)}{\sqrt5}$, בקצב $\frac{\sqrt5}{2}\approx1.12$.
+    solution:
+      - kind: idea
+        text: >-
+          אינה נדחסת: $\nabla\cdot\vec v=0$ נותן את $R_z$, ואינטגרציה לפי $z$ נותנת את $R$. הגלגל עם ציר $\hat u$ מסתובב בקצב
+          $\frac12\left(\nabla\times\vec v\right)\cdot\hat u$, הכי מהר כש-$\hat u$ בכיוון הרוטור.
+      - kind: computation
+        text: >-
+          (א) $P_x+Q_y+R_z=y+z+R_z=0$, ולכן $R_z=-y-z$. אינטגרציה לפי $z$: $R=-yz-\frac{z^2}{2}+h(x,y)$, ו-$R=0$ כש-$z=0$
+          נותן $h=0$.
+      - kind: computation
+        text: >-
+          (ב) $R_y-Q_z=-z-y$. $P_z-R_x=0-0=0$. $Q_x-P_y=0-x=-x$. לכן $\nabla\times\vec v=\big(-y-z,\ 0,\ -x\big)$, ובנקודה
+          $(1,1,1)$: $(-2,0,-1)$.
+      - kind: computation
+        text: >-
+          (ג) עם $\hat u=\hat k$: $\frac12(-2,0,-1)\cdot(0,0,1)=-\frac12$. שלילי: כשמסתכלים מלמעלה, מקצה $\hat k$, הגלגל
+          מסתובב עם כיוון השעון בקצב $\frac12$.
+      - kind: computation
+        text: >-
+          (ד) הכי מהר כשהציר בכיוון הרוטור, $\hat u=\frac{(-2,0,-1)}{\sqrt5}$, בקצב $\frac12|(-2,0,-1)|=\frac{\sqrt5}{2}\approx1.12$.
+      - kind: check
+        text: >-
+          $\nabla\cdot\vec v=y+z+(-y-z)=0$ ✓. $\nabla\cdot\left(\nabla\times\vec v\right)=0+0+0=0$ ✓. ובקצב: $\frac{\sqrt5}{2}>\frac12$,
+          כמו שצריך לציר הטוב ביותר ✓.
+      - kind: result
+        text: >-
+          $R=-yz-\frac{z^2}{2}$; $\nabla\times\vec v=(-y-z,0,-x)$; ציר אנכי: $\frac12$ עם כיוון השעון; הכי מהר: $\frac{\sqrt5}{2}$.
+
+  - id: W-11.6-09
+    level: exam
+    objectives: [OBJ-11.6-1, OBJ-11.6-2]
+    prompt: >-
+      $\vec F=\dfrac{(x,y)}{x^2+y^2}$ במישור בלי הראשית: צינור דק בראשית מזרים מים למישור.
+
+
+      (א) חשבו את $\nabla\cdot\vec F$ ואת $Q_x-P_y$ מחוץ לראשית.
+
+
+      (ב) חשבו את הזרימה החוצה $\oint_C\vec F\cdot\hat n\,ds$ דרך המעגל $C$ ברדיוס $\rho$ סביב הראשית.
+
+
+      (ג) חלקו את התוצאה של (ב) בשטח העיגול, $\pi \rho^2$. מה קורה כש-$\rho\to0$? איך זה מתיישב עם (א)?
+
+
+      (ד) השוו לשדה המערבולת $\frac{(-y,x)}{x^2+y^2}$ של שיעור 11.5: מה מקביל למה?
+    answer: >-
+      (א) שניהם $0$. (ב) $2\pi$, לכל $\rho$. (ג) $\frac{2}{\rho^2}\to\infty$: כל המקור בראשית, שבה השדה לא מוגדר. (ד) למערבולת רוטור
+      $0$ וסירקולציה $2\pi$ סביב הראשית; כאן דיברגנץ $0$ וזרימה החוצה $2\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          הזרימה החוצה היא אינטגרל קווי לפי אורך של $\vec F\cdot\hat n$. על מעגל סביב הראשית השדה ניצב למעגל ובאורך קבוע,
+          ולכן האינטגרל הוא מכפלה.
+      - kind: computation
+        text: >-
+          (א) $P_x=\frac{(x^2+y^2)-2x^2}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}$, $Q_y=\frac{x^2-y^2}{(x^2+y^2)^2}$, וסכומם $0$.
+          $Q_x=\frac{-2xy}{(x^2+y^2)^2}=P_y$, ולכן $Q_x-P_y=0$.
+      - kind: computation
+        text: >-
+          (ב) על המעגל $\hat n=\frac{(x,y)}{\rho }$ ו-$\vec F=\frac{(x,y)}{\rho^2}$, ולכן $\vec F\cdot\hat n=\frac{x^2+y^2}{\rho^3}=\frac1\rho$, קבוע.
+          אורך המעגל $2\pi \rho$, והזרימה החוצה $\frac1\rho\cdot2\pi \rho =2\pi$.
+      - kind: step
+        text: >-
+          (ג) $\frac{2\pi}{\pi \rho^2}=\frac{2}{\rho^2}$, ששואף לאינסוף כש-$\rho\to0$. זה לא סותר את (א): הגבול "זרימה החוצה ליחידת
+          שטח שווה לדיברגנץ" הוא לעיגולים קטנים סביב נקודה שבה השדה מוגדר וגזיר, והראשית אינה כזו. כל המקור מרוכז בה.
+      - kind: step
+        text: >-
+          (ד) הזרימה החוצה מקבילה לסירקולציה, והדיברגנץ לרוטור: בשני השדות המספר המקומי אפס בכל מקום שבו השדה מוגדר,
+          והאינטגרל סביב הראשית $2\pi$, כי הראשית היא "חור".
+      - kind: check
+        text: >-
+          באיור 11.6א, עם השדה הזה ועיגול ברדיוס $1.5$ סביב $(1,0)$, שמקיף את הראשית, הזרימה החוצה $2\pi\approx6.283$; עם
+          רדיוס $0.5$, שלא מקיף אותה, $0$ ✓.
+      - kind: result
+        text: >-
+          $\nabla\cdot\vec F=Q_x-P_y=0$ מחוץ לראשית; הזרימה החוצה $2\pi$ סביבה, לכל $\rho$.
+
+  - id: W-11.6-10
+    level: exam
+    objectives: [OBJ-11.6-1, OBJ-11.6-3]
+    prompt: >-
+      תהי $\psi(x,y)$ פונקציה עם נגזרות חלקיות שניות רציפות, ויהי $\vec G=\big(0,\ 0,\ \psi(x,y)\big)$.
+
+
+      (א) הראו ש-$\nabla\times\vec G=\big(\psi_y,\ -\psi_x,\ 0\big)$, ובדקו ישירות שהדיברגנץ שלו אפס.
+
+
+      (ב) הראו שהשדה $\vec v=\big(\psi_y,\ -\psi_x\big)$ במישור משיק לקווי הגובה של $\psi$: קווי הזרימה שלו הם קווי הגובה.
+
+
+      (ג) עבור $\psi=xy$: מצאו את $\vec v$. הראו שהוא גם שדה גרדיאנט, ומצאו לו פוטנציאל.
+
+
+      (ד) הסבירו, בעזרת (ג) והזהויות, למה ל-$\vec v$ של (ג) גם דיברגנץ אפס וגם רוטור אפס, ומה הלפלסיאן של הפוטנציאל.
+    answer: >-
+      (ג) $\vec v=(x,-y)$, $\vec v=\nabla\left(\frac{x^2-y^2}{2}\right)$. (ד) דיברגנץ $0$ כי הוא רוטור, רוטור $0$ כי הוא
+      גרדיאנט; הלפלסיאן של $\frac{x^2-y^2}{2}$ הוא $1-1=0$.
+    solution:
+      - kind: idea
+        text: >-
+          רוטור לפי ההגדרה, עם $P=Q=0$ ו-$R=\psi$ שאינו תלוי ב-$z$. ניצב לגרדיאנט פירושו משיק לקו הגובה (שיעור 10.4).
+      - kind: computation
+        text: >-
+          (א) $R_y-Q_z=\psi_y$, $P_z-R_x=-\psi_x$, $Q_x-P_y=0$. הדיברגנץ: $\left(\psi_y\right)_x+\left(-\psi_x\right)_y=\psi_{yx}-\psi_{xy}=0$.
+      - kind: computation
+        text: >-
+          (ב) $\vec v\cdot\nabla\psi=\psi_y\psi_x-\psi_x\psi_y=0$: $\vec v$ ניצב ל-$\nabla\psi$, ולכן משיק לקו הגובה של $\psi$. קו זרימה
+          הולך בכל רגע בכיוון $\vec v$, ולפי כלל השרשרת $\frac{d}{dt}\psi\big(\vec r(t)\big)=\nabla\psi\cdot\vec v=0$: $\psi$ קבוע
+          לאורכו.
+      - kind: computation
+        text: >-
+          (ג) $\psi=xy$: $\psi_y=x$, $\psi_x=y$, ולכן $\vec v=(x,-y)$. וגם $\nabla\left(\frac{x^2-y^2}{2}\right)=(x,-y)$.
+      - kind: step
+        text: >-
+          (ד) $\vec v$ הוא רוטור (של $\vec G$), ולכן הדיברגנץ שלו אפס; הוא גרדיאנט, ולכן הרוטור שלו אפס. הלפלסיאן של
+          הפוטנציאל הוא הדיברגנץ של הגרדיאנט שלו, כלומר של $\vec v$: $0$. ישירות: $\left(\frac{x^2-y^2}{2}\right)_{xx}+\left(\frac{x^2-y^2}{2}\right)_{yy}=1-1=0$.
+      - kind: check
+        text: >-
+          קווי הזרימה של $(x,-y)$ הם ההיפרבולות $xy=$ קבוע (שיעור 11.1), כלומר קווי הגובה של $\psi=xy$, כמו ב-(ב) ✓.
+      - kind: result
+        text: >-
+          $\nabla\times\vec G=\left(\psi_y,-\psi_x,0\right)$ עם דיברגנץ $0$; עבור $\psi=xy$, $\vec v=(x,-y)=\nabla\frac{x^2-y^2}{2}$,
+          בלי מקורות ובלי סיבוב.
+
+challenge:
+  - id: W-11.6-c1
+    stars: 1
+    objectives: [OBJ-11.6-1, OBJ-11.6-2]
+    prompt: >-
+      גוף קשיח מסתובב סביב ציר שעובר בראשית במהירות זוויתית קבועה $\vec\omega=(a,b,c)$. המהירות של הנקודה שבמקום
+      $\vec r=(x,y,z)$ היא $\vec v=\vec\omega\times\vec r$.
+
+
+      (א) כתבו את $\vec v$ ברכיבים.
+
+
+      (ב) חשבו את $\nabla\cdot\vec v$. מה זה אומר על הנפח של חלק קטן של הגוף?
+
+
+      (ג) חשבו את $\nabla\times\vec v$.
+
+
+      (ד) באיזה קצב מסתובב גלגל משוטים קטן שהציר שלו בכיוון $\vec\omega$? השוו לקצב הסיבוב של הגוף עצמו.
+    answer: >-
+      (א) $\vec v=\big(bz-cy,\ cx-az,\ ay-bx\big)$. (ב) $0$: הנפח לא משתנה. (ג) $\nabla\times\vec v=2\vec\omega$. (ד) בקצב
+      $|\vec\omega|$, כמו הגוף.
+    solution:
+      - kind: idea
+        text: >-
+          מכפלה וקטורית בדטרמיננטה (שיעור 1.4), ואחריה דיברגנץ ורוטור לפי ההגדרות. הקבועים $a,b,c$ לא תלויים ב-$x,y,z$.
+      - kind: computation
+        text: >-
+          (א) $\vec\omega\times\vec r=\big(b\,z-c\,y,\ c\,x-a\,z,\ a\,y-b\,x\big)$.
+      - kind: computation
+        text: >-
+          (ב) $P_x+Q_y+R_z=0+0+0=0$: הרכיב הראשון לא תלוי ב-$x$, השני לא ב-$y$, השלישי לא ב-$z$. סיבוב קשיח לא דוחס ולא
+          מותח: מכל נפח קטן יוצא מה שנכנס, והנפח נשמר.
+      - kind: computation
+        text: >-
+          (ג) $R_y-Q_z=a-(-a)=2a$. $P_z-R_x=b-(-b)=2b$. $Q_x-P_y=c-(-c)=2c$. כלומר $\nabla\times\vec v=2\vec\omega$.
+      - kind: step
+        text: >-
+          (ד) עם $\hat u=\frac{\vec\omega}{|\vec\omega|}$: $\frac12\left(2\vec\omega\right)\cdot\hat u=|\vec\omega|$. זה הכיוון של
+          הרוטור, ולכן גם הקצב המרבי. הגלגל מסתובב בדיוק עם הגוף: בסיבוב קשיח אין תנועה של חלק ביחס לשכנים שלו.
+      - kind: check
+        text: >-
+          עם $\vec\omega=(0,0,1)$: $\vec v=(-y,x,0)$, הרוטור $(0,0,2)$ והגלגל מסתובב בקצב $1$, כמו בשיעור ✓.
+      - kind: result
+        text: >-
+          $\vec v=\big(bz-cy,\ cx-az,\ ay-bx\big)$, $\nabla\cdot\vec v=0$, $\nabla\times\vec v=2\vec\omega$; גלגל בכיוון $\vec\omega$
+          מסתובב בקצב $|\vec\omega|$.
+    source:
+      name: 'G. Strang, E. Herman, Calculus Volume 3 (OpenStax)'
+      year: 2016
+      problem: 'Section 6.5 (Divergence and Curl), exercises 261–263 (the rigid body rotating with angular velocity ω, F = ω × r) are parts (a)–(c); part (d) added'
+      url: https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl#fs-id1167793480293
+      verified: '2026-11-30'
+      adapted: true
+
+  - id: W-11.6-c2
+    stars: 1
+    objectives: [OBJ-11.6-2, OBJ-11.6-1]
+    prompt: >-
+      שדה המהירות של זורם הוא $\vec v=\big(0,\ 10z,\ -10y\big)$.
+
+
+      (א) חשבו את $\nabla\cdot\vec v$ ואת $\nabla\times\vec v$.
+
+
+      (ב) מניחים במישור $x+y+z=1$ גלגל משוטים קטן שהציר שלו ניצב למישור, בכיוון $(1,1,1)$. כמה סיבובים שלמים הוא עושה
+      ביחידת זמן, ולאיזה כיוון, כשמסתכלים מהקצה של $(1,1,1)$?
+
+
+      (ג) באיזה כיוון כדאי להציב את הציר כדי שהגלגל יסתובב הכי מהר, וכמה סיבובים ביחידת זמן הוא יעשה אז?
+    answer: >-
+      (א) $\nabla\cdot\vec v=0$, $\nabla\times\vec v=(-20,0,0)$. (ב) $\frac{5}{\sqrt3\,\pi}\approx0.92$ סיבובים ביחידת זמן, עם כיוון
+      השעון. (ג) לאורך ציר $x$, $\frac{10}{2\pi}\approx1.59$ סיבובים ביחידת זמן.
+    solution:
+      - kind: idea
+        text: >-
+          הגלגל עם ציר $\hat u$ מסתובב בקצב (ברדיאנים ליחידת זמן) $\frac12\left(\nabla\times\vec v\right)\cdot\hat u$, וסיבוב שלם
+          הוא $2\pi$ רדיאנים.
+      - kind: computation
+        text: >-
+          (א) $P_x+Q_y+R_z=0+0+0=0$. $R_y-Q_z=-10-10=-20$, $P_z-R_x=0$, $Q_x-P_y=0$, ולכן $\nabla\times\vec v=(-20,0,0)$.
+      - kind: computation
+        text: >-
+          (ב) $\hat u=\frac{(1,1,1)}{\sqrt3}$. הקצב: $\frac12\cdot\frac{-20}{\sqrt3}=-\frac{10}{\sqrt3}\approx-5.77$ רדיאנים ליחידת
+          זמן. שלילי: עם כיוון השעון כשמסתכלים מהקצה של $(1,1,1)$.
+      - kind: computation
+        text: >-
+          מספר הסיבובים: $\frac{10}{\sqrt3}\cdot\frac{1}{2\pi}=\frac{5}{\sqrt3\,\pi}\approx0.92$ ביחידת זמן.
+      - kind: computation
+        text: >-
+          (ג) הכי מהר כשהציר בכיוון הרוטור, לאורך ציר $x$ (הכיוון $-\hat\imath$ נותן סיבוב נגד כיוון השעון כשמסתכלים מקצהו),
+          בקצב $\frac12\cdot20=10$ רדיאנים, כלומר $\frac{10}{2\pi}\approx1.59$ סיבובים ביחידת זמן.
+      - kind: check
+        text: >-
+          $\vec v=\vec\omega\times\vec r$ עם $\vec\omega=(-10,0,0)$: $(-10,0,0)\times(x,y,z)=(0,\ 10z,\ -10y)$ ✓. זה סיבוב קשיח סביב
+          ציר $x$, והרוטור $2\vec\omega=(-20,0,0)$ ✓, כמו בבעיית האתגר הקודמת. ו-$0.92<1.59$, כמו שצריך לציר שאינו בכיוון הרוטור ✓.
+      - kind: result
+        text: >-
+          $\nabla\cdot\vec v=0$, $\nabla\times\vec v=(-20,0,0)$; בציר $(1,1,1)$: $\frac{5}{\sqrt3\,\pi}\approx0.92$ סיבובים ביחידת
+          זמן, עם כיוון השעון; הכי מהר לאורך ציר $x$: $\approx1.59$.
+    source:
+      name: 'G. Strang, E. Herman, Calculus Volume 3 (OpenStax)'
+      year: 2016
+      problem: 'Section 6.5 (Divergence and Curl), exercise 268 (the paddlewheel in the plane x + y + z = 1, computed by hand instead of with a CAS) is part (b); parts (a) and (c) added'
+      url: https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl#fs-id1167793469030
+      verified: '2026-11-30'
+      adapted: true

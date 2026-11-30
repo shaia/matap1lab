@@ -1,0 +1,29 @@
+# Videos of lesson 11.2 (parametrised surfaces). Both ids verified by oEmbed on 2026-11-30 (HTTP 200, title and channel
+# as below); durations from the watch page (lengthSeconds 380 and 569), descriptions read there. No Hebrew video on the
+# topic was found (searches for Hebrew lectures on parametrised surfaces, their normal and tangent plane).
+- id: v-11-2-khan-surfaces
+  youtubeId: 345SnWfahhY
+  title: Parametric surfaces | Multivariable calculus | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 6
+  why: >-
+    לפי הכותרת והתיאור ("Functions that have a two-dimensional input and a three-dimensional output can be thought of as
+    drawing a surface in three-dimensional space"): פונקציה עם קלט של שני מספרים ופלט של נקודה במרחב מציירת משטח. השוו
+    לאיור 11.2א: המלבן של $(u,v)$ משמאל, והמשטח שהוא נשלח אליו מימין.
+  verified: '2026-11-30'
+- id: v-11-2-khan-partial
+  youtubeId: e7Nel0UoXR8
+  title: Partial derivative of a parametric surface, part 1
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 10
+  why: >-
+    לפי הכותרת והתיאור ("When a vector-valued function represents a parametric surface, how do you interpret its partial
+    derivative?"): מה המשמעות של נגזרת חלקית של משטח בפרמטריזציה. השוו לסעיף "וקטורים משיקים": $\vec r_u$ הוא וקטור
+    המהירות של קו הרשת שעליו רק $u$ משתנה.
+  verified: '2026-11-30'

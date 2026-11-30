@@ -26,9 +26,9 @@ questions:
           כאן $P_x=0=Q_y$, אבל זו לא הבדיקה: $P_y=1$ ו-$Q_x=-1$. זה שדה סיבובי (עם כיוון השעון): העבודה על מעגל סביב
           הראשית אינה 0.
         misconception: MC-c11-mixed-partials-wrong-pair
-      - text: '$(x^2,\ xy)$'
+      - text: '$(y^2,\ x)$'
         feedback: >-
-          $P_y=0$ ו-$Q_x=y$: שונים מחוץ לציר $x$, ולכן השדה אינו משמר.
+          כאן $P_x=0=Q_y$, אבל זו לא הבדיקה. $P_y=2y$ ו-$Q_x=1$ שונים (למשל ב-$(0,0)$), ולכן השדה אינו משמר.
         misconception: MC-c11-mixed-partials-wrong-pair
 
   - id: Q-11.5-potential
@@ -116,7 +116,7 @@ questions:
       סדרו את שלבי השיטה למציאת פוטנציאל לשדה $(P,Q)$ במישור.
     help: 'גררו את השלבים לפי הסדר: הראשון למעלה.'
     items:
-      - { id: test, label: 'בודקים ש-$P_y=Q_x$ בתחום בלי חורים (אחרת אין טעם להמשיך)' }
+      - { id: test, label: 'בודקים ש-$P_y=Q_x$ (אם השוויון לא מתקיים, אין פוטנציאל ואין טעם להמשיך)' }
       - { id: intx, label: 'מבצעים אינטגרציה לפי $x$: $\varphi=\int P\,dx+g(y)$' }
       - { id: diffy, label: 'גוזרים לפי $y$ ומשווים ל-$Q$, ומקבלים את $g''(y)$' }
       - { id: intg, label: 'מבצעים אינטגרציה של $g''(y)$ ומציבים ב-$\varphi$' }
@@ -131,7 +131,7 @@ questions:
     type: twotier
     objectives: [OBJ-11.5-2]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       $\vec F=\nabla\varphi$ בכל המישור. $C_1$ הוא הקטע הישר מ-$A$ ל-$B$, ו-$C_2$ עקום ארוך ומפותל מ-$A$ ל-$B$. נכון או לא
       נכון: $\int_{C_2}\vec F\cdot d\vec r$ גדול מ-$\int_{C_1}\vec F\cdot d\vec r$.
@@ -169,7 +169,7 @@ questions:
         feedback: 'נכון: זו ההגדרה.'
       - text: 'העבודה בין כל שתי נקודות לא תלויה במסלול'
         correct: true
-        feedback: 'נכון: לפי המשפט היסודי, ולהפך: אם אין תלות במסלול, $\varphi(P)=\int_{O}^{P}\vec F\cdot d\vec r$ הוא פוטנציאל.'
+        feedback: 'נכון: לפי המשפט היסודי, ולהפך: אם אין תלות במסלול, העבודה מנקודה קבועה $O$ לנקודה $(x,y)$ היא פוטנציאל $\varphi(x,y)$.'
       - text: '$\oint_C\vec F\cdot d\vec r=0$ לכל עקום סגור $C$'
         correct: true
         feedback: 'נכון: שני מסלולים מ-$A$ ל-$B$ יחד יוצרים עקום סגור, ולהפך.'
@@ -207,7 +207,7 @@ questions:
     type: twotier
     objectives: [OBJ-11.5-3]
     qualitative: true
-    level: exam
+    level: mid
     prompt: >-
       $\vec F=\dfrac{(-y,x)}{x^2+y^2}$ מקיים $P_y=Q_x$ בכל $\mathbb{R}^2\setminus\{(0,0)\}$. האם $\vec F$ משמר בתחום הזה?
     choices:
@@ -253,3 +253,6 @@ questions:
       - value: -2.55975281326694
         feedback: 'חיסרתם בסדר הפוך. העבודה היא הפוטנציאל בסוף פחות הפוטנציאל בהתחלה.'
         misconception: MC-c11-ftli-order
+      - value: 3.55975281326694
+        feedback: >-
+          זה $\sin1+e$: כנראה חישבתם $\varphi(1,0)=1$. שם $\sin0=0$, אבל $e^{0}=1$, ולכן $\varphi(1,0)=1+0+1=2$.

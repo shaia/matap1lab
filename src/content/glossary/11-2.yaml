@@ -23,3 +23,50 @@
     וקטור שמאונך למישור המשיק. במשטח בפרמטריזציה $\vec n=\vec r_u\times\vec r_v$; החלפת הסדר הופכת את הכיוון. במשטח
     גובה $F(x,y,z)=c$ הנורמל הוא $\nabla F$.
   lesson: '11.2'
+- id: grid-curves
+  term: קווי רשת
+  en: grid curves (coordinate curves) of a parametrised surface
+  symbol: 'u\mapsto\vec r(u,v_0),\quad v\mapsto\vec r(u_0,v)'
+  definition: >-
+    העקומים על משטח בפרמטריזציה $\vec r(u,v)$ שמתקבלים כשמקבעים פרמטר אחד: כש-$v=v_0$ קבוע מתקבל העקום
+    $u\mapsto\vec r(u,v_0)$, וכש-$u=u_0$ קבוע העקום $v\mapsto\vec r(u_0,v)$. הם התמונות של הקווים הישרים במלבן של
+    $(u,v)$, ודרך כל נקודה של המשטח עוברים שניים מהם. בספירה הם קווי האורך ומעגלי הרוחב.
+  lesson: '11.2'
+- id: meridian
+  term: קו אורך
+  en: meridian
+  definition: >-
+    על ספירה: חצי מעגל מהקוטב הצפוני לדרומי, שלאורכו הזווית $\varphi$ (במישור $xy$) קבועה ורק $\theta$ משתנה. בגיאוגרפיה:
+    הקו שעליו כל הנקודות באותו קו אורך.
+  lesson: '11.2'
+- id: parallel-circle
+  term: מעגל רוחב
+  en: parallel (circle of latitude)
+  definition: >-
+    על ספירה: המעגל האופקי שלאורכו הזווית $\theta$ מציר $z$ קבועה ורק $\varphi$ משתנה. בספירה ברדיוס $R$ הרדיוס שלו
+    $R\sin\theta$: הוא הגדול ביותר בקו המשווה ($\theta=\frac{\pi}{2}$) ומתכווץ לנקודה בקטבים.
+  lesson: '11.2'
+- id: degenerate-parametrisation
+  term: פרמטריזציה מתנוונת
+  en: degenerate (singular) point of a parametrisation
+  definition: >-
+    נקודה של משטח בפרמטריזציה שבה $\vec r_u\times\vec r_v=\vec0$: הווקטורים המשיקים מקבילים או שאחד מהם אפס, והנוסחה לא
+    נותנת נורמל. זו תכונה של התיאור, לא בהכרח של המשטח: לספירה יש מישור משיק בקטבים, אף שהפרמטריזציה הכדורית מתנוונת
+    שם; לחרוט אין מישור משיק בקודקוד.
+  lesson: '11.2'
+- id: helicoid
+  term: משטח בורגי
+  en: helicoid
+  symbol: '\vec r(u,v)=(u\cos v,\ u\sin v,\ v)'
+  definition: >-
+    המשטח של מדרגות לולייניות: ישר אופקי שחותך את ציר $z$, מסתובב סביבו ועולה בקצב קבוע. קווי הרשת שלו הם הישרים
+    האופקיים ($v$ קבוע) והסלילים ($u$ קבוע, שיעור 9.1).
+  lesson: '11.2'
+- id: torus
+  term: טורוס
+  en: torus
+  symbol: '\vec r(u,v)=\big((2+\cos u)\cos v,\ (2+\cos u)\sin v,\ \sin u\big)'
+  definition: >-
+    משטח בצורת כעך: מעגל קטן, שהמרכז שלו רחוק מציר $z$ יותר מהרדיוס שלו, מסתובב סביב ציר $z$. בדוגמה של הקורס המעגל
+    ברדיוס 1 והמרכז שלו במרחק 2 מהציר; $u$ היא הזווית על המעגל הקטן ו-$v$ הזווית סביב הציר.
+  lesson: '11.2'

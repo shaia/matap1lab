@@ -1,0 +1,30 @@
+# Videos of lesson 11.5 (conservative fields and potentials). Both ids verified by oEmbed on 2026-11-30 (HTTP 200,
+# title and channel as below); both are the videos embedded in Trefor Bazett's open text "Vector Calculus" (UVic),
+# sections "Fundamental Theorem" and "Test Conservative". Durations from the watch page (lengthSeconds 388 and 329);
+# the first video's chapters from its description, the second's content from the text's paragraph about it (its
+# YouTube description is empty). Searches for a Hebrew lecture on conservative fields found none.
+- id: v-11-5-bazett-ftli
+  youtubeId: cIaMc8fN5nM
+  title: '16.3 Part II: Fundamental Theorem of Line Integrals'
+  channel: DrTreforUvic
+  lang: en
+  captions: []
+  start: 0
+  minutes: 7
+  why: >-
+    לפי פרקי הסרטון (FToC, Fundamental Thm of Line Integrals, Proof, Conservative Fields): מהמשפט היסודי במשתנה אחד אל
+    המשפט היסודי לאינטגרלים קוויים, עם הוכחה ומעבר לשדות משמרים. השוו לסעיף "המשפט היסודי לאינטגרלים קוויים".
+  verified: '2026-11-30'
+- id: v-11-5-bazett-test
+  youtubeId: P0OrNBucmnM
+  title: '16.3 Part III: How to Test if a Vector Field is Conservative'
+  channel: DrTreforUvic
+  lang: en
+  captions: []
+  start: 0
+  minutes: 6
+  why: >-
+    לפי הכותרת ולפי הטקסט של המחבר שמלווה את הסרטון ("we will derive a simple test to see whether a field is indeed
+    conservative. We discover three equations that relate different partial derivatives"): מבחן לשדה משמר במרחב, שלוש
+    משוואות בין נגזרות חלקיות. השוו לשלושת השוויונים בסעיף "המבחן: תנאי הנגזרות המעורבות".
+  verified: '2026-11-30'

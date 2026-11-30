@@ -23,11 +23,26 @@
     אם $C$ עקום מ-$A$ ל-$B$ ו-$\vec F=\nabla\varphi$, העבודה היא $\varphi(B)-\varphi(A)$, בלי קשר למסלול. ההוכחה: לאורך
     העקום $\frac{d}{dt}\varphi(\vec r(t))=\nabla\varphi\cdot\vec r\,'(t)$ (כלל השרשרת), ואז המשפט היסודי במשתנה אחד.
   lesson: '11.5'
+- id: path-independence
+  term: אי-תלות במסלול
+  en: path independence
+  symbol: '\int_{C_1}\vec F\cdot d\vec r=\int_{C_2}\vec F\cdot d\vec r'
+  definition: >-
+    תכונה של שדה בתחום: האינטגרל הקווי שלו מנקודה $A$ לנקודה $B$ זהה לאורך כל שני עקומים בתחום שמתחילים ב-$A$
+    ונגמרים ב-$B$. שקולה לכך שעל כל עקום סגור בתחום האינטגרל הוא 0, ולכך שהשדה משמר.
+  lesson: '11.5'
 - id: mixed-partials-test
   term: תנאי הנגזרות המעורבות
   en: cross-partials test
   symbol: '\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}'
   definition: >-
-    תנאי הכרחי לכך ש-$(P,Q)$ משמר, כי $\varphi_{xy}=\varphi_{yx}$. בתחום בלי חורים הוא גם מספיק. במרחב: הרוטור של
-    השדה הוא אפס.
+    תנאי הכרחי לכך ש-$(P,Q)$ משמר, כי $\varphi_{xy}=\varphi_{yx}$. בתחום בלי חורים הוא גם מספיק. במרחב, לשדה
+    $(P,Q,R)$, אלה שלושה שוויונים: $P_y=Q_x$, $P_z=R_x$, $Q_z=R_y$.
+  lesson: '11.5'
+- id: simply-connected
+  term: תחום בלי חורים
+  en: simply connected domain
+  definition: >-
+    תחום שבו אפשר לכווץ כל עקום סגור לנקודה בלי לצאת מהתחום: כל עקום סגור בתחום מקיף רק נקודות של התחום. המישור,
+    עיגול וחצי מישור הם תחומים בלי חורים; המישור בלי הראשית וטבעת בין שני מעגלים אינם.
   lesson: '11.5'

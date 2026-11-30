@@ -1,0 +1,541 @@
+# Workbook of lesson 11.4 — line integrals.
+# Objectives (src/course.ts):
+#   OBJ-11.4-1  compute the line integral of a scalar function with respect to arc length
+#   OBJ-11.4-2  compute the line integral of a vector field, as work, also in differential notation
+#   OBJ-11.4-3  reversing the curve changes the sign of a field's line integral, and not of an arc-length integral
+# Order of knowledge: chapters 1–10 and 11.1–11.4 (no conservative fields or potentials of 11.5, no Green's theorem).
+# Every number recomputed with sympy in screens/tools/lesson-11-4.py.
+lesson: '11.4'
+practice:
+  - id: W-11.4-01
+    level: basic
+    objectives: [OBJ-11.4-1]
+    prompt: >-
+      $C$ הוא הקטע מ-$(0,1)$ ל-$(4,4)$.
+
+
+      (א) חשבו $\int_Cxy\,ds$.
+
+
+      (ב) מה הערך הממוצע של $xy$ לאורך $C$?
+    answer: >-
+      (א) $30$. (ב) $6$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרמטרים את הקטע: נקודת ההתחלה ועוד $t$ כפול וקטור הכיוון, $0\le t\le1$. אחר כך $ds=|\vec r\,'(t)|\,dt$. הממוצע הוא
+          האינטגרל חלקי האורך.
+      - kind: computation
+        text: >-
+          (א) $\vec r(t)=(0,1)+t\,(4,3)=(4t,\ 1+3t)$, $\vec r\,'(t)=(4,3)$, ו-$|\vec r\,'(t)|=5$.
+      - kind: computation
+        text: >-
+          $f(\vec r(t))=4t(1+3t)=4t+12t^2$, ולכן $\int_Cxy\,ds=\int_0^1\left(4t+12t^2\right)\cdot5\,dt=5\,(2+4)=30$.
+      - kind: computation
+        text: >-
+          (ב) אורך הקטע $L=5$, והממוצע $\frac{30}{5}=6$.
+      - kind: check
+        text: >-
+          בקצוות $xy$ שווה $0$ ו-$16$, והממוצע $6$ ביניהם ✓. ושימו לב: $6$ הוא בדיוק $\int_0^1\left(4t+12t^2\right)dt$. כשגודל
+          המהירות קבוע, הממוצע לאורך העקום הוא הממוצע לפי $t$; אבל האינטגרל עצמו גדול פי האורך, $5$.
+      - kind: result
+        text: >-
+          (א) $\int_Cxy\,ds=30$. (ב) הממוצע $6$.
+
+  - id: W-11.4-02
+    level: basic
+    objectives: [OBJ-11.4-2]
+    prompt: >-
+      $\vec F(x,y)=(x-y,\ xy)$, ו-$C$ הוא העקום $\vec r(t)=\left(t,\ t^2\right)$, $0\le t\le2$. חשבו את $\int_C\vec F\cdot d\vec r$.
+    answer: >-
+      $\frac{182}{15}\approx12.13$.
+    solution:
+      - kind: idea
+        text: >-
+          המתכון: $\vec r\,'(t)$, הצבת העקום בשדה, מכפלה סקלרית, ואינטגרציה מ-0 עד 2.
+      - kind: computation
+        text: >-
+          $\vec r\,'(t)=(1,\ 2t)$, ו-$\vec F(\vec r(t))=\left(t-t^2,\ t\cdot t^2\right)=\left(t-t^2,\ t^3\right)$.
+      - kind: computation
+        text: >-
+          $\vec F\cdot\vec r\,'=\left(t-t^2\right)\cdot1+t^3\cdot2t=t-t^2+2t^4$.
+      - kind: computation
+        text: >-
+          $\int_0^2\left(t-t^2+2t^4\right)dt=\left[\frac{t^2}{2}-\frac{t^3}{3}+\frac{2t^5}{5}\right]_0^2=2-\frac83+\frac{64}{5}$, כלומר
+          $\frac{30-40+192}{15}=\frac{182}{15}$.
+      - kind: check
+        text: >-
+          אותו אינטגרל עם $x$ כפרמטר: על העקום $y=x^2$, $dy=2x\,dx$, ו-$\int_0^2\left(x-x^2\right)dx+x^3\cdot2x\,dx$ הוא אותו
+          אינטגרנד בדיוק ✓. טעות נפוצה היא לשכוח את $\vec r\,'$ ולחבר את רכיבי השדה: $\int_0^2\left(t-t^2+t^3\right)dt=\frac{10}{3}$,
+          ערך אחר.
+      - kind: result
+        text: >-
+          $\int_C\vec F\cdot d\vec r=\frac{182}{15}\approx12.13$.
+
+  - id: W-11.4-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.4-2, OBJ-11.4-3]
+    prompt: >-
+      $\vec F(x,y)=(-y,\ x)$. בלי חישוב, קבעו את הסימן של $\int_C\vec F\cdot d\vec r$ (חיובי, שלילי או אפס) בכל אחד מהמקרים,
+      ואחר כך מצאו את הערכים של (ב) ושל (ג).
+
+
+      (א) $C$ הקטע מ-$(0,0)$ ל-$(2,2)$.
+
+
+      (ב) $C$ המעגל ברדיוס 2 סביב הראשית, פעם אחת **עם** כיוון השעון.
+
+
+      (ג) $C$ חצי המעגל העליון ברדיוס 2, מ-$(2,0)$ ל-$(-2,0)$.
+    answer: >-
+      (א) אפס. (ב) שלילי: $-8\pi$. (ג) חיובי: $4\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          רק הרכיב המשיק עובד: $\int_C\vec F\cdot d\vec r=\int_C\left(\vec F\cdot\vec T\right)ds$. השדה $(-y,x)$ ניצב לווקטור המקום
+          $(x,y)$, כי $(-y,x)\cdot(x,y)=0$, אורכו $\sqrt{x^2+y^2}$, המרחק של הנקודה מהראשית, והוא מסתובב נגד כיוון השעון.
+      - kind: step
+        text: >-
+          (א) על הקטע מהראשית התנועה בכיוון וקטור המקום, והשדה ניצב לו: $\vec F\cdot\vec T=0$ בכל נקודה, והאינטגרל אפס.
+      - kind: step
+        text: >-
+          (ב) על המעגל ברדיוס 2 השדה משיק למעגל, נגד כיוון השעון, באורך 2. ההליכה עם כיוון השעון היא נגד השדה: $\vec F\cdot\vec T=-2$
+          בכל נקודה. האינטגרל שלילי.
+      - kind: step
+        text: >-
+          (ג) מ-$(2,0)$ ל-$(-2,0)$ דרך החלק העליון זו הליכה נגד כיוון השעון, עם השדה: $\vec F\cdot\vec T=2$. האינטגרל חיובי.
+      - kind: computation
+        text: >-
+          כש-$\vec F\cdot\vec T$ קבוע, האינטגרל הוא הקבוע כפול האורך. (ב) המעגל באורך $4\pi$: $-2\cdot4\pi=-8\pi$. (ג) חצי המעגל באורך
+          $2\pi$: $2\cdot2\pi=4\pi$.
+      - kind: check
+        text: >-
+          (ג) בחישוב ישיר: $\vec r(t)=(2\cos t,\ 2\sin t)$, $0\le t\le\pi$, $\vec F=(-2\sin t,\ 2\cos t)$, $\vec r\,'=(-2\sin t,\ 2\cos t)$,
+          והמכפלה $4\sin^2t+4\cos^2t=4$; $\int_0^\pi4\,dt=4\pi$ ✓.
+      - kind: result
+        text: >-
+          (א) $0$. (ב) $-8\pi$. (ג) $4\pi$.
+
+  - id: W-11.4-04
+    level: mid
+    objectives: [OBJ-11.4-1]
+    prompt: >-
+      $C$ הוא העקום במרחב $\vec r(t)=\left(t,\ t^2,\ \frac23t^3\right)$, $0\le t\le1$.
+
+
+      (א) הראו ש-$|\vec r\,'(t)|=1+2t^2$, ומצאו את אורך העקום.
+
+
+      (ב) חשבו $\int_Cx\,ds$.
+
+
+      (ג) מה הממוצע של $x$ לאורך $C$? הסבירו למה הוא גדול מ-$\frac12$.
+    answer: >-
+      (א) האורך $\frac53$. (ב) $1$. (ג) $\frac35$.
+    solution:
+      - kind: idea
+        text: >-
+          $|\vec r\,'|$ הוא שורש של סכום ריבועים; כאן הסכום הוא ריבוע שלם, ולכן השורש יוצא פולינום. אחר כך $ds=|\vec r\,'(t)|\,dt$.
+      - kind: computation
+        text: >-
+          (א) $\vec r\,'(t)=\left(1,\ 2t,\ 2t^2\right)$, ו-$|\vec r\,'(t)|^2=1+4t^2+4t^4=\left(1+2t^2\right)^2$. לכן
+          $|\vec r\,'(t)|=1+2t^2$ (חיובי).
+      - kind: computation
+        text: >-
+          האורך: $\int_0^1\left(1+2t^2\right)dt=1+\frac23=\frac53$.
+      - kind: computation
+        text: >-
+          (ב) על העקום $x=t$, ולכן $\int_Cx\,ds=\int_0^1t\left(1+2t^2\right)dt=\frac12+\frac12=1$.
+      - kind: computation
+        text: >-
+          (ג) הממוצע $\frac{1}{5/3}=\frac35$.
+      - kind: step
+        text: >-
+          הממוצע של $x$ על הקטע $[0,1]$ הוא $\frac12$. אבל גודל המהירות $1+2t^2$ גדל עם $t$: ליד $x=1$ יש יותר אורך של עקום לכל
+          יחידה של $x$, ולכן הערכים הגדולים של $x$ מקבלים משקל גדול יותר.
+      - kind: check
+        text: >-
+          בנקודה $t=1$: $\vec r\,'=(1,2,2)$, $|\vec r\,'|=3=1+2\cdot1$ ✓. והממוצע $\frac35$ בין 0 ל-1, הטווח של $x$ ✓.
+      - kind: result
+        text: >-
+          (א) $|\vec r\,'|=1+2t^2$, האורך $\frac53$. (ב) $1$. (ג) $\frac35$.
+
+  - id: W-11.4-05
+    level: mid
+    objectives: [OBJ-11.4-2, OBJ-11.4-3]
+    prompt: >-
+      חשבו $\int_Cxy\,dx+(x+y)\,dy$:
+
+
+      (א) לאורך הפרבולה $y=x^2$ מ-$(0,0)$ ל-$(1,1)$;
+
+
+      (ב) לאורך הקטע הישר מ-$(0,0)$ ל-$(1,1)$;
+
+
+      (ג) לאורך הפרבולה מ-$(1,1)$ חזרה ל-$(0,0)$.
+    answer: >-
+      (א) $\frac{17}{12}$. (ב) $\frac43$. (ג) $-\frac{17}{12}$.
+    solution:
+      - kind: idea
+        text: >-
+          כשהעקום הוא גרף $y=g(x)$, נוח להשתמש ב-$x$ עצמו כפרמטר: $dy=g'(x)\,dx$, ו-$x$ רץ מנקודת ההתחלה לנקודת הסוף.
+      - kind: computation
+        text: >-
+          (א) $y=x^2$, $dy=2x\,dx$, $0\le x\le1$. האינטגרנד: $x\cdot x^2\,dx+\left(x+x^2\right)2x\,dx=\left(3x^3+2x^2\right)dx$.
+      - kind: computation
+        text: >-
+          $\int_0^1\left(3x^3+2x^2\right)dx=\frac34+\frac23=\frac{17}{12}$.
+      - kind: computation
+        text: >-
+          (ב) $y=x$, $dy=dx$: $\left(x^2+2x\right)dx$, ו-$\int_0^1\left(x^2+2x\right)dx=\frac13+1=\frac43$.
+      - kind: step
+        text: >-
+          (ג) זה העקום של (א) בכיוון ההפוך: $x$ רץ מ-1 ל-0, והתוצאה מחליפה סימן, $-\frac{17}{12}$.
+      - kind: check
+        text: >-
+          (ג) ישירות: $\int_1^0\left(3x^3+2x^2\right)dx=-\frac{17}{12}$ ✓. ו-(א), (ב) שונים: אותן נקודות קצה, דרכים שונות, ערכים
+          שונים.
+      - kind: result
+        text: >-
+          (א) $\frac{17}{12}$. (ב) $\frac43$. (ג) $-\frac{17}{12}$.
+
+  - id: W-11.4-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.4-3, OBJ-11.4-1]
+    prompt: >-
+      ארבע פרמטריזציות של חצי מעגל היחידה העליון:
+      $\vec r_1(t)=(\cos t,\sin t)$, $0\le t\le\pi$;
+      $\vec r_2(t)=(\cos2t,\sin2t)$, $0\le t\le\frac\pi2$;
+      $\vec r_3(t)=(-\cos t,\sin t)$, $0\le t\le\pi$;
+      $\vec r_4(t)=\left(t,\sqrt{1-t^2}\right)$, $-1\le t\le1$.
+
+
+      (א) מאיזו נקודה לאיזו נקודה עוברת כל אחת?
+
+
+      (ב) עבור $\vec F=(-y,x)$: חשבו את האינטגרל עם $\vec r_1$, וקבעו בלי חישוב את הערך עם כל אחת מהאחרות.
+
+
+      (ג) מה $\int_Cy\,ds$ בכל אחת מהן?
+    answer: >-
+      (א) $\vec r_1,\vec r_2$: מ-$(1,0)$ ל-$(-1,0)$; $\vec r_3,\vec r_4$: מ-$(-1,0)$ ל-$(1,0)$. (ב) $\pi$, $\pi$, $-\pi$, $-\pi$. (ג) $2$ בכולן.
+    solution:
+      - kind: idea
+        text: >-
+          אינטגרל של שדה תלוי רק בעקום ובכיוון שלו, לא בקצב; אינטגרל לפי אורך לא תלוי גם בכיוון. לכן מספיק לדעת את נקודת
+          ההתחלה של כל פרמטריזציה.
+      - kind: step
+        text: >-
+          (א) מציבים את הקצוות: $\vec r_1(0)=(1,0)$, $\vec r_1(\pi)=(-1,0)$; $\vec r_2(0)=(1,0)$, $\vec r_2\left(\frac\pi2\right)=(-1,0)$;
+          $\vec r_3(0)=(-1,0)$, $\vec r_3(\pi)=(1,0)$; $\vec r_4(-1)=(-1,0)$, $\vec r_4(1)=(1,0)$. כל הנקודות על חצי המעגל העליון, כי
+          $y\ge0$ בכולן.
+      - kind: computation
+        text: >-
+          (ב) עם $\vec r_1$: $\vec F(\vec r_1)=(-\sin t,\cos t)=\vec r_1\,'(t)$, המכפלה 1, והאינטגרל $\pi$.
+      - kind: step
+        text: >-
+          $\vec r_2$ עוברת באותו כיוון, פי שניים מהר: $\pi$. $\vec r_3$ עוברת בכיוון ההפוך: $-\pi$. גם $\vec r_4$ עוברת בכיוון ההפוך, אבל
+          בזהירות: גודל המהירות שלה, $\frac{1}{\sqrt{1-t^2}}$, מתפוצץ ב-$t=\pm1$, ולכן היא אינה חלקה בקצוות, והמשפט על החלפת
+          פרמטריזציה לא חל עליה כמו שהוא. הכיוון מנבא $-\pi$, והבדיקה מחשבת אותו ישירות.
+      - kind: step
+        text: >-
+          (ג) $\int_Cy\,ds$ לא תלוי בכיוון ולא בקצב. עם $\vec r_1$: $|\vec r_1\,'|=1$, ו-$\int_0^\pi\sin t\,dt=2$. אותו ערך בכל הארבע.
+      - kind: check
+        text: >-
+          $\vec r_4$ ישירות: $\vec r_4\,'=\left(1,\ -\frac{t}{\sqrt{1-t^2}}\right)$ ו-$\vec F=\left(-\sqrt{1-t^2},\ t\right)$. המכפלה
+          $-\sqrt{1-t^2}-\frac{t^2}{\sqrt{1-t^2}}=-\frac{1}{\sqrt{1-t^2}}$, והאינטגרל (לא אמיתי, שיעור 8.3) $-\left[\arcsin t\right]_{-1}^{1}=-\pi$ ✓.
+      - kind: result
+        text: >-
+          (ב) $\pi$ עם $\vec r_1$ ו-$\vec r_2$, $-\pi$ עם $\vec r_3$ ו-$\vec r_4$. (ג) $2$ בכל הארבע.
+
+  - id: W-11.4-07
+    level: mid
+    objectives: [OBJ-11.4-2]
+    prompt: >-
+      חשבו $\int_Cz\,dx+x\,dy+y\,dz$:
+
+
+      (א) לאורך העקום $\vec r(t)=\left(t,\ t^2,\ t^3\right)$, $0\le t\le1$;
+
+
+      (ב) לאורך הקטע הישר מ-$(0,0,0)$ ל-$(1,1,1)$.
+    answer: >-
+      (א) $\frac{91}{60}$. (ב) $\frac32$.
+    solution:
+      - kind: idea
+        text: >-
+          מציבים את העקום בכל המקדמים, ומחליפים כל דיפרנציאל בנגזרת שלו כפול $dt$.
+      - kind: computation
+        text: >-
+          (א) $dx=dt$, $dy=2t\,dt$, $dz=3t^2\,dt$. האינטגרנד: $t^3\cdot1+t\cdot2t+t^2\cdot3t^2=t^3+2t^2+3t^4$.
+      - kind: computation
+        text: >-
+          $\int_0^1\left(t^3+2t^2+3t^4\right)dt=\frac14+\frac23+\frac35=\frac{15+40+36}{60}=\frac{91}{60}$.
+      - kind: computation
+        text: >-
+          (ב) $\vec r(t)=(t,t,t)$, $0\le t\le1$, $dx=dy=dz=dt$: האינטגרנד $3t$, ו-$\int_0^13t\,dt=\frac32$.
+      - kind: check
+        text: >-
+          שני העקומים מתחילים ב-$(0,0,0)$ ומסתיימים ב-$(1,1,1)$ ✓, והערכים שונים ($\frac{91}{60}\approx1.52$ לעומת $1.5$): האינטגרל
+          תלוי בדרך. טעות נפוצה ב-(א) היא $dz=dt$; היא נותנת $\frac14+\frac23+\frac13=\frac54$.
+      - kind: result
+        text: >-
+          (א) $\frac{91}{60}$. (ב) $\frac32$.
+
+  - id: W-11.4-08
+    level: exam
+    objectives: [OBJ-11.4-1]
+    prompt: >-
+      תיל דק בצורת רבע המעגל $x^2+y^2=4$ ברביע הראשון. מרכז המסה של תיל עם צפיפות אורכית $\rho$ ומסה $M$ הוא הנקודה
+      $(\bar x,\bar y)$ עם $\bar x=\frac1M\int_Cx\,\rho\,ds$ ו-$\bar y=\frac1M\int_Cy\,\rho\,ds$: הממוצע של המקום, משוקלל במסה.
+
+
+      (א) מצאו את מרכז המסה כשהצפיפות קבועה.
+
+
+      (ב) מצאו את המסה ואת מרכז המסה כש-$\rho=x$.
+
+
+      (ג) הסבירו את כיוון התזוזה של מרכז המסה בין (א) ל-(ב). האם מרכז המסה נמצא על התיל?
+    answer: >-
+      (א) $\left(\frac4\pi,\frac4\pi\right)\approx(1.27,1.27)$. (ב) $M=4$, $\left(\frac\pi2,1\right)\approx(1.57,1)$. (ג) ימינה ולמטה, אל
+      הקצה הכבד; הוא לא על התיל.
+    solution:
+      - kind: idea
+        text: >-
+          כל השאלה היא אינטגרלים לפי אורך על אותו עקום: $\vec r(t)=(2\cos t,\ 2\sin t)$, $0\le t\le\frac\pi2$, עם $|\vec r\,'|=2$.
+          כשהצפיפות קבועה, $\rho=k$, היא יוצאת מהאינטגרלים ומצטמצמת: $\bar x=\frac{1}{kL}\int_Cx\,k\,ds=\frac1L\int_Cx\,ds$, כלומר
+          $M$ מתחלף באורך $L$.
+      - kind: computation
+        text: >-
+          (א) האורך $L=\pi$. $\int_Cx\,ds=\int_0^{\pi/2}2\cos t\cdot2\,dt=4$, ולכן $\bar x=\frac4\pi$. מסימטריה (החלפת $x$ ו-$y$),
+          $\bar y=\frac4\pi$.
+      - kind: computation
+        text: >-
+          (ב) $M=\int_Cx\,ds=4$. $\int_Cx^2\,ds=\int_0^{\pi/2}4\cos^2t\cdot2\,dt=8\cdot\frac\pi4=2\pi$, ולכן $\bar x=\frac{2\pi}{4}=\frac\pi2$.
+      - kind: computation
+        text: >-
+          $\int_Cxy\,ds=\int_0^{\pi/2}4\cos t\sin t\cdot2\,dt=8\cdot\frac12=4$, ולכן $\bar y=\frac44=1$.
+      - kind: step
+        text: >-
+          (ג) עם $\rho=x$ התיל כבד ליד $(2,0)$ וקל ליד $(0,2)$, ולכן מרכז המסה זז ימינה ולמטה: $\frac\pi2\approx1.57>1.27$ ו-$1<1.27$.
+          המרחק שלו מהראשית $\sqrt{\frac{\pi^2}{4}+1}\approx1.86<2$: הוא בתוך הקשת, לא על התיל. מרכז מסה של תיל עקום לא חייב
+          להיות עליו.
+      - kind: check
+        text: >-
+          (א) המרחק $\frac{4\sqrt2}{\pi}\approx1.80$ בין 0 ל-2, ועל הישר $y=x$, ציר הסימטריה של הקשת ✓. (ב) $\int_0^{\pi/2}\cos^2t\,dt=\frac\pi4$
+          מנוסחת חצי הזווית ✓.
+      - kind: result
+        text: >-
+          (א) $\left(\frac4\pi,\frac4\pi\right)$. (ב) $M=4$, $\left(\frac\pi2,1\right)$. (ג) ימינה ולמטה; מחוץ לתיל, בתוך הקשת.
+
+  - id: W-11.4-09
+    level: exam
+    objectives: [OBJ-11.4-2, OBJ-11.4-3]
+    prompt: >-
+      $\vec F(x,y)=(xy,\ x+y)$, ו-$C$ שפת ריבוע היחידה, $(0,0)\to(1,0)\to(1,1)\to(0,1)\to(0,0)$.
+
+
+      (א) חשבו $\oint_C\vec F\cdot d\vec r$.
+
+
+      (ב) מה הערך כשעוברים על השפה עם כיוון השעון?
+
+
+      (ג) חשבו את העבודה מ-$(0,0)$ ל-$(1,1)$ לאורך שתי דרכים: דרך $(1,0)$, ודרך $(0,1)$. מה הקשר בין ההפרש שלהן לבין (א)?
+    answer: >-
+      (א) $\frac12$. (ב) $-\frac12$. (ג) $\frac32$ ו-$1$; ההפרש $\frac12$ הוא (א).
+    solution:
+      - kind: idea
+        text: >-
+          עקום חלק למקוטעין: על כל צלע אחד המשתנים קבוע, ולכן הדיפרנציאל שלו אפס. כותבים $\int P\,dx+Q\,dy$ עם $P=xy$, $Q=x+y$,
+          וסוכמים את הצלעות, כל אחת בכיוון שלה.
+      - kind: computation
+        text: >-
+          (א) $(0,0)\to(1,0)$: $y=0$, $dy=0$, ו-$xy\,dx=0$: תרומה $0$. $(1,0)\to(1,1)$: $x=1$, $dx=0$: $\int_0^1(1+y)\,dy=\frac32$.
+      - kind: computation
+        text: >-
+          $(1,1)\to(0,1)$: $y=1$, $dy=0$, ו-$x$ יורד מ-1 ל-0: $\int_1^0x\,dx=-\frac12$. $(0,1)\to(0,0)$: $x=0$, $dx=0$, ו-$y$ יורד:
+          $\int_1^0y\,dy=-\frac12$.
+      - kind: computation
+        text: >-
+          $\oint_C\vec F\cdot d\vec r=0+\frac32-\frac12-\frac12=\frac12$.
+      - kind: step
+        text: >-
+          (ב) עם כיוון השעון זה $-C$: $-\frac12$.
+      - kind: computation
+        text: >-
+          (ג) דרך $(1,0)$: שתי הצלעות הראשונות של (א), $0+\frac32=\frac32$. דרך $(0,1)$: הצלע $(0,0)\to(0,1)$ נותנת $\int_0^1y\,dy=\frac12$,
+          והצלע $(0,1)\to(1,1)$ נותנת $\int_0^1x\,dx=\frac12$; סך הכול $1$.
+      - kind: check
+        text: >-
+          הדרך דרך $(1,0)$ ואחריה הדרך דרך $(0,1)$ **בכיוון ההפוך** הן בדיוק המסלול הסגור של (א). לכן (א) צריך להיות
+          $\frac32-1=\frac12$ ✓. העבודה תלויה בדרך.
+      - kind: result
+        text: >-
+          (א) $\frac12$. (ב) $-\frac12$. (ג) $\frac32$ דרך $(1,0)$, $1$ דרך $(0,1)$, וההפרש $\frac12=\oint_C$.
+
+  - id: W-11.4-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-11.4-1, OBJ-11.4-2, OBJ-11.4-3]
+    prompt: >-
+      הכריעו, ונמקו: הסבר, או דוגמה נגדית. $C$ עקום חלק, $f$ פונקציה רציפה ו-$\vec F$ שדה רציף.
+
+
+      (א) אם $f\ge0$ על $C$, אז $\int_Cf\,ds\ge0$, באיזה כיוון שעוברים על $C$.
+
+
+      (ב) אם $\int_C\vec F\cdot d\vec r=0$, אז $\vec F$ ניצב ל-$C$ בכל נקודה.
+
+
+      (ג) אם $|\vec r\,'(t)|=1$ לכל $t$, אז $\int_Cf\,ds=\int_a^bf(\vec r(t))\,dt$.
+
+
+      (ד) אם לשני עקומים $C_1$, $C_2$ יש אותה נקודת התחלה ואותה נקודת סוף, אז $\int_{C_1}\vec F\cdot d\vec r=\int_{C_2}\vec F\cdot d\vec r$.
+    answer: >-
+      (א) נכון. (ב) לא נכון. (ג) נכון. (ד) לא נכון.
+    solution:
+      - kind: idea
+        text: >-
+          $\int_Cf\,ds$ סוכם ערכים כפול אורכים חיוביים; $\int_C\vec F\cdot d\vec r$ סוכם $\vec F\cdot\Delta\vec r$, איברים שיכולים להיות חיוביים
+          ושליליים ולהתקזז.
+      - kind: step
+        text: >-
+          (א) נכון: $\int_a^bf(\vec r(t))\,|\vec r\,'(t)|\,dt$ עם אינטגרנד אי-שלילי ו-$a<b$, והכיוון לא משנה את הערך.
+      - kind: computation
+        text: >-
+          (ב) לא נכון. $\vec F=(1,0)$ על מעגל היחידה, $\vec r(t)=(\cos t,\sin t)$, $0\le t\le2\pi$: $\vec F\cdot\vec r\,'=-\sin t$, והאינטגרל
+          $\int_0^{2\pi}(-\sin t)\,dt=0$. אבל ב-$(0,1)$, למשל, התנועה בכיוון $(-1,0)$ והשדה $(1,0)$ מקביל לה, לא ניצב. התרומות החיוביות
+          והשליליות התקזזו.
+      - kind: step
+        text: >-
+          (ג) נכון: $ds=|\vec r\,'(t)|\,dt=dt$. זו פרמטריזציה לפי אורך (שיעור 9.3): הפרמטר הוא האורך עצמו.
+      - kind: computation
+        text: >-
+          (ד) לא נכון. $\vec F=(0,x)$, מ-$(0,0)$ ל-$(1,1)$. על האלכסון $(t,t)$: $\int_Cx\,dy=\int_0^1t\,dt=\frac12$. על הדרך
+          $(0,0)\to(1,0)\to(1,1)$: בצלע הראשונה $dy=0$, ובשנייה $x=1$, ו-$\int_0^11\,dy=1$. סך הכול $1\ne\frac12$.
+      - kind: check
+        text: >-
+          (ב) בדוגמה: ב-$t=\frac\pi2$, $\vec F\cdot\vec r\,'=-1\ne0$, כלומר השדה באמת לא ניצב שם ✓. (ד) ההפרש $1-\frac12=\frac12$ הוא העבודה
+          על המסלול הסגור דרך $(1,0)$ וחזרה דרך האלכסון, והיא אינה אפס ✓.
+      - kind: result
+        text: >-
+          (א) נכון. (ב) לא נכון. (ג) נכון. (ד) לא נכון.
+
+challenge:
+  - id: W-11.4-c1
+    stars: 1
+    objectives: [OBJ-11.4-2, OBJ-11.4-3]
+    prompt: >-
+      $\vec F(x,y)=\left(x^2-y,\ 2x\right)$. שני עקומים מחברים את $(-1,0)$ ל-$(1,0)$: $C_1$, הקטע על ציר $x$, ו-$C_2$, הפרבולה
+      $y=1-x^2$.
+
+
+      (א) כתבו את $\int_C\vec F\cdot d\vec r$ בצורה $\int_CP\,dx+Q\,dy$, וחשבו אותו על $C_1$ ועל $C_2$.
+
+
+      (ב) חשבו את העבודה על המסלול הסגור: מ-$(-1,0)$ ל-$(1,0)$ על ציר $x$, וחזרה ל-$(-1,0)$ על הפרבולה. האם הוא עובר נגד כיוון
+      השעון?
+
+
+      (ג) בדקו את התרומה של הפרבולה ב-(ב) בפרמטריזציה ישירה שעוברת עליה מ-$(1,0)$ ל-$(-1,0)$.
+    answer: >-
+      (א) $\int_{C_1}=\frac23$, $\int_{C_2}=-\frac{10}{3}$. (ב) $4$; כן, נגד כיוון השעון. (ג) $\frac{10}{3}$.
+    solution:
+      - kind: idea
+        text: >-
+          על כל עקום משתמשים ב-$x$ כפרמטר: על ציר $x$, $y=0$ ו-$dy=0$; על הפרבולה, $dy=-2x\,dx$. המסלול הסגור הוא $C_1+(-C_2)$,
+          ולכן העבודה עליו $\int_{C_1}-\int_{C_2}$.
+      - kind: computation
+        text: >-
+          (א) $P=x^2-y$, $Q=2x$. על $C_1$: $\int_{-1}^1x^2\,dx=\frac23$.
+      - kind: computation
+        text: >-
+          על $C_2$: $y=1-x^2$, $dy=-2x\,dx$, והאינטגרנד $\left(x^2-1+x^2\right)dx+2x\left(-2x\right)dx=\left(-2x^2-1\right)dx$.
+          $\int_{-1}^1\left(-2x^2-1\right)dx=-\frac43-2=-\frac{10}{3}$.
+      - kind: step
+        text: >-
+          (ב) המסלול הולך ימינה לאורך ציר $x$, ואחר כך חוזר שמאלה מעל, דרך $(0,1)$: הוא מקיף את התחום שבין הציר לפרבולה נגד
+          כיוון השעון. העבודה: $\frac23-\left(-\frac{10}{3}\right)=4$.
+      - kind: computation
+        text: >-
+          (ג) $\vec r(t)=\left(-t,\ 1-t^2\right)$, $-1\le t\le1$, מתחילה ב-$(1,0)$ ומסתיימת ב-$(-1,0)$. $dx=-dt$, $dy=-2t\,dt$.
+          $P=t^2-1+t^2=2t^2-1$, $Q=-2t$, והאינטגרנד $\left(2t^2-1\right)(-1)+(-2t)(-2t)=2t^2+1$.
+      - kind: computation
+        text: >-
+          $\int_{-1}^1\left(2t^2+1\right)dt=\frac43+2=\frac{10}{3}$, בדיוק $-\int_{C_2}$, כמו שהיפוך הכיוון מחייב.
+      - kind: check
+        text: >-
+          העבודה על המסלול הסגור, $4$, אינה אפס, ושני העקומים בין אותן נקודות נותנים ערכים שונים, $\frac23$ ו-$-\frac{10}{3}$:
+          אותה תופעה משני צדדים. בשיעור 11.5 נראה שזה קורה בדיוק לשדות שאינם גרדיאנט.
+      - kind: result
+        text: >-
+          (א) $\frac23$ על $C_1$, $-\frac{10}{3}$ על $C_2$. (ב) $4$, נגד כיוון השעון. (ג) $\frac{10}{3}$.
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus, Supplementary Problems, Part 4 (Line Integrals in the Plane)'
+      year: 2010
+      problem: '4B-1(a); parts (b), the closed loop, and (c), the reversed parabola, added'
+      url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/6caaa9b374498e2231c0cee45f049a90_MIT18_02SC_SupProb4.pdf
+      verified: '2026-11-30'
+      adapted: true
+
+  - id: W-11.4-c2
+    stars: 1
+    objectives: [OBJ-11.4-2, OBJ-11.4-3]
+    prompt: >-
+      $\vec F=(1,1)$, שדה קבוע.
+
+
+      (א) איך למקם קטע מכוון (קטע ישר עם נקודת התחלה ונקודת סוף, שעוברים עליו מההתחלה לסוף) באורך 1 במישור כך ש-$\int_C\vec F\cdot d\vec r$ יהיה מרבי? מזערי? אפס? מה הערכים המרבי והמזערי?
+
+
+      (ב) הראו שלכל עקום חלק $C$ מ-$A$ ל-$B$ ולכל שדה קבוע $\vec F$: $\int_C\vec F\cdot d\vec r=\vec F\cdot(B-A)$.
+
+
+      (ג) הסיקו שלכל עקום חלק באורך 1, לא רק קטע, $\left|\int_C\vec F\cdot d\vec r\right|\le\sqrt2$ עבור $\vec F=(1,1)$. מתי יש שוויון?
+    answer: >-
+      (א) מרבי $\sqrt2$, בכיוון $\frac{(1,1)}{\sqrt2}$; מזערי $-\sqrt2$, בכיוון ההפוך; אפס בכיוון $\pm\frac{(1,-1)}{\sqrt2}$, בכל מקום במישור.
+      (ב) $\vec F$ יוצא מהאינטגרל. (ג) שוויון רק לקטע בכיוון $\vec F$ או בכיוון ההפוך.
+    solution:
+      - kind: idea
+        text: >-
+          על קטע ישר בכיוון וקטור יחידה $\hat u$, הרכיב המשיק קבוע, $\vec F\cdot\hat u$, והאינטגרל הוא הקבוע כפול האורך. וכשהשדה
+          קבוע, הוא יוצא מהאינטגרל בכל עקום.
+      - kind: computation
+        text: >-
+          (א) קטע באורך 1 בכיוון $\hat u$: $\vec r(t)=A+t\,\hat u$, $0\le t\le1$, $\vec r\,'=\hat u$, והאינטגרל $\vec F\cdot\hat u=|\vec F|\cos\alpha=\sqrt2\cos\alpha$,
+          כש-$\alpha$ הזווית בין $\hat u$ ל-$(1,1)$. המקום של הקטע לא משנה, רק הכיוון.
+      - kind: step
+        text: >-
+          המרבי $\sqrt2$ כש-$\alpha=0$, $\hat u=\frac{(1,1)}{\sqrt2}$; המזערי $-\sqrt2$ כש-$\alpha=\pi$; אפס כש-$\hat u$ ניצב ל-$(1,1)$, כלומר
+          $\hat u=\pm\frac{(1,-1)}{\sqrt2}$.
+      - kind: computation
+        text: >-
+          (ב) $\int_a^b\vec F\cdot\vec r\,'(t)\,dt=\vec F\cdot\int_a^b\vec r\,'(t)\,dt$, כי $\vec F$ קבוע (בכל רכיב, קבוע יוצא מהאינטגרל). ולפי
+          המשפט היסודי (שיעור 8.1), רכיב אחרי רכיב, $\int_a^b\vec r\,'(t)\,dt=\vec r(b)-\vec r(a)=B-A$.
+      - kind: step
+        text: >-
+          (ג) לפי (ב) והאי-שוויון של שיעור 1.2: $\left|\vec F\cdot(B-A)\right|\le|\vec F|\,|B-A|=\sqrt2\,|B-A|$. והמרחק $|B-A|$ בין קצות
+          העקום אינו גדול מאורך העקום, 1, כי הקטע הישר הוא הדרך הקצרה ביותר. לכן $\left|\int_C\vec F\cdot d\vec r\right|\le\sqrt2$.
+      - kind: step
+        text: >-
+          שוויון דורש $|B-A|=1$, כלומר שהעקום הוא קטע ישר, ו-$B-A$ מקביל ל-$\vec F$: הקטעים של (א), המרבי והמזערי.
+      - kind: check
+        text: >-
+          חצי מעגל באורך 1 (רדיוס $\frac1\pi$) מ-$(0,0)$ ל-$\left(\frac2\pi,0\right)$: לפי (ב) העבודה $(1,1)\cdot\left(\frac2\pi,0\right)=\frac2\pi\approx0.64$,
+          פחות מ-$\sqrt2\approx1.41$ ✓.
+      - kind: result
+        text: >-
+          (א) מרבי $\sqrt2$ בכיוון $(1,1)$, מזערי $-\sqrt2$ בכיוון ההפוך, אפס בכיוון ניצב. (ב) $\int_C\vec F\cdot d\vec r=\vec F\cdot(B-A)$.
+          (ג) $\le\sqrt2$, עם שוויון רק לקטעים של (א).
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus, Supplementary Problems, Part 4 (Line Integrals in the Plane)'
+      year: 2010
+      problem: '4B-3; parts (b) and (c), the constant field on any curve and the bound for curves of length one, added'
+      url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/6caaa9b374498e2231c0cee45f049a90_MIT18_02SC_SupProb4.pdf
+      verified: '2026-11-30'
+      adapted: true
