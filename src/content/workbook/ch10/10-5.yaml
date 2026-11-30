@@ -1,0 +1,534 @@
+# Workbook of lesson 10.5 — the chain rule in several variables.
+# Objectives (src/course.ts):
+#   OBJ-10.5-1  differentiate a function of several variables along a curve with the chain rule
+#   OBJ-10.5-2  use the chain rule in a change of variables, such as to polar coordinates
+#   OBJ-10.5-3  draw a dependency tree and write the chain rule from it in a general case
+# Order of knowledge: chapters 1–9 and 10.1–10.5 (no implicit-function formula of 10.6, no second-derivative test, no
+# Lagrange, no Jacobian). Every number recomputed with sympy in screens/tools/lesson-10-5.py.
+lesson: '10.5'
+practice:
+  - id: W-10.5-01
+    level: basic
+    objectives: [OBJ-10.5-1]
+    prompt: >-
+      תהי $f(x,y)=\ln\left(x^2+y^2\right)$, ונקודה נעה על הספירלה $x=e^{t}\cos t$, $y=e^{t}\sin t$.
+
+
+      (א) חשבו בכלל השרשרת את $\frac{d}{dt}f\big(x(t),y(t)\big)$ ופשטו.
+
+
+      (ב) בדקו את התוצאה בהצבה ישירה.
+    answer: >-
+      (א) $\frac{df}{dt}=2$ בכל רגע. (ב) $x^2+y^2=e^{2t}$, ולכן $f=2t$.
+    solution:
+      - kind: idea
+        text: >-
+          $\frac{df}{dt}=f_x\,x'+f_y\,y'$. כאן כדאי לכתוב את הסכום כ-$\frac{2\left(x\,x'+y\,y'\right)}{x^2+y^2}$ ולחשב את
+          המונה לבד.
+      - kind: computation
+        text: >-
+          $f_x=\frac{2x}{x^2+y^2}$, $f_y=\frac{2y}{x^2+y^2}$. לפי כלל המכפלה $x'=e^{t}\left(\cos t-\sin t\right)$ ו-$y'=e^{t}\left(\sin t+\cos t\right)$.
+      - kind: computation
+        text: >-
+          $x\,x'+y\,y'=e^{2t}\left(\cos^2t-\cos t\sin t+\sin^2t+\sin t\cos t\right)=e^{2t}$: האיברים המעורבים מתבטלים.
+          והמכנה $x^2+y^2=e^{2t}\left(\cos^2t+\sin^2t\right)=e^{2t}$.
+      - kind: computation
+        text: >-
+          לכן $\frac{df}{dt}=\frac{2e^{2t}}{e^{2t}}=2$.
+      - kind: check
+        text: >-
+          (ב) $f=\ln e^{2t}=2t$, ונגזרתו 2 ✓. המשמעות: המרחק מהראשית הוא $e^{t}$, ו-$f=2\ln\rho$ גדלה בקצב קבוע.
+      - kind: result
+        text: >-
+          $\frac{df}{dt}=2$ לכל $t$.
+
+  - id: W-10.5-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.5-3]
+    prompt: >-
+      $z=f(u,v)$, כש-$u=u(x,y)$ ו-$v=v(y)$.
+
+
+      (א) שרטטו את עץ התלויות. בלי לחשב: כמה איברים יהיו ב-$\frac{\partial z}{\partial x}$ וכמה ב-$\frac{\partial z}{\partial y}$? כתבו את שתי
+      הנוסחאות.
+
+
+      (ב) בדקו את הנוסחאות על $f=u\,v^2$, $u=xy$, $v=y^2$.
+    answer: >-
+      (א) $\frac{\partial z}{\partial x}=f_u\,u_x$ (איבר אחד), $\frac{\partial z}{\partial y}=f_u\,u_y+f_v\,v'$ (שני איברים). (ב) $z_x=y^5$, $z_y=5xy^4$.
+    solution:
+      - kind: idea
+        text: >-
+          סופרים מסלולים בעץ מ-$z$ אל המשתנה: איבר אחד לכל מסלול, ובו מכפלת הנגזרות לאורכו.
+      - kind: step
+        text: >-
+          (א) $z$ למעלה, מתחתיו $u$ ו-$v$. מ-$u$ יורדים קווים אל $x$ ואל $y$; מ-$v$ רק אל $y$. אל $x$ מסלול אחד, דרך $u$. אל $y$
+          שני מסלולים, דרך $u$ ודרך $v$.
+      - kind: step
+        text: >-
+          לכן $\frac{\partial z}{\partial x}=\frac{\partial f}{\partial u}\frac{\partial u}{\partial x}$ ו-$\frac{\partial z}{\partial y}=\frac{\partial f}{\partial u}\frac{\partial u}{\partial y}+\frac{\partial f}{\partial v}\frac{dv}{dy}$.
+          על הקו מ-$v$ אל $y$ כותבים $\frac{dv}{dy}$: $v$ תלוי במשתנה אחד בלבד.
+      - kind: computation
+        text: >-
+          (ב) $f_u=v^2=y^4$, $f_v=2uv=2xy^3$, $u_x=y$, $u_y=x$, $v'=2y$. לכן $z_x=y^4\cdot y=y^5$, ו-$z_y=y^4\cdot x+2xy^3\cdot2y=5xy^4$.
+      - kind: check
+        text: >-
+          מציבים ישר: $z=xy\cdot y^4=xy^5$, ואז $z_x=y^5$ ו-$z_y=5xy^4$ ✓.
+      - kind: result
+        text: >-
+          $\frac{\partial z}{\partial x}=f_u\,u_x$, $\frac{\partial z}{\partial y}=f_u\,u_y+f_v\,v'$; בדוגמה $z_x=y^5$, $z_y=5xy^4$.
+
+  - id: W-10.5-03
+    level: basic
+    objectives: [OBJ-10.5-2]
+    prompt: >-
+      $f(x,y)=x^2+y^2-2x$, ו-$x=r\cos\theta$, $y=r\sin\theta$.
+
+
+      (א) חשבו בכלל השרשרת את $f_r$ ואת $f_\theta$, ובטאו אותן בעזרת $r$ ו-$\theta$.
+
+
+      (ב) מה ערכיהן בנקודה $r=1$, $\theta=\frac{\pi}{2}$, כלומר $(x,y)=(0,1)$?
+    answer: >-
+      (א) $f_r=2r-2\cos\theta$, $f_\theta=2r\sin\theta$. (ב) $f_r=2$, $f_\theta=2$.
+    solution:
+      - kind: idea
+        text: >-
+          $f_r=f_x\cos\theta+f_y\sin\theta$ ו-$f_\theta=-f_x\,r\sin\theta+f_y\,r\cos\theta$, עם $f_x$, $f_y$ בנקודה.
+      - kind: computation
+        text: >-
+          $f_x=2x-2=2r\cos\theta-2$ ו-$f_y=2y=2r\sin\theta$.
+      - kind: computation
+        text: >-
+          $f_r=(2r\cos\theta-2)\cos\theta+2r\sin^2\theta=2r-2\cos\theta$.
+      - kind: computation
+        text: >-
+          $f_\theta=-(2r\cos\theta-2)\,r\sin\theta+2r\sin\theta\cdot r\cos\theta=2r\sin\theta$: האיברים עם $r^2\sin\theta\cos\theta$
+          מתבטלים.
+      - kind: computation
+        text: >-
+          (ב) ב-$r=1$, $\theta=\frac\pi2$: $f_r=2-0=2$ ו-$f_\theta=2\cdot1\cdot1=2$.
+      - kind: check
+        text: >-
+          בקוטביות $f=r^2-2r\cos\theta$, וגזירה ישירה נותנת $f_r=2r-2\cos\theta$, $f_\theta=2r\sin\theta$ ✓. ובנקודה $(0,1)$:
+          $\nabla f=(-2,2)$, והכיוון מהראשית החוצה הוא $(0,1)$, אז $f_r=\nabla f\cdot(0,1)=2$ ✓.
+      - kind: result
+        text: >-
+          $f_r=2r-2\cos\theta$, $f_\theta=2r\sin\theta$; בנקודה $f_r=f_\theta=2$.
+
+  - id: W-10.5-04
+    level: mid
+    objectives: [OBJ-10.5-1]
+    prompt: >-
+      הטמפרטורה על לוח היא $T(x,y)=30-x^2-3y^2$ (מעלות; $x,y$ בסנטימטרים). חיפושית נמצאת ברגע מסוים בנקודה $(2,1)$
+      ומהירותה $\vec v=(-3,4)$ סנטימטרים לשנייה.
+
+
+      (א) באיזה קצב משתנה הטמפרטורה שהחיפושית מרגישה, במעלות לשנייה?
+
+
+      (ב) מה הנגזרת הכיוונית של $T$ בכיוון התנועה, ומה הקשר בינה לבין (א)?
+
+
+      (ג) לאן צריכה החיפושית ללכת, באותו גודל מהירות, כדי שהטמפרטורה לא תשתנה באותו רגע?
+    answer: >-
+      (א) $\frac{dT}{dt}=-12$ מעלות לשנייה. (ב) $D_{\hat u}T=-2.4$ מעלות לסנטימטר; $\frac{dT}{dt}=5\cdot(-2.4)$. (ג) בכיוון ניצב ל-$\nabla T=(-4,-6)$:
+      $\vec v=\pm\frac{5}{\sqrt{13}}(3,-2)$.
+    solution:
+      - kind: idea
+        text: >-
+          הקצב בזמן הוא $\frac{dT}{dt}=\nabla T\cdot\vec v$; הנגזרת הכיוונית היא $\nabla T\cdot\hat u$, שינוי ליחידת מרחק.
+      - kind: computation
+        text: >-
+          $\nabla T=(-2x,-6y)$, ובנקודה $(2,1)$: $\nabla T=(-4,-6)$.
+      - kind: computation
+        text: >-
+          (א) $\frac{dT}{dt}=(-4,-6)\cdot(-3,4)=12-24=-12$ מעלות לשנייה.
+      - kind: computation
+        text: >-
+          (ב) $|\vec v|=5$, $\hat u=\frac{(-3,4)}{5}$, ולכן $D_{\hat u}T=\frac{-12}{5}=-2.4$ מעלות לסנטימטר. הקשר:
+          $\frac{dT}{dt}=|\vec v|\,D_{\hat u}T=5\cdot(-2.4)$.
+      - kind: step
+        text: >-
+          (ג) $\frac{dT}{dt}=0$ כש-$\vec v\perp\nabla T$, כלומר לאורך קו הגובה. וקטור ניצב ל-$(-4,-6)$ הוא $(3,-2)$, שאורכו
+          $\sqrt{13}$. באורך 5: $\vec v=\pm\frac{5}{\sqrt{13}}(3,-2)\approx\pm(4.16,\ -2.77)$.
+      - kind: check
+        text: >-
+          $(-4,-6)\cdot(3,-2)=-12+12=0$ ✓. וגם $|D_{\hat u}T|=2.4$ אינו עולה על $|\nabla T|=2\sqrt{13}\approx7.21$ ✓.
+      - kind: result
+        text: >-
+          $\frac{dT}{dt}=-12$; $D_{\hat u}T=-2.4$; כיוון התנועה ללא שינוי: $\pm\frac{5}{\sqrt{13}}(3,-2)$.
+
+  - id: W-10.5-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.5-1]
+    prompt: >-
+      נכון או לא נכון? נמקו, או תנו דוגמה נגדית. בכל הסעיפים $f$ דיפרנציאבילית ו-$\vec r(t)$ גזיר.
+
+
+      (א) אם $f\big(\vec r(t)\big)$ קבועה, אז $\nabla f\big(\vec r(t)\big)\perp\vec r\,'(t)$ בכל רגע (או שאחד מהם אפס).
+
+
+      (ב) אם $\nabla f\big(\vec r(t_0)\big)\cdot\vec r\,'(t_0)=0$, אז ל-$\varphi(t)=f\big(\vec r(t)\big)$ יש קיצון מקומי ב-$t_0$.
+
+
+      (ג) שני עקומים שעוברים באותו רגע באותה נקודה, באותה מהירות, נותנים שם את אותו $\frac{d}{dt}f$.
+    answer: >-
+      (א) נכון. (ב) לא נכון: $f=x$, $\vec r(t)=\left(t^3,0\right)$, $t_0=0$. (ג) נכון: $\frac{df}{dt}$ תלוי רק בנקודה ובמהירות.
+    solution:
+      - kind: idea
+        text: >-
+          הכל נובע מהנוסחה $\varphi'(t)=\nabla f\big(\vec r(t)\big)\cdot\vec r\,'(t)$: היא תלויה רק במקום וברגע ובמהירות.
+      - kind: step
+        text: >-
+          (א) נכון. אם $\varphi$ קבועה, $\varphi'=0$ בכל רגע, כלומר $\nabla f\cdot\vec r\,'=0$: מכפלה סקלרית אפס, הווקטורים ניצבים
+          (או שאחד מהם אפס). זה הנימוק ש-$\nabla f$ ניצב לקו הגובה.
+      - kind: step
+        text: >-
+          (ב) לא נכון. נגזרת אפס היא תנאי הכרחי לקיצון, לא מספיק (שיעור 5.5). דוגמה: $f(x,y)=x$ ו-$\vec r(t)=\left(t^3,0\right)$.
+          $\nabla f=(1,0)$, $\vec r\,'(0)=(0,0)$, והמכפלה 0, אבל $\varphi(t)=t^3$ עולה כל הזמן.
+      - kind: step
+        text: >-
+          (ג) נכון. בנוסחה מופיעים רק $\nabla f$ בנקודה ו-$\vec r\,'$ באותו רגע. העקומים יכולים להתפצל מיד אחר כך, אבל הקצב
+          הרגעי זהה.
+      - kind: check
+        text: >-
+          (ג) בדוגמה: $f=x^2+y$, העקומים $(t,\ t)$ ו-$\left(t,\ t+t^2\right)$, שניהם ב-$(0,0)$ ב-$t=0$ עם מהירות $(1,1)$.
+          $\varphi_1=t^2+t$ ו-$\varphi_2=2t^2+t$, ושתי הנגזרות ב-0 שוות 1 ✓; וגם $\nabla f(0,0)\cdot(1,1)=(0,1)\cdot(1,1)=1$ ✓.
+      - kind: result
+        text: >-
+          (א) נכון; (ב) לא נכון ($f=x$ על $\left(t^3,0\right)$); (ג) נכון.
+
+  - id: W-10.5-06
+    level: mid
+    objectives: [OBJ-10.5-2]
+    prompt: >-
+      (א) הראו שבמעבר לקוטביות $f_\theta=x\,f_y-y\,f_x$, לכל $f$ דיפרנציאבילית.
+
+
+      (ב) תהי $f(x,y)=g\left(\sqrt{x^2+y^2}\right)$ עם $g$ גזירה, כלומר $f$ תלויה רק במרחק מהראשית. חשבו את $f_x$ ואת $f_y$
+      (מחוץ לראשית), והראו ש-$x\,f_y-y\,f_x=0$. מה המשמעות?
+
+
+      (ג) בדקו את (ב) על $f=e^{-\left(x^2+y^2\right)}$.
+    answer: >-
+      (א) $f_\theta=-f_x\,r\sin\theta+f_y\,r\cos\theta=-y\,f_x+x\,f_y$. (ב) $f_x=g'(\rho)\frac{x}{\rho}$, $f_y=g'(\rho)\frac{y}{\rho}$; $f_\theta=0$: בסיבוב סביב
+      הראשית $f$ לא משתנה. (ג) $f_x=-2xe^{-(x^2+y^2)}$, $f_y=-2ye^{-(x^2+y^2)}$, ו-$x f_y-y f_x=0$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-$f_\theta$ מופיעים $r\sin\theta$ ו-$r\cos\theta$, שהם בדיוק $y$ ו-$x$. ובפונקציה שתלויה רק ב-$\rho$, כלל השרשרת
+          במשתנה אחד (שיעור 5.3) נותן את הנגזרות החלקיות.
+      - kind: computation
+        text: >-
+          (א) $f_\theta=f_x\cdot(-r\sin\theta)+f_y\cdot r\cos\theta=-y\,f_x+x\,f_y$.
+      - kind: computation
+        text: >-
+          (ב) נסמן $\rho=\sqrt{x^2+y^2}$. אז $\rho_x=\frac{x}{\rho}$, ולכן $f_x=g'(\rho)\,\frac{x}{\rho}$, ובאותו אופן $f_y=g'(\rho)\,\frac{y}{\rho}$.
+      - kind: computation
+        text: >-
+          $x\,f_y-y\,f_x=g'(\rho)\,\frac{xy-yx}{\rho}=0$. לפי (א) זה $f_\theta=0$: לאורך כל מעגל סביב הראשית $f$ קבועה, כצפוי
+          מפונקציה שתלויה רק במרחק. והגרדיאנט $g'(\rho)\frac{(x,y)}{\rho}$ מצביע מהראשית החוצה (או פנימה).
+      - kind: check
+        text: >-
+          (ג) $g(\rho)=e^{-\rho^2}$. $f_x=-2xe^{-(x^2+y^2)}$, $f_y=-2ye^{-(x^2+y^2)}$, ו-$x f_y-y f_x=(-2xy+2xy)e^{-(x^2+y^2)}=0$ ✓.
+          ובנוסחה של (ב): $g'(\rho)=-2\rho e^{-\rho^2}$, ו-$g'(\rho)\frac{x}{\rho}=-2xe^{-\rho^2}$ ✓.
+      - kind: result
+        text: >-
+          $f_\theta=x\,f_y-y\,f_x$; לפונקציה של המרחק בלבד $f_x=g'(\rho)\frac{x}{\rho}$, $f_y=g'(\rho)\frac{y}{\rho}$, ו-$f_\theta=0$.
+
+  - id: W-10.5-07
+    level: mid
+    objectives: [OBJ-10.5-3]
+    prompt: >-
+      $u=xy+z^2$, כש-$x=s+t$, $y=s-t$, $z=st$.
+
+
+      (א) שרטטו את עץ התלויות וכתבו את $\frac{\partial u}{\partial s}$ ואת $\frac{\partial u}{\partial t}$.
+
+
+      (ב) חשבו אותן כנוסחה ב-$s$, $t$, ואת ערכן ב-$(s,t)=(1,2)$.
+    answer: >-
+      (ב) $u_s=2s+2st^2$, $u_t=2s^2t-2t$; ב-$(1,2)$: $u_s=10$, $u_t=0$.
+    solution:
+      - kind: idea
+        text: >-
+          כל אחד משלושת משתני הביניים תלוי גם ב-$s$ וגם ב-$t$: שלושה מסלולים לכל משתנה סופי.
+      - kind: step
+        text: >-
+          (א) $u_s=u_x\,x_s+u_y\,y_s+u_z\,z_s$ ו-$u_t=u_x\,x_t+u_y\,y_t+u_z\,z_t$.
+      - kind: computation
+        text: >-
+          $u_x=y$, $u_y=x$, $u_z=2z$; $x_s=1$, $y_s=1$, $z_s=t$; $x_t=1$, $y_t=-1$, $z_t=s$.
+      - kind: computation
+        text: >-
+          (ב) $u_s=y+x+2z\,t=(s-t)+(s+t)+2st\cdot t=2s+2st^2$.
+      - kind: computation
+        text: >-
+          $u_t=y-x+2z\,s=(s-t)-(s+t)+2st\cdot s=2s^2t-2t$.
+      - kind: computation
+        text: >-
+          ב-$(s,t)=(1,2)$: $u_s=2+8=10$ ו-$u_t=4-4=0$.
+      - kind: check
+        text: >-
+          מציבים ישר: $u=(s+t)(s-t)+s^2t^2=s^2-t^2+s^2t^2$, ולכן $u_s=2s+2st^2$ ו-$u_t=-2t+2s^2t$ ✓.
+      - kind: result
+        text: >-
+          $u_s=2s+2st^2$, $u_t=2s^2t-2t$; ב-$(1,2)$: $10$ ו-$0$.
+
+  - id: W-10.5-08
+    level: exam
+    objectives: [OBJ-10.5-1, OBJ-10.5-2]
+    prompt: >-
+      מגדלור נמצא בראשית. סירה שטה לאורך הישר $y=3$ במהירות $\vec v=(2,0)$ (קילומטרים לדקה).
+
+
+      (א) כשהסירה בנקודה $(4,3)$: באיזה קצב משתנה המרחק $\rho$ שלה מהמגדלור, ובאיזה קצב משתנה הזווית $\theta$ של קרן
+      האור שמכוונת אליה? (ליד הנקודה $\theta=\arctan\frac{y}{x}$.)
+
+
+      (ב) בדקו ש-$\left(\frac{d\rho}{dt}\right)^2+\rho^2\left(\frac{d\theta}{dt}\right)^2$ שווה לריבוע גודל המהירות, והסבירו למה.
+
+
+      (ג) באיזו נקודה על הישר קרן האור צריכה להסתובב הכי מהר, ובאיזה קצב?
+    answer: >-
+      (א) $\frac{d\rho}{dt}=\frac{8}{5}$, $\frac{d\theta}{dt}=-\frac{6}{25}$ רדיאן לדקה. (ב) $\frac{64}{25}+25\cdot\frac{36}{625}=4=|\vec v|^2$.
+      (ג) בנקודה $(0,3)$, בקצב $\frac23$ רדיאן לדקה (עם כיוון השעון).
+    solution:
+      - kind: idea
+        text: >-
+          לכל אחד מהגדלים $\rho(x,y)$ ו-$\theta(x,y)$ כלל השרשרת לאורך התנועה: גרדיאנט כפול מהירות.
+      - kind: computation
+        text: >-
+          (א) $\rho_x=\frac{x}{\rho}$, $\rho_y=\frac{y}{\rho}$, ולכן $\frac{d\rho}{dt}=\frac{x\,x'+y\,y'}{\rho}=\frac{4\cdot2+3\cdot0}{5}=\frac85$.
+      - kind: computation
+        text: >-
+          $\theta=\arctan\frac yx$: לפי כלל השרשרת במשתנה אחד, $\theta_x=\frac{1}{1+y^2/x^2}\cdot\left(-\frac{y}{x^2}\right)=-\frac{y}{x^2+y^2}$
+          ו-$\theta_y=\frac{x}{x^2+y^2}$. לכן $\frac{d\theta}{dt}=\frac{x\,y'-y\,x'}{x^2+y^2}=\frac{0-3\cdot2}{25}=-\frac{6}{25}$.
+      - kind: step
+        text: >-
+          (ב) $\left(\frac85\right)^2+25\left(\frac{6}{25}\right)^2=\frac{64}{25}+\frac{36}{25}=4=2^2$. הסיבה: המהירות מתפרקת לרכיב
+          מהראשית החוצה, $\frac{d\rho}{dt}$, ולרכיב ניצב לו, בכיוון הסיבוב, שגודלו $\rho\,\frac{d\theta}{dt}$ (זווית $d\theta$ היא דרך
+          $\rho\,d\theta$). לפי פיתגורס סכום הריבועים הוא $|\vec v|^2$.
+      - kind: computation
+        text: >-
+          (ג) בכל נקודה $(x,3)$ על הישר: $\frac{d\theta}{dt}=\frac{-6}{x^2+9}$. ב-$x=0$ הנוסחה $\theta=\arctan\frac yx$ לא מוגדרת, אבל שם
+          (כש-$y>0$) $\theta=\frac\pi2-\arctan\frac xy$, וגזירה של הנוסחה הזו נותנת אותן נגזרות חלקיות, $\theta_x=-\frac{y}{x^2+y^2}$
+          ו-$\theta_y=\frac{x}{x^2+y^2}$, ולכן אותה נוסחה לכל $x$. הערך המוחלט הגדול ביותר כש-$x^2$ הכי קטן, כלומר ב-$x=0$:
+          $\left|\frac{d\theta}{dt}\right|=\frac69=\frac23$ רדיאן לדקה.
+      - kind: check
+        text: >-
+          ב-$(0,3)$ הסירה עוברת הכי קרוב למגדלור, ותנועתה כולה ניצבת לקרן: $\frac{d\rho}{dt}=0$, ו-$\rho\left|\frac{d\theta}{dt}\right|=3\cdot\frac23=2=|\vec v|$ ✓.
+          והסימן השלילי: הסירה נעה ימינה מעל המגדלור, והקרן מסתובבת עם כיוון השעון ✓.
+      - kind: result
+        text: >-
+          $\frac{d\rho}{dt}=\frac85$, $\frac{d\theta}{dt}=-\frac{6}{25}$; הסיבוב המהיר ביותר ב-$(0,3)$, $\frac23$ רדיאן לדקה.
+
+  - id: W-10.5-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-10.5-3]
+    prompt: >-
+      $w=f(x,y,z)=x+y+z$, ונקודה נמצאת על המשטח $z=x^2+y^2$. סטודנטית כתבה לפי כלל השרשרת:
+      "$\frac{\partial w}{\partial x}=\frac{\partial w}{\partial x}+\frac{\partial w}{\partial z}\frac{\partial z}{\partial x}$, ולכן
+      $\frac{\partial w}{\partial z}\frac{\partial z}{\partial x}=0$. אבל $\frac{\partial w}{\partial z}=1$ ו-$\frac{\partial z}{\partial x}=2x$, וזו סתירה."
+
+
+      (א) מה הטעות? כתבו את המשוואה נכון.
+
+
+      (ב) חשבו את שתי הנגזרות ש"מתחבאות" בסימן $\frac{\partial w}{\partial x}$ בנקודה $(1,1,2)$, והסבירו את משמעות כל אחת.
+    answer: >-
+      (א) הסימן $\frac{\partial w}{\partial x}$ מציין שני דברים שונים: $f_x$ ($y$ ו-$z$ קבועים) והנגזרת של $g(x,y)=f\big(x,y,x^2+y^2\big)$
+      ($y$ קבוע ו-$z$ משתנה). הנכון: $g_x=f_x+f_z\,z_x$. (ב) $f_x=1$, $g_x=1+2x=3$.
+    solution:
+      - kind: idea
+        text: >-
+          בעץ, לכל משתנה מסמנים מה מוחזק קבוע. אותו סימן לשתי פונקציות שונות יוצר "סתירה" שאינה קיימת.
+      - kind: step
+        text: >-
+          (א) משמאל הכוונה ל-$w$ על המשטח, כפונקציה של $x$ ו-$y$ בלבד: $g(x,y)=f\big(x,y,x^2+y^2\big)$. מימין, $\frac{\partial w}{\partial x}$
+          הוא $f_x$, כש-$y$ **ו-$z$** קבועים. הנכון: $g_x=f_x+f_z\,\frac{\partial z}{\partial x}$. בעץ של $g$ יש מ-$w$ אל $x$ שני
+          מסלולים: ישירות, ודרך $z$.
+      - kind: computation
+        text: >-
+          (ב) $f_x=1$ בכל מקום. $g_x=1+1\cdot2x=1+2x$, ובנקודה $(1,1,2)$: $g_x=3$.
+      - kind: step
+        text: >-
+          המשמעות: $f_x=1$ הוא קצב השינוי כשזזים במקביל לציר $x$ **במרחב**, ועוזבים את המשטח. $g_x=3$ הוא קצב השינוי כשזזים על
+          המשטח, ב-$y$ קבוע, ואז גם $z$ עולה, בקצב $2x=2$.
+      - kind: check
+        text: >-
+          מציבים ישר: $g=x+y+x^2+y^2$, ו-$g_x=1+2x$, שב-$x=1$ הוא 3 ✓. כדי להימנע מהבלבול כותבים
+          $\left(\frac{\partial w}{\partial x}\right)_{y,z}$ ו-$\left(\frac{\partial w}{\partial x}\right)_{y}$: המשתנים בסוגריים הם אלה שמוחזקים קבועים.
+      - kind: result
+        text: >-
+          הטעות: אותו סימן לשתי נגזרות שונות. $f_x=1$ (עם $z$ קבוע), $g_x=f_x+f_z z_x=3$ (על המשטח).
+
+  - id: W-10.5-10
+    level: exam
+    objectives: [OBJ-10.5-1, OBJ-10.5-3]
+    prompt: >-
+      רחפן מודד טמפרטורה $T(x,y,t)$. ברגע מסוים, בנקודה שבה הוא נמצא, נמדד: $T_x=0.3$, $T_y=-0.2$ (מעלות למטר),
+      $T_t=-0.05$ (מעלות לשנייה). מהירות הרחפן $\vec v=(4,3)$ מטרים לשנייה.
+
+
+      (א) שרטטו את עץ התלויות של $T\big(x(t),y(t),t\big)$, וחשבו את קצב השינוי שהמדחום מראה.
+
+
+      (ב) בגודל מהירות 5 מטרים לשנייה, מה הקצב הגדול ביותר והקטן ביותר שהמדחום יכול להראות, ובאיזה כיוון טסים לשם כך?
+
+
+      (ג) האם יש כיוון, בגודל מהירות 5, שבו המדחום לא משתנה? כמה כיוונים כאלה?
+    answer: >-
+      (א) $\frac{dT}{dt}=0.55$ מעלות לשנייה. (ב) $\frac{\sqrt{13}}{2}-0.05\approx1.75$ בכיוון $\nabla T=(0.3,-0.2)$, והמינימום
+      $\frac{dT}{dt}=-\frac{\sqrt{13}}{2}-0.05\approx-1.85$ בכיוון ההפוך. (ג) כן, שני כיוונים: אלה שבהם $\nabla T\cdot\vec v=0.05$.
+    solution:
+      - kind: idea
+        text: >-
+          שלושה מסלולים בעץ: דרך $x$, דרך $y$, וישירות. $\frac{dT}{dt}=T_x\,x'+T_y\,y'+T_t=\nabla T\cdot\vec v+T_t$, כש-$\nabla T=(T_x,T_y)$
+          הגרדיאנט במקום בלבד.
+      - kind: computation
+        text: >-
+          (א) $\frac{dT}{dt}=0.3\cdot4+(-0.2)\cdot3-0.05=1.2-0.6-0.05=0.55$ מעלות לשנייה.
+      - kind: computation
+        text: >-
+          (ב) $T_t$ לא תלוי בכיוון. $\nabla T\cdot\vec v=|\nabla T|\,|\vec v|\cos\alpha$, ו-$|\nabla T|=\sqrt{0.09+0.04}=\frac{\sqrt{13}}{10}\approx0.361$.
+          המקסימום ב-$\alpha=0$, בכיוון $\nabla T$: $5\cdot\frac{\sqrt{13}}{10}-0.05=\frac{\sqrt{13}}{2}-0.05\approx1.753$. המינימום בכיוון ההפוך:
+          $\frac{dT}{dt}=-\frac{\sqrt{13}}{2}-0.05\approx-1.853$.
+      - kind: step
+        text: >-
+          (ג) צריך $\nabla T\cdot\vec v+T_t=0$, כלומר $\nabla T\cdot\vec v=0.05$. כש-$\alpha$ עובר על כל הזוויות, $\nabla T\cdot\vec v$ עובר
+          ברציפות על כל הערכים בקטע $[-1.80,\ 1.80]$ בערך, ו-$0.05$ ביניהם. כל ערך פנימי כזה מתקבל בשתי זוויות, אחת מכל צד של
+          $\nabla T$: שני כיוונים.
+      - kind: check
+        text: >-
+          המקסימום של (ב) גדול מ-(א), $1.753>0.55$, כמו שצריך: $(4,3)$ אינו בכיוון הגרדיאנט. וב-(ג) אפשר למצוא את שני הכיוונים
+          במפורש: עם $\vec v=5(\cos\beta,\sin\beta)$ התנאי הוא $1.5\cos\beta-\sin\beta=0.05$. כותבים
+          $1.5\cos\beta-\sin\beta=R\cos(\beta+\beta_0)$, עם $R=\sqrt{1.5^2+1^2}=\frac{\sqrt{13}}{2}\approx1.803$ ו-$\tan\beta_0=\frac{1}{1.5}$,
+          כלומר $\beta_0\approx33.7^\circ$ (פיתוח של $\cos(\beta+\beta_0)$). אז $\cos(\beta+\beta_0)=\frac{0.05}{1.803}\approx0.0277$, כלומר
+          $\beta+\beta_0\approx\pm88.4^\circ$, ו-$\beta\approx54.7^\circ$ או $\beta\approx-122.1^\circ$: שני כיוונים ✓.
+      - kind: result
+        text: >-
+          (א) $0.55$ מעלות לשנייה. (ב) $\frac{dT}{dt}$ בין $\frac{\sqrt{13}}{2}-0.05$ (בכיוון $\nabla T$) לבין $\frac{dT}{dt}=-\frac{\sqrt{13}}{2}-0.05$ (בכיוון ההפוך). (ג) שני כיוונים.
+
+challenge:
+  - id: W-10.5-c1
+    stars: 1
+    objectives: [OBJ-10.5-1, OBJ-10.5-3]
+    prompt: >-
+      פונקציה $f(x,y)$ נקראת **הומוגנית ממעלה $n$** אם $f(\lambda x,\lambda y)=\lambda^nf(x,y)$ לכל $\lambda>0$.
+
+
+      (א) נניח ש-$f$ הומוגנית ממעלה $n$ ודיפרנציאבילית. גזרו את שני האגפים לפי $\lambda$ בעזרת כלל השרשרת, הציבו $\lambda=1$, והוכיחו
+      את זהות אוילר: $x\,f_x+y\,f_y=n\,f$.
+
+
+      (ב) הראו ש-$f=x^2y-2y^3$ הומוגנית, ובדקו עליה את הזהות.
+
+
+      (ג) הראו בעזרת הנוסחה של $f_r$ שלפונקציה הומוגנית ממעלה $n$, $r\,f_r=n\,f$. מה זה אומר על $f$ לאורך קרן מהראשית?
+      בדקו על $f=\frac{1}{\sqrt{x^2+y^2}}$.
+    answer: >-
+      (א) $\frac{d}{d\lambda}f(\lambda x,\lambda y)=x\,f_x(\lambda x,\lambda y)+y\,f_y(\lambda x,\lambda y)=n\lambda^{n-1}f(x,y)$, ובו $\lambda=1$. (ב) מעלה 3;
+      $x f_x+y f_y=3x^2y-6y^3=3f$. (ג) $r f_r=x f_x+y f_y=nf$; לאורך קרן $f$ מתנהגת כמו $r^n$. ל-$\frac1\rho$, $n=-1$.
+    solution:
+      - kind: idea
+        text: >-
+          הפונקציה $\lambda\mapsto f(\lambda x,\lambda y)$ היא $f$ לאורך הקרן מהראשית דרך $(x,y)$, עם "זמן" $\lambda$. כלל השרשרת
+          לאורך עקום נותן את הנגזרת שלה, וההגדרה נותנת אותה שוב.
+      - kind: computation
+        text: >-
+          (א) העקום $\lambda\mapsto(\lambda x,\lambda y)$, כש-$x,y$ קבועים, והמהירות שלו $(x,y)$. לכן
+          $\frac{d}{d\lambda}f(\lambda x,\lambda y)=f_x(\lambda x,\lambda y)\,x+f_y(\lambda x,\lambda y)\,y$. מהצד השני,
+          $\frac{d}{d\lambda}\lambda^nf(x,y)=n\lambda^{n-1}f(x,y)$.
+      - kind: step
+        text: >-
+          שני האגפים שווים לכל $\lambda>0$, ולכן גם הנגזרות שלהם. ב-$\lambda=1$: $x\,f_x(x,y)+y\,f_y(x,y)=n\,f(x,y)$.
+      - kind: computation
+        text: >-
+          (ב) $f(\lambda x,\lambda y)=\lambda^2x^2\cdot\lambda y-2\lambda^3y^3=\lambda^3\left(x^2y-2y^3\right)$: מעלה 3. $f_x=2xy$, $f_y=x^2-6y^2$, ו-$x f_x+y f_y=2x^2y+x^2y-6y^3=3x^2y-6y^3=3f$ ✓.
+      - kind: computation
+        text: >-
+          (ג) $r\,f_r=r\left(f_x\cos\theta+f_y\sin\theta\right)=x\,f_x+y\,f_y=n\,f$. כלומר לאורך קרן $f$ מקיימת $r\,f_r=n\,f$, אותה
+          משוואה שמקיימת $r^n$: $r\cdot nr^{n-1}=n\,r^n$. וזה מתאים להגדרה עצמה: על כל קרן, $f(\lambda x,\lambda y)=\lambda^nf(x,y)$,
+          כלומר $f$ היא $r^n$ כפול קבוע שתלוי בקרן.
+      - kind: computation
+        text: >-
+          $f=\frac{1}{\sqrt{x^2+y^2}}$: $f(\lambda x,\lambda y)=\frac{1}{\lambda\sqrt{x^2+y^2}}=\lambda^{-1}f$, מעלה $n=-1$. $f_x=-\frac{x}{\left(x^2+y^2\right)^{3/2}}$,
+          $f_y=-\frac{y}{\left(x^2+y^2\right)^{3/2}}$, ו-$x f_x+y f_y=-\frac{x^2+y^2}{\left(x^2+y^2\right)^{3/2}}=-f$ ✓.
+      - kind: check
+        text: >-
+          על $f=x^2y-2y^3$ בקוטביות: $f=r^3\left(\cos^2\theta\sin\theta-2\sin^3\theta\right)$, ולכן $f_r=\frac{3}{r}f$, כלומר $r f_r=3f$ ✓.
+          ופונקציה כמו $\frac1\rho$, הפוטנציאל של מטען נקודתי, יורדת לאורך כל קרן כמו $\frac1r$.
+      - kind: result
+        text: >-
+          $x f_x+y f_y=nf$ (זהות אוילר); ל-$x^2y-2y^3$, $n=3$; $r f_r=nf$, ול-$\frac1\rho$, $n=-1$.
+    source:
+      name: 'G. Strang, E. Herman, Calculus Volume 3 (OpenStax)'
+      year: 2016
+      problem: 'Section 4.5 (The Chain Rule), exercise 250 (and the instruction before exercises 248–250) is part (b); parts (a) and (c) added'
+      url: https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167793636384
+      verified: '2026-11-30'
+      adapted: true
+
+  - id: W-10.5-c2
+    stars: 1
+    objectives: [OBJ-10.5-1, OBJ-10.5-3]
+    prompt: >-
+      גודל $f(x,y,t)$ (טמפרטורה, צפיפות) מוגדר בכל מקום ובכל רגע, וחלקיק נע לאורך עקום $\vec r(t)=\big(x(t),y(t)\big)$ במהירות
+      $\vec v=\vec r\,'(t)$. נסמן $\frac{Df}{Dt}=\frac{d}{dt}f\big(x(t),y(t),t\big)$: הקצב שהחלקיק "מרגיש".
+
+
+      (א) הוכיחו בעזרת עץ התלויות ש-$\frac{Df}{Dt}=\frac{\partial f}{\partial t}+\vec v\cdot\nabla f$, כש-$\nabla f=(f_x,f_y)$ הגרדיאנט לפי המקום בלבד.
+
+
+      (ב) בזרימה של נוזל, כל חלקיק של הנוזל נע על מסלול משלו. את הצפיפות נסמן כאן $\sigma$ (בפיזיקה מקובל גם $\rho$, אבל בשיעור
+      הזה $\rho$ הוא המרחק מהראשית). הזרימה נקראת **בלתי דחיסה** אם הצפיפות $\sigma$ לא משתנה לאורך
+      המסלול של אף חלקיק: $\frac{D\sigma}{Dt}=0$. הראו שאם $\sigma$ תלויה רק בזמן, $\sigma=\sigma(t)$, אז הזרימה בלתי דחיסה רק אם $\sigma$ קבועה.
+
+
+      (ג) אם $\sigma$ תלויה רק במקום, $\sigma=\sigma(x,y)$, מה התנאי לכך שהזרימה בלתי דחיסה? מה הוא אומר על המסלולים ועל קווי הגובה
+      של $\sigma$?
+
+
+      (ד) נניח שבנוסף $\sigma$ תלויה רק בגובה, $\sigma=\sigma(y)$, עם $\sigma'(y)\ne0$. איך נראים המסלולים?
+    answer: >-
+      (א) שלושה מסלולים בעץ: $f_x\,x'+f_y\,y'+f_t$. (ב) $\frac{D\sigma}{Dt}=\sigma'(t)$. (ג) $\vec v\cdot\nabla\sigma=0$: החלקיקים נעים לאורך קווי
+      הגובה של $\sigma$. (ד) $y'=0$: המסלולים אופקיים, שכבות של צפיפות קבועה.
+    solution:
+      - kind: idea
+        text: >-
+          לגודל $f\big(x(t),y(t),t\big)$ יש שלושה משתני ביניים, ו-$t$ מופיע גם ישירות: שלושה מסלולים בעץ אל $t$.
+      - kind: step
+        text: >-
+          (א) בעץ $f$ למעלה, מתחתיו $x$, $y$ ו-$t$, ומ-$x$ ומ-$y$ יורדים קווים אל $t$. שלושה מסלולים:
+          $\frac{Df}{Dt}=f_x\,x'+f_y\,y'+f_t\cdot1=\frac{\partial f}{\partial t}+(x',y')\cdot(f_x,f_y)=\frac{\partial f}{\partial t}+\vec v\cdot\nabla f$.
+      - kind: step
+        text: >-
+          (ב) אם $\sigma=\sigma(t)$, אז $\sigma_x=\sigma_y=0$, ו-$\frac{D\sigma}{Dt}=\sigma'(t)$. הזרימה בלתי דחיסה בדיוק כש-$\sigma'(t)=0$ לכל $t$,
+          כלומר $\sigma$ קבועה (שיעור 5.5).
+      - kind: step
+        text: >-
+          (ג) אם $\sigma=\sigma(x,y)$, אז $\sigma_t=0$, והתנאי הוא $\vec v\cdot\nabla\sigma=0$ לאורך כל מסלול. המהירות ניצבת לגרדיאנט, כלומר
+          משיקה לקו הגובה של $\sigma$ (שיעור 10.4): כל חלקיק נשאר על קו גובה אחד של $\sigma$, ו"נושא" איתו את הצפיפות שלו.
+      - kind: step
+        text: >-
+          (ד) $\nabla\sigma=\big(0,\sigma'(y)\big)$, ו-$\vec v\cdot\nabla\sigma=y'\,\sigma'(y)=0$. מאחר ש-$\sigma'(y)\ne0$, $y'=0$: כל חלקיק נשאר באותו
+          גובה. המסלולים אופקיים, והנוזל זורם בשכבות של צפיפות קבועה, כמו זרם אוקיינוס שצפיפותו תלויה רק בעומק.
+      - kind: check
+        text: >-
+          (א) על דוגמה: $f=x^2y\,e^{-t}$ והמסלול $\left(t,\ 1+t^2\right)$. ישירות $f=t^2\left(1+t^2\right)e^{-t}$, ונגזרתו ב-$t=1$:
+          $(2+4-1-1)e^{-1}=\frac4e$. בנוסחה: $f_t=-\frac2e$, $f_x\,x'=2xy\,e^{-t}=\frac4e$, $f_y\,y'=x^2e^{-t}\cdot2t=\frac2e$, וביחד $\frac4e$ ✓.
+      - kind: result
+        text: >-
+          $\frac{Df}{Dt}=f_t+\vec v\cdot\nabla f$; $\sigma(t)$: רק קבועה; $\sigma(x,y)$: $\vec v\cdot\nabla\sigma=0$, מסלולים על קווי גובה; $\sigma(y)$: מסלולים אופקיים.
+    source:
+      name: 'MIT OpenCourseWare, 18.02SC Multivariable Calculus, Problem Set 5'
+      year: 2010
+      problem: 'Part II, Problem 2 and Problem 3 (a)–(c), the convective derivative and incompressible stratified flow, in two space dimensions'
+      url: https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/870f3d3f4063d3ac8513be605c29da14_MIT18_02SC_pset5.pdf
+      verified: '2026-11-30'
+      adapted: true

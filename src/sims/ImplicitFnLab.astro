@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 10.6 figure: <Spread figure={ImplicitFnLab} figureProps={{ mode, f, … }}>.
+ * mode: curve, surface. The props, step keys, task ids and the data-* hooks for e2e specs are documented at the top
+ * of ImplicitFnLab.tsx; the ids are those of the registries IC and ISF in src/math/implicitfn.ts.
+ */
+import ImplicitFnLab, { type ImplicitFnLabProps } from './ImplicitFnLab';
+type Props = ImplicitFnLabProps;
+---
+
+<ImplicitFnLab client:visible {...Astro.props} />

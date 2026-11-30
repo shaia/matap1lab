@@ -51,21 +51,21 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      $w=f(x,y,z)$, כש-$x=x(s,t)$, $y=y(s,t)$ ו-$z=z(t)$. כמה מחוברים יש בנוסחה של $\frac{\partial w}{\partial s}$ לפי עץ
+      $w=f(x,y,z)$, כש-$x=x(s,t)$, $y=y(s,t)$ ו-$z=z(t)$. כמה איברים יש בנוסחה של $\frac{\partial w}{\partial s}$ לפי עץ
       התלויות?
     choices:
       - text: '2'
         correct: true
         feedback: >-
-          נכון. המסלולים מ-$w$ אל $s$ עוברים דרך $x$ ודרך $y$: $w_s=f_xx_s+f_yy_s$. ל-$z$ אין חץ אל $s$.
+          נכון. המסלולים מ-$w$ אל $s$ עוברים דרך $x$ ודרך $y$: $w_s=f_xx_s+f_yy_s$. מ-$z$ אין קו אל $s$.
       - text: '3'
-        feedback: '$z$ תלוי רק ב-$t$, ולכן אין מסלול מ-$w$ דרך $z$ אל $s$. שלושה מחוברים יש ב-$\frac{\partial w}{\partial t}$.'
+        feedback: '$z$ תלוי רק ב-$t$, ולכן אין מסלול מ-$w$ דרך $z$ אל $s$. שלושה איברים יש ב-$\frac{\partial w}{\partial t}$.'
         misconception: MC-c10-chain-extra-branch
       - text: '1'
         feedback: 'גם $x$ וגם $y$ תלויים ב-$s$: שני מסלולים, ובכל אחד מכפלה של שתי נגזרות.'
         misconception: MC-c10-chain-one-branch
       - text: '6'
-        feedback: 'סופרים מסלולים מ-$w$ אל $s$, לא את כל החצים בעץ.'
+        feedback: '6 הם שלושה משתני ביניים כפול שני משתנים סופיים, כאילו כל משתנה ביניים תלוי גם ב-$s$ וגם ב-$t$. סופרים רק מסלולים שקיימים, ורק אל $s$: דרך $x$ ודרך $y$.'
         misconception: MC-c10-chain-extra-branch
 
   - id: Q-10.5-thermometer
@@ -95,13 +95,13 @@ questions:
     type: twotier
     objectives: [OBJ-10.5-1]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       ל-$T(x,t)$ ולמסלול $x(t)$: נכון או לא נכון, $\frac{dT}{dt}=\frac{\partial T}{\partial t}$.
     choices:
       - text: 'לא נכון באופן כללי'
         correct: true
-        feedback: 'נכון. $\frac{dT}{dt}=\frac{\partial T}{\partial x}\frac{dx}{dt}+\frac{\partial T}{\partial t}$, ושני הצדדים שווים רק כשהמחובר הראשון 0.'
+        feedback: 'נכון. $\frac{dT}{dt}=\frac{\partial T}{\partial x}\frac{dx}{dt}+\frac{\partial T}{\partial t}$, ושני הצדדים שווים רק כשהאיבר הראשון 0.'
       - text: 'נכון תמיד'
         feedback: 'זה נכון רק כשהמדחום עומד ($\dot x=0$) או כש-$T$ לא תלויה במקום ($T_x=0$).'
         misconception: MC-c10-partial-vs-total
@@ -127,7 +127,8 @@ questions:
     tolerance: 0.001
     correctFeedback: >-
       נכון. $f_\theta=f_x\cdot(-r\sin\theta)+f_y\cdot r\cos\theta$. בנקודה $x=y=\sqrt2$: $f_x=2x+y=3\sqrt2$, $f_y=x=\sqrt2$, ולכן
-      $3\sqrt2\cdot(-\sqrt2)+\sqrt2\cdot\sqrt2=-6+2$. בדיקה: $f=r^2\left(\cos^2\theta+\tfrac12\sin2\theta\right)$.
+      $3\sqrt2\cdot(-\sqrt2)+\sqrt2\cdot\sqrt2=-6+2$. בדיקה: בקוטביות $f=r^2\left(\cos^2\theta+\tfrac12\sin2\theta\right)$ (כי $\sin\theta\cos\theta=\tfrac12\sin2\theta$).
+      גזרו לפי $\theta$: $f_\theta=r^2\left(-\sin2\theta+\cos2\theta\right)$, והציבו $r=2$, $\theta=\frac\pi4$: $4\cdot(-1+0)$.
     wrongFeedback: >-
       $\frac{\partial x}{\partial\theta}=-r\sin\theta$ ו-$\frac{\partial y}{\partial\theta}=r\cos\theta$. חשבו את $f_x,f_y$ בנקודה
       $(x,y)=(\sqrt2,\sqrt2)$.
@@ -157,29 +158,29 @@ questions:
           $\sqrt5$ הוא גודל המהירות. רק הרכיב שלה בכיוון מהראשית החוצה משנה את המרחק: $\vec v\cdot\hat\rho=\frac{11}{5}$.
         misconception: MC-c10-radial-rate-is-speed
       - value: 11
-        feedback: 'שכחתם לחלק ב-$\rho=5$: $\rho_x=\frac{x}{\rho}$, לא $x$.'
-        misconception: MC-c10-chain-forget-inner
+        feedback: 'שכחתם לחלק ב-$\rho=5$: הנגזרת של השורש נותנת $\rho_x=\frac{1}{2\rho}\cdot2x=\frac{x}{\rho}$, לא $x$.'
+        misconception: MC-c10-root-partial-inside-only
 
   - id: Q-10.5-tree-steps
     type: rank
     objectives: [OBJ-10.5-3]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       סדרו את שלבי הכתיבה של כלל השרשרת בעזרת עץ תלויות, למשל ל-$\frac{\partial w}{\partial t}$.
     help: 'סדרו מהשלב הראשון לאחרון.'
     items:
       - { id: vars, label: 'מזהים את המשתנה התלוי, את משתני הביניים ואת המשתנים הסופיים' }
-      - { id: draw, label: 'משרטטים את העץ: חץ מכל משתנה לכל משתנה שהוא תלוי בו ישירות' }
-      - { id: label, label: 'כותבים על כל חץ את הנגזרת החלקית המתאימה' }
+      - { id: draw, label: 'משרטטים את העץ: קו מכל משתנה לכל משתנה שהוא תלוי בו ישירות' }
+      - { id: label, label: 'כותבים על כל קו את הנגזרת המתאימה (חלקית, או רגילה כשהמשתנה העליון תלוי במשתנה אחד)' }
       - { id: paths, label: 'לכל מסלול מ-$w$ אל $t$ כופלים את הנגזרות שלאורכו' }
       - { id: sum, label: 'סוכמים את המכפלות של כל המסלולים' }
       - { id: eval, label: 'מציבים את הנקודה, אם מבקשים ערך מספרי' }
     order: [vars, draw, label, paths, sum, eval]
     correctFeedback: >-
-      נכון. ככה לא שוכחים ענף ולא מוסיפים ענף שלא קיים: המסלולים בעץ הם בדיוק המחוברים בנוסחה.
+      נכון. ככה לא שוכחים ענף ולא מוסיפים ענף שלא קיים: המסלולים בעץ הם בדיוק האיברים בנוסחה.
     wrongFeedback: >-
-      קודם בונים את העץ (משתנים, חצים, נגזרות על החצים), ורק אז קוראים ממנו את הנוסחה: מכפלה לאורך מסלול, סכום על
+      קודם בונים את העץ (משתנים, קווים, נגזרות על הקווים), ורק אז קוראים ממנו את הנוסחה: מכפלה לאורך מסלול, סכום על
       המסלולים.
 
   - id: Q-10.5-polar-identity
@@ -210,7 +211,7 @@ questions:
   - id: Q-10.5-three-branches
     type: expr
     objectives: [OBJ-10.5-3]
-    level: exam
+    level: mid
     prompt: >-
       $w=xyz$, כש-$x=s+t$, $y=s-t$, $z=st^2$. חשבו בכלל השרשרת את $\frac{\partial w}{\partial t}$ כנוסחה ב-$s$ וב-$t$.
     answer: '2*s^3*t - 4*s*t^3'
@@ -226,3 +227,31 @@ questions:
         feedback: 'חסר המסלול דרך $z$: גם $z=st^2$ תלוי ב-$t$, ותורם $xy\cdot2st$.'
         misconception: MC-c10-chain-one-branch
     hints: ['$w_x=yz$, $w_y=xz$, $w_z=xy$; $x_t=1$, $y_t=-1$, $z_t=2st$.']
+
+  - id: Q-10.5-drone-circle
+    type: numeric
+    objectives: [OBJ-10.5-1, OBJ-10.5-3]
+    level: exam
+    prompt: >-
+      הטמפרטורה באזור מסוים היא $T(x,y,t)=15+2xy-t$ (מעלות; $x,y$ בקילומטרים, $t$ בשעות): האוויר מתקרר במעלה לשעה.
+      רחפן עם מדחום טס במעגל $x=2\cos t$, $y=2\sin t$. ב-$t=0$ המדחום מראה טמפרטורה עולה. מתי לראשונה, אחרי $t=0$, הקריאה
+      של המדחום מפסיקה לעלות, כלומר $\frac{dT}{dt}=0$? (תשובה בשעות; אפשר לכתוב ביטוי מדויק.)
+    answer: 0.722734247813
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $t=\arcsin\frac{\sqrt7}{4}\approx0.723$. שלושה מסלולים בעץ: $\frac{dT}{dt}=T_x\,x'+T_y\,y'+T_t=2y\cdot(-2\sin t)+2x\cdot2\cos t-1$.
+      על המעגל זה $-8\sin^2t+8\cos^2t-1=7-16\sin^2t$, ומתאפס כש-$\sin^2t=\frac{7}{16}$. לפני כן הקצב חיובי ואחר כך שלילי: שם הקריאה
+      מקסימלית.
+    wrongFeedback: >-
+      ציירו עץ: $T$ תלויה ב-$x$, ב-$y$ וישירות ב-$t$, ו-$x,y$ תלויים ב-$t$. סכמו שלושה איברים, הציבו את המעגל, ופתרו
+      $\frac{dT}{dt}=0$ בעזרת $\cos^2t+\sin^2t=1$.
+    commonWrong:
+      - value: 0.785398163397
+        feedback: >-
+          $\frac{\pi}{4}$ מאפס את $8\cos^2t-8\sin^2t$ בלבד: חסר הענף הישיר $\frac{\partial T}{\partial t}=-1$, ההתקררות של האוויר.
+        misconception: MC-c10-chain-one-branch
+      - value: 2.17848388935
+        feedback: >-
+          זה פותר $T_x+T_y+T_t=2y+2x-1=0$, בלי הנגזרות $x'=-2\sin t$ ו-$y'=2\cos t$ של התנועה.
+        misconception: MC-c10-chain-forget-inner
+    hints: ['$T_x=2y$, $T_y=2x$, $T_t=-1$; $x''=-2\sin t$, $y''=2\cos t$.']

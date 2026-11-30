@@ -72,6 +72,10 @@ export type Compiled = { ok: true; f: (scope: Record<string, number>) => number 
 /** Parse a formula; unknown names are reported in Hebrew, by name. */
 export function compileExpr(input: string, variables: string[], allowConstantC = false): Compiled {
   if (input.trim() === '') return { ok: false, error: 'כתבו נוסחה.' };
+  // "z = 8x + 3y − 7", "y = 2 − x/2", "f(x) = …": a question that says "write it as z = …" gets the left side typed too.
+  // Drop a lone name (or name(args)) before a single "=", when that name is not one of the question's variables.
+  const lhs = input.match(/^\s*([A-Za-z]\w*)\s*(?:\([^=()]*\))?\s*=(?!=)([^=]*)$/);
+  if (lhs && !variables.includes(lhs[1])) input = lhs[2];
   let node: MathNode;
   try {
     node = parse(normalizeExpr(input));

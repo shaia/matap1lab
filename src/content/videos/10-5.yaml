@@ -1,0 +1,32 @@
+# Videos of lesson 10.5 (the chain rule in several variables). Every id verified by oEmbed on 2026-11-30 (HTTP 200,
+# title and channel as below); durations from the watch page (lengthSeconds: 466 and 324), descriptions read there.
+# No Hebrew video on the topic was found (searches for Hebrew lectures on the multivariable chain rule found only a
+# written HUJI-style PDF). The content of both videos (nudges in t, x, y adding up; the gradient dotted with the
+# vector derivative, the last chapter "The Directional Derivative" at 5:14) is from their transcript summaries on
+# rosetta.to, read on 2026-11-30.
+- id: v-10-5-khan-intuition
+  youtubeId: hFvBZf-Jx28
+  title: Multivariable chain rule intuition
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 8
+  why: >-
+    לפי התיאור ("Get a feel for what the multivariable is really saying") ותקציר התמליל: $x(t)$ ו-$y(t)$ מעבירים את $t$
+    למישור, ו-$f$ מעבירה את המישור לישר המספרים; "דחיפה" קטנה ב-$t$ דוחפת את $x$ ואת $y$, ושתי התרומות לשינוי של $f$
+    מתחברות. השוו לסעיף "כלל השרשרת לאורך עקום" ולהוכחה בסעיף "למה זה עובד".
+  verified: '2026-11-30'
+- id: v-10-5-khan-vector-form
+  youtubeId: qZlBjnC3iro
+  title: Vector form of the multivariable chain rule
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 5
+  why: >-
+    לפי התיאור ("expressed in terms of the gradient and a vector-valued derivative ... analogous to the single-variable
+    chain rule") ותקציר התמליל: הכלל כמכפלה סקלרית של הגרדיאנט בנגזרת של פונקציה וקטורית, ובסוף הקשר לנגזרת
+    הכיוונית. השוו לסעיף "נגזרת כיוונית, קווי גובה וקצב בזמן".
+  verified: '2026-11-30'

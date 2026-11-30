@@ -5,7 +5,8 @@
 #   OBJ-10.9-3  use Lagrange multipliers with two constraints
 # The two examples of the notes pp. 65–67 are recomputed in screens/tools/recompute-ch10.py: x² + y² + xy on
 # x² + 4y² = 1 has max (5 + √13)/8 and min (5 − √13)/8; 5x + y on the same ellipse has max √101/2 ≈ 5.025 (the
-# notes' rounded point (1, 0.05) is not on the ellipse and gives 5.05).
+# notes' rounded point (1, 0.05) is not on the ellipse and gives 5.05). The lesson's Example 3 solves that one, so
+# Q-10.9-linear-ellipse asks 3x + 2y on x² + 4y² = 4 (max 2√10); review round 1 numbers in screens/tools/lesson-10-9-rev.py.
 chapter: 10
 questions:
   - id: Q-10.9-geometry
@@ -16,11 +17,12 @@ questions:
     prompt: >-
       $(x_0,y_0)$ היא נקודת מקסימום של $f$ על העקום $g(x,y)=0$, ו-$\nabla g(x_0,y_0)\ne0$. מה נכון בנקודה הזו?
     choices:
-      - text: '$\nabla f$ מקביל ל-$\nabla g$, כלומר קו הגובה של $f$ משיק לעקום $g=0$'
+      - text: '$\nabla f=\lambda\nabla g$ עבור מספר $\lambda$ כלשהו (אולי $\lambda=0$)'
         correct: true
         feedback: >-
-          נכון. לאורך העקום $f$ מקסימלית, ולכן הנגזרת שלה לאורך העקום 0: $\nabla f\perp\vec T$. גם $\nabla g\perp\vec T$ (העקום
-          הוא קו גובה של $g$), ולכן $\nabla f=\lambda\nabla g$.
+          נכון. לאורך העקום $f$ מקסימלית, ולכן הנגזרת שלה לאורך העקום 0: $\nabla f$ מאונך לווקטור המשיק לעקום, $\vec r\,'(t_0)$.
+          גם $\nabla g$ מאונך לו (העקום הוא קו גובה של $g$), ולכן $\nabla f=\lambda\nabla g$. כש-$\lambda\ne0$ זה אומר שקו הגובה של
+          $f$ משיק לעקום $g=0$; כש-$\lambda=0$, $\nabla f=\vec0$ בנקודה.
       - text: '$\nabla f=0$'
         feedback: >-
           זה התנאי לקיצון חופשי. על העקום $f$ צריכה להיות קיצונית רק לאורכו: $5x+y$ על אליפסה מקבלת מקסימום, ו-$\nabla f=(5,1)$
@@ -60,26 +62,27 @@ questions:
     objectives: [OBJ-10.9-1]
     level: mid
     prompt: >-
-      מצאו את המקסימום של $f(x,y)=5x+y$ על האליפסה $x^2+4y^2=1$. (אפשר לכתוב תשובה עם שורש.)
-    answer: 5.02493781056
+      מצאו את המקסימום של $f(x,y)=3x+2y$ על האליפסה $x^2+4y^2=4$. (אפשר לכתוב תשובה עם שורש.)
+    answer: 6.32455532034
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac{\sqrt{101}}{2}$. $5=2\lambda x$, $1=8\lambda y$, ולכן $x=\frac{5}{2\lambda}$, $y=\frac{1}{8\lambda}$. הצבה
-      באילוץ: $\frac{25}{4\lambda^2}+\frac{1}{16\lambda^2}=1$, $\lambda^2=\frac{101}{16}$. עם $\lambda>0$: $x=\frac{10}{\sqrt{101}}$,
-      $y=\frac{1}{2\sqrt{101}}$, ו-$f=\frac{100+1}{2\sqrt{101}}$.
+      נכון, $2\sqrt{10}$. $3=2\lambda x$, $2=8\lambda y$, ולכן $\lambda\ne0$, $x=\frac{3}{2\lambda}$, $y=\frac{1}{4\lambda}$. הצבה
+      באילוץ: $\frac{9}{4\lambda^2}+\frac{4}{16\lambda^2}=\frac{10}{4\lambda^2}=4$, כלומר $\lambda^2=\frac{10}{16}$. עם
+      $\lambda=\frac{\sqrt{10}}{4}$: $x=\frac{6}{\sqrt{10}}$, $y=\frac{1}{\sqrt{10}}$, ו-$f=\frac{18+2}{\sqrt{10}}=2\sqrt{10}$.
     wrongFeedback: >-
       כתבו $\nabla f=\lambda\nabla g$, בטאו את $x$ ואת $y$ בעזרת $\lambda$, והציבו באילוץ כדי למצוא את $\lambda$.
     commonWrong:
-      - value: 5.05
+      - value: 6
         feedback: >-
-          זה הערך בנקודה המעוגלת $(1,0.05)$, שאינה על האליפסה: $1+4\cdot0.05^2=1.01$. הציבו את הערכים המדויקים.
-        misconception: MC-c10-lagrange-check-constraint
+          $6=f(2,0)$, הערך בקודקוד של האליפסה. המקסימום מתקבל בנקודה $\left(\frac{6}{\sqrt{10}},\frac{1}{\sqrt{10}}\right)$,
+          לא על ציר, והוא $2\sqrt{10}\approx6.32$.
+        misconception: MC-c10-ellipse-vertices-only
 
   - id: Q-10.9-recipe
     type: rank
     objectives: [OBJ-10.9-1]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       סדרו את שלבי השיטה של כופלי לגרנז׳ למציאת מקסימום ומינימום של $f(x,y)$ על עקום סגור וחסום $g(x,y)=0$.
     help: 'סדרו מהשלב הראשון לאחרון.'
@@ -87,13 +90,13 @@ questions:
       - { id: grad, label: 'מחשבים את $\nabla f$ ואת $\nabla g$' }
       - { id: system, label: 'כותבים את המערכת $f_x=\lambda g_x$, $f_y=\lambda g_y$, $g=0$' }
       - { id: solve, label: 'פותרים אותה בלי לחלק במשתנה שעשוי להתאפס, ומוצאים את כל הנקודות' }
-      - { id: degenerate, label: 'בודקים גם נקודות על העקום שבהן $\nabla g=0$, אם יש כאלה' }
+      - { id: degenerate, label: 'מוסיפים נקודות על העקום שבהן $\nabla g=0$, ונקודות קצה של העקום, אם יש כאלה' }
       - { id: compare, label: 'מחשבים את $f$ בכל המועמדים ומשווים: הגדול מקסימום, הקטן מינימום' }
     # the points with ∇g = 0 are found independently of the Lagrange system: the two steps are tied
     order: [grad, system, [solve, degenerate], compare]
     correctFeedback: >-
       נכון. מערכת לגרנז׳ נותנת מועמדים, ועל עקום סגור וחסום יש מקסימום ומינימום: ההשוואה בסוף מכריעה. את הנקודות שבהן
-      $\nabla g=0$ אפשר לבדוק לפני פתרון המערכת או אחריו.
+      $\nabla g=0$ ואת נקודות הקצה אפשר לבדוק לפני פתרון המערכת או אחריו.
     wrongFeedback: >-
       קודם בונים את המערכת ופותרים אותה; רק אחרי שכל המועמדים נאספו משווים את ערכי $f$.
 
@@ -126,6 +129,54 @@ questions:
       - text: 'ארבע נקודות הן תמיד שני מקסימומים ושני מינימומים'
         feedback: 'אין כלל כזה: מספר המקסימומים והמינימומים תלוי ב-$f$. משווים ערכים.'
         misconception: MC-c10-lagrange-all-extrema
+
+  - id: Q-10.9-unbounded
+    type: mc
+    objectives: [OBJ-10.9-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מחפשים את המקסימום ואת המינימום של $f(x,y)=x^2+y^2$ על הישר $x+y=4$. מערכת לגרנז׳ נותנת נקודה אחת בלבד,
+      $(2,2)$, ובה $f=8$. מה נכון?
+    choices:
+      - text: '$8$ הוא המינימום של $f$ על הישר, ומקסימום אין'
+        correct: true
+        feedback: >-
+          נכון. על הישר $y=4-x$, ולכן $f=2(x-2)^2+8\ge8$, ורחוק על הישר $f$ גדלה בלי גבול. ישר אינו חסום, ולכן משפט הקיום
+          לא מבטיח מקסימום: כאן יש רק מינימום, המרחק בריבוע מהראשית לישר.
+      - text: '$8$ הוא גם המקסימום וגם המינימום, כי יש מועמד אחד בלבד'
+        feedback: >-
+          אילו $f$ הייתה מקבלת על הישר מקסימום ומינימום, היא הייתה קבועה עליו. אבל $f(4,0)=16\ne8$. מועמד יחיד אומר רק
+          שאין מועמדים אחרים, לא שהמקסימום והמינימום קיימים.
+        misconception: MC-c10-lagrange-unbounded
+      - text: '$8$ הוא המקסימום של $f$ על הישר'
+        feedback: '$f(4,0)=16>8$. על הישר $f=2(x-2)^2+8$, פרבולה עם מינימום ב-$x=2$.'
+        misconception: MC-c10-lagrange-unbounded
+      - text: 'ל-$f$ אין על הישר לא מקסימום ולא מינימום, כי $\nabla f$ אינו מתאפס עליו'
+        feedback: >-
+          בקיצון תחת אילוץ $\nabla f$ אינו צריך להתאפס, רק להיות מקביל ל-$\nabla g$. ב-$(2,2)$: $\nabla f=(4,4)=4\cdot(1,1)$,
+          ושם באמת המינימום.
+        misconception: MC-c10-lagrange-gradient-zero
+
+  - id: Q-10.9-circle-max
+    type: numeric
+    objectives: [OBJ-10.9-1]
+    level: basic
+    prompt: >-
+      מצאו בכופלי לגרנז׳ את המקסימום של $f(x,y)=3x+4y$ על מעגל היחידה $x^2+y^2=1$.
+    answer: 5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $3=2\lambda x$ ו-$4=2\lambda y$, ולכן $(x,y)=\frac{1}{2\lambda}(3,4)$. הצבה באילוץ: $\frac{25}{4\lambda^2}=1$, כלומר
+      $\lambda=\pm\frac52$. עם $\lambda=\frac52$ הנקודה $\left(\frac35,\frac45\right)$ ו-$f=\frac95+\frac{16}{5}=5$; עם $\lambda=-\frac52$
+      הנקודה הנגדית, והמינימום.
+    wrongFeedback: >-
+      כתבו $\nabla f=\lambda\nabla g$ רכיב-רכיב, בטאו את $x$ ואת $y$ בעזרת $\lambda$, והציבו באילוץ.
+    commonWrong:
+      - value: 7
+        feedback: >-
+          $7=f(1,1)$, אבל $(1,1)$ אינה על מעגל היחידה: $1+1=2\ne1$. הנקודה חייבת לקיים את האילוץ.
+        misconception: MC-c10-lagrange-check-constraint
 
   - id: Q-10.9-distance
     type: numeric
@@ -198,11 +249,14 @@ questions:
     answer: 1.0756939094
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac{5+\sqrt{13}}{8}$. $2x+y=2\lambda x$ ו-$x+2y=8\lambda y$. הנקודות עם $x=0$ או $y=0$ אינן פותרות את
-      המערכת, ולכן אפשר להשוות $\lambda$: $\frac{2x+y}{2x}=\frac{x+2y}{8y}$, כלומר $x^2-6xy-4y^2=0$. עם $s=\frac xy$:
-      $s^2-6s-4=0$, $s=3\pm\sqrt{13}$. מהאילוץ $y^2=\frac{1}{s^2+4}$, ו-$f=\frac{s^2+s+1}{s^2+4}$: $\frac{5\pm\sqrt{13}}{8}$.
+      נכון, $\frac{5+\sqrt{13}}{8}$. $2x+y=2\lambda x$ ו-$x+2y=8\lambda y$. מסלקים את $\lambda$ בלי לחלק:
+      $f_xg_y-f_yg_x=(2x+y)\cdot8y-(x+2y)\cdot2x=0$, כלומר $x^2-6xy-4y^2=0$. אין פתרון עם $y=0$ (אז גם $x=0$), ולכן
+      $x=sy$ עם $s^2-6s-4=0$, $s=3\pm\sqrt{13}$. מהאילוץ $y^2=\frac{1}{s^2+4}$, ו-$f=\frac{s^2+s+1}{s^2+4}$. מאחר ש-$s^2=6s+4$:
+      $f=\frac{7s+5}{6s+8}$, וב-$s=3+\sqrt{13}$ זה $\frac{26+7\sqrt{13}}{26+6\sqrt{13}}$. כופלים מונה ומכנה ב-$26-6\sqrt{13}$:
+      $\frac{130+26\sqrt{13}}{208}=\frac{5+\sqrt{13}}{8}$. וב-$s=3-\sqrt{13}$ באותו אופן $\frac{5-\sqrt{13}}{8}$, המינימום.
     wrongFeedback: >-
-      אחרי $\nabla f=\lambda\nabla g$ חלקו כדי לסלק את $\lambda$, וקבלו משוואה הומוגנית ב-$x,y$. הציבו $x=sy$.
+      אחרי $\nabla f=\lambda\nabla g$ סלקו את $\lambda$ בלי לחלק, בדטרמיננטה $f_xg_y-f_yg_x=0$, וקבלו משוואה הומוגנית
+      ב-$x,y$. הציבו $x=sy$.
     commonWrong:
       - value: 1
         feedback: >-
@@ -239,7 +293,8 @@ questions:
     correctFeedback: >-
       נכון, $-\frac13$. מהרכיבים של $x$ ו-$y$: $2\lambda x+\mu=0=2\lambda y+\mu$, ולכן $x=y$ (אם $\lambda=0$ הרכיב השלישי נותן
       $\mu=1$ והראשון $\mu=0$, סתירה). אז $z=1-2x$ ו-$2x^2+(1-2x)^2=1$, כלומר $6x^2-4x=0$: $x=0$ ($z=1$) או $x=\frac23$
-      ($z=-\frac13$). המינימום ב-$\left(\frac23,\frac23,-\frac13\right)$.
+      ($z=-\frac13$). המינימום ב-$\left(\frac23,\frac23,-\frac13\right)$. והנורמלים $(2x,2y,2z)$ ו-$(1,1,1)$ מקבילים רק
+      כש-$x=y=z$, ונקודה כזו אינה על המעגל ($3x=1$ נותן $3x^2=\frac13\ne1$): אין מועמדים נוספים.
     wrongFeedback: >-
       הראו מהמשוואות של $x$ ו-$y$ ש-$x=y$, והציבו בשני האילוצים.
     commonWrong:

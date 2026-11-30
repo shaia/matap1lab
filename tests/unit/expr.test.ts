@@ -86,6 +86,16 @@ describe('compileExpr: errors name the problem', () => {
   it('accepts function names that are not variables', () => {
     expect(compileExpr('exp(x) + sqrt(x)', ['x']).ok).toBe(true);
   });
+  it('drops a typed left side "z =" or "f(x) =" that is not a variable of the question', () => {
+    const z = compileExpr('z = 8x + 3y - 7', ['x', 'y']);
+    expect(z.ok && z.f({ x: 1, y: 2 })).toBe(7);
+    const f = compileExpr('f(x) = x^2', ['x']);
+    expect(f.ok && f.f({ x: 3 })).toBe(9);
+  });
+  it('drops "y =" in a question whose only variable is x (a tangent line typed as y = …)', () => {
+    const y = compileExpr('y = 2 - x/2', ['x']);
+    expect(y.ok && y.f({ x: 2 })).toBe(1);
+  });
 });
 
 describe('exact constants in numeric answers', () => {

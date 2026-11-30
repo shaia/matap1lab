@@ -19,7 +19,7 @@ questions:
       - text: 'לא נכון'
         correct: true
         feedback: >-
-          נכון. $x+y<\sqrt2$ בכל העיגול הפתוח, ומתקרבת ל-$\sqrt2$ ליד $\left(\tfrac1{\sqrt2},\tfrac1{\sqrt2}\right)$, שאינה בתחום. אין
+          נכון. $x+y<\sqrt2$ בכל העיגול הפתוח, והפונקציה מתקרבת ל-$\sqrt2$ ליד $\left(\tfrac1{\sqrt2},\tfrac1{\sqrt2}\right)$, שאינה בתחום. אין
           נקודה שבה הערך הגדול ביותר מתקבל.
       - text: 'נכון'
         feedback: 'המשפט על קיום מקסימום דורש תחום סגור וחסום. העיגול הפתוח אינו מכיל את השפה, ושם בדיוק המקסימום "היה" מתקבל.'
@@ -53,6 +53,10 @@ questions:
       - expr: 'x^2 - x + 6'
         feedback: 'הצבתם $y=x-3$. אבל השיפוע בין $(-3,0)$ ל-$(0,-3)$ הוא $-1$: $y=-x-3$. בדקו שהנקודה $(-3,0)$ מקיימת את המשוואה.'
         misconception: MC-c10-edge-line
+      - expr: 'x^2 + 3*x + 6'
+        feedback: >-
+          הישר נכון, אבל הסימן באיבר $-xy$ השתבש: עם $y=-x-3$, $-xy=-x(-x-3)=x^2+3x$, ולא $-x(x+3)$. כתבו את $y$ בסוגריים,
+          עם המינוס שלו, לפני שכופלים.
 
   - id: Q-10.8-disk-boundary
     type: mc
@@ -62,17 +66,17 @@ questions:
     prompt: >-
       איזו פרמטריזציה מתאימה לשפה של העיגול $x^2+y^2\le4$, כדי למצוא עליה קיצון של $f(x,y)$?
     choices:
-      - text: '$x=2\cos t$, $y=2\sin t$, $0\le t\le2\pi$'
+      - text: '$x=2\cos\varphi$, $y=2\sin\varphi$, $0\le\varphi\le2\pi$'
         correct: true
-        feedback: 'נכון. כל המעגל ברדיוס 2, פעם אחת, ו-$f$ על השפה היא פונקציה של $t$ בקטע סגור.'
+        feedback: 'נכון. כל המעגל ברדיוס 2, פעם אחת, ו-$f$ על השפה היא פונקציה של $\varphi$ בקטע סגור.'
       - text: '$y=\sqrt{4-x^2}$, $-2\le x\le2$'
         feedback: 'זה רק חצי המעגל העליון. צריך גם $y=-\sqrt{4-x^2}$, אחרת מפספסים את חצי השפה.'
         misconception: MC-c10-half-boundary
-      - text: '$x=\cos t$, $y=\sin t$, $0\le t\le2\pi$'
-        feedback: 'זה מעגל היחידה. הרדיוס כאן 2: $x=2\cos t$, $y=2\sin t$.'
+      - text: '$x=\cos\varphi$, $y=\sin\varphi$, $0\le\varphi\le2\pi$'
+        feedback: 'זה מעגל היחידה. הרדיוס כאן 2: $x=2\cos\varphi$, $y=2\sin\varphi$.'
         misconception: MC-c10-edge-line
-      - text: '$x=2\cos t$, $y=2\sin t$, $0\le t\le\pi$'
-        feedback: 'כש-$t$ רץ רק עד $\pi$ מתקבל חצי מעגל. צריך $0\le t\le2\pi$.'
+      - text: '$x=2\cos\varphi$, $y=2\sin\varphi$, $0\le\varphi\le\pi$'
+        feedback: 'כש-$\varphi$ רץ רק עד $\pi$ מתקבל חצי מעגל. צריך $0\le\varphi\le2\pi$.'
         misconception: MC-c10-half-boundary
 
   - id: Q-10.8-recipe
@@ -82,27 +86,25 @@ questions:
     level: mid
     prompt: >-
       סדרו את שלבי החיפוש של מקסימום ומינימום מוחלטים של פונקציה רציפה בתחום סגור וחסום במישור, שהשפה שלו מורכבת מכמה
-      קטעים.
+      חלקים, בסדר של המתכון בשיעור: קודם הפנים, אחר כך השפה, ובסוף ההשוואה.
     help: 'סדרו מהשלב הראשון לאחרון.'
     items:
-      - { id: crit, label: 'מוצאים את הנקודות הקריטיות שבפנים התחום ומחשבים בהן את $f$' }
+      - { id: crit, label: 'מוצאים את הנקודות הקריטיות שבתוך התחום ומחשבים בהן את $f$' }
       - { id: param, label: 'מפרמטרים כל חלק של השפה ומקבלים פונקציה של משתנה אחד בקטע' }
-      - { id: edge, label: 'בכל קטע מוצאים את הנקודות שבהן הנגזרת מתאפסת, ומחשבים את $f$ בהן' }
-      - { id: corners, label: 'מחשבים את $f$ בקצות הקטעים (הקודקודים)' }
+      - { id: edge, label: 'בכל קטע מחשבים את $f$ בנקודות שבהן הנגזרת מתאפסת ובקצות הקטע (הקודקודים)' }
       - { id: compare, label: 'משווים את כל הערכים: הגדול הוא המקסימום, הקטן הוא המינימום' }
-    # the interior step and the boundary parametrisation are independent (tied), and so are the edge points and the
-    # corners; only "compare" must come last
-    order: [[crit, param], [edge, corners], compare]
+    # the lesson's order: the interior, then the boundary (parametrise, then each piece's candidates), then compare
+    order: [crit, param, edge, compare]
     correctFeedback: >-
-      נכון. אין צורך לסווג את הנקודות הקריטיות במבחן הנגזרות השניות: משווים ערכים. הפנים והשפה הם חיפושים נפרדים, ולכן
-      סדרם אינו חשוב, וכך גם הנקודות בתוך הקטעים והקודקודים; ההשוואה באה רק אחרי שכל המועמדים נאספו.
+      נכון. אין צורך לסווג את הנקודות הקריטיות במבחן הנגזרות השניות: משווים ערכים. ההשוואה באה רק אחרי שכל המועמדים, מהפנים
+      ומהשפה, נאספו.
     wrongFeedback: >-
       אוספים מועמדים מהפנים ומהשפה, כולל קצות הקטעים, ורק בסוף משווים.
 
   - id: Q-10.8-triangle-min
     type: numeric
     objectives: [OBJ-10.8-1]
-    level: mid
+    level: basic
     prompt: >-
       מצאו את המינימום המוחלט של $f(x,y)=x^2+y^2-xy+x+y$ במשולש הסגור שקודקודיו $(0,0)$, $(-3,0)$, $(0,-3)$.
     answer: -1
@@ -121,7 +123,7 @@ questions:
   - id: Q-10.8-triangle-max
     type: numeric
     objectives: [OBJ-10.8-1, OBJ-10.8-2]
-    level: mid
+    level: basic
     prompt: >-
       מצאו את המקסימום המוחלט של $f(x,y)=x^2+y^2-xy+x+y$ באותו משולש, עם הקודקודים $(0,0)$, $(-3,0)$, $(0,-3)$.
     answer: 6
@@ -167,14 +169,16 @@ questions:
     tolerance: 0.001
     correctFeedback: >-
       נכון. $f=(x^2-2x)+y^2+(z^2-4z)$, סכום של שלוש פונקציות של משתנה אחד, וכל אחת מקבלת את המקסימום שלה בקצה הקטע:
-      $3$ ב-$x=3$, $9$ ב-$y=3$, $0$ ב-$z=0$. המקסימום $12$, בקודקוד $(3,3,0)$. הנקודה הקריטית $(1,0,2)$ נותנת את המינימום $-5$.
+      $3$ ב-$x=3$, $9$ ב-$y=3$, $0$ ב-$z=0$. המקסימום $12$, בקודקוד $(3,3,0)$. המינימום, $-5$, באותה דרך: $-1$ ב-$x=1$, $0$
+      ב-$y=0$, $-4$ ב-$z=2$, בנקודה $(1,0,2)$ שעל הפאה $y=0$.
     wrongFeedback: >-
-      הנקודה הקריטית היא רק מועמדת אחת (וכאן היא אפילו על הפאה $y=0$). בקובייה השפה היא פאות, צלעות וקודקודים; כאן הפונקציה מתפרקת למשתנים נפרדים,
-      וזה מקצר את הבדיקה.
+      $\nabla f=\vec0$ רק ב-$(1,0,2)$, שאינה בפנים: היא על הפאה $y=0$. בקובייה השפה היא פאות, צלעות וקודקודים; כאן הפונקציה
+      מתפרקת למשתנים נפרדים, וזה מקצר את הבדיקה: מגדילים כל איבר לחוד.
     commonWrong:
       - value: -5
         feedback: >-
-          $-5$ הוא הערך בנקודה הקריטית $(1,0,2)$, והוא דווקא המינימום. המקסימום בתחום סגור יכול להיות על השפה, וכאן הוא בקודקוד.
+          $-5$ הוא הערך ב-$(1,0,2)$, הנקודה שבה $\nabla f=\vec0$ (על הפאה $y=0$), והוא דווקא המינימום. המקסימום בתחום סגור
+          יכול להיות במקום אחר על השפה, וכאן הוא בקודקוד.
         misconception: MC-c10-abs-only-critical
 
   - id: Q-10.8-cube-boundary
@@ -195,31 +199,32 @@ questions:
         misconception: MC-c10-abs-only-critical
       - text: 'נקודות קריטיות בפנים ו-8 הקודקודים'
         feedback: 'הקיצון יכול להיות גם באמצע פאה או באמצע צלע. צריך לבדוק כל פאה ואת השפה שלה.'
-        misconception: MC-c10-forget-corners
+        misconception: MC-c10-box-skip-faces
       - text: 'רק 6 הפאות, כי הקיצון תמיד על השפה'
-        feedback: 'הקיצון יכול להתקבל גם בפנים, כמו המינימום של $x^2+y^2+z^2$ במרכז קובייה שמכילה את הראשית.'
+        feedback: 'הקיצון יכול להתקבל גם בפנים, כמו המינימום $0$ של $x^2+y^2+z^2$ בקובייה $-1\le x,y,z\le1$, שמתקבל רק במרכז שלה, בראשית.'
         misconception: MC-c10-forget-interior
 
   - id: Q-10.8-disk-min
     type: numeric
     objectives: [OBJ-10.8-2, OBJ-10.8-1]
-    level: exam
+    level: mid
     prompt: >-
       מצאו את המינימום המוחלט של $f(x,y)=x^2+y^2-xy+x+y$ בעיגול $x^2+y^2\le1$. (אפשר לכתוב תשובה עם שורש.)
     answer: -0.914213562373
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac12-\sqrt2$. הנקודה הקריטית $(-1,-1)$ מחוץ לעיגול, ולכן הקיצון על השפה. עם $x=\cos t$, $y=\sin t$:
-      $g(t)=1-\cos t\sin t+\cos t+\sin t$, ו-$g'(t)=(\sin t-\cos t)(\sin t+\cos t-1)$. האפסים: $t=\frac\pi4,\frac{5\pi}4,0,\frac\pi2$,
+      נכון, $\frac12-\sqrt2$. הנקודה הקריטית $(-1,-1)$ מחוץ לעיגול, ולכן הקיצון על השפה. עם $x=\cos\varphi$, $y=\sin\varphi$:
+      $g(\varphi)=1-\cos\varphi\sin\varphi+\cos\varphi+\sin\varphi$, ו-$g'(\varphi)=(\sin\varphi-\cos\varphi)(\sin\varphi+\cos\varphi-1)$. האפסים:
+      $\varphi=\frac\pi4,\frac{5\pi}4,0,\frac\pi2$,
       עם הערכים $\frac12+\sqrt2$, $\frac12-\sqrt2$, $2$, $2$.
     wrongFeedback: >-
       בדקו אם הנקודה הקריטית בתוך העיגול. אם לא, הקיצון על המעגל: פרמטרו אותו, גזרו ופרקו את הנגזרת לגורמים.
     commonWrong:
       - value: -1
         feedback: >-
-          $-1=f(-1,-1)$, אבל $(-1,-1)$ מחוץ לעיגול ($1+1>1$), ולכן אינה מועמדת. המינימום בעיגול מתקבל על השפה, ב-$t=\frac{5\pi}{4}$.
+          $-1=f(-1,-1)$, אבל $(-1,-1)$ מחוץ לעיגול ($1+1>1$), ולכן אינה מועמדת. המינימום בעיגול מתקבל על השפה, ב-$\varphi=\frac{5\pi}{4}$.
         misconception: MC-c10-crit-outside-region
-    hints: ['$\sin^2t-\cos^2t=(\sin t-\cos t)(\sin t+\cos t)$.']
+    hints: ['$\sin^2\varphi-\cos^2\varphi=(\sin\varphi-\cos\varphi)(\sin\varphi+\cos\varphi)$.']
 
   - id: Q-10.8-ball
     type: numeric
@@ -238,3 +243,52 @@ questions:
       - value: 0
         feedback: '$0$ הוא המינימום על הספירה (ב-$(0,0,2)$). בפנים, ב-$(0,0,1)$, הערך $-1$ קטן יותר.'
         misconception: MC-c10-forget-interior
+
+  - id: Q-10.8-parabola-min
+    type: numeric
+    objectives: [OBJ-10.8-1, OBJ-10.8-2]
+    level: mid
+    prompt: >-
+      מצאו את המינימום המוחלט של $f(x,y)=x+y$ בתחום שבין הפרבולה $y=x^2$ לישר $y=2$, כלומר $x^2\le y\le2$.
+    answer: -0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $-\frac14$. $\nabla f=(1,1)$ אינו מתאפס, ולכן הקיצון על השפה. על הקטע $y=2$, $f=x+2$ עם $-\sqrt2\le x\le\sqrt2$, בלי
+      נקודה שבה הנגזרת מתאפסת. על הפרבולה $\left(x,x^2\right)$, $f=x+x^2$, והנגזרת $1+2x$ מתאפסת ב-$x=-\frac12$: הנקודה
+      $\left(-\frac12,\frac14\right)$ עם $f=-\frac14$. בקודקודים $\left(\pm\sqrt2,2\right)$: $2\pm\sqrt2$.
+    wrongFeedback: >-
+      השפה בנויה משני חלקים, הקטע העליון והקשת של הפרבולה, שנפגשים ב-$x^2=2$. על כל חלק בדקו את הנקודות שבהן הנגזרת מתאפסת
+      ואת הקצוות.
+    commonWrong:
+      - value: 0.585786437627
+        feedback: >-
+          $2-\sqrt2$ הוא הקטן בין הקודקודים. אבל על הקשת של הפרבולה $f=x+x^2$, והנגזרת שלה מתאפסת ב-$x=-\frac12$, בתוך הקטע:
+          שם $f=-\frac14$, פחות מכל קודקוד.
+        misconception: MC-c10-corners-only
+
+  - id: Q-10.8-halfdisk-max
+    type: numeric
+    objectives: [OBJ-10.8-1, OBJ-10.8-2]
+    level: exam
+    prompt: >-
+      מצאו את המקסימום המוחלט של $f(x,y)=x^2+2y^2-2y$ בחצי העיגול $x^2+y^2\le4$, $y\ge0$. על הקשת אפשר להציב $x^2=4-y^2$:
+      לאיזה קטע של $y$?
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. בפנים $\nabla f=(2x,\ 4y-2)$ מתאפס ב-$\left(0,\frac12\right)$, עם $f=-\frac12$. על הקטע $y=0$: $f=x^2$, $0$ ב-$x=0$ ו-$4$
+      בקודקודים $(\pm2,0)$. על הקשת $x^2=4-y^2$, ו-$f=y^2-2y+4$ עם $0\le y\le2$ (רק החצי העליון): $3$ ב-$y=1$, בנקודות
+      $\left(\pm\sqrt3,1\right)$, ו-$4$ בקצוות, $(\pm2,0)$ ו-$(0,2)$. המקסימום $4$, בשלוש נקודות.
+    wrongFeedback: >-
+      אספו מועמדים מהפנים, מהקטע ומהקשת. על הקשת $y\ge0$: הקטע של $y$ הוא $[0,2]$, ולא $[-2,2]$.
+    commonWrong:
+      - value: 12
+        feedback: >-
+          $12$ הוא הערך של $y^2-2y+4$ ב-$y=-2$, כלומר בנקודה $(0,-2)$, שאינה בחצי העיגול. על הקשת העליונה $0\le y\le2$, ושם
+          הגדול $4$.
+        misconception: MC-c10-param-range
+      - value: 3
+        feedback: >-
+          $3$ הוא הערך בנקודות $\left(\pm\sqrt3,1\right)$, שבהן הנגזרת על הקשת מתאפסת. אבל גם קצות הקטע מועמדים: ב-$y=0$ וב-$y=2$
+          הערך $4$.
+        misconception: MC-c10-forget-corners

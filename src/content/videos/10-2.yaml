@@ -1,0 +1,30 @@
+# Videos of lesson 10.2 (partial and directional derivatives). Every id verified by oEmbed on 2026-11-30 (HTTP 200,
+# title and channel as below); durations from the watch page (lengthSeconds: 414 and 529). Contents from the transcript
+# summaries on rosetta.to (khanacademy/partial-derivatives-and-graphs, khanacademy/directional-derivatives-and-slope),
+# read on 2026-11-30. Not used: "Directional derivative" (N_ZRcLheNv0) and "Directional derivative, formal definition"
+# (4RBkIJPG6Yo), whose definition keeps the direction vector unnormalised, against this course's unit-vector convention.
+# No Hebrew video on the topic was found (a search for Hebrew lectures on partial and directional derivatives).
+- id: v-10-2-khan-partial-graphs
+  youtubeId: dfvnCHqzK54
+  title: Partial derivatives and graphs
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 7
+  why: >-
+    לפי תקציר התמליל: הגרף של $f(x,y)=x^2y+\sin y$ נחתך במישור $y=1$, והשיפוע של העקום שמתקבל בנקודה הוא הנגזרת החלקית
+    לפי $x$, שמחושבת גם בנוסחה. השוו לאיור 10.2א ולסעיף "נגזרת חלקית".
+  verified: '2026-11-30'
+- id: v-10-2-khan-directional-slope
+  youtubeId: 4tdyIGIEtNU
+  title: Directional derivatives and slope
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 9
+  why: >-
+    לפי תקציר התמליל: הנגזרת הכיוונית היא שיפוע רק כשווקטור הכיוון הוא וקטור יחידה, ואחרת מחלקים את המכפלה הסקלרית של
+    הגרדיאנט בווקטור הכיוון באורך שלו. השוו לסעיף "למה וקטור יחידה" ולשאלת החיזוי.
+  verified: '2026-11-30'

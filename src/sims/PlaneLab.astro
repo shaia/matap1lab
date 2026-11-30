@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 10.3 figure: <Spread figure={PlaneLab} figureProps={{ mode, f, … }}>.
+ * mode: zoom, approx. The props, step keys, task ids and the data-* hooks for e2e specs are documented at the top of
+ * PlaneLab.tsx; the preset ids are those of the registry TP in src/math/tangentplane.ts.
+ */
+import PlaneLab, { type PlaneLabProps } from './PlaneLab';
+type Props = PlaneLabProps;
+---
+
+<PlaneLab client:visible {...Astro.props} />

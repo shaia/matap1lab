@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 10.7 figure: <Spread figure={CriticalLab} figureProps={{ mode, f, … }}>.
+ * mode: quadratic, classify. The props, step keys, task ids and the data-* hooks for e2e specs are documented at the top
+ * of CriticalLab.tsx; the preset ids are those of the registry CP in src/math/critical.ts.
+ */
+import CriticalLab, { type CriticalLabProps } from './CriticalLab';
+type Props = CriticalLabProps;
+---
+
+<CriticalLab client:visible {...Astro.props} />

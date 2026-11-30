@@ -31,6 +31,12 @@ describe('plot mapping', () => {
 });
 
 describe('ticks', () => {
+  it('niceTicks returns at once for a span lost in rounding noise (a constant function along a circle)', () => {
+    const t0 = performance.now();
+    expect(niceTicks(2, 2 + 4e-16, 5)).toEqual([2]);
+    expect(niceTicks(-1.5, -1.5 + 1e-13, 5)).toEqual([-1.5]);
+    expect(performance.now() - t0).toBeLessThan(50);
+  });
   it('niceTicks gives 1-2-5 steps inside the range', () => {
     expect(niceTicks(0, 1, 5)).toEqual([0, 0.2, 0.4, 0.6, 0.8, 1]);
     expect(niceTicks(10, 60, 5)).toEqual([10, 20, 30, 40, 50, 60]);

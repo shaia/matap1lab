@@ -1,0 +1,31 @@
+# Videos of lesson 10.3 (differentiability and the tangent plane). Every id verified by oEmbed on 2026-11-30 (HTTP 200,
+# title and channel as below); durations from the watch page (lengthSeconds: 580 and 552). The content in `why` rests on
+# the transcript summaries on rosetta.to (khanacademy/computing-a-tangent-plane, khanacademy/local-linearization), read
+# on 2026-11-30. No Hebrew video on the topic was found (a search for Hebrew lectures on the tangent plane and
+# differentiability in two variables returned only lecture notes).
+- id: v-10-3-khan-computing-plane
+  youtubeId: QL6qb1h65hg
+  title: Computing a tangent plane
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 10
+  why: >-
+    לפי סיכום התמליל: בונים את המישור המשיק לגרף של $3-\frac13x^2-y^2$ בנקודה שבה $(x,y)=(1,-2)$. כותבים מישור דרך
+    הנקודה עם שני מקדמים, ומראים שכל מקדם הוא נגזרת חלקית: השיפוע של החתך בכיוון $x$ או בכיוון $y$. השוו לסעיף "המישור
+    המשיק".
+  verified: '2026-11-30'
+- id: v-10-3-khan-local-linearization
+  youtubeId: o7_zS7Bx2VA
+  title: Local linearization
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 9
+  why: >-
+    לפי סיכום התמליל: בונים את הקירוב הלינארי $L(x,y)$ מהערך בנקודה ומשתי הנגזרות החלקיות, כך שהגרף שלו משיק לגרף של
+    $f$, ואז כותבים אותו כמכפלה סקלרית של הגרדיאנט בווקטור הצעד, צורה שעובדת לכל מספר של משתנים. השוו לסעיף "ההגדרה:
+    קירוב לינארי".
+  verified: '2026-11-30'

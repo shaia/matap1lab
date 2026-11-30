@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 10.2 figure: <Spread figure={SliceLab} figureProps={{ mode, f, … }}>.
+ * mode: partial, direction, mixed. The props, step keys, task ids and the data-* hooks for e2e specs are documented at the
+ * top of SliceLab.tsx; the preset ids are those of the registry SP in src/math/partials.ts.
+ */
+import SliceLab, { type SliceLabProps } from './SliceLab';
+type Props = SliceLabProps;
+---
+
+<SliceLab client:visible {...Astro.props} />

@@ -62,7 +62,9 @@ export function makePlot(box: Box, x: Axis, y: Axis): Plot {
 /** Round tick values (1, 2, 5 × 10ⁿ) inside [min, max], about `target` of them. */
 export function niceTicks(min: number, max: number, target = 5): number[] {
   const span = max - min;
-  if (!(span > 0)) return [min];
+  // a span lost in rounding noise (a constant function's range, e.g. |r| along a circle) has no ticks of its own: the
+  // loop below would walk ~10¹⁶ steps of k whose products k·step no longer grow
+  if (!(span > 1e-9 * Math.max(1, Math.abs(min), Math.abs(max)))) return [min];
   const raw = span / target;
   const mag = 10 ** Math.floor(Math.log10(raw));
   const f = raw / mag;

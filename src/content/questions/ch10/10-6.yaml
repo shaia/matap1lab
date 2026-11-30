@@ -94,7 +94,7 @@ questions:
   - id: Q-10.6-zx-three
     type: expr
     objectives: [OBJ-10.6-1]
-    level: mid
+    level: basic
     prompt: >-
       המשוואה $xz+yz^3+x^2y=3$ מגדירה את $z$ כפונקציה של $x,y$ ליד נקודות שבהן $x+3yz^2\ne0$. חשבו את
       $\frac{\partial z}{\partial x}$ כנוסחה ב-$x$, $y$ ו-$z$.
@@ -193,7 +193,7 @@ questions:
       - text: 'נכון'
         correct: true
         feedback: >-
-          נכון. ב-$(3,4)$, ברביע הראשון של החלק העליון של המעגל, העקום יורד ימינה, ולכן השיפוע שלילי. הנוסחה שלה נותנת
+          נכון. ב-$(3,4)$, ברביע הראשון, העקום יורד ימינה, ולכן השיפוע שלילי. הנוסחה שלה נותנת
           $\frac34>0$. הנכונה: $-\frac{F_x}{F_y}=-\frac xy=-\frac34$.
       - text: 'לא נכון'
         feedback: 'בחלק העליון של המעגל, מימין לציר $y$, $y$ קטן כש-$x$ גדל: השיפוע חייב להיות שלילי, ו-$\frac34$ חיובי.'
@@ -241,30 +241,30 @@ questions:
     type: mc
     objectives: [OBJ-10.6-2]
     qualitative: true
-    level: exam
+    level: mid
     prompt: >-
       האם המשוואה $x^2+y^2-z^2=0$ מגדירה, ליד הנקודה $(0,0,0)$, את $z$ כפונקציה של $x,y$?
     choices:
-      - text: 'לא: לכל $(x,y)\ne(0,0)$ קרוב יש שני ערכים $z=\pm\sqrt{x^2+y^2}$, ובהתאם $F_z(0,0,0)=0$'
+      - text: 'לא: מעל כל $(x,y)\ne(0,0)$ יש שני ערכים, $z=\pm\sqrt{x^2+y^2}$'
         correct: true
         feedback: >-
-          נכון. החרוט הכפול נפגש בקודקוד, ושום סביבה של הקודקוד אינה גרף של פונקציה אחת. התנאי $F_z\ne0$ נכשל, כמצופה.
-      - text: 'כן, כי $F(0,0,0)=0$'
+          נכון. החרוט הכפול נפגש בקודקוד, ושום סביבה של הקודקוד אינה גרף של פונקציה אחת. בהתאם, $F_z=-2z=0$ שם, והתנאי
+          של המשפט נכשל.
+      - text: 'כן, כי הנקודה מקיימת את המשוואה: $F(0,0,0)=0$'
         feedback: 'כל נקודה על המשטח מקיימת $F=0$. השאלה היא מה קורה ליד הנקודה, וכאן יש שתי יריעות.'
         misconception: MC-c10-implicit-always-function
-      - text: 'כן: $z=\sqrt{x^2+y^2}$'
+      - text: 'כן: הפונקציה $z=\sqrt{x^2+y^2}$ מקיימת את המשוואה ליד הראשית'
         feedback: 'גם $z=-\sqrt{x^2+y^2}$ מקיים את המשוואה, וגם היריעה התחתונה עוברת בכל סביבה של הראשית.'
         misconception: MC-c10-implicit-always-function
-      - text: 'אי אפשר לדעת, כי המשפט לא חל כש-$F_z=0$'
+      - text: 'אי אפשר לדעת: כש-$F_z=0$ המשפט לא חל, ואין דרך אחרת להכריע'
         feedback: >-
-          נכון שהמשפט שותק כש-$F_z=0$, אבל כאן אפשר לבדוק ישירות: יש שני ערכים של $z$. כש-$F_z=0$ צריך לבדוק את
-          המשוואה עצמה.
+          נכון שכש-$F_z=0$ המשפט לא אומר דבר, אבל אז צריך לבדוק ישירות, וכאן זה קל: יש שני ערכים של $z$.
         misconception: MC-c10-implicit-always-function
 
   - id: Q-10.6-gas-triple
     type: numeric
     objectives: [OBJ-10.6-1]
-    level: exam
+    level: mid
     prompt: >-
       גז אידיאלי מקיים $PV=kT$ ($k>0$ קבוע): כל אחד משלושת המשתנים הוא פונקציה סתומה של שני האחרים. חשבו את המכפלה
       $\frac{\partial V}{\partial T}\cdot\frac{\partial T}{\partial P}\cdot\frac{\partial P}{\partial V}$ (כל נגזרת כשהמשתנה
@@ -283,3 +283,29 @@ questions:
           זו התוצאה של צמצום ה"מונים" וה"מכנים". אבל כל נגזרת נלקחת כשמשתנה **אחר** קבוע, והם אינם שברים: התוצאה $-1$.
         misconception: MC-c10-partials-cancel-like-fractions
     hints: ['$\frac{\partial P}{\partial V}$ כש-$T$ קבוע: $P=\frac{kT}{V}$.']
+
+  - id: Q-10.6-implicit-estimate
+    type: numeric
+    objectives: [OBJ-10.6-2, OBJ-10.6-3]
+    level: exam
+    prompt: >-
+      הנקודה $(1,2,1)$ מקיימת את המשוואה $xz^3+y^2z-3xy=-1$. הראו שליד הנקודה המשוואה מגדירה את $z$ כפונקציה גזירה של
+      $x$ ושל $y$, ובדקו אם היא מגדירה שם גם את $x$ ואת $y$ כפונקציות של שני המשתנים האחרים. אחר כך העריכו בקירוב לינארי
+      את $z(1.07,\ 1.93)$.
+    answer: 1.06
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $F_x=z^3-3y=-5$, $F_y=2yz-3x=1$, $F_z=3xz^2+y^2=7$: שלושתן שונות מאפס, ולכן ליד הנקודה כל משתנה הוא פונקציה גזירה
+      של שני האחרים. $z_x=-\frac{F_x}{F_z}=\frac57$, $z_y=-\frac{F_y}{F_z}=-\frac17$, ולכן
+      $z\approx1+\frac57\cdot0.07-\frac17\cdot(-0.07)=1+0.05+0.01=1.06$. (הפתרון המדויק, בחישוב נומרי, בערך $1.0562$.)
+    wrongFeedback: >-
+      חשבו את $F_x$, $F_y$, $F_z$ בנקודה, ואז $z_x=-\frac{F_x}{F_z}$, $z_y=-\frac{F_y}{F_z}$ ו-$\Delta z\approx z_x\Delta x+z_y\Delta y$,
+      עם $\Delta x=0.07$ ו-$\Delta y=-0.07$.
+    commonWrong:
+      - value: 0.94
+        feedback: 'בלי המינוסים: $z_x=-\frac57$ ו-$z_y=\frac17$ נותנים $1-0.05-0.01$. הנוסחה היא $z_x=-\frac{F_x}{F_z}$.'
+        misconception: MC-c10-implicit-sign
+      - value: 1.588
+        feedback: 'המנות הפוכות: $-\frac{F_z}{F_x}=\frac75$ ו-$-\frac{F_z}{F_y}=-7$. במכנה הנגזרת לפי המשתנה התלוי, $F_z$.'
+        misconception: MC-c10-implicit-inverted
+    hints: ['$\Delta y$ שלילי: $1.93-2=-0.07$.']

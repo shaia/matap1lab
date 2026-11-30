@@ -1,0 +1,28 @@
+# Videos of lesson 10.4 (the gradient and its meaning). Both ids verified by oEmbed on 2026-11-30 (HTTP 200, title and
+# channel as below); durations from the watch page (lengthSeconds 632 and 377), descriptions read there. No Hebrew video
+# on the topic was found (searches for Hebrew lectures on the gradient and the direction of steepest ascent).
+- id: v-10-4-khan-steepest
+  youtubeId: TEB2z7ZlRAw
+  title: Why the gradient is the direction of steepest ascent
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 11
+  why: >-
+    לפי הכותרת והתיאור ("The way we compute the gradient seems unrelated to its interpretation as the direction of
+    steepest ascent. Here you can see how the two relate"): למה הווקטור של הנגזרות החלקיות הוא דווקא כיוון העלייה
+    המהירה ביותר. השוו לסעיף "בכל כיוון קצב אחר": הקצב הוא המכפלה הסקלרית של הגרדיאנט בווקטור היחידה של הכיוון.
+  verified: '2026-11-30'
+- id: v-10-4-khan-contours
+  youtubeId: ZTbTYEMvo10
+  title: Gradient and contour maps
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 6
+  why: >-
+    לפי הכותרת והתיאור ("Gradient vectors always point perpendicular to contour lines"): חיצי הגרדיאנט על מפת קווי גובה,
+    מאונכים לקווים. השוו לאיור 10.4א במצב "שדה" ולסעיף "הגרדיאנט מאונך לקו הגובה".
+  verified: '2026-11-30'

@@ -1,0 +1,104 @@
+/* ExtremeLab readout, candidates table and controls. Colours come from tokens.css only. */
+
+.sim-readout .q bdi,
+.sim-readout .rtl-row bdi {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: bottom;
+}
+.sim-readout .q sub,
+.sim-readout .q sup,
+.sim-readout .rtl-row sub,
+.sim-readout .rtl-row sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* a slider wrapped for its data-control hook takes the full row, like a bare slider */
+.eg-ctl {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.eg-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.eg-lab {
+  color: var(--ink-2);
+}
+.eg-select select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+.eg-select select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Hebrew sentences in the readout: the global .q is an LTR quantity; a row here is a Hebrew sentence with LTR islands. */
+.rtl-q {
+  display: contents;
+}
+.rtl-row {
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.rtl-q .q,
+.rtl-q .rtl-row {
+  direction: rtl;
+  white-space: normal;
+}
+
+/* the candidates table: a full row of the readout, three columns that wrap inside 390 px */
+.eg-wrap {
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+.eg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  direction: rtl;
+}
+.eg-table th,
+.eg-table td {
+  padding: 3px 6px;
+  text-align: start;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.eg-table th {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.eg-table tr.eg-ex td {
+  background: var(--paper);
+}
+.eg-table tr.eg-out td {
+  color: var(--ink-3);
+}
+.eg-table bdi {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .eg-table {
+    font-size: 0.8em;
+  }
+  .eg-table th,
+  .eg-table td {
+    padding: 3px 4px;
+  }
+}

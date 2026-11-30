@@ -1,0 +1,28 @@
+# Videos of lesson 10.9 (Lagrange multipliers). Both ids verified by oEmbed on 2026-11-30 (HTTP 200, title and channel
+# as below); durations from the watch page (lengthSeconds: 389 and 522), descriptions read there. No Hebrew video on the
+# topic was found (a search for Hebrew lectures on כופלי לגרנז׳ returned only lecture notes, no recordings).
+- id: v-10-9-khan-constrained-intro
+  youtubeId: vwUV2IDLP8Q
+  title: Constrained optimization introduction
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 7
+  why: >-
+    לפי התיאור ("See a simple example of a constrained optimization problem and start getting a feel for how to think
+    about it"): דוגמה פשוטה של קיצון תחת אילוץ, כהקדמה לכופלי לגרנז׳. השוו לאיור 10.9א במצב "סריקה", שבו מזיזים קו
+    גובה עד שהוא נוגע באילוץ.
+  verified: '2026-11-30'
+- id: v-10-9-khan-tangency
+  youtubeId: yuqB-d5MjZA
+  title: Lagrange multipliers, using tangency to solve constrained optimization
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 9
+  why: >-
+    לפי הכותרת והתיאור: הפתרון של בעיית קיצון עם אילוץ מתקבל כשקווי הגובה של הפונקציה משיקים לעקום האילוץ, ושיטת כופלי
+    לגרנז׳ מנצלת את ההשקה הזו. השוו לסעיף "התנאי של לגרנז׳".
+  verified: '2026-11-30'

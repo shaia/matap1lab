@@ -1,0 +1,506 @@
+# Workbook of lesson 10.6 — implicit functions.
+# Objectives (src/course.ts):
+#   OBJ-10.6-1  differentiate a function defined implicitly by an equation in two and three variables
+#   OBJ-10.6-2  decide when an equation defines one variable as a function of the others near a point
+#   OBJ-10.6-3  find a tangent to a level curve and the partial derivatives of an implicit function
+# Order of knowledge: chapters 1–9 and 10.1–10.6 (no critical points, no Taylor in two variables, no Lagrange). The
+# implicit function theorem is stated without proof (F continuously differentiable, F_y ≠ 0 or F_z ≠ 0).
+# Every number recomputed with sympy in screens/tools/lesson-10-6.py.
+lesson: '10.6'
+practice:
+  - id: W-10.6-01
+    level: basic
+    objectives: [OBJ-10.6-1, OBJ-10.6-3]
+    prompt: >-
+      העקום $x^2y+xy^2=6$ עובר בנקודה $(1,2)$. חשבו את $\frac{dy}{dx}$ בנקודה בעזרת הנגזרות החלקיות, וכתבו את הישר
+      המשיק שם בצורה $y=\ldots$.
+    answer: >-
+      $\frac{dy}{dx}=-\frac85$; המשיק $y=2-\frac85(x-1)$.
+    solution:
+      - kind: idea
+        text: >-
+          מעבירים הכול לאגף אחד, $F(x,y)=x^2y+xy^2-6=0$, ו-$\frac{dy}{dx}=-\frac{F_x}{F_y}$ כש-$F_y\ne0$ בנקודה.
+      - kind: computation
+        text: >-
+          הנקודה על העקום: $1\cdot2+1\cdot4=6$. $F_x=2xy+y^2$ (כש-$y$ קבוע) ו-$F_y=x^2+2xy$ (כש-$x$ קבוע). בנקודה:
+          $F_x=4+4=8$, $F_y=1+4=5\ne0$.
+      - kind: computation
+        text: >-
+          $\frac{dy}{dx}=-\frac85$. המשיק עובר ב-$(1,2)$ בשיפוע הזה: $y=2-\frac85(x-1)$. (בצורת הגרדיאנט:
+          $8(x-1)+5(y-2)=0$, אותו ישר.)
+      - kind: check
+        text: >-
+          בגזירה סתומה של שיעור 5.4: $2xy+x^2y'+y^2+2xyy'=0$, וב-$(1,2)$: $4+y'+4+4y'=0$, כלומר $5y'=-8$ ✓.
+      - kind: result
+        text: >-
+          $\frac{dy}{dx}=-\frac85$, והמשיק $y=2-\frac85(x-1)$.
+
+  - id: W-10.6-02
+    level: basic
+    objectives: [OBJ-10.6-1, OBJ-10.6-3]
+    prompt: >-
+      המשוואה $z^3+xz+y=3$ מגדירה את $z$ כפונקציה של $x$ ושל $y$ ליד הנקודה $(1,1,1)$.
+
+
+      (א) כתבו את $z_x$ ואת $z_y$ כנוסחאות ב-$x$, $y$, $z$.
+
+
+      (ב) חשבו אותן בנקודה.
+    answer: >-
+      (א) $z_x=-\frac{z}{3z^2+x}$, $z_y=-\frac{1}{3z^2+x}$. (ב) שתיהן $-\frac14$.
+    solution:
+      - kind: idea
+        text: >-
+          עם $F=z^3+xz+y-3$: $z_x=-\frac{F_x}{F_z}$ ו-$z_y=-\frac{F_y}{F_z}$. במכנה תמיד $F_z$, הנגזרת לפי המשתנה התלוי.
+      - kind: computation
+        text: >-
+          (א) $F_x=z$ (כש-$y,z$ קבועים), $F_y=1$, $F_z=3z^2+x$. לכן $z_x=-\frac{z}{3z^2+x}$ ו-$z_y=-\frac{1}{3z^2+x}$.
+      - kind: computation
+        text: >-
+          (ב) הנקודה על המשטח: $1+1+1=3$. שם $F_z=3+1=4\ne0$, ולכן $z_x=-\frac14$ ו-$z_y=-\frac14$.
+      - kind: check
+        text: >-
+          את $z_y$ אפשר לבדוק ישירות: $y=3-z^3-xz$ הוא פונקציה מפורשת של $z$ (כש-$x$ קבוע), ו-$\frac{\partial y}{\partial z}=-3z^2-x=-4$
+          בנקודה. ההופכי, $-\frac14$, הוא $z_y$ ✓ (שיעור 5.4).
+      - kind: result
+        text: >-
+          $z_x=-\frac{z}{3z^2+x}$, $z_y=-\frac{1}{3z^2+x}$; בנקודה שתיהן $-\frac14$.
+
+  - id: W-10.6-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.6-2, OBJ-10.6-3]
+    prompt: >-
+      האליפסה $x^2+4y^2=4$.
+
+
+      (א) ליד אילו נקודות שלה אי אפשר לכתוב את $y$ כפונקציה של $x$? הסבירו גם בציור.
+
+
+      (ב) ליד אילו נקודות אי אפשר לכתוב את $x$ כפונקציה של $y$?
+
+
+      (ג) כתבו את המשיקים בנקודות של (א) ושל (ב).
+    answer: >-
+      (א) $(\pm2,0)$. (ב) $(0,\pm1)$. (ג) $x=2$, $x=-2$, $y=1$, $y=-1$.
+    solution:
+      - kind: idea
+        text: >-
+          המשפט מבטיח $y(x)$ כש-$F_y\ne0$ ו-$x(y)$ כש-$F_x\ne0$. מחפשים נקודות **על העקום** שבהן הנגזרת מתאפסת, ושם בודקים
+          את הציור. המשיק מהגרדיאנט.
+      - kind: computation
+        text: >-
+          $F=x^2+4y^2-4$, $F_x=2x$, $F_y=8y$.
+      - kind: step
+        text: >-
+          (א) $F_y=0$ כש-$y=0$, ואז $x^2=4$: הנקודות $(2,0)$ ו-$(-2,0)$, קצות הציר הארוך. ליד $(2,0)$, לכל $x$ קצת קטן מ-2
+          יש שני ערכים, $y=\pm\frac12\sqrt{4-x^2}$, ולכל $x>2$ אף אחד. בכל נקודה אחרת $F_y\ne0$, ו-$y$ היא פונקציה (החצי
+          העליון או התחתון).
+      - kind: step
+        text: >-
+          (ב) $F_x=0$ כש-$x=0$, ואז $4y^2=4$: הנקודות $(0,1)$ ו-$(0,-1)$, קצות הציר הקצר. שם כל ישר אופקי קרוב חותך את
+          האליפסה פעמיים או אף פעם.
+      - kind: computation
+        text: >-
+          (ג) ב-$(2,0)$: $\nabla F=(4,0)$, והמשיק $4(x-2)=0$, כלומר $x=2$. ב-$(-2,0)$: $x=-2$. ב-$(0,1)$: $\nabla F=(0,8)$,
+          והמשיק $y=1$. ב-$(0,-1)$: $y=-1$.
+      - kind: check
+        text: >-
+          הנקודות של (א) הן השמאלית והימנית ביותר באליפסה, ושם המשיק חייב להיות אנכי; של (ב) העליונה והתחתונה, עם משיק
+          אופקי ✓. בשום נקודה $F_x$ ו-$F_y$ לא מתאפסים יחד, כי זה קורה רק בראשית, שאינה על האליפסה.
+      - kind: result
+        text: >-
+          $y(x)$ נכשלת רק ליד $(\pm2,0)$ (משיקים $x=\pm2$); $x(y)$ נכשלת רק ליד $(0,\pm1)$ (משיקים $y=\pm1$).
+
+  - id: W-10.6-04
+    level: mid
+    objectives: [OBJ-10.6-1, OBJ-10.6-3]
+    prompt: >-
+      העקום $e^{xy}+y=2$.
+
+
+      (א) חשבו את $\frac{dy}{dx}$ כנוסחה ב-$x$ וב-$y$.
+
+
+      (ב) כתבו את המשיק בנקודה $(0,1)$, והעריכו בעזרתו את $y(0.1)$.
+    answer: >-
+      (א) $\frac{dy}{dx}=-\frac{ye^{xy}}{xe^{xy}+1}$. (ב) $y=1-x$; $y(0.1)\approx0.9$ (בחישוב נומרי $0.90525$).
+    solution:
+      - kind: idea
+        text: >-
+          $F=e^{xy}+y-2$. ב-$F_x$ ו-$F_y$ צריך את כלל השרשרת של משתנה אחד: $\frac{\partial}{\partial x}e^{xy}=ye^{xy}$ (כש-$y$ קבוע).
+      - kind: computation
+        text: >-
+          (א) $F_x=ye^{xy}$, $F_y=xe^{xy}+1$, ולכן $\frac{dy}{dx}=-\frac{ye^{xy}}{xe^{xy}+1}$, בכל נקודה שבה המכנה אינו 0.
+      - kind: computation
+        text: >-
+          (ב) הנקודה על העקום: $e^0+1=2$. שם $F_x=1$, $F_y=1$, השיפוע $-1$, והמשיק $y=1-x$.
+      - kind: computation
+        text: >-
+          $y(0.1)\approx1-0.1=0.9$.
+      - kind: check
+        text: >-
+          בחישוב נומרי של המשוואה $e^{0.1y}+y=2$: $y\approx0.90525$. ההפרש מההערכה, בערך $0.005$, קטן בהרבה מהצעד $0.1$ ✓.
+      - kind: result
+        text: >-
+          $\frac{dy}{dx}=-\frac{ye^{xy}}{xe^{xy}+1}$; המשיק ב-$(0,1)$ הוא $y=1-x$, ו-$y(0.1)\approx0.9$.
+
+  - id: W-10.6-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.6-2]
+    prompt: >-
+      העקום $y^3-3y-x=0$, כלומר $x=y^3-3y$.
+
+
+      (א) כמה נקודות יש לעקום על הישר $x=0$, ומה השיפוע $\frac{dy}{dx}$ בכל אחת מהן?
+
+
+      (ב) ליד אילו נקודות של העקום אי אפשר לכתוב את $y$ כפונקציה של $x$? מה קורה שם?
+
+
+      (ג) האם $x$ היא פונקציה של $y$ לאורך כל העקום?
+    answer: >-
+      (א) שלוש: $(0,0)$ בשיפוע $-\frac13$, ו-$\left(0,\pm\sqrt3\right)$ בשיפוע $\frac16$. (ב) ליד $(-2,1)$ ו-$(2,-1)$: משיק אנכי.
+      (ג) כן.
+    solution:
+      - kind: idea
+        text: >-
+          $F=y^3-3y-x$, $F_x=-1$, $F_y=3y^2-3$. ליד נקודה שבה $F_y\ne0$ יש $y(x)$ עם $y'=-\frac{F_x}{F_y}=\frac{1}{3y^2-3}$; איפה
+          ש-$F_y=0$ בודקים את העקום.
+      - kind: computation
+        text: >-
+          (א) $x=0$: $y^3-3y=y\left(y^2-3\right)=0$, כלומר $y=0$ או $y=\pm\sqrt3$. השיפועים: ב-$y=0$, $\frac{1}{-3}=-\frac13$;
+          ב-$y=\pm\sqrt3$, $\frac{1}{9-3}=\frac16$.
+      - kind: step
+        text: >-
+          כלומר העקום כולו אינו גרף של פונקציה $y(x)$ (מעל $x=0$ שלוש נקודות), אבל ליד כל אחת מהשלוש החתיכה הקרובה היא
+          גרף, עם שיפוע משלה.
+      - kind: computation
+        text: >-
+          (ב) $F_y=0$ כש-$y=\pm1$: ב-$y=1$, $x=1-3=-2$; ב-$y=-1$, $x=-1+3=2$. הנקודות $(-2,1)$ ו-$(2,-1)$, ושם $F_x=-1\ne0$:
+          משיק אנכי. ליד $(2,-1)$, למשל, $x=y^3-3y$ מגיע ב-$y=-1$ למקסימום מקומי 2 (שיעור 5.5): לכל $x$ קצת קטן מ-2 יש
+          שני ערכי $y$ קרובים ל-$-1$, ולכל $x$ קצת גדול מ-2 אין אף אחד.
+      - kind: step
+        text: >-
+          (ג) כן: $x=y^3-3y$ כתובה במפורש, ובהתאם $F_x=-1\ne0$ בכל נקודה.
+      - kind: check
+        text: >-
+          כש-$|x|>2$ יש לעקום נקודה אחת על כל ישר אנכי, למשל $x=3$: למשוואה $y^3-3y-3=0$ שורש ממשי אחד, $y\approx2.104$.
+          כש-$|x|<2$, שלוש (למשל $x=1$: $y\approx-1.532,\ -0.347,\ 1.879$) ✓. צורת S: כך נראים גם עקומי היסטרזיס בפיזיקה.
+      - kind: result
+        text: >-
+          (א) שלוש נקודות; שיפועים $-\frac13$ ו-$\frac16$. (ב) רק ליד $(-2,1)$ ו-$(2,-1)$, שם המשיק אנכי. (ג) כן, בכל העקום.
+
+  - id: W-10.6-06
+    level: mid
+    objectives: [OBJ-10.6-3]
+    prompt: >-
+      מצאו את כל הנקודות על העקום $x^2+2xy+3y^2=6$ שבהן המשיק אנכי, וכתבו את המשיק בכל אחת. האם בנקודות האלה אפשר
+      לכתוב את $x$ כפונקציה של $y$?
+    answer: >-
+      $(-3,1)$ עם המשיק $x=-3$, ו-$(3,-1)$ עם המשיק $x=3$. כן: שם $F_x=\mp4\ne0$.
+    solution:
+      - kind: idea
+        text: >-
+          משיק אנכי יש בנקודה של העקום שבה $F_y=0$ ו-$F_x\ne0$. פותרים $F_y=0$ יחד עם המשוואה, וכותבים את המשיק מהגרדיאנט:
+          $F_x(x-x_0)+F_y(y-y_0)=0$.
+      - kind: computation
+        text: >-
+          $F=x^2+2xy+3y^2-6$, $F_x=2x+2y$, $F_y=2x+6y$.
+      - kind: computation
+        text: >-
+          $F_y=0$: $x=-3y$. מציבים: $9y^2-6y^2+3y^2=6y^2=6$, $y=\pm1$. הנקודות $(-3,1)$ ו-$(3,-1)$.
+      - kind: computation
+        text: >-
+          ב-$(-3,1)$: $F_x=-6+2=-4\ne0$, $\nabla F=(-4,0)$, והמשיק $-4(x+3)=0$, כלומר $x=-3$. ב-$(3,-1)$: $\nabla F=(4,0)$,
+          והמשיק $x=3$.
+      - kind: step
+        text: >-
+          $F_x\ne0$ בשתיהן, ולכן לפי המשפט (עם התפקידים מוחלפים) ליד כל אחת $x=x(y)$, ו-$\frac{dx}{dy}=-\frac{F_y}{F_x}=0$ שם.
+      - kind: check
+        text: >-
+          הנקודות על העקום: $9-6+3=6$ ✓. ובפתרון המשוואה כריבועית ב-$y$ (כש-$x$ נתון), $3y^2+2xy+x^2-6=0$, הדיסקרימיננטה
+          היא $4x^2-12\left(x^2-6\right)=72-8x^2$, ומתאפסת בדיוק ב-$x=\pm3$: שם שני ערכי $y$ מתלכדים, וזה המשיק האנכי ✓.
+      - kind: result
+        text: >-
+          $(-3,1)$: $x=-3$; $(3,-1)$: $x=3$. בשתיהן $x$ היא פונקציה של $y$ ליד הנקודה.
+
+  - id: W-10.6-07
+    level: mid
+    objectives: [OBJ-10.6-1]
+    prompt: >-
+      המשוואה $x^2+y^2+z^2=3xyz$ מתקיימת בנקודה $(1,1,1)$.
+
+
+      (א) כתבו את $\frac{\partial z}{\partial x}$ כנוסחה ב-$x$, $y$, $z$, ואמרו איפה היא תקפה.
+
+
+      (ב) חשבו את $z_x$ ואת $z_y$ בנקודה.
+    answer: >-
+      (א) $\frac{\partial z}{\partial x}=-\frac{2x-3yz}{2z-3xy}$, כש-$2z-3xy\ne0$. (ב) $z_x=z_y=-1$.
+    solution:
+      - kind: idea
+        text: >-
+          מעבירים הכול לאגף אחד, $F=x^2+y^2+z^2-3xyz$, ומשתמשים ב-$z_x=-\frac{F_x}{F_z}$. התנאי של המשפט הוא $F_z\ne0$.
+      - kind: computation
+        text: >-
+          (א) $F_x=2x-3yz$ (כש-$y,z$ קבועים), $F_z=2z-3xy$. לכן $z_x=-\frac{2x-3yz}{2z-3xy}$, ליד נקודות של המשטח שבהן
+          $2z-3xy\ne0$.
+      - kind: computation
+        text: >-
+          (ב) הנקודה על המשטח: $3=3$. שם $F_x=2-3=-1$, $F_y=2y-3xz=-1$, $F_z=2-3=-1\ne0$. לכן $z_x=-\frac{-1}{-1}=-1$, וכך גם
+          $z_y=-1$.
+      - kind: check
+        text: >-
+          המשוואה סימטרית ב-$x$, $y$, $z$, ולכן ב-$(1,1,1)$ הנגזרות $z_x$ ו-$z_y$ חייבות להיות שוות ✓. וקירוב: ב-$(1.01,\ 1)$
+          ההערכה $z\approx0.99$. בהצבה, $1.0201+1+0.9801=3.0002$ ו-$3\cdot1.01\cdot0.99=2.9997$: הפרש $0.0005$, מסדר ריבוע הצעד
+          ($0.01^2=0.0001$), ולא מסדר הצעד עצמו. והפתרון המדויק (בחישוב נומרי) $z(1.01,\ 1)\approx0.990476$, במרחק פחות
+          מ-$0.0005$ מההערכה, כמו שקירוב לינארי צריך ✓.
+      - kind: result
+        text: >-
+          $z_x=-\frac{2x-3yz}{2z-3xy}$; ב-$(1,1,1)$: $z_x=z_y=-1$.
+
+  - id: W-10.6-08
+    level: exam
+    objectives: [OBJ-10.6-1, OBJ-10.6-2, OBJ-10.6-3]
+    prompt: >-
+      נתונה המשוואה $xe^y+ye^z+ze^x=0$.
+
+
+      (א) הראו שליד הראשית המשוואה מגדירה את $z$ כפונקציה גזירה של $x$ ושל $y$, וחשבו את $z_x(0,0)$ ואת $z_y(0,0)$.
+
+
+      (ב) כתבו את המישור המשיק למשטח בראשית, והעריכו את $z(0.1,\ -0.05)$.
+
+
+      (ג) האם ליד הראשית גם $x$ היא פונקציה של $y$ ושל $z$? אם כן, חשבו את $\frac{\partial x}{\partial y}$ שם.
+    answer: >-
+      (א) $F_z(0,0,0)=1\ne0$; $z_x=z_y=-1$. (ב) $x+y+z=0$; $z\approx-0.05$ (בחישוב נומרי $-0.0427$). (ג) כן, $\frac{\partial x}{\partial y}=-1$.
+    solution:
+      - kind: idea
+        text: >-
+          $F=xe^y+ye^z+ze^x$ גזירה ברציפות. בודקים את התנאי $F_z\ne0$ בנקודה, ואז $z_x=-\frac{F_x}{F_z}$, $z_y=-\frac{F_y}{F_z}$.
+          המישור המשיק מהגרדיאנט; ל-$x(y,z)$ התנאי הוא $F_x\ne0$.
+      - kind: computation
+        text: >-
+          $F_x=e^y+ze^x$, $F_y=xe^y+e^z$, $F_z=ye^z+e^x$. בראשית, $F(0,0,0)=0$, ו-$F_x=F_y=F_z=1$.
+      - kind: computation
+        text: >-
+          (א) $F_z=1\ne0$, ולפי המשפט ליד הראשית $z=z(x,y)$ גזירה, עם $z(0,0)=0$, ו-$z_x=-\frac11=-1$, $z_y=-1$.
+      - kind: computation
+        text: >-
+          (ב) $1\cdot(x-0)+1\cdot(y-0)+1\cdot(z-0)=0$, כלומר $x+y+z=0$. ההערכה: $z\approx-x-y=-0.1+0.05=-0.05$.
+      - kind: computation
+        text: >-
+          (ג) $F_x=1\ne0$, ולכן כן, ו-$\frac{\partial x}{\partial y}=-\frac{F_y}{F_x}=-1$.
+      - kind: check
+        text: >-
+          המשוואה לא משתנה כשמחליפים במעגל $x\to y\to z\to x$, ולכן בראשית שלוש הנגזרות החלקיות של $F$ שוות, ומכאן כל
+          הנגזרות הסתומות שוות ל-$-1$ ✓. בחישוב נומרי של $0.1e^{-0.05}-0.05e^{z}+ze^{0.1}=0$: $z\approx-0.0427$. ההפרש מההערכה,
+          בערך $0.007$, מסדר גודל של ריבוע הצעד, כמו שקירוב לינארי צריך ✓.
+      - kind: result
+        text: >-
+          $z_x=z_y=-1$; המישור $x+y+z=0$; $z(0.1,\ -0.05)\approx-0.05$; $\frac{\partial x}{\partial y}=-1$.
+
+  - id: W-10.6-09
+    level: exam
+    objectives: [OBJ-10.6-1, OBJ-10.6-2]
+    prompt: >-
+      במסלול אליפטי של כוכב לכת, הזמן מהנקודה הקרובה לשמש נמדד בזווית $M$, והמקום בזווית $u$, והן קשורות במשוואת
+      קפלר $u-\varepsilon\sin u=M$, כאשר $0\le\varepsilon<1$ היא האקסצנטריות. קחו $\varepsilon=\frac12$.
+
+
+      (א) הראו שהמשוואה מגדירה את $u$ כפונקציה גזירה של $M$ לכל $M$.
+
+
+      (ב) חשבו את $\frac{du}{dM}$ כנוסחה ב-$u$, ואת ערכה כש-$u=0$ וכש-$u=\pi$.
+
+
+      (ג) העריכו את $u$ כש-$M=0.1$.
+    answer: >-
+      (א) $F_u=1-\frac12\cos u\ge\frac12>0$. (ב) $\frac{du}{dM}=\frac{1}{1-\frac12\cos u}$; 2 ב-$u=0$, $\frac23$ ב-$u=\pi$. (ג) $u\approx0.2$
+      (בחישוב נומרי $0.1987$).
+    solution:
+      - kind: idea
+        text: >-
+          $F(M,u)=u-\frac12\sin u-M$. התנאי ל-$u(M)$ הוא $F_u\ne0$, והנגזרת $\frac{du}{dM}=-\frac{F_M}{F_u}$. אם $F_u$ חיובי
+          תמיד, $M$ עולה ממש כפונקציה של $u$, ולכל $M$ יש $u$ אחד.
+      - kind: computation
+        text: >-
+          (א) $F_u=1-\frac12\cos u\ge1-\frac12=\frac12>0$ לכל $u$. לכן $M=u-\frac12\sin u$ עולה ממש, ומקבלת כל ערך ממשי
+          (היא שואפת ל-$\pm\infty$ יחד עם $u$): לכל $M$ יש $u$ אחד, ולפי המשפט, ליד כל נקודה $u(M)$ גזירה.
+      - kind: computation
+        text: >-
+          (ב) $F_M=-1$, ולכן $\frac{du}{dM}=-\frac{-1}{1-\frac12\cos u}=\frac{1}{1-\frac12\cos u}$. ב-$u=0$: $\frac{1}{1/2}=2$. ב-$u=\pi$:
+          $\frac{1}{3/2}=\frac23$.
+      - kind: computation
+        text: >-
+          (ג) $M=0$ מתאים ל-$u=0$, ושם $\frac{du}{dM}=2$. לכן $u(0.1)\approx0+2\cdot0.1=0.2$.
+      - kind: check
+        text: >-
+          בחישוב נומרי של $u-\frac12\sin u=0.1$: $u\approx0.1987$, קרוב ל-0.2 ✓. ופיזיקלית: $u$ משתנה הכי מהר ליד השמש
+          ($u=0$, קצב 2) והכי לאט רחוק ממנה ($u=\pi$, קצב $\frac23$), כמו שכוכב לכת נע מהר יותר ליד השמש (החוק השני של
+          קפלר) ✓.
+      - kind: result
+        text: >-
+          $u(M)$ גזירה לכל $M$; $\frac{du}{dM}=\frac{1}{1-\frac12\cos u}$, 2 ב-$u=0$ ו-$\frac23$ ב-$u=\pi$; $u(0.1)\approx0.2$.
+
+  - id: W-10.6-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-10.6-2, OBJ-10.6-3]
+    prompt: >-
+      חלקיק במסה 1 נע על קו עם אנרגיה פוטנציאלית $U(x)=\frac{x^4}{4}$ ואנרגיה $E=4$, כך ש-$\frac12v^2+\frac{x^4}{4}=4$, כאשר
+      $v$ המהירות. במישור שבו הצירים הם $x$ ו-$v$, זה קו גובה.
+
+
+      (א) ליד אילו נקודות של הקו אי אפשר לכתוב את $v$ כפונקציה של $x$? מה המשמעות הפיזיקלית שלהן, ומה המשיק שם?
+
+
+      (ב) חשבו את $\frac{dv}{dx}$ בנקודה שבה $x=1$ ו-$v>0$, והראו ש-$v\frac{dv}{dx}=-U'(x)$.
+
+
+      (ג) האם יש על הקו נקודה שליד אף אחת משתי הקריאות, $v(x)$ או $x(v)$, אינה עובדת?
+    answer: >-
+      (א) $(\pm2,0)$, נקודות ההחזרה; המשיקים $x=\pm2$. (ב) $\frac{dv}{dx}=-\frac{x^3}{v}=-\frac{2}{\sqrt{30}}\approx-0.365$; $v\frac{dv}{dx}=-x^3$.
+      (ג) לא.
+    solution:
+      - kind: idea
+        text: >-
+          $F(x,v)=\frac12v^2+\frac{x^4}{4}-4$, $F_x=x^3$, $F_v=v$. $v(x)$ מובטחת כש-$F_v\ne0$, $x(v)$ כש-$F_x\ne0$; המשיק
+          מהגרדיאנט.
+      - kind: computation
+        text: >-
+          (א) $F_v=v=0$: אז $\frac{x^4}{4}=4$, $x=\pm2$. הנקודות $(2,0)$ ו-$(-2,0)$: שם החלקיק נעצר ומשנה כיוון, נקודות
+          ההחזרה. ליד $x=2$ יש לכל $x<2$ קרוב שתי מהירויות $\pm v$, הלוך וחזור, ולכן אין $v(x)$. שם $F_x=\pm8\ne0$, $\nabla F=(\pm8,0)$,
+          והמשיקים $x=2$ ו-$x=-2$: אנכיים.
+      - kind: computation
+        text: >-
+          (ב) ב-$x=1$: $\frac12v^2=4-\frac14=\frac{15}{4}$, $v=\sqrt{\frac{15}{2}}=\frac{\sqrt{30}}{2}$. $\frac{dv}{dx}=-\frac{F_x}{F_v}=-\frac{x^3}{v}=-\frac{2}{\sqrt{30}}\approx-0.365$.
+      - kind: computation
+        text: >-
+          ובאופן כללי $v\frac{dv}{dx}=v\cdot\left(-\frac{x^3}{v}\right)=-x^3=-U'(x)$. ומכיוון ש-$v=\frac{dx}{dt}$, לפי כלל השרשרת
+          $v\frac{dv}{dx}=\frac{dv}{dx}\frac{dx}{dt}=\frac{dv}{dt}$, התאוצה: זה החוק השני של ניוטון עם הכוח $-U'(x)$.
+      - kind: step
+        text: >-
+          (ג) שתי הקריאות נכשלות יחד רק כש-$F_x=F_v=0$, כלומר $x=0$ וגם $v=0$. אבל $(0,0)$ אינה על הקו: שם האנרגיה 0, לא 4.
+      - kind: check
+        text: >-
+          הנקודה $\left(1,\frac{\sqrt{30}}{2}\right)$ על הקו: $\frac12\cdot\frac{30}{4}+\frac14=\frac{15}{4}+\frac14=4$ ✓. והסימן: ב-$x=1$
+          הכוח $-U'(1)=-1$ מאט חלקיק שנע ימינה, ולכן $v$ קטנה כש-$x$ גדל, $\frac{dv}{dx}<0$ ✓.
+      - kind: result
+        text: >-
+          (א) רק ליד נקודות ההחזרה $(\pm2,0)$, עם משיקים אנכיים $x=\pm2$. (ב) $\frac{dv}{dx}=-\frac{2}{\sqrt{30}}$, ו-$v\frac{dv}{dx}=-x^3=-U'(x)$.
+          (ג) אין נקודה כזו.
+
+challenge:
+  - id: W-10.6-c1
+    stars: 1
+    objectives: [OBJ-10.6-1, OBJ-10.6-3]
+    prompt: >-
+      האסטרואידה היא העקום $x^{2/3}+y^{2/3}=a^{2/3}$, כאשר $a>0$.
+
+
+      (א) חשבו את $\frac{dy}{dx}$ בעזרת הנגזרות החלקיות, בנקודות שבהן $x\ne0$ ו-$y\ne0$.
+
+
+      (ב) המשיק בנקודה $(x_0,y_0)$ של האסטרואידה ברביע הראשון חותך את שני הצירים. הראו שאורך הקטע של המשיק בין שתי
+      נקודות החיתוך הוא $a$, בלי תלות בנקודה.
+
+
+      (ג) למה אי אפשר להפעיל את משפט הפונקציה הסתומה בנקודה $(a,0)$? מה קורה לעקום שם?
+    answer: >-
+      (א) $\frac{dy}{dx}=-\left(\frac yx\right)^{1/3}$. (ב) החיתוכים $\left(x_0^{1/3}a^{2/3},\,0\right)$ ו-$\left(0,\,y_0^{1/3}a^{2/3}\right)$, והאורך $a$.
+      (ג) $F$ אינה גזירה בנקודות שבהן $y=0$ (האיבר $y^{2/3}$); לעקום יש שם חוד.
+    solution:
+      - kind: idea
+        text: >-
+          $F=x^{2/3}+y^{2/3}-a^{2/3}$, ו-$\frac{dy}{dx}=-\frac{F_x}{F_y}$. את המשיק כותבים בשיפוע הזה, ומוצאים את החיתוכים עם
+          הצירים. בסוף משתמשים במשוואת העקום, $x_0^{2/3}+y_0^{2/3}=a^{2/3}$, כדי לפשט.
+      - kind: computation
+        text: >-
+          (א) $F_x=\frac23x^{-1/3}$, $F_y=\frac23y^{-1/3}$ (כש-$x,y\ne0$). לכן $\frac{dy}{dx}=-\frac{x^{-1/3}}{y^{-1/3}}=-\left(\frac yx\right)^{1/3}$.
+      - kind: computation
+        text: >-
+          (ב) עם $m=-\left(\frac{y_0}{x_0}\right)^{1/3}$, המשיק הוא $y=y_0+m(x-x_0)$. החיתוך עם ציר $x$ ($y=0$):
+          $X=x_0-\frac{y_0}{m}=x_0+x_0^{1/3}y_0^{2/3}=x_0^{1/3}\left(x_0^{2/3}+y_0^{2/3}\right)=x_0^{1/3}a^{2/3}$.
+      - kind: computation
+        text: >-
+          החיתוך עם ציר $y$ ($x=0$): $Y=y_0-mx_0=y_0+y_0^{1/3}x_0^{2/3}=y_0^{1/3}a^{2/3}$, באותו חישוב עם התפקידים מוחלפים.
+      - kind: computation
+        text: >-
+          אורך הקטע, לפי פיתגורס: $X^2+Y^2=a^{4/3}\left(x_0^{2/3}+y_0^{2/3}\right)=a^{4/3}\cdot a^{2/3}=a^2$, ולכן האורך $a$.
+      - kind: step
+        text: >-
+          (ג) המשפט דורש ש-$F$ תהיה גזירה ברציפות ליד הנקודה. אבל $y^{2/3}$ אינה גזירה ב-$y=0$: הנגזרת $\frac23y^{-1/3}$ שואפת
+          לאינסוף. ליד $(a,0)$ שני הענפים $y=\pm\left(a^{2/3}-x^{2/3}\right)^{3/2}$ נפגשים, ושניהם משיקים לציר $x$: לעקום יש
+          שם חוד (שיעור 9.2). ליד $(a,0)$ אין פונקציה $y(x)$: לכל $x$ קצת קטן מ-$a$ יש שני ערכים, $\pm$. ו-$x$ היא אמנם פונקציה
+          של $y$, $x=\left(a^{2/3}-y^{2/3}\right)^{3/2}$, אבל היא לא גזירה ב-$y=0$: הנגזרת שלה,
+          $-\left(a^{2/3}-y^{2/3}\right)^{1/2}y^{-1/3}$, שואפת לאינסוף.
+      - kind: check
+        text: >-
+          מספרית, עם $a=8$ ו-$x_0=1$: $y_0^{2/3}=4-1=3$, $y_0=3^{3/2}\approx5.196$. $X=1\cdot4=4$, $Y=3^{1/2}\cdot4\approx6.928$, ו-$\sqrt{16+48}=8=a$ ✓.
+          זה גם הציור הפיזיקלי: סולם באורך $a$ שמחליק בין קיר לרצפה נוגע בכל רגע באסטרואידה.
+      - kind: result
+        text: >-
+          $\frac{dy}{dx}=-\left(\frac yx\right)^{1/3}$; כל משיק ברביע הראשון חותך מהצירים קטע באורך $a$; ב-$(a,0)$ $F$ אינה גזירה,
+          ולעקום יש חוד.
+    source:
+      name: 'G. Strang, E. Herman, Calculus Volume 3 (OpenStax)'
+      year: 2016
+      problem: 'Section 4.5 (The Chain Rule), exercise 235 is part (a); parts (b) and (c) added'
+      url: https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167793498214
+      verified: '2026-11-30'
+      adapted: true
+
+  - id: W-10.6-c2
+    stars: 1
+    objectives: [OBJ-10.6-1]
+    prompt: >-
+      ארבעה משתנים $x$, $y$, $z$, $t$ קשורים במשוואה לינארית $ax+by+cz+dt=0$, כאשר $a,b,c,d\ne0$. כל משתנה הוא פונקציה של
+      שלושת האחרים.
+
+
+      (א) חשבו את המכפלה $\frac{\partial x}{\partial y}\cdot\frac{\partial y}{\partial z}\cdot\frac{\partial z}{\partial t}\cdot\frac{\partial t}{\partial x}$, כאשר בכל
+      גורם שני המשתנים האחרים קבועים. (זה "כלל המכפלה הרביעית", המקביל לכלל המכפלה המשולשת של השיעור.)
+
+
+      (ב) הראו שאותה תוצאה מתקבלת לכל משוואה $F(x,y,z,t)=0$, בנקודה שבה ארבע הנגזרות החלקיות של $F$ אינן אפס.
+
+
+      (ג) מה תהיה המכפלה המקבילה ל-$n$ משתנים?
+    answer: >-
+      (א) $+1$. (ב) כל גורם הוא מנה $-\frac{F_\cdot}{F_\cdot}$, והמנות מצטמצמות; נשארים ארבעה מינוסים. (ג) $(-1)^n$.
+    solution:
+      - kind: idea
+        text: >-
+          כל גורם הוא נגזרת של פונקציה סתומה: אם $x=x(y,z,t)$, גוזרים את $F\bigl(x(y,z,t),y,z,t\bigr)=0$ לפי $y$ כש-$z,t$ קבועים, ומקבלים
+          $F_x\frac{\partial x}{\partial y}+F_y=0$, כלומר $\frac{\partial x}{\partial y}=-\frac{F_y}{F_x}$. כך כל גורם, עם מינוס.
+      - kind: computation
+        text: >-
+          (א) כאן $F=ax+by+cz+dt$: $\frac{\partial x}{\partial y}=-\frac ba$, $\frac{\partial y}{\partial z}=-\frac cb$, $\frac{\partial z}{\partial t}=-\frac dc$,
+          $\frac{\partial t}{\partial x}=-\frac ad$. המכפלה: $(-1)^4\cdot\frac{b\,c\,d\,a}{a\,b\,c\,d}=1$.
+      - kind: computation
+        text: >-
+          (ב) באותו אופן, $\left(-\frac{F_y}{F_x}\right)\left(-\frac{F_z}{F_y}\right)\left(-\frac{F_t}{F_z}\right)\left(-\frac{F_x}{F_t}\right)=(-1)^4=1$: הנגזרות של $F$
+          הן מספרים ומצטמצמות, וכל גורם תורם מינוס אחד.
+      - kind: step
+        text: >-
+          (ג) עם $n$ משתנים יש $n$ גורמים במעגל, כל אחד עם מינוס, ולכן המכפלה $(-1)^n$: $-1$ לשלושה משתנים (כלל המכפלה
+          המשולשת), $+1$ לארבעה, $-1$ לחמישה. ולשני משתנים, $\frac{dx}{dy}\cdot\frac{dy}{dx}=+1$: הנגזרת של פונקציה הפוכה (שיעור 5.4).
+      - kind: check
+        text: >-
+          דוגמה לא לינארית: $xy+zt=2$ בנקודה $(1,1,1,1)$. בבידוד מפורש, $x=\frac{2-zt}{y}$ נותן $\frac{\partial x}{\partial y}=-1$,
+          $y=\frac{2-zt}{x}$ נותן $\frac{\partial y}{\partial z}=-1$, $z=\frac{2-xy}{t}$ נותן $\frac{\partial z}{\partial t}=-1$, ו-$t=\frac{2-xy}{z}$
+          נותן $\frac{\partial t}{\partial x}=-1$. המכפלה $(-1)^4=1$ ✓.
+      - kind: result
+        text: >-
+          המכפלה היא $+1$ לארבעה משתנים, ובאופן כללי $(-1)^n$ ל-$n$ משתנים.
+    source:
+      name: 'J. R. Chasnov, Vector Calculus for Engineers (lecture notes, HKUST)'
+      year: 2019
+      problem: 'Problems for Lecture 16 (Triple product rule, example), problem 2; parts (b) and (c) added'
+      url: https://www.math.hkust.edu.hk/~machas/vector-calculus-for-engineers.pdf
+      verified: '2026-11-30'
+      adapted: true
