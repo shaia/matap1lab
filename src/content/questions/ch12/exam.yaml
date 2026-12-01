@@ -136,14 +136,14 @@ questions:
             correct: true
             feedback: >-
               נכון. על החרוט $z=\sqrt{x^2+y^2}$, כלומר $r\cos\theta=r\sin\theta$ ו-$\theta=\frac\pi4$; מעליו (קרוב יותר לציר
-              $z$) $\theta<\frac\pi4$. הספרה היא $r=2$.
+              $z$) $\theta<\frac\pi4$. הספירה היא $r=2$.
           - text: '$0\le r\le2$, $\frac\pi4\le\theta\le\frac\pi2$, $0\le\varphi\le2\pi$'
             feedback: >-
               אלה הנקודות שבין החרוט למישור $xy$, כלומר **מתחת** לחרוט.
             misconception: MC-c12-spherical-ranges
           - text: '$0\le r\le4$, $0\le\theta\le\frac\pi4$, $0\le\varphi\le2\pi$'
             feedback: >-
-              $x^2+y^2+z^2=r^2$, ולכן הספרה היא $r=2$, לא $r=4$.
+              $x^2+y^2+z^2=r^2$, ולכן הספירה היא $r=2$, לא $r=4$.
             misconception: MC-c12-polar-limits
 
       - label: ב
@@ -192,7 +192,7 @@ questions:
               $V=\frac{8\pi\left(2-\sqrt2\right)}{3}$, ולכן $\bar z=\frac{2\pi}{V}=\frac{3}{4\left(2-\sqrt2\right)}=\frac34+\frac{3\sqrt2}{8}\approx1.28$.
           - kind: check
             text: >-
-              $0<\bar z<2$, כמו שצריך. ובגליליות: $r\le z\le\sqrt{4-r^2}$, $0\le r\le\sqrt2$, ו-$\int_0^{2\pi}\!\int_0^{\sqrt2}\frac{4-2r^2}{2}\,r\,dr\,d\theta=2\pi$:
+              $0<\bar z<2$, כמו שצריך. ובגליליות ($r$ עכשיו המרחק מציר $z$): $r\le z\le\sqrt{4-r^2}$, $0\le r\le\sqrt2$, ו-$\int_0^{2\pi}\!\int_0^{\sqrt2}\frac{4-2r^2}{2}\,r\,dr\,d\theta=2\pi$:
               אותו מומנט. $\bar z$ גבוה מזה של חצי כדור ($\frac34$), כי הגביע צר למטה והחומר מרוכז למעלה.
           - kind: result
             text: '$(\bar x,\bar y,\bar z)=\left(0,\ 0,\ \frac34+\frac{3\sqrt2}{8}\right)\approx(0,0,1.28)$.'

@@ -1,0 +1,478 @@
+# Workbook of lesson 12.8 — Green's theorem (enrichment: from the notes, not the 80114 syllabus).
+# Objectives (src/course.ts):
+#   OBJ-12.8-1  state Green's theorem for a simple closed curve in the plane, positively oriented
+#   OBJ-12.8-2  use Green's theorem to compute a line integral by a double integral, and conversely
+#   OBJ-12.8-3  compute the area of a region by a line integral over its boundary
+# Order of knowledge: chapters 1–11 and 12.1–12.8 (no surface integrals, no flux, no Stokes). Every number recomputed
+# with sympy in screens/tools/lesson-12-8.py (each line integral both directly and by Green). Notation: the notes' M, N
+# are P, Q.
+lesson: '12.8'
+practice:
+  - id: W-12.8-01
+    level: basic
+    objectives: [OBJ-12.8-1]
+    prompt: >-
+      לכל אחד מהאינטגרלים, כש-$C$ השפה של תחום $D$ בכיוון החיובי, כתבו את האינטגרל הכפול שמשפט גרין נותן (בלי לחשב אותו).
+
+
+      (א) $\oint_Cx^2y\,dx+xy^2\,dy$
+
+
+      (ב) $\oint_Cx^2\,dx+y^2\,dy$
+
+
+      (ג) $\oint_Cye^x\,dx+\left(e^x+2x\right)dy$
+    answer: >-
+      (א) $\iint_D\left(y^2-x^2\right)dA$. (ב) $\iint_D0\,dA=0$. (ג) $\iint_D2\,dA$, פעמיים השטח של $D$.
+    solution:
+      - kind: theorem
+        text: >-
+          $\oint_CP\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA$: $P$ הוא
+          המקדם של $dx$, $Q$ של $dy$.
+      - kind: computation
+        text: >-
+          (א) $P=x^2y$, $Q=xy^2$: $\frac{\partial Q}{\partial x}=y^2$, $\frac{\partial P}{\partial y}=x^2$, וההפרש
+          $y^2-x^2$.
+      - kind: computation
+        text: >-
+          (ב) $P=x^2$, $Q=y^2$: $\frac{\partial Q}{\partial x}=0$ ו-$\frac{\partial P}{\partial y}=0$. ההפרש $0$, והאינטגרל $0$
+          על כל עקום סגור פשוט.
+      - kind: computation
+        text: >-
+          (ג) $P=ye^x$, $Q=e^x+2x$: $\frac{\partial Q}{\partial x}=e^x+2$, $\frac{\partial P}{\partial y}=e^x$, וההפרש $2$.
+      - kind: check
+        text: >-
+          (ב) הוא השדה $\nabla\left(\frac{x^3}{3}+\frac{y^3}{3}\right)$, שדה גרדיאנט, ולכן העבודה שלו על עקום סגור $0$ (שיעור
+          11.5), בהתאם ✓. ב-(ג) $e^x$ מתקזז, כי $ye^x$ ו-$e^x$ הם הרכיבים של $\nabla\left(ye^x\right)$; נשאר רק $2x$ ליד $dy$.
+      - kind: result
+        text: >-
+          (א) $\iint_D\left(y^2-x^2\right)dA$; (ב) $0$; (ג) $\iint_D2\,dA$.
+
+  - id: W-12.8-02
+    level: basic
+    objectives: [OBJ-12.8-2]
+    prompt: >-
+      $C$ השפה של המלבן $[0,2]\times[0,1]$ נגד כיוון השעון. חשבו את $\oint_C(x-3y)\,dx+\left(2x+y^2\right)dy$ בעזרת משפט גרין.
+    answer: '$10$'
+    solution:
+      - kind: idea
+        text: >-
+          במקום ארבעה אינטגרלים על ארבע צלעות, אינטגרל כפול אחד. העקום סגור, פשוט, בכיוון החיובי, והשדה פולינומי.
+      - kind: computation
+        text: >-
+          $P=x-3y$, $Q=2x+y^2$: $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=2-(-3)=5$.
+      - kind: computation
+        text: >-
+          $\iint_D5\,dA=5\cdot(2\cdot1)=10$.
+      - kind: check
+        text: >-
+          ישירות: על $y=0$, ימינה, $\int_0^2x\,dx=2$; על $x=2$, למעלה, $\int_0^1\left(4+y^2\right)dy=\frac{13}{3}$; על $y=1$, שמאלה,
+          $\int_2^0(x-3)\,dx=4$; על $x=0$, למטה, $\int_1^0y^2\,dy=-\frac13$. סך הכול $2+\frac{13}{3}+4-\frac13=10$ ✓.
+      - kind: result
+        text: >-
+          $\oint_C(x-3y)\,dx+\left(2x+y^2\right)dy=10$.
+
+  - id: W-12.8-03
+    level: basic
+    objectives: [OBJ-12.8-3]
+    prompt: >-
+      חשבו את השטח של עיגול ברדיוס $R$ בעזרת $A=\frac12\oint_C\left(x\,dy-y\,dx\right)$, כש-$C$ המעגל $x=R\cos t$, $y=R\sin t$,
+      $0\le t\le2\pi$.
+    answer: '$\pi R^2$'
+    solution:
+      - kind: idea
+        text: >-
+          לפי גרין עם $P=-\frac y2$, $Q=\frac x2$: $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=1$, ולכן
+          האינטגרל הקווי הוא השטח. נשאר להציב את הפרמטריזציה.
+      - kind: step
+        text: >-
+          הכיוון: ב-$t=0$ הנקודה ב-$(R,0)$, וב-$t=\frac\pi2$ ב-$(0,R)$: נגד כיוון השעון, הכיוון החיובי.
+      - kind: computation
+        text: >-
+          $dx=-R\sin t\,dt$, $dy=R\cos t\,dt$, ולכן $x\,dy-y\,dx=\left(R^2\cos^2t+R^2\sin^2t\right)dt=R^2\,dt$.
+      - kind: computation
+        text: >-
+          $A=\frac12\int_0^{2\pi}R^2\,dt=\pi R^2$.
+      - kind: check
+        text: >-
+          זו הנוסחה המוכרת ✓. ובתמונה של איור 12.8ב: כל משולש דק מהמרכז הוא כמעט משולש עם בסיס $R\,dt$ וגובה $R$, בשטח
+          $\frac12R^2\,dt$, בדיוק האינטגרנד.
+      - kind: result
+        text: >-
+          $A=\pi R^2$.
+
+  - id: W-12.8-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.8-1, OBJ-12.8-3]
+    prompt: >-
+      לכל אחד מהעקומים הסגורים קבעו אם הוא מוקף בכיוון החיובי, ובלי לחשב אינטגרל של פונקציה של $t$, מצאו את $\oint_Cx\,dy$.
+
+
+      (א) $\vec r(t)=(3\cos t,\ -3\sin t)$, $0\le t\le2\pi$
+
+
+      (ב) $\vec r(t)=(\sin t,\ \cos t)$, $0\le t\le2\pi$
+
+
+      (ג) $\vec r(t)=(2+\cos t,\ \sin t)$, $0\le t\le2\pi$
+
+
+      (ד) המשולש $(0,0)\to(0,2)\to(2,0)\to(0,0)$
+    answer: >-
+      (א) עם כיוון השעון, $-9\pi$. (ב) עם כיוון השעון, $-\pi$. (ג) בכיוון החיובי, $\pi$. (ד) עם כיוון השעון, $-2$.
+    solution:
+      - kind: idea
+        text: >-
+          $\oint_Cx\,dy$ הוא השטח כשהעקום בכיוון החיובי, ומינוס השטח כשהוא עם כיוון השעון. את הכיוון קוראים משני ערכים קרובים
+          של הפרמטר.
+      - kind: step
+        text: >-
+          (א) ב-$t=0$ הנקודה ב-$(3,0)$, וב-$t=\frac\pi2$ ב-$(0,-3)$: ירדה מהצד הימני, עם כיוון השעון. שטח העיגול $9\pi$,
+          ולכן $\oint_Cx\,dy=-9\pi$.
+      - kind: step
+        text: >-
+          (ב) ב-$t=0$ הנקודה ב-$(0,1)$, וב-$t=\frac\pi2$ ב-$(1,0)$: מלמעלה ימינה ולמטה, עם כיוון השעון. שטח $\pi$, ולכן $-\pi$.
+      - kind: step
+        text: >-
+          (ג) מעגל ברדיוס 1 סביב $(2,0)$. ב-$t=0$ הנקודה ב-$(3,0)$ וב-$t=\frac\pi2$ ב-$(2,1)$: עלתה מהצד הימני, נגד כיוון
+          השעון. שטח $\pi$, ולכן $\pi$. המיקום של המעגל לא משנה את השטח.
+      - kind: step
+        text: >-
+          (ד) מ-$(0,0)$ עולים לאורך ציר $y$, ואז יורדים באלכסון ימינה: הפנים, שמימין לציר $y$, נמצא **מימין** להולך. עם כיוון
+          השעון. שטח המשולש $\frac12\cdot2\cdot2=2$, ולכן $-2$.
+      - kind: check
+        text: >-
+          (ד) ישירות: על הצלע $x=0$, $x\,dy=0$; על הצלע מ-$(2,0)$ ל-$(0,0)$, $dy=0$; על האלכסון מ-$(0,2)$ ל-$(2,0)$, $x=2t$,
+          $y=2-2t$, $\int_0^12t\cdot(-2)\,dt=-2$ ✓.
+      - kind: result
+        text: >-
+          (א) $-9\pi$; (ב) $-\pi$; (ג) $\pi$, הכיוון החיובי; (ד) $-2$.
+
+  - id: W-12.8-05
+    level: mid
+    objectives: [OBJ-12.8-2]
+    prompt: >-
+      $C$ השפה של הריבוע $[0,1]\times[0,1]$ נגד כיוון השעון. חשבו את $\oint_C\left(x^2-y^2\right)dx+2xy\,dy$ בעזרת משפט גרין,
+      ובדקו בחישוב ישיר על ארבע הצלעות.
+    answer: '$2$'
+    solution:
+      - kind: computation
+        text: >-
+          $P=x^2-y^2$, $Q=2xy$: $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=2y-(-2y)=4y$.
+      - kind: computation
+        text: >-
+          $\iint_D4y\,dA=\int_0^1\!\int_0^14y\,dy\,dx=2$.
+      - kind: step
+        text: >-
+          ישירות, נגד כיוון השעון. הצלע התחתונה, $y=0$, $x$ מ-0 ל-1: $dy=0$, ונשאר $\int_0^1x^2\,dx=\frac13$.
+      - kind: step
+        text: >-
+          הצלע הימנית, $x=1$, $y$ מ-0 ל-1: $dx=0$, ונשאר $\int_0^12y\,dy=1$.
+      - kind: step
+        text: >-
+          הצלע העליונה, $y=1$, $x$ **מ-1 ל-0**: $\int_1^0\left(x^2-1\right)dx=-\left(\frac13-1\right)=\frac23$.
+      - kind: step
+        text: >-
+          הצלע השמאלית, $x=0$: $dx=0$ ו-$Q=0$, ולכן $0$.
+      - kind: check
+        text: >-
+          $\frac13+1+\frac23+0=2$, כמו האינטגרל הכפול ✓. והסימן מתאים: $4y\ge0$ בריבוע.
+      - kind: result
+        text: >-
+          $\oint_C\left(x^2-y^2\right)dx+2xy\,dy=2$.
+
+  - id: W-12.8-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.8-1, OBJ-12.8-2]
+    prompt: >-
+      $\vec F=\left(\frac{-y}{x^2+y^2},\ \frac{x}{x^2+y^2}\right)$, שדה המערבולת, ו-$\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=0$
+      בכל נקודה שבה הוא מוגדר.
+
+
+      (א) חשבו את $\oint_C\vec F\cdot d\vec r$ על המעגל $(x-3)^2+y^2=1$, נגד כיוון השעון.
+
+
+      (ב) חשבו אותו על המעגל $x^2+y^2=4$, נגד כיוון השעון.
+
+
+      (ג) הסבירו למה משפט גרין נותן את (א) ולא את (ב).
+    answer: >-
+      (א) $0$, לפי גרין. (ב) $2\pi$, בחישוב ישיר. (ג) העיגול של (ב) מכיל את הראשית, שבה השדה לא מוגדר, ולכן המשפט לא חל עליו.
+    solution:
+      - kind: idea
+        text: >-
+          לפני גרין בודקים את התנאים: השדה צריך להיות גזיר ברציפות בכל התחום שבתוך העקום.
+      - kind: step
+        text: >-
+          (א) העיגול $(x-3)^2+y^2\le1$ נמצא בין $x=2$ ל-$x=4$, ואינו מכיל את הראשית. בו השדה גזיר ברציפות, ולכן
+          $\oint_C\vec F\cdot d\vec r=\iint_D0\,dA=0$.
+      - kind: computation
+        text: >-
+          (ב) ישירות: $x=2\cos t$, $y=2\sin t$, ו-$x^2+y^2=4$. $\vec F=\frac{(-2\sin t,\ 2\cos t)}{4}$, $\vec r\,'=(-2\sin t,\ 2\cos t)$,
+          והמכפלה הסקלרית $\frac{4\sin^2t+4\cos^2t}{4}=1$. לכן $\oint_C\vec F\cdot d\vec r=\int_0^{2\pi}1\,dt=2\pi$.
+      - kind: step
+        text: >-
+          (ג) העיגול $x^2+y^2\le4$ מכיל את הראשית, ושם השדה לא מוגדר: התנאי "נגזרות חלקיות רציפות בכל $D$" נשבר. גרין לא חל,
+          ואין סתירה בכך ש-$2\pi\ne0$. כל הסיבוב של המערבולת מרוכז בנקודה הזו.
+      - kind: check
+        text: >-
+          כמו בשיעור 11.5: העבודה של המערבולת היא השינוי בזווית של הנקודה סביב הראשית. במעגל של (א) הזווית חוזרת לערכה, ובמעגל
+          של (ב) היא גדלה בסיבוב שלם, $2\pi$ ✓.
+      - kind: result
+        text: >-
+          (א) $0$; (ב) $2\pi$; (ג) הראשית בתוך העיגול של (ב), והשדה לא מוגדר בה.
+
+  - id: W-12.8-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.8-2, OBJ-12.8-3]
+    prompt: >-
+      גז במנוע עובר מחזור במישור שבו הנפח $V$ על הציר האופקי והלחץ $p$ על הציר האנכי (בלי יחידות): מ-$(1,2)$ עולים ל-$(1,5)$,
+      משם ימינה ל-$(3,5)$, יורדים ל-$(3,2)$, וחוזרים שמאלה ל-$(1,2)$. העבודה שהגז עושה במחזור היא $W=\oint p\,dV$.
+
+
+      (א) האם המחזור מוקף בכיוון החיובי?
+
+
+      (ב) חשבו את $W$ בעזרת משפט גרין.
+
+
+      (ג) מה היה $W$ אילו המחזור היה עובר באותן ארבע נקודות בסדר ההפוך?
+    answer: >-
+      (א) לא: עם כיוון השעון. (ב) $W=6$, השטח של המלבן. (ג) $-6$.
+    solution:
+      - kind: idea
+        text: >-
+          עם $x=V$, $y=p$: $W=\oint y\,dx$, ולפי גרין $\oint y\,dx$ בכיוון החיובי הוא מינוס השטח ($P=y$, $Q=0$, וההפרש $-1$).
+      - kind: step
+        text: >-
+          (א) מ-$(1,2)$ עולים לאורך הצלע השמאלית, ואז ימינה למעלה: הפנים, שמימין לצלע השמאלית, נמצא מימין להולך. עם כיוון
+          השעון, לא הכיוון החיובי.
+      - kind: computation
+        text: >-
+          (ב) השטח של המלבן $[1,3]\times[2,5]$ הוא $2\cdot3=6$. בכיוון החיובי $\oint y\,dx=-6$, ועם כיוון השעון הסימן מתהפך:
+          $W=6$.
+      - kind: step
+        text: >-
+          (ג) בסדר ההפוך המחזור נגד כיוון השעון, ו-$W=-6$: הגז מקבל עבודה במקום להפיק אותה.
+      - kind: check
+        text: >-
+          ישירות, ב-(ב): על הצלעות האנכיות $dV=0$. על העליונה, $p=5$, $V$ מ-1 ל-3: $5\cdot2=10$. על התחתונה, $p=2$, $V$ מ-3
+          ל-1: $2\cdot(-2)=-4$. סך הכול $6$ ✓. במילים: בהתפשטות, בלחץ הגבוה, הגז עושה יותר עבודה מזו שנעשית עליו בדחיסה,
+          בלחץ הנמוך.
+      - kind: result
+        text: >-
+          (א) עם כיוון השעון; (ב) $W=6$; (ג) $W=-6$.
+
+  - id: W-12.8-08
+    level: exam
+    objectives: [OBJ-12.8-3]
+    prompt: >-
+      (א) עקום סגור פשוט נתון בקואורדינטות קוטביות, $r=f(\theta)$, $0\le\theta\le2\pi$, עם $f\ge0$ ($f=0$ לכל היותר בזוויות בודדות, כמו בחוד של הקרדיואידה ב-(ב)), כלומר
+      $x=f(t)\cos t$, $y=f(t)\sin t$. הראו ש-$x\,dy-y\,dx=f(t)^2\,dt$, והסיקו שהשטח שבתוכו הוא $\frac12\int_0^{2\pi}f(\theta)^2\,d\theta$.
+
+
+      (ב) חשבו את השטח של הקרדיואידה $r=1+\cos\theta$.
+    answer: >-
+      (א) $A=\frac12\oint_C\left(x\,dy-y\,dx\right)=\frac12\int_0^{2\pi}f(\theta)^2\,d\theta$. (ב) $\frac{3\pi}{2}$.
+    solution:
+      - kind: idea
+        text: >-
+          השטח הוא $\frac12\oint_C\left(x\,dy-y\,dx\right)$ (גרין), ובקוטביות הצירוף $x\,dy-y\,dx$ מתפשט יפה.
+      - kind: computation
+        text: >-
+          (א) בכלל המכפלה: $dx=\left(f'\cos t-f\sin t\right)dt$, $dy=\left(f'\sin t+f\cos t\right)dt$.
+      - kind: computation
+        text: >-
+          $x\,dy=\left(ff'\cos t\sin t+f^2\cos^2t\right)dt$, $y\,dx=\left(ff'\sin t\cos t-f^2\sin^2t\right)dt$. בהפרש
+          האיברים עם $f'$ מתבטלים: $x\,dy-y\,dx=f^2\left(\cos^2t+\sin^2t\right)dt=f(t)^2\,dt$.
+      - kind: step
+        text: >-
+          כש-$t$ גדל הזווית גדלה והנקודה מסתובבת נגד כיוון השעון: הכיוון החיובי. לכן
+          $A=\frac12\int_0^{2\pi}f(\theta)^2\,d\theta$.
+      - kind: computation
+        text: >-
+          (ב) $f=1+\cos\theta$: $f^2=1+2\cos\theta+\cos^2\theta$, ו-$\int_0^{2\pi}f^2\,d\theta=2\pi+0+\pi=3\pi$. לכן $A=\frac{3\pi}{2}$.
+      - kind: check
+        text: >-
+          (א) עם $f=R$ קבוע מתקבל $\frac12\cdot2\pi R^2=\pi R^2$ ✓. והנוסחה מתאימה לשיעור 12.3: בתחום $0\le r\le f(\theta)$,
+          $\iint1\,dA=\int_0^{2\pi}\!\int_0^{f(\theta)}r\,dr\,d\theta=\frac12\int_0^{2\pi}f^2\,d\theta$ ✓. (ב) הקרדיואידה בין
+          $r=0$ ל-$r=2$, ו-$\frac{3\pi}{2}\approx4.71$ בין $0$ לשטח העיגול ברדיוס 2, $4\pi$ ✓.
+      - kind: result
+        text: >-
+          (א) $A=\frac12\int_0^{2\pi}f(\theta)^2\,d\theta$; (ב) $\frac{3\pi}{2}$.
+
+  - id: W-12.8-09
+    level: exam
+    objectives: [OBJ-12.8-2]
+    prompt: >-
+      $K$ חצי המעגל העליון $x^2+y^2=4$, $y\ge0$, מ-$(2,0)$ ל-$(-2,0)$ (קשת פתוחה). חשבו את
+      $\int_K\left(y^2+e^x\right)dx+\left(3xy+e^y\right)dy$.
+
+
+      הדרכה: סגרו את $K$ בקטע על ציר $x$ והשתמשו במשפט גרין.
+    answer: '$\frac{16}{3}-e^2+e^{-2}\approx-1.920$'
+    solution:
+      - kind: idea
+        text: >-
+          על $K$ עצמו האינטגרנד מסובך. מוסיפים את הקטע $S$ מ-$(-2,0)$ ל-$(2,0)$: $K$ ואחריו $S$ הם עקום סגור פשוט בכיוון
+          החיובי, השפה של חצי העיגול $D$. גרין נותן את הסכום, ועל $S$ קל לחשב לבד.
+      - kind: computation
+        text: >-
+          $P=y^2+e^x$, $Q=3xy+e^y$: $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=3y-2y=y$.
+      - kind: computation
+        text: >-
+          בקוטביות, על חצי העיגול $0\le r\le2$, $0\le\theta\le\pi$:
+          $\iint_Dy\,dA=\int_0^\pi\!\int_0^2r\sin\theta\,r\,dr\,d\theta=\frac83\cdot2=\frac{16}{3}$.
+      - kind: computation
+        text: >-
+          על $S$: $y=0$ ו-$dy=0$, $x$ מ-$-2$ ל-$2$: $\int_{-2}^{2}e^x\,dx=e^2-e^{-2}$.
+      - kind: computation
+        text: >-
+          האינטגרל על $K$ הוא האינטגרל על העקום הסגור פחות האינטגרל על $S$: $\frac{16}{3}-\left(e^2-e^{-2}\right)$, כלומר
+          בערך $5.333-7.254=-1.920$.
+      - kind: check
+        text: >-
+          חישוב ישיר של $\int_K$ בפרמטריזציה $(2\cos t,2\sin t)$, $0\le t\le\pi$, באינטגרציה נומרית (סימפסון, שיעור 8.4) נותן
+          $-1.9204$ ✓. והסימן סביר: על $S$ האינטגרל $7.25$, יותר מכל האינטגרל הכפול, ולכן על $K$ חייב לצאת מספר שלילי.
+      - kind: result
+        text: >-
+          האינטגרל על $K$ הוא $\frac{16}{3}-e^2+e^{-2}\approx-1.920$.
+
+  - id: W-12.8-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-12.8-1, OBJ-12.8-2]
+    prompt: >-
+      בין כל העקומים הסגורים הפשוטים בכיוון החיובי, מצאו את העקום $C$ שבו $\oint_C\left(y-y^3\right)dx+x^3\,dy$ הכי קטן, ואת
+      הערך הקטן ביותר. הסבירו למה אין עקום שבו האינטגרל הכי גדול.
+    answer: >-
+      המעגל $x^2+y^2=\frac13$, עם הערך $-\frac{\pi}{6}$. אין מקסימום: מעגלים גדולים נותנים ערכים גדולים כרצוננו.
+    solution:
+      - kind: idea
+        text: >-
+          לפי גרין האינטגרל הוא $\iint_Dg\,dA$ עם $g=\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}$. כדי שיהיה הכי
+          קטן, $D$ צריך לכלול את כל הנקודות שבהן $g<0$, ואף נקודה שבה $g>0$.
+      - kind: computation
+        text: >-
+          $P=y-y^3$, $Q=x^3$: $g=3x^2-\left(1-3y^2\right)=3\left(x^2+y^2\right)-1$.
+      - kind: step
+        text: >-
+          $g<0$ בדיוק בתוך העיגול $x^2+y^2<\frac13$, ו-$g>0$ מחוץ לו. כל תחום אחר מוסיף נקודות שבהן $g>0$ (תרומה חיובית), או
+          מוותר על נקודות שבהן $g<0$ (מוותר על תרומה שלילית): בשני המקרים האינטגרל גדל. לכן $C$ הוא המעגל $r=\frac1{\sqrt3}$.
+      - kind: computation
+        text: >-
+          בקוטביות, $g=3r^2-1$, והאינטגרל על העיגול הוא $\int_0^{2\pi}\!\int_0^{1/\sqrt3}\left(3r^2-1\right)r\,dr\,d\theta$. האינטגרל
+          הפנימי $\frac34\cdot\frac19-\frac12\cdot\frac13=-\frac1{12}$, ולכן הערך $2\pi\cdot\left(-\frac1{12}\right)=-\frac\pi6$.
+      - kind: step
+        text: >-
+          אין מקסימום: על המעגל ברדיוס $\rho$ האינטגרל $2\pi\left(\frac34\rho^4-\frac12\rho^2\right)$, וזה גדל בלי חסם כש-$\rho$ גדל.
+      - kind: check
+        text: >-
+          על מעגל היחידה, שגדול יותר, הנוסחה נותנת $2\pi\left(\frac34-\frac12\right)=\frac\pi2>-\frac\pi6$ ✓, וגם חישוב ישיר
+          מהפרמטריזציה נותן $\frac\pi2$ ✓.
+      - kind: result
+        text: >-
+          המינימום $-\frac\pi6$, על המעגל $x^2+y^2=\frac13$; מקסימום אין.
+
+challenge:
+  - id: W-12.8-c1
+    stars: 1
+    objectives: [OBJ-12.8-3]
+    prompt: >-
+      העקום $\vec r(t)=\left(\cos^3t,\ \sin^3t\right)$, $0\le t\le2\pi$, נקרא אסטרואידה: כוכב עם ארבעה חודים, ב-$(\pm1,0)$
+      וב-$(0,\pm1)$.
+
+
+      (א) חשבו את השטח של התחום שהיא תוחמת.
+
+
+      (ב) איזה חלק זה מהשטח של עיגול היחידה, שבתוכו היא נמצאת?
+    answer: >-
+      (א) $\frac{3\pi}{8}$. (ב) $\frac38$ מהעיגול.
+    solution:
+      - kind: idea
+        text: >-
+          לחשב את השטח כאינטגרל כפול קשה, כי הגבול $x^{2/3}+y^{2/3}=1$ מסובך. בהליכה על השפה, $A=\frac12\oint_C\left(x\,dy-y\,dx\right)$,
+          והפרמטריזציה נתונה. מותר: האסטרואידה היא עקום סגור פשוט, חלק למקוטעין (החודים הם פינות).
+      - kind: step
+        text: >-
+          הכיוון: ב-$t=0$ הנקודה ב-$(1,0)$, וב-$t=\frac\pi2$ ב-$(0,1)$: נגד כיוון השעון.
+      - kind: computation
+        text: >-
+          $dx=-3\cos^2t\sin t\,dt$, $dy=3\sin^2t\cos t\,dt$. לכן
+          $x\,dy-y\,dx=\left(3\cos^4t\sin^2t+3\sin^4t\cos^2t\right)dt$. מוציאים את הגורם המשותף $3\sin^2t\cos^2t$, ונשאר
+          $\cos^2t+\sin^2t=1$: $x\,dy-y\,dx=3\sin^2t\cos^2t\,dt$.
+      - kind: computation
+        text: >-
+          $\sin t\cos t=\frac12\sin2t$, ולכן $3\sin^2t\cos^2t=\frac34\sin^22t$, ו-$\int_0^{2\pi}\sin^22t\,dt=\pi$.
+      - kind: computation
+        text: >-
+          $A=\frac12\cdot\frac34\cdot\pi=\frac{3\pi}{8}$.
+      - kind: check
+        text: >-
+          גם $\oint_Cx\,dy=\int_0^{2\pi}3\cos^4t\sin^2t\,dt$ נותן $\frac{3\pi}{8}$ ✓. והגודל סביר: האסטרואידה בתוך הריבוע
+          $|x|+|y|\le1$ (כי $\cos^3t\le\cos^2t$ בערך מוחלט), שהשטח שלו $2$, ו-$\frac{3\pi}{8}\approx1.18<2$ ✓.
+      - kind: result
+        text: >-
+          (א) $\frac{3\pi}{8}$; (ב) $\frac{3\pi/8}{\pi}=\frac38$ מהעיגול.
+    source:
+      name: 'G. Strang, E. Herman, Calculus Volume 3 (OpenStax)'
+      year: 2016
+      problem: 'Section 6.4 (Green''s Theorem), exercise 163 (the area of the region bounded by the hypocycloid r(t) = cos³t i + sin³t j) is part (a); part (b) added'
+      url: https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem#fs-id1167793535017
+      verified: '2026-12-01'
+      adapted: true
+
+  - id: W-12.8-c2
+    stars: 1
+    objectives: [OBJ-12.8-2]
+    prompt: >-
+      דוד ושרה מחליקים על אגם קפוא, בלי חיכוך, ברוח. הכוח שהרוח מפעילה הוא $\vec F=\left(x^2y+10y,\ x^3+2xy^2\right)$. דוד
+      מקיף פעם אחת, נגד כיוון השעון, את המעגל ברדיוס 2 סביב הראשית, ושרה את המעגל ברדיוס 3.
+
+
+      (א) חשבו בעזרת משפט גרין את העבודה של הרוח על כל אחד מהם.
+
+
+      (ב) כתבו את העבודה של הרוח על מעגל ברדיוס $R$ כפונקציה של $R$. באיזה רדיוס העבודה הכי שלילית, ובאיזה רדיוס היא אפס?
+    answer: >-
+      (א) על דוד $-24\pi$, על שרה $-9\pi$. (ב) $W(R)=\pi\left(R^4-10R^2\right)$; הכי שלילית ב-$R=\sqrt5$ ($-25\pi$), ואפס ב-$R=\sqrt{10}$.
+    solution:
+      - kind: idea
+        text: >-
+          העבודה היא $\oint_C\vec F\cdot d\vec r$, ולפי גרין $\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA$
+          על העיגול. הביטוי תלוי רק ב-$x^2+y^2$, ולכן מתאים לקוטביות.
+      - kind: computation
+        text: >-
+          $P=x^2y+10y$, $Q=x^3+2xy^2$: $\frac{\partial Q}{\partial x}=3x^2+2y^2$, $\frac{\partial P}{\partial y}=x^2+10$, וההפרש
+          $2x^2+2y^2-10=2r^2-10$.
+      - kind: computation
+        text: >-
+          על עיגול ברדיוס $R$: $W(R)=\int_0^{2\pi}\!\int_0^R\left(2r^2-10\right)r\,dr\,d\theta$. האינטגרל הפנימי
+          $\frac{R^4}{2}-5R^2$, ולכן $W(R)=\pi\left(R^4-10R^2\right)$.
+      - kind: computation
+        text: >-
+          (א) דוד: $W(2)=\pi(16-40)=-24\pi$. שרה: $W(3)=\pi(81-90)=-9\pi$. הרוח עושה על שניהם עבודה שלילית, ועל דוד עבודה שלילית
+          גדולה יותר בערכה המוחלט.
+      - kind: computation
+        text: >-
+          (ב) $W'(R)=\pi\left(4R^3-20R\right)=4\pi R\left(R^2-5\right)$, שלילית ל-$0<R<\sqrt5$ וחיובית אחרי: מינימום ב-$R=\sqrt5$,
+          $W=\pi(25-50)=-25\pi$. ו-$W(R)=0$ כש-$R^2=10$, $R=\sqrt{10}$.
+      - kind: check
+        text: >-
+          חישוב ישיר על המעגל ברדיוס 2, $x=2\cos t$, $y=2\sin t$, נותן $-24\pi$, ועל המעגל ברדיוס 3, $-9\pi$ ✓. והתמונה: בתוך
+          המעגל $r=\sqrt5$ הביטוי $2r^2-10$ שלילי (הרוח מסובבת עם כיוון השעון), ומחוצה לו חיובי; לכן הכי שלילי לאסוף בדיוק את
+          העיגול הזה, כמו בשאלה 10.
+      - kind: result
+        text: >-
+          (א) $-24\pi$ על דוד, $-9\pi$ על שרה; (ב) $W(R)=\pi\left(R^4-10R^2\right)$, מינימום $-25\pi$ ב-$R=\sqrt5$, אפס ב-$R=\sqrt{10}$.
+    source:
+      name: 'G. Strang, E. Herman, Calculus Volume 3 (OpenStax)'
+      year: 2016
+      problem: 'Section 6.4 (Green''s Theorem), exercise 178 (David and Sandra skating on a frictionless pond in the wind F = (x²y + 10y) i + (x³ + 2xy²) j, circles of radius 2 and 3: who does more work) is part (a); part (b) added'
+      url: https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem#fs-id1167794213115
+      verified: '2026-12-01'
+      adapted: true

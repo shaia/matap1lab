@@ -1,0 +1,18 @@
+---
+/**
+ * Chapter 12.6 figure: <Spread figure={ChangeLab} figureProps={{ mode: 'cells', f, n, cell, … }}>.
+ * mode: cells. The props, step keys, task ids and the data-* hooks for e2e specs are documented at the top of
+ * ChangeLab.tsx; the substitution ids are those of the registry CV in src/math/changevar.ts. The KaTeX of every preset's
+ * readout formulas (cvTex) is rendered here, at build time, in strict mode (a broken formula fails the build) and handed
+ * to the island.
+ */
+import ChangeLab, { type ChangeLabProps } from './ChangeLab';
+import { CV_IDS, cvTex } from '~/math/changevar';
+import { tex } from '~/lib/tex';
+type Props = Omit<ChangeLabProps, 'texHtml'>;
+const texHtml = Object.fromEntries(
+  CV_IDS.map((id) => [id, Object.fromEntries(Object.entries(cvTex(id)).map(([k, t]) => [k, tex(`$${t}$`, `ChangeLab ${id}.${k}`)]))]),
+);
+---
+
+<ChangeLab client:visible {...Astro.props} texHtml={texHtml} />

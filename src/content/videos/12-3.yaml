@@ -1,0 +1,28 @@
+# Videos of lesson 12.3 (double integrals in polar coordinates). Both ids verified by oEmbed on 2026-12-01 (HTTP 200,
+# title and channel as below); durations from the watch page (lengthSeconds 670 and 471), descriptions read there. No
+# Hebrew video on the topic was found (searches for Hebrew lectures on double integrals in polar coordinates); a TU Delft
+# clip linked from its course page answered 404.
+- id: v-12-3-bazett-polar
+  youtubeId: U-13q74uvTo
+  title: Double Integration in Polar Coordinates | Example & Derivation
+  channel: Dr. Trefor Bazett
+  lang: en
+  captions: []
+  start: 0
+  minutes: 11
+  why: >-
+    לפי התיאור: גזירת הנוסחה לאינטגרל כפול בקואורדינטות קוטביות כגבול של סכום של נפחים קטנים, שהבסיסים שלהם כבר
+    אינם מלבנים, ודוגמה אחת. השוו לסעיף "תא קוטבי ואלמנט השטח" ולתא המודגש באיור 12.3א.
+  verified: '2026-12-01'
+- id: v-12-3-bazett-gauss
+  youtubeId: mrcRODAx-Vk
+  title: The Gaussian Integral  //  Solved Using Polar Coordinates
+  channel: Dr. Trefor Bazett
+  lang: en
+  captions: []
+  start: 0
+  minutes: 8
+  why: >-
+    לפי התיאור: אינטגרל גאוס, האינטגרל של עקומת הפעמון על כל הישר, שקשה לחשב בכלים של משתנה אחד, נהפך לאינטגרל
+    כפול ומחושב במעבר לקוטביות, ומכאן ה-π שבתוצאה (ההוכחה של פואסון). השוו לסעיף "אינטגרל גאוס" ולאיור 12.3ב.
+  verified: '2026-12-01'

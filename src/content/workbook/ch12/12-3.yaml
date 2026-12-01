@@ -1,0 +1,487 @@
+# Workbook of lesson 12.3 — double integrals in polar coordinates.
+# Objectives (src/course.ts):
+#   OBJ-12.3-1  switch to polar coordinates in a double integral, with the factor r
+#   OBJ-12.3-2  integrate over disks, annuli and sectors
+#   OBJ-12.3-3  compute the Gaussian integral by passing to polar coordinates
+# Order of knowledge: chapters 1–11, 12.1–12.3 (no cylindrical/spherical coordinates of 12.5, no general change of
+# variables of 12.6, no centre of mass of 12.7). Every number recomputed with sympy in screens/tools/lesson-12-3.py.
+lesson: '12.3'
+practice:
+  - id: W-12.3-01
+    level: basic
+    objectives: [OBJ-12.3-1, OBJ-12.3-2]
+    prompt: >-
+      חשבו את $\iint_D\frac{1}{1+x^2+y^2}\,dA$, כש-$D$ עיגול היחידה $x^2+y^2\le1$.
+    answer: >-
+      $\pi\ln2\approx2.178$.
+    solution:
+      - kind: idea
+        text: >-
+          התחום עיגול והאינטגרנד תלוי רק ב-$x^2+y^2$: עוברים לקוטביות, ולא שוכחים את הגורם $r$. הוא מה שיאפשר הצבה.
+      - kind: computation
+        text: >-
+          $0\le\theta\le2\pi$, $0\le r\le1$, ו-$\frac{1}{1+x^2+y^2}=\frac{1}{1+r^2}$. עם הגורם $r$:
+          $\int_0^{2\pi}\!\int_0^1\frac{r}{1+r^2}\,dr\,d\theta$.
+      - kind: computation
+        text: >-
+          האינטגרל הפנימי, בהצבה $t=1+r^2$, $dt=2r\,dr$, מ-$t=1$ עד $t=2$: $\frac12\int_1^2\frac{dt}{t}=\frac12\ln2$.
+      - kind: computation
+        text: >-
+          הוא לא תלוי ב-$\theta$, ולכן התוצאה $2\pi\cdot\frac12\ln2=\pi\ln2$.
+      - kind: check
+        text: >-
+          על העיגול $\frac12\le\frac{1}{1+r^2}\le1$, והשטח $\pi$, ולכן האינטגרל בין $\frac\pi2\approx1.571$ ל-$\pi\approx3.142$, ו-$2.178$
+          ביניהם ✓. בלי הגורם $r$ היה יוצא $2\pi\arctan1=\frac{\pi^2}{2}\approx4.93$, יותר מ-$\pi$: בלתי אפשרי.
+      - kind: result
+        text: >-
+          $\iint_D\frac{dA}{1+x^2+y^2}=\pi\ln2\approx2.178$.
+
+  - id: W-12.3-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.3-2]
+    prompt: >-
+      תארו כל אחד מהתחומים בקואורדינטות קוטביות (טווח של $\theta$ וטווח של $r$), ובדקו את התיאור בעזרת השטח.
+
+
+      (א) החלק של הטבעת $4\le x^2+y^2\le9$ שבו $x\le0$.
+
+
+      (ב) רבע עיגול היחידה שברביע הרביעי.
+
+
+      (ג) החלק של עיגול היחידה שמעל שני הישרים $y=x$ ו-$y=-x$.
+
+
+      (ד) העיגול $x^2+y^2\le2x$.
+    answer: >-
+      (א) $\frac\pi2\le\theta\le\frac{3\pi}{2}$, $2\le r\le3$. (ב) $\frac{3\pi}{2}\le\theta\le2\pi$, $0\le r\le1$. (ג)
+      $\frac\pi4\le\theta\le\frac{3\pi}{4}$, $0\le r\le1$. (ד) $|\theta|\le\frac\pi2$, $0\le r\le2\cos\theta$.
+    solution:
+      - kind: idea
+        text: >-
+          לכל תחום: אילו קרניים מהראשית פוגשות אותו (הטווח של $\theta$), ואיפה כל קרן נכנסת ויוצאת (הטווח של $r$). הבדיקה:
+          השטח בקוטביות הוא $\int_\alpha^\beta\frac12\left(r_2^2-r_1^2\right)d\theta$, ומשווים לשטח שידוע מגאומטריה.
+      - kind: step
+        text: >-
+          (א) $x\le0$ הוא חצי המישור השמאלי, מציר $y$ החיובי ($\theta=\frac\pi2$) עד ציר $y$ השלילי ($\theta=\frac{3\pi}{2}$). כל קרן
+          כזו נכנסת לטבעת ב-$r=2$ ויוצאת ב-$r=3$. השטח $\frac12(9-4)\cdot\pi=\frac{5\pi}{2}$, חצי מהטבעת $\pi(9-4)$ ✓.
+      - kind: step
+        text: >-
+          (ב) ברביע הרביעי $x>0$ ו-$y<0$: $\frac{3\pi}{2}\le\theta\le2\pi$ (אותן קרניים אפשר לתאר גם בזוויות שליליות, מ-$\theta=-\frac\pi2$ עד $\theta=0$), ו-$0\le r\le1$.
+          השטח $\frac12\cdot\frac\pi2=\frac\pi4$, רבע מ-$\pi$ ✓.
+      - kind: step
+        text: >-
+          (ג) מעל $y=x$ ומעל $y=-x$ פירושו $y\ge|x|$: הקרניים בין $\theta=\frac\pi4$ (החצי הימני של $y=x$) ל-$\theta=\frac{3\pi}{4}$
+          (החצי השמאלי של $y=-x$). $0\le r\le1$. השטח $\frac12\cdot\frac\pi2=\frac\pi4$: רבע עיגול, כי הזווית בין שני הישרים
+          ישרה ✓.
+      - kind: step
+        text: >-
+          (ד) $r^2\le2r\cos\theta$, כלומר $r\le2\cos\theta$, וזה אפשרי רק כש-$\cos\theta\ge0$: $|\theta|\le\frac\pi2$. כל
+          קרן יוצאת מהראשית, שעל השפה. השטח $\int_{-\pi/2}^{\pi/2}\frac12\cdot4\cos^2\theta\,d\theta=\pi$, וזה נכון: השלמה לריבוע
+          נותנת $(x-1)^2+y^2\le1$, עיגול ברדיוס 1 ✓.
+      - kind: result
+        text: >-
+          (א) $\frac\pi2\le\theta\le\frac{3\pi}{2}$, $2\le r\le3$. (ב) $\frac{3\pi}{2}\le\theta\le2\pi$, $0\le r\le1$. (ג) $\frac\pi4\le\theta\le\frac{3\pi}{4}$,
+          $0\le r\le1$. (ד) $|\theta|\le\frac\pi2$, $0\le r\le2\cos\theta$.
+
+  - id: W-12.3-03
+    level: basic
+    objectives: [OBJ-12.3-1, OBJ-12.3-2]
+    prompt: >-
+      $D$ היא הגזרה של העיגול $x^2+y^2\le9$ שבין הכיוון החיובי של ציר $x$ לבין הישר $y=x$, ברביע הראשון. חשבו את
+      $\iint_Dx\,dA$.
+    answer: >-
+      $\frac{9\sqrt2}{2}\approx6.364$.
+    solution:
+      - kind: idea
+        text: >-
+          גזרה היא מלבן קוטבי, ו-$x\cdot r=r^2\cos\theta$ מתפרק למכפלה: האינטגרל הוא מכפלה של אינטגרל ב-$\theta$ באינטגרל ב-$r$.
+      - kind: computation
+        text: >-
+          הישר $y=x$ ברביע הראשון הוא $\theta=\frac\pi4$: $0\le\theta\le\frac\pi4$, $0\le r\le3$.
+      - kind: computation
+        text: >-
+          $\iint_Dx\,dA=\left(\int_0^{\pi/4}\cos\theta\,d\theta\right)\left(\int_0^3r^2\,dr\right)=\frac{\sqrt2}{2}\cdot9=\frac{9\sqrt2}{2}$.
+      - kind: check
+        text: >-
+          בקרטזיות, ברצועות אנכיות, צריך שני חלקים: עד $x=\frac{3}{\sqrt2}$ הרצועה מ-$y=0$ עד הישר $y=x$, ואחר כך עד המעגל:
+          $\int_0^{3/\sqrt2}x\cdot x\,dx+\int_{3/\sqrt2}^{3}x\sqrt{9-x^2}\,dx=\frac{9}{2\sqrt2}+\frac{9}{2\sqrt2}=\frac{9}{\sqrt2}$, אותו מספר ✓.
+          והממוצע של $x$ על הגזרה, שששטחה $\frac{9\pi}{8}$, הוא $\frac{9\sqrt2/2}{9\pi/8}\approx1.80$, בין 0 ל-3 ✓.
+      - kind: result
+        text: >-
+          $\iint_Dx\,dA=\frac{9\sqrt2}{2}\approx6.364$.
+
+  - id: W-12.3-04
+    level: mid
+    objectives: [OBJ-12.3-1, OBJ-12.3-2]
+    prompt: >-
+      חשבו את $\iint_A\frac{\ln\left(x^2+y^2\right)}{x^2+y^2}\,dA$, כש-$A$ הטבעת $1\le x^2+y^2\le e^2$.
+    answer: >-
+      $2\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          טבעת היא מלבן קוטבי, והאינטגרנד תלוי רק ב-$r$. עם הגורם $r$ מתקבל ביטוי שהוא נגזרת של ריבוע של לוגריתם.
+      - kind: computation
+        text: >-
+          $1\le r\le e$, $0\le\theta\le2\pi$, ו-$\ln\left(x^2+y^2\right)=\ln r^2=2\ln r$. האינטגרנד כפול $r$: $\frac{2\ln r}{r^2}\cdot r=\frac{2\ln r}{r}$.
+      - kind: computation
+        text: >-
+          בהצבה $u=\ln r$, $du=\frac{dr}{r}$, מ-$u=0$ עד $u=1$: $\int_1^e\frac{2\ln r}{r}\,dr=\int_0^12u\,du=1$.
+      - kind: computation
+        text: >-
+          האינטגרל ב-$\theta$ כופל ב-$2\pi$: התוצאה $2\pi$.
+      - kind: check
+        text: >-
+          גזירה: $\frac{d}{dr}(\ln r)^2=\frac{2\ln r}{r}$ ✓. והאינטגרנד בטבעת, $\frac{2\ln r}{r^2}$, בין 0 (ב-$r=1$) ל-$\frac1e\approx0.37$
+          (המקסימום שלו, ב-$r=\sqrt e$, לפי הנגזרת $\frac{2(1-2\ln r)}{r^3}$), והשטח $\pi\left(e^2-1\right)\approx20.1$; לכן האינטגרל בין
+          0 ל-$7.4$, ו-$2\pi\approx6.28$ ביניהם ✓. בלי הגורם $r$ יוצא $4\pi\left(1-\frac2e\right)\approx3.32$, ערך אחר.
+      - kind: result
+        text: >-
+          $\iint_A\frac{\ln\left(x^2+y^2\right)}{x^2+y^2}\,dA=2\pi$.
+
+  - id: W-12.3-05
+    level: mid
+    objectives: [OBJ-12.3-1, OBJ-12.3-2]
+    prompt: >-
+      $D$ הוא החלק של העיגול $x^2+y^2\le4$ שמימין לישר $x=1$.
+
+
+      (א) תארו את $D$ בקואורדינטות קוטביות.
+
+
+      (ב) חשבו את השטח של $D$ בקוטביות, ובדקו בגאומטריה.
+
+
+      (ג) חשבו את $\iint_D\frac{x}{x^2+y^2}\,dA$.
+    answer: >-
+      (א) $|\theta|\le\frac\pi3$, $\frac{1}{\cos\theta}\le r\le2$. (ב) $\frac{4\pi}{3}-\sqrt3\approx2.457$. (ג)
+      $2\sqrt3-\frac{2\pi}{3}\approx1.370$.
+    solution:
+      - kind: idea
+        text: >-
+          הראשית לא בתחום: כל קרן נכנסת ל-$D$ על הישר $x=1$ ויוצאת על המעגל. כותבים את הישר בקוטביות ופותרים עבור $r$.
+      - kind: computation
+        text: >-
+          (א) הישר $x=1$ הוא $r\cos\theta=1$, כלומר $r=\frac{1}{\cos\theta}$, והמעגל $r=2$. הקרן פוגשת את $D$ כש-$\frac{1}{\cos\theta}\le2$,
+          כלומר $\cos\theta\ge\frac12$: $|\theta|\le\frac\pi3$. לכן $\frac{1}{\cos\theta}\le r\le2$.
+      - kind: computation
+        text: >-
+          (ב) $\int_{-\pi/3}^{\pi/3}\frac12\left(4-\frac{1}{\cos^2\theta}\right)d\theta=\frac12\left[4\theta-\tan\theta\right]_{-\pi/3}^{\pi/3}=\frac12\left(\frac{8\pi}{3}-2\sqrt3\right)=\frac{4\pi}{3}-\sqrt3$.
+      - kind: check
+        text: >-
+          בגאומטריה: הגזרה של העיגול עם הזווית $\frac{2\pi}{3}$ שטחה $\frac12\cdot4\cdot\frac{2\pi}{3}=\frac{4\pi}{3}$, ומורידים ממנה את
+          המשולש שקודקודיו הראשית, $(1,\sqrt3)$ ו-$(1,-\sqrt3)$: בסיס $2\sqrt3$, גובה 1, שטח $\sqrt3$ ✓.
+      - kind: computation
+        text: >-
+          (ג) $\frac{x}{x^2+y^2}=\frac{r\cos\theta}{r^2}$, ועם הגורם $r$ נשאר $\cos\theta$. האינטגרל הפנימי:
+          $\int_{1/\cos\theta}^{2}\cos\theta\,dr=\cos\theta\left(2-\frac{1}{\cos\theta}\right)=2\cos\theta-1$.
+      - kind: computation
+        text: >-
+          $\int_{-\pi/3}^{\pi/3}(2\cos\theta-1)\,d\theta=4\sin\frac\pi3-\frac{2\pi}{3}=2\sqrt3-\frac{2\pi}{3}$.
+      - kind: check
+        text: >-
+          על $D$ האינטגרנד בין $\frac14$ (ב-$(1,\pm\sqrt3)$) ל-1 (ב-$(1,0)$), ולכן האינטגרל בין $\frac14\cdot2.457\approx0.61$ ל-$2.457$; ו-$1.370$
+          ביניהם ✓. חישוב נומרי של האינטגרל בקרטזיות נותן אותו מספר ✓.
+      - kind: result
+        text: >-
+          (א) $|\theta|\le\frac\pi3$, $\frac{1}{\cos\theta}\le r\le2$. (ב) $\frac{4\pi}{3}-\sqrt3$. (ג) $2\sqrt3-\frac{2\pi}{3}\approx1.370$.
+
+  - id: W-12.3-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.3-1, OBJ-12.3-2]
+    prompt: >-
+      $D$ הוא חצי העיגול $x^2+y^2\le4$, $y\ge0$. סטודנטית כותבת:
+      "$\iint_Dy\,dA=\int_0^{2\pi}\!\int_0^4r\sin\theta\cdot r\,dr\,d\theta=\left(\int_0^{2\pi}\sin\theta\,d\theta\right)\left(\int_0^4r^2\,dr\right)=0$."
+
+
+      (א) בלי לחשב, הסבירו למה התוצאה 0 לא יכולה להיות נכונה.
+
+
+      (ב) מצאו את שתי הטעויות בגבולות, וחשבו נכון.
+    answer: >-
+      (א) על $D$, $y\ge0$, וחיובי בפנים: האינטגרל חיובי. (ב) $r$ עד 2 ולא 4; $\theta$ מ-0 עד $\pi$ ולא $2\pi$. התוצאה $\frac{16}{3}$.
+    solution:
+      - kind: idea
+        text: >-
+          בדיקת סימן לפני כל חישוב; אחר כך כל גבול נבדק במילון: המעגל $x^2+y^2=R^2$ הוא $r=R$, וחצי המישור $y\ge0$ הוא
+          $0\le\theta\le\pi$.
+      - kind: step
+        text: >-
+          (א) האינטגרנד $y$ אי-שלילי על כל $D$ וחיובי בפנים, ולכן האינטגרל חיובי. אפס יוצא כשמחברים תרומות חיוביות ושליליות
+          שמתבטלות, וב-$D$ אין תרומות שליליות.
+      - kind: step
+        text: >-
+          (ב) טעות 1: $x^2+y^2=4$ הוא $r^2=4$, כלומר $r=2$. ה-4 הוא $r^2$. טעות 2: $\theta$ מ-0 עד $2\pi$ הוא העיגול כולו; בחצי
+          התחתון $y<0$, ושם התרומות השליליות ביטלו את החיוביות. חצי העיגול העליון הוא $0\le\theta\le\pi$.
+      - kind: computation
+        text: >-
+          $\left(\int_0^\pi\sin\theta\,d\theta\right)\left(\int_0^2r^2\,dr\right)=2\cdot\frac83=\frac{16}{3}$.
+      - kind: check
+        text: >-
+          בקרטזיות, ברצועות אנכיות: $\int_{-2}^{2}\!\int_0^{\sqrt{4-x^2}}y\,dy\,dx=\int_{-2}^{2}\frac{4-x^2}{2}\,dx=\frac12\left(16-\frac{16}{3}\right)=\frac{16}{3}$ ✓.
+      - kind: result
+        text: >-
+          הגבולות הנכונים $0\le\theta\le\pi$, $0\le r\le2$, ו-$\iint_Dy\,dA=\frac{16}{3}$.
+
+  - id: W-12.3-07
+    level: mid
+    objectives: [OBJ-12.3-2]
+    prompt: >-
+      חשבו את השטח של התחום שבתוך המעגל $r=3\cos\theta$ ומחוץ לקרדיואידה $r=1+\cos\theta$.
+    answer: >-
+      $\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          כל קרן שפוגשת את התחום נכנסת אליו על הקרדיואידה ויוצאת על המעגל. הטווח של $\theta$: הזוויות שבהן המעגל רחוק
+          יותר מהקרדיואידה, עד נקודות החיתוך.
+      - kind: computation
+        text: >-
+          חיתוך: $3\cos\theta=1+\cos\theta$, כלומר $\cos\theta=\frac12$, $\theta=\pm\frac\pi3$. בין שתי הזוויות $3\cos\theta\ge1+\cos\theta$
+          (למשל ב-$\theta=0$: $3\ge2$). התחום: $|\theta|\le\frac\pi3$, $1+\cos\theta\le r\le3\cos\theta$.
+      - kind: computation
+        text: >-
+          $A=\int_{-\pi/3}^{\pi/3}\frac12\left[9\cos^2\theta-(1+\cos\theta)^2\right]d\theta=\int_{-\pi/3}^{\pi/3}\frac12\left(8\cos^2\theta-2\cos\theta-1\right)d\theta$.
+      - kind: computation
+        text: >-
+          עם $8\cos^2\theta=4+4\cos2\theta$: האינטגרנד $\frac12\left(3+4\cos2\theta-2\cos\theta\right)$, והפונקציה הקדומה
+          $\frac12\left(3\theta+2\sin2\theta-2\sin\theta\right)$. בין $\theta=-\frac\pi3$ ל-$\theta=\frac\pi3$: $\frac12\cdot2\left(\pi+\sqrt3-\sqrt3\right)=\pi$.
+      - kind: check
+        text: >-
+          המעגל $r=3\cos\theta$ הוא $x^2+y^2=3x$, עיגול ברדיוס $\frac32$ ששטחו $\frac{9\pi}{4}\approx7.07$, והתחום הוא חלק ממנו:
+          $\pi<\frac{9\pi}{4}$ ✓. ב-$\theta=0$ הקרן עוברת בתחום מ-$r=2$ עד $r=3$, ובחיתוכים הטווח מתאפס ✓. וחישוב נומרי של
+          $\int\!\int r\,dr\,d\theta$ בגבולות האלה נותן $3.14159$ ✓.
+      - kind: result
+        text: >-
+          השטח $\pi$.
+
+  - id: W-12.3-08
+    level: exam
+    objectives: [OBJ-12.3-3]
+    prompt: >-
+      השתמשו באינטגרל גאוס, $\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi$, כדי לחשב:
+
+
+      (א) $\int_0^{\infty}e^{-x^2}\,dx$.
+
+
+      (ב) $\int_{-\infty}^{\infty}e^{-x^2+2x}\,dx$.
+
+
+      (ג) $\int_{-\infty}^{\infty}x^2e^{-x^2}\,dx$.
+    answer: >-
+      (א) $\frac{\sqrt\pi}{2}$. (ב) $e\sqrt\pi\approx4.818$. (ג) $\frac{\sqrt\pi}{2}\approx0.886$.
+    solution:
+      - kind: idea
+        text: >-
+          כל אחד מהם מחזירים לאינטגרל גאוס: (א) בזוגיות, (ב) בהשלמה לריבוע והזזה, (ג) באינטגרציה בחלקים עד $R$ ואחר כך
+          גבול.
+      - kind: computation
+        text: >-
+          (א) $e^{-x^2}$ זוגית, ולכן האינטגרל מ-0 עד $\infty$ הוא חצי מהאינטגרל על כל הישר: $\frac{\sqrt\pi}{2}$.
+      - kind: computation
+        text: >-
+          (ב) $2x-x^2=1-(x-1)^2$, ולכן $e^{-x^2+2x}=e\cdot e^{-(x-1)^2}$. בהצבה $u=x-1$ הגבולות נשארים $\pm\infty$:
+          $e\int_{-\infty}^{\infty}e^{-u^2}\,du=e\sqrt\pi$.
+      - kind: computation
+        text: >-
+          (ג) בחלקים על $[-R,R]$, עם $u=x$ ו-$dv=x\,e^{-x^2}dx$, כלומר $v=-\frac12e^{-x^2}$:
+          $\int_{-R}^{R}x^2e^{-x^2}dx=\left[-\frac12xe^{-x^2}\right]_{-R}^{R}+\frac12\int_{-R}^{R}e^{-x^2}dx=-Re^{-R^2}+\frac12\int_{-R}^{R}e^{-x^2}dx$.
+      - kind: step
+        text: >-
+          כש-$R\to\infty$, $Re^{-R^2}\to0$ (אקספוננט דועך מנצח כל חזקה, שיעור 4.3), והאינטגרל שנשאר שואף ל-$\sqrt\pi$. התוצאה
+          $\frac{\sqrt\pi}{2}$.
+      - kind: check
+        text: >-
+          (ב) הפונקציה $e^{-x^2+2x}$ היא עקומת הפעמון $e^{-x^2}$ מוזזת ל-1 ומוכפלת ב-$e$, ולכן האינטגרל פי $e$ ✓. (ג) האינטגרנד
+          אי-שלילי, והתוצאה חיובית ✓. בשפה של הסתברות: $\frac{(\sqrt\pi/2)}{\sqrt\pi}=\frac12$ הוא הממוצע של $x^2$ בהתפלגות
+          $\frac{1}{\sqrt\pi}e^{-x^2}$, שהיא ההתפלגות הנורמלית עם $\sigma^2=\frac12$; ובהתפלגות נורמלית סביב 0 הממוצע של $x^2$ הוא
+          $\sigma^2$ (עובדה מהסתברות, שמובאת כאן בלי הוכחה), ואכן $\frac12$ ✓.
+      - kind: result
+        text: >-
+          (א) $\frac{\sqrt\pi}{2}$. (ב) $e\sqrt\pi$. (ג) $\frac{\sqrt\pi}{2}$.
+
+  - id: W-12.3-09
+    level: exam
+    objectives: [OBJ-12.3-1, OBJ-12.3-2]
+    prompt: >-
+      חשבו את הנפח של הגוף שנמצא בתוך הכדור $x^2+y^2+z^2\le4$ וגם בתוך הגליל $x^2+y^2\le2y$.
+    answer: >-
+      $\frac{16\pi}{3}-\frac{64}{9}\approx9.644$.
+    solution:
+      - kind: idea
+        text: >-
+          הגוף סימטרי ביחס למישור $xy$. מעל כל נקודה של הצל $D$ (העיגול $x^2+y^2\le2y$) הגוף עולה עד הספירה ויורד עד הספירה,
+          ולכן הנפח $2\iint_D\sqrt{4-x^2-y^2}\,dA$. את $D$ כבר ראינו בשיעור: $0\le\theta\le\pi$, $0\le r\le2\sin\theta$.
+      - kind: computation
+        text: >-
+          האינטגרל הפנימי, בהצבה $t=4-r^2$: $\int_0^{2\sin\theta}\sqrt{4-r^2}\,r\,dr=\frac13\left[8-\left(4-4\sin^2\theta\right)^{3/2}\right]=\frac13\left[8-\left(4\cos^2\theta\right)^{3/2}\right]$.
+      - kind: step
+        text: >-
+          המלכודת: $\left(4\cos^2\theta\right)^{3/2}=8\left|\cos\theta\right|^3$, עם ערך מוחלט, כי $\sqrt{\cos^2\theta}=|\cos\theta|$. ב-$\frac\pi2<\theta<\pi$
+          הקוסינוס שלילי. לכן האינטגרל הפנימי $\frac83\left(1-|\cos\theta|^3\right)$.
+      - kind: computation
+        text: >-
+          הביטוי סימטרי ביחס ל-$\theta=\frac\pi2$, ולכן $V=2\cdot2\int_0^{\pi/2}\frac83\left(1-\cos^3\theta\right)d\theta$. עם
+          $\int_0^{\pi/2}\cos^3\theta\,d\theta=\left[\sin\theta-\frac{\sin^3\theta}{3}\right]_0^{\pi/2}=\frac23$:
+          $V=\frac{32}{3}\left(\frac\pi2-\frac23\right)=\frac{16\pi}{3}-\frac{64}{9}$.
+      - kind: check
+        text: >-
+          הגוף בתוך הגליל ברדיוס 1 ובגובה 4 (מ-$z=-2$ עד $z=2$), שנפחו $4\pi\approx12.57$, ו-$9.644$ קטן ממנו ✓. בלי הערך המוחלט
+          $\int_0^\pi\cos^3\theta\,d\theta=0$, ויוצא $\frac{16\pi}{3}\approx16.76$: יותר מהגליל, ובדיוק נפח חצי הכדור כולו. בלתי
+          אפשרי ✓. וחישוב נומרי של האינטגרל הכפול נותן $9.644$ ✓.
+      - kind: result
+        text: >-
+          $V=\frac{16\pi}{3}-\frac{64}{9}\approx9.644$.
+
+  - id: W-12.3-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-12.3-1, OBJ-12.3-2]
+    prompt: >-
+      $p>0$ קבוע. אינטגרל כפול לא אמיתי מגדירים כגבול: מחוץ לעיגול היחידה, $\lim_{R\to\infty}$ של האינטגרל על הטבעת
+      $1\le r\le R$; בתוך עיגול היחידה, בלי הראשית, $\lim_{\varepsilon\to0^+}$ של האינטגרל על הטבעת $\varepsilon\le r\le1$.
+
+
+      (א) לאילו $p$ מתכנס $\iint_{x^2+y^2\ge1}\frac{dA}{\left(x^2+y^2\right)^p}$, ומה ערכו?
+
+
+      (ב) לאילו $p$ מתכנס $\iint_{0<x^2+y^2\le1}\frac{dA}{\left(x^2+y^2\right)^p}$, ומה ערכו?
+
+
+      (ג) נכון או לא נכון, ונמקו: "כמו בממד אחד, $\int_1^\infty\frac{dx}{x^{2p}}$ מתכנס כש-$p>\frac12$, ולכן גם האינטגרל של (א) מתכנס
+      כש-$p>\frac12$."
+    answer: >-
+      (א) כש-$p>1$, והערך $\frac{\pi}{p-1}$. (ב) כש-$p<1$, והערך $\frac{\pi}{1-p}$. (ג) לא נכון: במישור צריך $p>1$; למשל ב-$p=\frac34$
+      האינטגרל מתבדר.
+    solution:
+      - kind: idea
+        text: >-
+          האינטגרנד תלוי רק ב-$r$ והתחומים טבעות: בקוטביות, עם הגורם $r$, זה אינטגרל לא אמיתי של חזקה במשתנה אחד (שיעור 8.3).
+      - kind: computation
+        text: >-
+          (א) $\left(x^2+y^2\right)^{-p}=r^{-2p}$, ועם הגורם $r$: $r^{1-2p}$. על הטבעת $1\le r\le R$: $2\pi\int_1^Rr^{1-2p}\,dr$.
+      - kind: computation
+        text: >-
+          כש-$p\ne1$: $2\pi\cdot\frac{R^{2-2p}-1}{2-2p}$. כש-$p>1$ החזקה $2-2p$ שלילית, $R^{2-2p}\to0$, והגבול $\frac{2\pi}{2p-2}=\frac{\pi}{p-1}$.
+          כש-$p<1$, $R^{2-2p}\to\infty$; וכש-$p=1$ האינטגרל $2\pi\ln R\to\infty$. מתכנס בדיוק כש-$p>1$.
+      - kind: computation
+        text: >-
+          (ב) על $\varepsilon\le r\le1$: כש-$p\ne1$, $2\pi\cdot\frac{1-\varepsilon^{2-2p}}{2-2p}$. כש-$p<1$, $\varepsilon^{2-2p}\to0$ והגבול
+          $\frac{\pi}{1-p}$; כש-$p>1$ החזקה שלילית והביטוי שואף לאינסוף; כש-$p=1$, $2\pi\ln\frac1\varepsilon\to\infty$. מתכנס בדיוק
+          כש-$p<1$.
+      - kind: step
+        text: >-
+          (ג) לא נכון. הגורם $r$ מוסיף חזקה אחת: במישור הטבעת במרחק $r$ ובעובי $dr$ שטחה כ-$2\pi r\,dr$, והיא גדלה עם $r$. יש
+          "יותר מקום" רחוק מהראשית מאשר על הישר, ולכן האינטגרנד צריך לדעוך מהר יותר: $r^{1-2p}$ צריך מעריך $1-2p<-1$, כלומר
+          $p>1$. דוגמה נגדית: $p=\frac34$, ש-$\int_1^\infty x^{-3/2}dx$ מתכנס, אבל $2\pi\int_1^Rr^{-1/2}\,dr=4\pi\left(\sqrt R-1\right)\to\infty$.
+      - kind: check
+        text: >-
+          (א) ב-$p=2$: $2\pi\int_1^\infty r^{-3}dr=2\pi\cdot\frac12=\pi=\frac{\pi}{2-1}$ ✓. (ב) ב-$p=\frac12$: האינטגרנד $\frac1r$ כפול $r$ הוא 1,
+          והתוצאה $2\pi=\frac{\pi}{1-1/2}$ ✓. ושימו לב: אף $p$ לא מתאים לשני האינטגרלים יחד, ולכן $\iint_{\mathbb{R}^2}\frac{dA}{(x^2+y^2)^p}$
+          מתבדר לכל $p$.
+      - kind: result
+        text: >-
+          (א) מתכנס בדיוק כש-$p>1$, ושווה $\frac{\pi}{p-1}$. (ב) מתכנס בדיוק כש-$p<1$, ושווה $\frac{\pi}{1-p}$. (ג) לא נכון.
+
+challenge:
+  - id: W-12.3-c1
+    stars: 1
+    objectives: [OBJ-12.3-1, OBJ-12.3-2]
+    prompt: >-
+      קודחים חור גלילי בקוטר 6 ס״מ דרך כדור ברדיוס 5 ס״מ, כך שהציר של הגליל עובר דרך מרכז הכדור. מה שנשאר הוא "טבעת
+      כדורית".
+
+
+      (א) חשבו את הנפח של הטבעת הכדורית.
+
+
+      (ב) עכשיו הכדור ברדיוס $R$ והחור ברדיוס $a<R$, והגובה של הטבעת (האורך של החור) הוא $h$. הראו שהנפח הוא $\frac{\pi h^3}{6}$:
+      הוא תלוי רק בגובה, ולא ברדיוס של הכדור.
+    answer: >-
+      (א) $\frac{256\pi}{3}\approx268.1$ סמ״ק. (ב) $V=\frac{4\pi}{3}\left(R^2-a^2\right)^{3/2}$, ו-$h=2\sqrt{R^2-a^2}$, ולכן $V=\frac{\pi h^3}{6}$.
+    solution:
+      - kind: idea
+        text: >-
+          נשים את מרכז הכדור בראשית ואת ציר החור על ציר $z$. הצל של הטבעת על המישור $xy$ הוא הטבעת $a\le r\le R$, ומעל כל נקודה
+          שלה הגוף עולה מ-$z=-\sqrt{R^2-r^2}$ עד $z=\sqrt{R^2-r^2}$: בגובה $2\sqrt{R^2-r^2}$.
+      - kind: computation
+        text: >-
+          (א) $R=5$ ו-$a=3$: $V=\int_0^{2\pi}\!\int_3^52\sqrt{25-r^2}\,r\,dr\,d\theta$. בהצבה $t=25-r^2$, $r\,dr=-\frac12dt$, מ-$t=16$ עד $t=0$:
+          $\int_3^5\sqrt{25-r^2}\,r\,dr=\frac12\int_0^{16}\sqrt t\,dt=\frac13\cdot16^{3/2}=\frac{64}{3}$.
+      - kind: computation
+        text: >-
+          $V=2\pi\cdot2\cdot\frac{64}{3}=\frac{256\pi}{3}\approx268.1$ סמ״ק.
+      - kind: computation
+        text: >-
+          (ב) באותה דרך: $\int_a^R\sqrt{R^2-r^2}\,r\,dr=\frac13\left(R^2-a^2\right)^{3/2}$, ולכן $V=\frac{4\pi}{3}\left(R^2-a^2\right)^{3/2}$.
+      - kind: step
+        text: >-
+          הקצוות של החור הם הנקודות של הספירה על הגליל $r=a$: $z=\pm\sqrt{R^2-a^2}$. לכן $h=2\sqrt{R^2-a^2}$, כלומר
+          $\left(R^2-a^2\right)^{3/2}=\left(\frac h2\right)^3$, ו-$V=\frac{4\pi}{3}\cdot\frac{h^3}{8}=\frac{\pi h^3}{6}$.
+      - kind: check
+        text: >-
+          (א) כאן $h=2\sqrt{25-9}=8$, ו-$\frac{\pi\cdot8^3}{6}=\frac{256\pi}{3}$, אותו מספר ✓. בלי חור, $a=0$ ו-$h=2R$:
+          $\frac{\pi(2R)^3}{6}=\frac43\pi R^3$, נפח הכדור ✓. והטבעת קטנה מהכדור כולו, $\frac{500\pi}{3}$ ✓.
+      - kind: result
+        text: >-
+          (א) $\frac{256\pi}{3}$ סמ״ק. (ב) $V=\frac{\pi h^3}{6}$, בלי תלות ב-$R$.
+    source:
+      name: 'G. Strang, E. Herman, Calculus Volume 3 (OpenStax)'
+      year: 2016
+      problem: 'Section 5.3 (Double Integrals in Polar Coordinates), exercise 165; part (ב), the volume depends only on the height of the ring, added'
+      url: https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates
+      verified: '2026-12-01'
+      adapted: true
+
+  - id: W-12.3-c2
+    stars: 1
+    objectives: [OBJ-12.3-1, OBJ-12.3-2]
+    prompt: >-
+      מישור חותך מכדור ברדיוס $R$ "כיפה" בגובה $h$, עם $0<h\le R$ (הכיפה היא החלק של הכדור שמעבר למישור, והגובה שלה הוא
+      המרחק מהמישור לנקודה הרחוקה ביותר של הכדור). הבסיס של הכיפה הוא עיגול ברדיוס $a$.
+
+
+      (א) הראו בעזרת אינטגרל כפול בקוטביות שהנפח של הכיפה הוא $\frac{\pi h^2(3R-h)}{3}$.
+
+
+      (ב) הראו שאפשר לכתוב אותו גם בלי $R$: $V=\frac{\pi h}{6}\left(3a^2+h^2\right)$.
+    answer: >-
+      (א) $V=\frac{\pi h^2(3R-h)}{3}$. (ב) $a^2=2Rh-h^2$, ולכן $R=\frac{a^2+h^2}{2h}$ ו-$V=\frac{\pi h}{6}\left(3a^2+h^2\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          נשים את מרכז הכדור בראשית ואת המישור ב-$z=R-h$, והכיפה מעליו. הצל שלה הוא העיגול $r\le a$, ומעל כל נקודה שלו הגוף
+          עולה מהמישור עד הספירה: הגובה $\sqrt{R^2-r^2}-(R-h)$.
+      - kind: computation
+        text: >-
+          הבסיס: על המישור $z=R-h$ הספירה היא המעגל $r^2=R^2-(R-h)^2=2Rh-h^2$, ולכן $a^2=2Rh-h^2$. בפרט $R^2-a^2=(R-h)^2$, ו-$R-h\ge0$.
+      - kind: computation
+        text: >-
+          (א) $V=\int_0^{2\pi}\!\int_0^a\left[\sqrt{R^2-r^2}-(R-h)\right]r\,dr\,d\theta$. בהצבה $t=R^2-r^2$:
+          $\int_0^a\sqrt{R^2-r^2}\,r\,dr=\frac13\left[R^3-\left(R^2-a^2\right)^{3/2}\right]=\frac13\left[R^3-(R-h)^3\right]$, ו-$\int_0^a(R-h)r\,dr=\frac12(R-h)a^2$.
+      - kind: computation
+        text: >-
+          $V=2\pi\left[\frac13\left(3R^2h-3Rh^2+h^3\right)-\frac12(R-h)\left(2Rh-h^2\right)\right]=2\pi\left[R^2h-Rh^2+\frac{h^3}{3}-R^2h+\frac32Rh^2-\frac{h^3}{2}\right]$,
+          כלומר $V=2\pi\left(\frac12Rh^2-\frac{h^3}{6}\right)=\frac{\pi h^2(3R-h)}{3}$.
+      - kind: computation
+        text: >-
+          (ב) מ-$a^2=2Rh-h^2$: $R=\frac{a^2+h^2}{2h}$. מציבים: $3R-h=\frac{3a^2+3h^2-2h^2}{2h}=\frac{3a^2+h^2}{2h}$, ולכן
+          $V=\frac{\pi h^2}{3}\cdot\frac{3a^2+h^2}{2h}=\frac{\pi h}{6}\left(3a^2+h^2\right)$.
+      - kind: check
+        text: >-
+          כש-$h=R$ הכיפה היא חצי כדור, $a=R$, ו-$\frac{\pi R^2\cdot2R}{3}=\frac{2\pi R^3}{3}$ ✓ (וגם $\frac{\pi R}{6}\cdot4R^2$, אותו דבר ✓).
+          ובמספרים, $R=5$, $h=1$, $a=3$: האינטגרל הכפול מחושב ישירות נותן $\frac{14\pi}{3}$, ו-$\frac{\pi\cdot1\cdot(27+1)}{6}=\frac{14\pi}{3}$ ✓.
+      - kind: result
+        text: >-
+          $V=\frac{\pi h^2(3R-h)}{3}=\frac{\pi h}{6}\left(3a^2+h^2\right)$.
+    source:
+      name: 'G. Strang, E. Herman, Calculus (OpenStax), LibreTexts edition'
+      year: 2016
+      problem: 'Section 15.3E (Exercises for Section 15.3, Double Integrals in Polar Coordinates), exercise 66a (exercise 178(a) of Section 5.3 in Calculus Volume 3); the form with R and the check by the hemisphere added'
+      url: https://math.libretexts.org/Bookshelves/Calculus/Calculus_(OpenStax)/15%3A_Multiple_Integration/15.03%3A_Double_Integrals_in_Polar_Coordinates/15.3E%3A_Exercises_for_Section_15.3
+      verified: '2026-12-01'
+      adapted: true

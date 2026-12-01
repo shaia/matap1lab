@@ -6,7 +6,7 @@
   truth: >-
     היעקוביאן הוא מקדם השינוי של שטח, וסימן שלילי רק אומר שההעתקה הופכת כיוון. באינטגרל כפול כותבים
     $dx\,dy=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv$, ולכן כאן $dx\,dy=2\,du\,dv$.
-  remedy: { lesson: '12.6', label: 'הערך המוחלט של היעקוביאן' }
+  remedy: { lesson: '12.6', anchor: 'abs', label: 'הערך המוחלט של היעקוביאן' }
 
 - id: MC-c12-jacobian-inverse-direction
   title: מכפילים ביעקוביאן של ההעתקה בכיוון הלא נכון
@@ -16,7 +16,7 @@
     באינטגרל לפי $du\,dv$ צריך את $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$, וזה ההופכי:
     $\frac{\partial(x,y)}{\partial(u,v)}=1\Big/\frac{\partial(u,v)}{\partial(x,y)}$. למשל ל-$u=x+y$, $v=x-y$ מקבלים
     $\left|\frac{\partial(u,v)}{\partial(x,y)}\right|=2$, ולכן $dx\,dy=\frac12\,du\,dv$.
-  remedy: { lesson: '12.6', label: 'היעקוביאן של ההעתקה ההפוכה' }
+  remedy: { lesson: '12.6', anchor: 'inverse', label: 'היעקוביאן של ההעתקה ההפוכה' }
 
 - id: MC-c12-change-no-jacobian
   title: מחליפים משתנים בלי יעקוביאן
@@ -25,7 +25,7 @@
   truth: >-
     ההעתקה מותחת ומכווצת שטחים, ו-$dx\,dy=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv$. למשל ב-$x=3u$,
     $y=2v$ עיגול היחידה במישור $uv$ (שטח $\pi$) הופך לאליפסה ששטחה $6\pi$.
-  remedy: { lesson: '12.6', label: 'היעקוביאן כמקדם שינוי שטח' }
+  remedy: { lesson: '12.6', anchor: 'formula', label: 'היעקוביאן כמקדם שינוי שטח' }
 
 - id: MC-c12-integrand-not-converted
   title: לא מתרגמים נכון את האינטגרנד למשתנים החדשים
@@ -34,4 +34,14 @@
   truth: >-
     את האינטגרנד כותבים במלואו ב-$u,v$ דרך $x(u,v)$ ו-$y(u,v)$, ובודקים: ב-$u=\frac yx$, $v=xy$ מתקבל
     $x^2y=x\cdot xy=\sqrt{v/u}\cdot v$.
-  remedy: { lesson: '12.6', label: 'מתרגמים את האינטגרנד' }
+  remedy: { lesson: '12.6', anchor: 'integrand', label: 'מתרגמים את האינטגרנד' }
+
+- id: MC-c12-change-not-one-to-one
+  title: מחליפים משתנים בהעתקה שמכסה חלק מהתחום פעמיים
+  belief: >-
+    כל העתקה שהתמונה שלה היא $D$ מתאימה להחלפת משתנים, גם אם היא עוברת על חלק מ-$D$ יותר מפעם אחת.
+  truth: >-
+    הנוסחה סוכמת את התמונות של כל התאים של $D^*$, ולכן חלק של $D$ שמכוסה פעמיים נספר פעמיים. למשל עם
+    $x=r\cos\theta$, $y=r\sin\theta$ ו-$0\le\theta\le4\pi$ מתקבל $\int_0^{4\pi}\!\int_0^1r\,dr\,d\theta=2\pi$, פעמיים השטח של
+    עיגול היחידה. ההעתקה צריכה להיות חד-חד-ערכית (מותר חוץ מקווים על השפה).
+  remedy: { lesson: '12.6', anchor: 'conditions', label: 'התנאים של משפט החלפת המשתנים' }

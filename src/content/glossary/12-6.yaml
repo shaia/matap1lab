@@ -8,3 +8,15 @@
     האינטגרנד, ומכפילים בערך המוחלט של היעקוביאן, מקדם השינוי של שטח. קוטביות, גליליות וכדוריות הן מקרים פרטיים.
   reject: []
   lesson: '12.6'
+
+- id: inverse-map
+  term: העתקה הפוכה
+  en: inverse map
+  symbol: '(x,y)\mapsto\big(u(x,y),\,v(x,y)\big)'
+  definition: >-
+    להעתקה חד-חד-ערכית $(u,v)\mapsto(x,y)$ מתחום $D^*$ על $D$: ההעתקה $(x,y)\mapsto(u,v)$ שמחזירה כל נקודה של $D$ לנקודה של
+    $D^*$ שממנה באה. היעקוביאנים של שתי ההעתקות, בנקודות שמתאימות זו לזו, הופכיים:
+    $\frac{\partial(x,y)}{\partial(u,v)}\cdot\frac{\partial(u,v)}{\partial(x,y)}=1$, כמו $\left(f^{-1}\right)'=\frac{1}{f'}$ במשתנה
+    אחד.
+  reject: []
+  lesson: '12.6'

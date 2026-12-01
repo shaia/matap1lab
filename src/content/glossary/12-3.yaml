@@ -18,3 +18,32 @@
     לכן $I=\sqrt\pi$.
   reject: []
   lesson: '12.3'
+- id: polar-rectangle
+  term: מלבן קוטבי
+  en: polar rectangle
+  symbol: 'r_1\le r\le r_2,\ \alpha\le\theta\le\beta'
+  definition: >-
+    תחום שבקואורדינטות קוטביות נתון בגבולות קבועים: $r_1\le r\le r_2$, $\alpha\le\theta\le\beta$. במישור $(r,\theta)$ הוא
+    מלבן; במישור $xy$ הוא חתיכה של טבעת בין שתי קרניים. עיגול, טבעת וגזרה הם מלבנים קוטביים.
+  reject: []
+  lesson: '12.3'
+- id: improper-double-integral
+  term: אינטגרל כפול לא אמיתי
+  en: improper double integral
+  symbol: '\iint_{\mathbb{R}^2}f\,dA=\lim_{R\to\infty}\iint_{x^2+y^2\le R^2}f\,dA'
+  definition: >-
+    אינטגרל כפול על תחום לא חסום, או של פונקציה לא חסומה ליד נקודה, שמוגדר כגבול של אינטגרלים כפולים רגילים, כמו
+    האינטגרל הלא אמיתי של שיעור 8.3. על המישור כולו לוקחים עיגולים (או ריבועים) שגדלים בלי גבול. לפונקציה אי-שלילית
+    עיגולים וריבועים נותנים אותו גבול; בקורס משתמשים בזה בלי הוכחה.
+  reject: []
+  lesson: '12.3'
+- id: normal-distribution
+  term: התפלגות נורמלית
+  en: normal (Gaussian) distribution
+  symbol: '\frac{1}{\sigma\sqrt{2\pi}}e^{-x^2/(2\sigma^2)}'
+  definition: >-
+    התפלגות שצפיפות ההסתברות שלה היא עקומת הפעמון $\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$, עם ממוצע $\mu$ ופיזור
+    $\sigma>0$. המקדם $\frac{1}{\sigma\sqrt{2\pi}}$ הוא מה שעושה את השטח הכולל מתחת לעקומה 1, והוא בא מאינטגרל גאוס. כך
+    מתפלגות שגיאות מדידה רבות.
+  reject: []
+  lesson: '12.3'

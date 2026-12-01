@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 12.3 figure: <Spread figure={PolarLab} figureProps={{ mode, region, f, … }}>.
+ * mode: grid, gauss. The props, step keys, task ids and the data-* hooks for e2e specs are documented at the top of
+ * PolarLab.tsx; the region and integrand ids are those of the registries PR and PF in src/math/polarint.ts.
+ */
+import PolarLab, { type PolarLabProps } from './PolarLab';
+type Props = PolarLabProps;
+---
+
+<PolarLab client:visible {...Astro.props} />

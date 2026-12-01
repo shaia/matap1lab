@@ -23,8 +23,8 @@ questions:
           (קשת ברדיוס $r$). זה גם הערך המוחלט של היעקוביאן $\frac{\partial(x,y)}{\partial(r,\theta)}=r$.
       - text: '$dr\,d\theta$'
         feedback: >-
-          התאים הקוטביים אינם שווים בגודלם: רחוק מהראשית הקשת $r\,d\theta$ ארוכה יותר. בלי הגורם $r$ התאים הרחוקים נספרים
-          קטנים מדי.
+          התאים הקוטביים אינם שווים בגודלם: רחוק מהראשית הקשת $r\,d\theta$ ארוכה יותר. בלי הגורם $r$ כל תא נספר במשקל 1
+          במקום במשקל $r$, וכך השטחים של התאים יוצאים שגויים (קטנים מדי כש-$r>1$, גדולים מדי כש-$r<1$).
         misconception: MC-c12-polar-no-r
       - text: '$r^2\,dr\,d\theta$'
         feedback: >-
@@ -106,9 +106,11 @@ questions:
       - text: '$\iint\ln(x^2+y^2)\,dA$ על הטבעת $1\le x^2+y^2\le9$'
         correct: true
         feedback: 'נכון. הטבעת היא מלבן בקוטביות, $1\le r\le3$, והאינטגרנד $2\ln r$.'
-      - text: '$\iint x\,dA$ על רבע העיגול $x^2+y^2\le4$, $x,y\ge0$'
+      - text: '$\iint\frac{x}{\sqrt{x^2+y^2}}\,dA$ על רבע העיגול $x^2+y^2\le4$, $x,y\ge0$'
         correct: true
-        feedback: 'נכון. $0\le r\le2$, $0\le\theta\le\frac\pi2$, והאינטגרנד $r\cos\theta$ מתפרק למכפלה.'
+        feedback: >-
+          נכון. $0\le r\le2$, $0\le\theta\le\frac\pi2$, והאינטגרנד $\frac{r\cos\theta}{r}=\cos\theta$; עם הגורם $r$ נשארת המכפלה
+          $r\cos\theta$, והתוצאה $1\cdot2=2$. בקרטזיות השורש במכנה והגבול $\sqrt{4-x^2}$ הופכים את החישוב לקשה בהרבה.
       - text: '$\iint xy\,dA$ על הריבוע $[0,1]\times[0,1]$'
         feedback: >-
           בקרטזיות זו מכפלה על מלבן: $\frac12\cdot\frac12$. בקוטביות הצלעות $x=1$ ו-$y=1$ הופכות ל-$r=\frac{1}{\cos\theta}$
@@ -153,8 +155,15 @@ questions:
       נכון. $\int_{\pi/4}^{\pi/2}\!\int_0^2r(2\cos\theta-\sin\theta)\,r\,dr\,d\theta=\frac83\left[2\sin\theta+\cos\theta\right]_{\pi/4}^{\pi/2}=\frac83\left(2-\frac{3}{\sqrt2}\right)=\frac{16}{3}-4\sqrt2$.
       התוצאה שלילית: ליד ציר $y$ האינטגרנד $2x-y$ שלילי.
     wrongFeedback: >-
-      הגבולות: $0\le r\le2$, $\frac\pi4\le\theta\le\frac\pi2$. האינטגרנד $r(2\cos\theta-\sin\theta)$, ועוד גורם $r$.
+      הגבולות: $0\le r\le2$, $\frac\pi4\le\theta\le\frac\pi2$. האינטגרנד $r(2\cos\theta-\sin\theta)$, ועוד גורם $r$. שימו לב
+      לסימן באינטגרל לפי $\theta$: הפונקציה הקדומה של $-\sin\theta$ היא $+\cos\theta$, כי $(\cos\theta)'=-\sin\theta$.
     commonWrong:
+      - value: 3.44771525017
+        feedback: >-
+          $\frac{16}{3}-\frac{4\sqrt2}{3}$ יוצא כשכותבים לאיבר $-\sin\theta$ את הפונקציה הקדומה $-\cos\theta$. אבל
+          $(\cos\theta)'=-\sin\theta$, ולכן הפונקציה הקדומה של $-\sin\theta$ היא $+\cos\theta$, והסוגריים הם
+          $\left[2\sin\theta+\cos\theta\right]_{\pi/4}^{\pi/2}$.
+        misconception: MC-c7-trig-integral-sign
       - value: -0.242640687119285
         feedback: >-
           $4-3\sqrt2$ יוצא בלי הגורם $r$ של אלמנט השטח: $\int_0^2r\,dr=2$ במקום $\int_0^2r^2\,dr=\frac83$.
@@ -231,7 +240,7 @@ questions:
   - id: Q-12.3-gauss-rank
     type: rank
     objectives: [OBJ-12.3-3]
-    level: mid
+    level: basic
     prompt: >-
       סדרו את שלבי החישוב של $I=\int_{-\infty}^{\infty}e^{-x^2}\,dx$.
     help: סדרו את שלבי השיטה מהראשון לאחרון.
@@ -284,7 +293,7 @@ questions:
   - id: Q-12.3-gauss-variant
     type: numeric
     objectives: [OBJ-12.3-3]
-    level: exam
+    level: mid
     prompt: >-
       חשבו את $\int_{-\infty}^{\infty}e^{-3x^2}\,dx$. (אפשר להיעזר באינטגרל כפול בקוטביות, או להציב ולהשתמש באינטגרל גאוס.)
     answer: 1.02332670794649
@@ -300,3 +309,36 @@ questions:
           $\frac\pi3$ הוא $J^2$, האינטגרל הכפול. התשובה היא השורש שלו.
         misconception: MC-c12-gauss-forget-root
     hints: ['$\int_0^\infty re^{-3r^2}dr=\frac16$.']
+
+  # Added with the lesson (2026-12-01): a region whose outer limit r₂(θ) depends on θ (the lesson's off-centre disk
+  # x² + y² ≤ 2y, here mirrored to the left of the origin). Area check: ∫_{π/2}^{3π/2} ½(−2cos θ)² dθ = π
+  # (screens/tools/lesson-12-3.py).
+  - id: Q-12.3-offset-limits
+    type: mc
+    objectives: [OBJ-12.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $D$ הוא העיגול $x^2+y^2\le-2x$. אילו גבולות מתארים את $D$ בקואורדינטות קוטביות?
+    choices:
+      - text: '$\frac\pi2\le\theta\le\frac{3\pi}{2}$, $0\le r\le-2\cos\theta$'
+        correct: true
+        feedback: >-
+          נכון. $r^2\le-2r\cos\theta$ נותן $r\le-2\cos\theta$, וזה אפשרי רק כש-$\cos\theta\le0$: הקרניים שמאלה מציר $y$. כל קרן
+          כזו יוצאת מהראשית, שנמצאת על השפה, ועוזבת את $D$ על המעגל $r=-2\cos\theta$. בדיקה:
+          $\int_{\pi/2}^{3\pi/2}\frac12\cdot4\cos^2\theta\,d\theta=\pi$, השטח של עיגול ברדיוס 1.
+      - text: '$0\le\theta\le2\pi$, $0\le r\le-2\cos\theta$'
+        feedback: >-
+          כש-$\cos\theta>0$ (הקרניים ימינה) הגבול העליון $r_2=-2\cos\theta$ שלילי, והקרן לא פוגשת את $D$ בכלל. הטווח של $\theta$
+          הוא רק הזוויות של הקרניים שפוגשות את התחום.
+        misconception: MC-c12-polar-limits
+      - text: '$0\le\theta\le2\pi$, $0\le r\le1$'
+        feedback: >-
+          זה העיגול ברדיוס 1 סביב **הראשית**. השלמה לריבוע נותנת $(x+1)^2+y^2\le1$: המרכז ב-$(-1,0)$, והמרחק מהראשית לשפה
+          תלוי בכיוון הקרן.
+        misconception: MC-c12-polar-limits
+      - text: '$\frac\pi2\le\theta\le\frac{3\pi}{2}$, $0\le r\le2$'
+        feedback: >-
+          זה חצי העיגול השמאלי ברדיוס 2 סביב הראשית, ששטחו $2\pi$. הקרן בזווית $\theta$ עוזבת את $D$ כבר ב-$r=-2\cos\theta$,
+          ורק בכיוון $\theta=\pi$ זה 2.
+        misconception: MC-c12-polar-limits

@@ -6,7 +6,8 @@
 # Notation: ∮_C P dx + Q dy (the notes write M dx + N dy). Uses line integrals (11.4). Understanding questions only:
 # no chapter-12 review or exam question cites OBJ-12.8-*. Recomputed with sympy (screens/tools/recompute-ch12.py),
 # each line integral also directly from a parametrisation. From the notes: ∮ xy dx + y² dy on the unit circle (p. 93,
-# value 0) and the area of an ellipse, πab (p. 94).
+# value 0) and the area of an ellipse, πab (p. 94). Q-12.8-cells (the interior edges cancel) and Q-12.8-far-circle were added with the lesson
+# and recomputed in screens/tools/lesson-12-8.py.
 chapter: 12
 questions:
   - id: Q-12.8-statement
@@ -195,12 +196,12 @@ questions:
         feedback: >-
           $16\pi$ יוצא בלי הגורם $r$ של אלמנט השטח: $\int_0^23r^2\,dr=8$ במקום $\int_0^23r^3\,dr=12$.
         misconception: MC-c12-polar-no-r
-    hints: ['$\int_0^2r^3\,dr=4$.']
+    hints: ['בקוטביות $x^2+y^2=r^2$, ואל תשכחו את הגורם $r$ של אלמנט השטח.']
 
   - id: Q-12.8-work
     type: numeric
     objectives: [OBJ-12.8-2]
-    level: exam
+    level: mid
     prompt: >-
       חלקיק מקיף פעם אחת את האליפסה $\frac{x^2}{4}+y^2=1$ נגד כיוון השעון, תחת הכוח $\vec F=(y+3x,\ 2y-x)$. חשבו את העבודה
       $\oint_C\vec F\cdot d\vec r$.
@@ -216,6 +217,11 @@ questions:
         feedback: >-
           $4\pi$ יוצא מ-$\frac{\partial P}{\partial y}-\frac{\partial Q}{\partial x}=2$, הסדר ההפוך.
         misconception: MC-c12-green-sign
+      - value: -25.1327412287183
+        feedback: >-
+          $-8\pi$ יוצא כשלוקחים את חצי הציר $a=4$, המכנה שבמשוואה. אבל במשוואה מופיע $a^2=4$, ולכן $a=2$, והשטח
+          $\pi\cdot2\cdot1=2\pi$, לא $4\pi$.
+        misconception: MC-c9-semi-axes-squared
     hints: ['השטח של אליפסה עם חצאי צירים $a,b$ הוא $\pi ab$.']
 
   - id: Q-12.8-ellipse-area
@@ -279,6 +285,59 @@ questions:
     commonWrong:
       - value: -6
         feedback: >-
-          $-6$ הוא $\oint_Cy\,dx$, מינוס השטח. השטח הוא $\oint_Cx\,dy$ או $-\oint_Cy\,dx$.
-        misconception: MC-c12-green-area-form
+          $-6$ יוצא כשעוברים על הצלעות עם כיוון השעון, $(0,0)\to(0,3)\to(4,0)\to(0,0)$: אז היתר נעברת מ-$(0,3)$ ל-$(4,0)$,
+          $dy<0$, וכל האינטגרל מחליף סימן. בכיוון החיובי המשולש משמאל להולך. ($-6$ הוא גם $\oint_Cy\,dx$, מינוס השטח, אם
+          החלפתם את $x\,dy$ ב-$y\,dx$.)
+        misconception: MC-c12-green-orientation
     hints: ['על היתר: $dy=3\,dt$.']
+
+  - id: Q-12.8-cells
+    type: mc
+    objectives: [OBJ-12.8-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      חותכים את הריבוע $[0,1]^2$ לארבעה ריבועים קטנים בגודל $\frac12\times\frac12$, ומחשבים לשדה $\vec F=(-y,x)$ את
+      $\oint\vec F\cdot d\vec r$ סביב כל ריבוע קטן, נגד כיוון השעון. כל אחד מהם יוצא $\frac12$. מה אומר הסכום שלהם,
+      $4\cdot\frac12=2$, על $\oint_C\vec F\cdot d\vec r$, כש-$C$ השפה של הריבוע הגדול נגד כיוון השעון?
+    choices:
+      - text: 'הוא שווה לו: כל צלע פנימית נעברת פעמיים, בשני כיוונים הפוכים, והתרומות שלה מתבטלות; נשארת רק השפה $C$.'
+        correct: true
+        feedback: >-
+          נכון. אינטגרל של שדה מחליף סימן כשהופכים כיוון (שיעור 11.4), ולכן הצלעות המשותפות מתקזזות. ואכן
+          $\oint_C\vec F\cdot d\vec r=\iint 2\,dA=2$.
+      - text: 'אין קשר: $\oint_C\vec F\cdot d\vec r=0$, כי $C$ עקום סגור, וגם כל ריבוע קטן הוא עקום סגור.'
+        feedback: >-
+          אינטגרל של שדה על עקום סגור אינו תמיד אפס: לשדה הזה כל ריבוע קטן נותן $\frac12$. ואם האינטגרלים על הריבועים
+          הקטנים אינם אפס, אין סיבה שהאינטגרל על השפה יהיה אפס.
+        misconception: MC-c11-closed-zero-always
+      - text: 'הסכום גדול מ-$\oint_C\vec F\cdot d\vec r$, כי הצלעות הפנימיות נספרות בו פעמיים ותורמות פעמיים.'
+        feedback: >-
+          הצלעות הפנימיות נספרות פעמיים, אבל בכיוונים הפוכים: פעם כצלע של הריבוע משמאל ופעם של הריבוע מימין. העבודה
+          תלויה בכיוון ההליכה, ולכן שתי התרומות מתבטלות, לא מתחברות.
+        misconception: MC-c11-reverse-work-same
+
+  - id: Q-12.8-far-circle
+    type: numeric
+    objectives: [OBJ-12.8-2]
+    level: basic
+    prompt: >-
+      $C$ המעגל ברדיוס 1 סביב הנקודה $(5,5)$, נגד כיוון השעון. חשבו את $\oint_C(x-2y)\,dx+(3x+y)\,dy$.
+    answer: 15.707963267949
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=3-(-2)=5$ בכל נקודה, ולכן האינטגרל $5$ כפול השטח של
+      העיגול: $5\pi$. המעגל לא מקיף את הראשית, וזה לא משנה דבר: הסיבוב של השדה נמדד בכל נקודה בתוך העיגול.
+    wrongFeedback: >-
+      $P=x-2y$, $Q=3x+y$. הביטוי $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}$ קבוע, וכופלים אותו בשטח העיגול.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0$ יוצא מהמחשבה שהשדה ״מסתובב רק סביב הראשית״, ושמעגל שלא מקיף אותה לא אוסף עבודה. אבל לפי גרין מה שקובע הוא
+          $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=5$ בתוך העיגול, לא המיקום שלו.
+        misconception: MC-c12-green-circulation-center
+      - value: -15.707963267949
+        feedback: >-
+          $-5\pi$ יוצא מ-$\frac{\partial P}{\partial y}-\frac{\partial Q}{\partial x}=-5$, הסדר ההפוך.
+        misconception: MC-c12-green-sign
+    hints: ['אינטגרל של קבוע על עיגול: הקבוע כפול השטח, כאן $\pi\cdot1^2$.']

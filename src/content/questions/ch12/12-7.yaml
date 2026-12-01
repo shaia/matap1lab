@@ -103,7 +103,7 @@ questions:
     commonWrong:
       - value: 2.75
         feedback: >-
-          2.75 הוא $\iint_Dx\,dA$, לפני החלוקה בשטח (כך גם בסיכומים). מיקום שיוצא מחוץ ל-$[1,2]$ הוא סימן לחלוקה שנשכחה.
+          2.75 הוא $\iint_Dx\,dA$, לפני החלוקה בשטח. מיקום שיוצא מחוץ ל-$[1,2]$ הוא סימן לחלוקה שנשכחה.
         misconception: MC-c12-centroid-no-divide
     hints: ['$\int_1^2\left(x^3-1\right)dx=\frac{15}{4}-1$.']
 
@@ -111,7 +111,7 @@ questions:
     type: twotier
     objectives: [OBJ-12.7-2]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       סטודנט חישב את מרכז המסה של לוח שכולו בתוך הרצועה $1\le x\le2$ וקיבל $\bar x=2.75$. האם התוצאה אפשרית?
     choices:
@@ -135,6 +135,34 @@ questions:
           צפיפות גדולה מושכת את $\bar x$ **לכיוון** 2, אבל לא מעבר לו: ממוצע של מספרים שאינם עולים על 2 אינו עולה על 2.
         misconception: MC-c12-centroid-anywhere
 
+  - id: Q-12.7-balance-line
+    type: mc
+    objectives: [OBJ-12.7-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לוח דק והומוגני בצורת המשולש שקודקודיו $(0,0)$, $(3,0)$, $(0,3)$ מונח על להב ישר לאורך הקו $x=c$. לאיזה $c$ הלוח
+      מאוזן, בלי ליפול לאף צד?
+    choices:
+      - text: '$c=1$'
+        correct: true
+        feedback: >-
+          נכון. הלוח מאוזן כשהמומנט סביב הקו מתאפס, $\iint_D(x-c)\,dA=0$, כלומר $c=\bar x$. השטח $\frac92$ ו-$\iint_Dx\,dA=\int_0^3x(3-x)\,dx=\frac92$,
+          ולכן $\bar x=1$.
+      - text: '$c=3-\frac{3}{\sqrt2}\approx0.88$, הקו שמחלק את המשולש לשני חלקים שווים בשטח'
+        feedback: >-
+          לשני הצדדים אותו שטח, אבל לא אותו מומנט: החלק הימני הוא משולש צר שמגיע עד $x=3$, רחוק מהקו, וכל חתיכה שלו נספרת
+          במרחק שלה מהקו. סביב $x\approx0.88$ הלוח נוטה ימינה. קו האיזון הוא $x=\bar x=1$.
+        misconception: MC-c12-balance-halves
+      - text: '$c=\frac32$, באמצע הרוחב של המשולש'
+        feedback: >-
+          אמצע הרוחב היה נכון למלבן, אבל המשולש רחב ליד $x=0$ וצר ליד $x=3$: רוב המסה משמאל ל-$\frac32$, והלוח נוטה שמאלה.
+        misconception: MC-c12-balance-halves
+      - text: '$c=\frac92$'
+        feedback: >-
+          $\frac92$ הוא $\iint_Dx\,dA$, לפני החלוקה בשטח. הקו $x=\frac92$ בכלל מחוץ ללוח, שכולו ב-$0\le x\le3$.
+        misconception: MC-c12-centroid-no-divide
+
   - id: Q-12.7-density-symmetry
     type: twotier
     objectives: [OBJ-12.7-2]
@@ -151,7 +179,7 @@ questions:
           הצורה סימטרית, אבל הצפיפות לא: ב-$x>0$ היא גדולה מ-1, וב-$x<0$ קטנה מ-1. מרכז המסה זז ימינה.
         misconception: MC-c12-density-ignored
     reasons:
-      - text: 'בחישוב $\iint x(1+x)\,dA$ המחובר $\iint x\,dA$ מתאפס, אבל $\iint x^2\,dA>0$'
+      - text: 'בחישוב $\iint x(1+x)\,dA$ האיבר $\iint x\,dA$ מתאפס, אבל $\iint x^2\,dA>0$'
         correct: true
         feedback: 'בדיוק. $\iint x^2\,dA=\frac\pi4$ והמסה $\pi$, ולכן $\bar x=\frac14$.'
       - text: 'בכל צורה סימטרית ביחס לציר $y$ מתקיים $\bar x=0$'
@@ -206,7 +234,7 @@ questions:
   - id: Q-12.7-exam-plate
     type: numeric
     objectives: [OBJ-12.7-2]
-    level: exam
+    level: mid
     prompt: >-
       לוח משולש עם הקודקודים $(0,0)$, $(2,0)$, $(0,2)$, וצפיפותו $\rho=x$. חשבו את $\bar x$ של מרכז המסה.
     answer: 1
@@ -292,4 +320,6 @@ questions:
           $\frac{4\pi}{5}$ הוא $\iiint\left(x^2+y^2+z^2\right)dV$: מרחק מהמרכז, לא מהציר. סביב ציר $z$ ריבוע המרחק הוא
           $x^2+y^2$.
         misconception: MC-c12-inertia-wrong-axis
-    hints: ['$\sin^3\theta=\sin\theta\left(1-\cos^2\theta\right)$.']
+    hints:
+      - '$\sin^3\theta=\sin\theta\left(1-\cos^2\theta\right)$.'
+      - 'הציבו $u=\cos\theta$: $\int_0^\pi\sin^3\theta\,d\theta=\int_{-1}^{1}\left(1-u^2\right)du=\frac43$ (תזכורת בשיעור 12.7, בסעיף "מומנט התמד").'

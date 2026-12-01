@@ -1,0 +1,503 @@
+# Workbook of lesson 12.4 — triple integrals.
+# Objectives (src/course.ts):
+#   OBJ-12.4-1  compute a triple integral over a box and over a solid between two surfaces
+#   OBJ-12.4-2  describe a solid in space and choose the order of integration
+#   OBJ-12.4-3  compute the volume and the mass of a solid with a triple integral
+# Order of knowledge: chapters 1–11 and 12.1–12.4 (polar double integrals of 12.3 allowed; no cylindrical or spherical
+# coordinates of 12.5, no general change of variables, no centre of mass).
+# Every number recomputed with sympy in screens/tools/lesson-12-4.py.
+lesson: '12.4'
+practice:
+  - id: W-12.4-01
+    level: basic
+    objectives: [OBJ-12.4-1]
+    prompt: >-
+      חשבו את $\iiint_B\left(xz+y^2\right)dV$, כש-$B$ התיבה $0\le x\le1$, $0\le y\le2$, $0\le z\le3$.
+    answer: >-
+      $\frac{25}{2}$.
+    solution:
+      - kind: idea
+        text: >-
+          על תיבה כל הגבולות מספרים. מחשבים מבפנים החוצה בסדר $dz\,dy\,dx$, ובכל שלב המשתנים האחרים קבועים.
+      - kind: computation
+        text: >-
+          לפי $z$ ($x$, $y$ קבועים): $\int_0^3\left(xz+y^2\right)dz=x\cdot\frac92+3y^2$.
+      - kind: computation
+        text: >-
+          לפי $y$: $\int_0^2\left(\frac92x+3y^2\right)dy=9x+8$.
+      - kind: computation
+        text: >-
+          לפי $x$: $\int_0^1(9x+8)\,dx=\frac92+8=\frac{25}{2}$.
+      - kind: check
+        text: >-
+          כל איבר הוא מכפלה על תיבה: $\iiint_Bxz\,dV=\frac12\cdot2\cdot\frac92=\frac92$ (האינטגרלים לפי $x$, $y$ ו-$z$ בנפרד), ו-$\iiint_By^2\,dV=1\cdot\frac83\cdot3=8$.
+          הסכום $\frac{25}{2}$ ✓.
+      - kind: result
+        text: >-
+          $\iiint_B\left(xz+y^2\right)dV=\frac{25}{2}$.
+
+  - id: W-12.4-02
+    level: basic
+    objectives: [OBJ-12.4-3]
+    prompt: >-
+      חשבו בעזרת אינטגרל משולש את הנפח של הגוף שמעל המלבן $0\le x\le2$, $0\le y\le1$ במישור $xy$ ומתחת למישור
+      $z=3-x-y$.
+    answer: >-
+      $3$.
+    solution:
+      - kind: idea
+        text: >-
+          $V=\iiint_E1\,dV$, עם עמודות ב-$z$ מ-0 עד הגג $3-x-y$, מעל המלבן. קודם בודקים שהגג לא יורד מתחת לרצפה.
+      - kind: step
+        text: >-
+          על המלבן $x+y\le3$, ולכן $3-x-y\ge0$ (שווה 0 רק בפינה $(2,1)$). הגבולות: $0\le x\le2$, $0\le y\le1$,
+          $0\le z\le3-x-y$.
+      - kind: computation
+        text: >-
+          לפי $z$: $\int_0^{3-x-y}dz=3-x-y$. לפי $y$: $\int_0^1(3-x-y)\,dy=3-x-\frac12=\frac52-x$.
+      - kind: computation
+        text: >-
+          לפי $x$: $\int_0^2\left(\frac52-x\right)dx=5-2=3$.
+      - kind: check
+        text: >-
+          הגג מישורי, וסימטרי סביב מרכז המלבן: הגובה הממוצע הוא הגובה במרכז $(1,\frac12)$, $3-1-\frac12=\frac32$, והנפח
+          $\frac32\cdot2=3$ ✓.
+      - kind: result
+        text: >-
+          $V=3$.
+
+  - id: W-12.4-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.4-2]
+    prompt: >-
+      (א) תארו במילים ובאי-שוויונים את הגוף $E$ שעליו מחושב האינטגרל
+      $\int_0^1\!\int_0^x\!\int_0^{x+y}f\,dz\,dy\,dx$: מה ההיטל שלו על מישור $xy$, ומאיפה עד איפה עולה כל עמודה?
+
+
+      (ב) איזה מהאינטגרלים הבאים כתוב נכון, ואיזה חסר משמעות? נמקו.
+
+
+      (1) $\int_0^1\!\int_0^z\!\int_0^1f\,dz\,dy\,dx$ ; (2) $\int_0^y\!\int_0^1\!\int_0^1f\,dz\,dx\,dy$ ; (3)
+      $\int_0^1\!\int_0^x\!\int_0^{xy}f\,dz\,dy\,dx$.
+    answer: >-
+      (א) ההיטל הוא המשולש $0\le x\le1$, $0\le y\le x$, והעמודה עולה מ-$z=0$ עד המישור $z=x+y$. (ב) רק (3) נכון; ב-(1) הגבול
+      האמצעי תלוי ב-$z$, המשתנה הפנימי, וב-(2) הגבול החיצוני תלוי ב-$y$.
+    solution:
+      - kind: idea
+        text: >-
+          קוראים את הגבולות מבחוץ פנימה: החיצוני נותן טווח של $x$, האמצעי רצועה במישור, והפנימי עמודה. כל גבול יכול לתלות רק
+          במשתנים של אינטגרלים חיצוניים לו.
+      - kind: step
+        text: >-
+          (א) החיצוני: $0\le x\le1$. האמצעי: $0\le y\le x$. יחד זה המשולש שקודקודיו $(0,0)$, $(1,0)$, $(1,1)$, מתחת לישר
+          $y=x$. הפנימי: $0\le z\le x+y$, מהרצפה עד המישור המשופע $z=x+y$.
+      - kind: step
+        text: >-
+          (ב)(1): האינטגרל האמצעי, לפי $y$, הוא עד $z$. אבל $z$ הוא המשתנה של האינטגרל הפנימי, והוא כבר "נאכל" כשמגיעים
+          לאינטגרל לפי $y$: התוצאה הייתה תלויה במשתנה שאינו קיים. חסר משמעות.
+      - kind: step
+        text: >-
+          (ב)(2): האינטגרל החיצוני הוא עד $y$, אבל אחרי שלושה אינטגרלים צריך לצאת מספר. הגבולות של האינטגרל החיצוני חייבים
+          להיות מספרים. חסר משמעות.
+      - kind: step
+        text: >-
+          (ב)(3): הפנימי עד $xy$, שתלוי בשני המשתנים החיצוניים; האמצעי עד $x$, החיצוני מ-0 עד 1. כתוב נכון: הגוף שמעל המשולש
+          של (א) ומתחת למשטח $z=xy$.
+      - kind: check
+        text: >-
+          עם $f=1$ האינטגרל של (א) נותן $\int_0^1\!\int_0^x(x+y)\,dy\,dx=\int_0^1\frac32x^2\,dx=\frac12$, מספר, כמו שאינטגרל
+          כתוב נכון צריך לתת.
+      - kind: result
+        text: >-
+          (א) המשולש $0\le x\le1$, $0\le y\le x$, ועמודות $0\le z\le x+y$. (ב) רק (3) כתוב נכון.
+
+  - id: W-12.4-04
+    level: mid
+    objectives: [OBJ-12.4-1]
+    prompt: >-
+      $E$ הוא הגוף $0\le x\le1$, $0\le y\le x$, $0\le z\le x+y$. חשבו את $\iiint_Ey\,dV$.
+    answer: >-
+      $\frac{5}{24}$.
+    solution:
+      - kind: idea
+        text: >-
+          הגבולות כבר בסדר $dz\,dy\,dx$: עמודה ב-$z$, אחר כך רצועה ב-$y$, ובסוף $x$.
+      - kind: computation
+        text: >-
+          לפי $z$ ($x$, $y$ קבועים): $\int_0^{x+y}y\,dz=y(x+y)=xy+y^2$.
+      - kind: computation
+        text: >-
+          לפי $y$ ($x$ קבוע): $\int_0^x\left(xy+y^2\right)dy=\frac{x^3}{2}+\frac{x^3}{3}=\frac56x^3$.
+      - kind: computation
+        text: >-
+          לפי $x$: $\int_0^1\frac56x^3\,dx=\frac{5}{24}$.
+      - kind: check
+        text: >-
+          בסדר השני על המשולש, $0\le y\le1$, $y\le x\le1$: $\int_0^1\!\int_y^1y(x+y)\,dx\,dy=\frac{5}{24}$ ✓. וסבירות: הנפח של
+          $E$ הוא $\frac12$ (תרגיל 3), ו-$y$ בין 0 ל-1, ולכן האינטגרל בין 0 ל-$\frac12$ ✓.
+      - kind: result
+        text: >-
+          $\iiint_Ey\,dV=\frac{5}{24}$.
+
+  - id: W-12.4-05
+    level: mid
+    objectives: [OBJ-12.4-3, OBJ-12.4-2]
+    prompt: >-
+      $E$ הוא הגוף שחסום על ידי מישורי הצירים והמישור $x+y+2z=2$.
+
+
+      (א) תארו את $E$ בסדר $dz\,dy\,dx$, וחשבו את הנפח שלו.
+
+
+      (ב) הצפיפות של $E$ היא $\rho=x$. חשבו את המסה שלו.
+    answer: >-
+      (א) $0\le x\le2$, $0\le y\le2-x$, $0\le z\le1-\frac{x+y}{2}$; $V=\frac23$. (ב) $M=\frac13$.
+    solution:
+      - kind: idea
+        text: >-
+          עמודות ב-$z$, מהרצפה עד המישור $z=1-\frac{x+y}{2}$. ההיטל הוא המקום שבו הגג מעל הרצפה, $x+y\le2$, ברביע הראשון.
+      - kind: step
+        text: >-
+          (א) $0\le z\le1-\frac{x+y}{2}$, וההיטל המשולש $(0,0)$, $(2,0)$, $(0,2)$: $0\le x\le2$, $0\le y\le2-x$.
+      - kind: computation
+        text: >-
+          לפי $y$: $\int_0^{2-x}\left(1-\frac{x+y}{2}\right)dy=\frac{(2-x)^2}{4}$. לפי $x$: $\int_0^2\frac{(2-x)^2}{4}dx=\frac{8}{12}=\frac23$.
+      - kind: computation
+        text: >-
+          (ב) לפי $z$: $\int_0^{1-(x+y)/2}x\,dz=x\left(1-\frac{x+y}{2}\right)$. לפי $y$, כמו ב-(א): $\frac{x(2-x)^2}{4}$.
+      - kind: computation
+        text: >-
+          לפי $x$: $\frac14\int_0^2\left(4x-4x^2+x^3\right)dx=\frac14\left(8-\frac{32}{3}+4\right)=\frac14\cdot\frac43=\frac13$.
+      - kind: check
+        text: >-
+          (א) $E$ פירמידה עם הבסיס המשולש $(0,0)$, $(2,0)$, $(0,2)$ בשטח 2 והגובה 1 (הקודקוד $(0,0,1)$): $\frac13\cdot2\cdot1=\frac23$ ✓.
+          (ב) בסדר השני, $\int_0^2\!\int_0^{2-y}x\left(1-\frac{x+y}{2}\right)dx\,dy=\frac13$ ✓; והצפיפות הממוצעת $\frac{1/3}{2/3}=\frac12$,
+          בין 0 ל-2 ✓.
+      - kind: result
+        text: >-
+          (א) $V=\frac23$. (ב) $M=\frac13$.
+
+  - id: W-12.4-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.4-2, OBJ-12.4-3]
+    prompt: >-
+      $E$ הוא "שוקת": $-2\le x\le2$, $0\le y\le3$, $0\le z\le4-x^2$.
+
+
+      (א) כתבו את הנפח של $E$ כאינטגרל נשנה שהפנימי בו לפי $z$, כאינטגרל שהפנימי בו לפי $y$, וכאינטגרל שהפנימי בו לפי
+      $x$. בכל אחד: על איזה מישור ההיטל, ומה הוא?
+
+
+      (ב) איזה מהשלושה הכי פחות נוח, ולמה? חשבו את הנפח באחד משני האחרים.
+    answer: >-
+      (א) לפי $z$: מעל המלבן $[-2,2]\times[0,3]$ במישור $xy$; לפי $y$: מ-0 עד 3, מעל התחום $-2\le x\le2$, $0\le z\le4-x^2$
+      במישור $xz$; לפי $x$: מ-$-\sqrt{4-z}$ עד $\sqrt{4-z}$, מעל המלבן $0\le y\le3$, $0\le z\le4$ במישור $yz$. (ב) הפחות
+      נוח: לפי $x$ (שורשים בגבולות). לפי $z$ או לפי $y$, נוחים באותה מידה: $V=32$.
+    solution:
+      - kind: idea
+        text: >-
+          כיוון העמודות קובע את מישור ההיטל: הוא מאונך לעמודות. בכל כיוון שואלים איפה העמודה נכנסת ואיפה יוצאת.
+      - kind: step
+        text: >-
+          (א) עמודות ב-$z$: מ-0 עד $4-x^2$, מעל המלבן $[-2,2]\times[0,3]$ במישור $xy$:
+          $\int_{-2}^{2}\!\int_0^3\!\int_0^{4-x^2}dz\,dy\,dx$.
+      - kind: step
+        text: >-
+          עמודות ב-$y$: מ-0 עד 3, תמיד. ההיטל במישור $xz$ הוא החתך של השוקת, התחום שמתחת לפרבולה $z=4-x^2$:
+          $\int_{-2}^{2}\!\int_0^{4-x^2}\!\int_0^3dy\,dz\,dx$.
+      - kind: step
+        text: >-
+          עמודות ב-$x$: בגובה $z$, $x^2\le4-z$, כלומר $-\sqrt{4-z}\le x\le\sqrt{4-z}$. ההיטל במישור $yz$ הוא המלבן
+          $0\le y\le3$, $0\le z\le4$: $\int_0^4\!\int_0^3\!\int_{-\sqrt{4-z}}^{\sqrt{4-z}}dx\,dy\,dz$.
+      - kind: computation
+        text: >-
+          (ב) הפחות נוח הוא הסדר עם $x$ בפנים: הגבולות $\pm\sqrt{4-z}$ מביאים שורש לאינטגרל. בשני האחרים כל הגבולות
+          פולינומים, והם נוחים באותה מידה. למשל עמודות ב-$y$: האינטגרל הפנימי נותן את המספר 3 בכל נקודה של ההיטל, ונשאר 3
+          כפול השטח של ההיטל, החתך של השוקת: $V=3\int_{-2}^{2}\left(4-x^2\right)dx=3\cdot\frac{32}{3}=32$.
+      - kind: check
+        text: >-
+          גם הסדר הראשון נותן $\int_{-2}^2\!\int_0^3\left(4-x^2\right)dy\,dx=32$, והשלישי $\int_0^4 3\cdot2\sqrt{4-z}\,dz=6\cdot\frac23\cdot8=32$
+          ✓. השוקת היא מנסרה: שטח החתך $\frac{32}{3}$ כפול האורך 3.
+      - kind: result
+        text: >-
+          (ב) הפחות נוח: עמודות ב-$x$. עמודות ב-$z$ או ב-$y$ נוחות באותה מידה, ו-$V=32$.
+
+  - id: W-12.4-07
+    level: mid
+    objectives: [OBJ-12.4-1, OBJ-12.4-3]
+    prompt: >-
+      $E$ הוא הגוף שבין המשטח $z=x^2$ (למטה) למשטח $z=2-x^2$ (למעלה), כש-$0\le y\le3$. שני המשטחים הם גלילים מעל עקום: פרבולות
+      במישור $xz$, מוזזות לאורך ציר $y$.
+
+
+      (א) חשבו את הנפח של $E$.
+
+
+      (ב) הצפיפות של $E$ היא $\rho=y$. חשבו את המסה שלו.
+    answer: >-
+      (א) $V=8$. (ב) $M=12$.
+    solution:
+      - kind: idea
+        text: >-
+          עמודות ב-$z$ מ-$x^2$ עד $2-x^2$. ההיטל: איפה התחתון מתחת לעליון, $x^2\le2-x^2$, כלומר $-1\le x\le1$, ו-$0\le y\le3$.
+      - kind: computation
+        text: >-
+          (א) אורך העמודה $\left(2-x^2\right)-x^2=2-2x^2$. לפי $y$ (הביטוי לא תלוי ב-$y$): $3\left(2-2x^2\right)$. לפי
+          $x$: $3\int_{-1}^1\left(2-2x^2\right)dx=3\left(4-\frac43\right)=8$.
+      - kind: computation
+        text: >-
+          (ב) לפי $z$: $\int_{x^2}^{2-x^2}y\,dz=y\left(2-2x^2\right)$. לפי $y$: $\int_0^3y\left(2-2x^2\right)dy=\frac92\left(2-2x^2\right)$.
+      - kind: computation
+        text: >-
+          לפי $x$: $\frac92\int_{-1}^1\left(2-2x^2\right)dx=\frac92\cdot\frac83=12$.
+      - kind: check
+        text: >-
+          הצפיפות $y$ לינארית, והגוף זהה בכל חתך $y=c$, ולכן הצפיפות הממוצעת היא הערך באמצע, $y=\frac32$, והמסה $\frac32\cdot8=12$ ✓.
+          ושימו לב שהמסה איננה $\iint\rho\,dA$ על ההיטל: הצפיפות מוכפלת באורך העמודה.
+      - kind: result
+        text: >-
+          (א) $V=8$. (ב) $M=12$.
+
+  - id: W-12.4-08
+    level: exam
+    objectives: [OBJ-12.4-1, OBJ-12.4-2, OBJ-12.4-3]
+    prompt: >-
+      $E$ הוא הגוף שבין הפרבולואיד $z=x^2+y^2$ למישור $z=2y$.
+
+
+      (א) מצאו את ההיטל $D$ של $E$ על מישור $xy$, וכתבו אותו בקואורדינטות קוטביות.
+
+
+      (ב) חשבו את הנפח של $E$.
+
+
+      (ג) סטודנטית חישבה $\iint_D2y\,dA=2\pi$ ואמרה שזה הנפח. מה היא חישבה בעצם?
+    answer: >-
+      (א) העיגול $x^2+(y-1)^2\le1$, כלומר $0\le\theta\le\pi$, $0\le r\le2\sin\theta$. (ב) $V=\frac\pi2$. (ג) את הנפח שמתחת
+      למישור עד $z=0$, כולל החלק שמתחת לפרבולואיד ($\frac{3\pi}{2}$).
+    solution:
+      - kind: idea
+        text: >-
+          עמודות ב-$z$, מהפרבולואיד (למטה) עד המישור (למעלה). ההיטל הוא המקום שבו הפרבולואיד מתחת למישור.
+      - kind: step
+        text: >-
+          (א) $x^2+y^2\le2y$, ובהשלמה לריבוע $x^2+(y-1)^2\le1$: עיגול ברדיוס 1 סביב $(0,1)$. בקוטביות $r^2\le2r\sin\theta$,
+          כלומר $r\le2\sin\theta$, וזה אפשרי (עם $r>0$) רק כש-$\sin\theta\ge0$: $0\le\theta\le\pi$ (שיעור 12.3).
+      - kind: computation
+        text: >-
+          (ב) אורך העמודה $2y-x^2-y^2$, ובקוטביות $2r\sin\theta-r^2$. לפי $r$, עם $R=2\sin\theta$:
+          $\int_0^{R}\left(2r\sin\theta-r^2\right)r\,dr=\frac{2\sin\theta\,R^3}{3}-\frac{R^4}{4}$, כלומר
+          $\frac{16}{3}\sin^4\theta-4\sin^4\theta=\frac43\sin^4\theta$.
+      - kind: computation
+        text: >-
+          לפי $\theta$, עם $\int_0^\pi\sin^4\theta\,d\theta=\frac{3\pi}{8}$ (שיעור 7.5, פעמיים זהות הזווית הכפולה):
+          $V=\frac43\cdot\frac{3\pi}{8}=\frac\pi2$.
+      - kind: step
+        text: >-
+          (ג) $\iint_D2y\,dA$ הוא הנפח מתחת למישור $z=2y$ עד $z=0$. הוא כולל גם את מה שמתחת לפרבולואיד, $\iint_D\left(x^2+y^2\right)dA=\frac{3\pi}{2}$,
+          שאינו שייך ל-$E$. ההפרש $2\pi-\frac{3\pi}{2}=\frac\pi2$ הוא הנפח.
+      - kind: check
+        text: >-
+          אורך העמודה הוא $1-x^2-(y-1)^2$: אותה כיפה כמו $1-x^2-y^2$ מעל עיגול היחידה, רק מוזזת. לכן הנפח הוא
+          $\int_0^{2\pi}\!\int_0^1\left(1-r^2\right)r\,dr\,d\theta=\frac\pi2$ ✓.
+      - kind: result
+        text: >-
+          (א) $0\le\theta\le\pi$, $0\le r\le2\sin\theta$. (ב) $V=\frac\pi2$. (ג) הנפח מתחת למישור, $2\pi$, בלי להחסיר את
+          $\frac{3\pi}{2}$ שמתחת לפרבולואיד.
+
+  - id: W-12.4-09
+    level: exam
+    objectives: [OBJ-12.4-2, OBJ-12.4-3]
+    prompt: >-
+      מהגליל $x^2+y^2\le1$ חותכים "טריז" במישורים $z=0$ ו-$z=y$, בצד $y\ge0$.
+
+
+      (א) תארו את הטריז $E$ כאינטגרל משולש וחשבו את הנפח שלו.
+
+
+      (ב) הצפיפות של $E$ היא $\rho=z$. חשבו את המסה שלו.
+    answer: >-
+      (א) $-1\le x\le1$, $0\le y\le\sqrt{1-x^2}$, $0\le z\le y$; $V=\frac23$. (ב) $M=\frac{\pi}{16}$.
+    solution:
+      - kind: idea
+        text: >-
+          עמודות ב-$z$ מהרצפה $z=0$ עד המישור $z=y$. ההיטל הוא חצי העיגול $x^2+y^2\le1$, $y\ge0$, שם $y\ge0$ והמישור מעל
+          הרצפה.
+      - kind: computation
+        text: >-
+          (א) $V=\iint_Dy\,dA=\int_{-1}^1\!\int_0^{\sqrt{1-x^2}}y\,dy\,dx=\int_{-1}^1\frac{1-x^2}{2}\,dx=\frac12\cdot\frac43=\frac23$.
+      - kind: computation
+        text: >-
+          (ב) לפי $z$: $\int_0^yz\,dz=\frac{y^2}{2}$. על חצי העיגול בקוטביות (שיעור 12.3), $y=r\sin\theta$:
+          $M=\int_0^\pi\!\int_0^1\frac{r^2\sin^2\theta}{2}\,r\,dr\,d\theta=\frac12\cdot\frac14\cdot\frac\pi2=\frac{\pi}{16}$.
+      - kind: check
+        text: >-
+          (א) חיתוכים $x=c$ (שיעור 8.5): כל חתך הוא משולש ישר-זווית ושווה-שוקיים, $0\le z\le y\le\sqrt{1-c^2}$, בשטח
+          $\frac{1-c^2}{2}$, ו-$\int_{-1}^1\frac{1-c^2}{2}\,dc=\frac23$ ✓. (ב) בקוטביות גם הנפח: $\int_0^\pi\!\int_0^1r\sin\theta\cdot r\,dr\,d\theta=\frac13\cdot2=\frac23$ ✓;
+          והצפיפות הממוצעת $\frac{\pi/16}{2/3}\approx0.29$, בין 0 ל-1 ✓.
+      - kind: result
+        text: >-
+          (א) $V=\frac23$. (ב) $M=\frac{\pi}{16}\approx0.196$.
+
+  - id: W-12.4-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-12.4-3]
+    prompt: >-
+      נכון או לא נכון? נמקו כל טענה: הסבר, או דוגמה נגדית.
+
+
+      (א) אם $1\le\rho\le3$ בכל נקודה של גוף שהנפח שלו 2, אז המסה שלו בין 2 ל-6.
+
+
+      (ב) $\iiint_B(x-1)\,dV=0$, כש-$B$ הקובייה $[0,2]^3$.
+
+
+      (ג) אם הגוף $E_1$ מוכל בגוף $E_2$, אז $\iiint_{E_1}f\,dV\le\iiint_{E_2}f\,dV$ לכל $f$ רציפה.
+
+
+      (ד) הנפח בין $z=h_1(x,y)$ ל-$z=h_2(x,y)$ מעל $D$ (כש-$h_1\le h_2$) שווה ל-$\iint_Dh_2\,dA-\iint_Dh_1\,dA$, גם אם
+      $h_1$ שלילית בחלק מ-$D$.
+    answer: >-
+      (א) נכון. (ב) נכון. (ג) לא נכון. (ד) נכון.
+    solution:
+      - kind: idea
+        text: >-
+          אינטגרל משולש הוא גבול של סכומים $\sum f\,\Delta V$: מה שנכון לכל סכום (חסמים, סימטריה, חיבור) נכון גם לגבול.
+      - kind: step
+        text: >-
+          (א) נכון. בכל סכום רימן $\sum\Delta V\le\sum\rho\,\Delta V\le\sum3\,\Delta V$, ובגבול $V\le M\le3V$, כלומר
+          $2\le M\le6$.
+      - kind: computation
+        text: >-
+          (ב) נכון: מכפלה על תיבה, $\int_0^2(x-1)\,dx\cdot2\cdot2=0\cdot4=0$. בחצי $x<1$ האיברים שליליים, ובחצי $x>1$ הם
+          חיוביים באותו גודל.
+      - kind: computation
+        text: >-
+          (ג) לא נכון כש-$f$ מחליפה סימן. דוגמה נגדית: $f=x-1$, $E_1=[1,2]\times[0,2]\times[0,2]$ מוכל ב-$E_2=[0,2]^3$, אבל
+          $\iiint_{E_1}(x-1)\,dV=\frac12\cdot4=2>0=\iiint_{E_2}(x-1)\,dV$. (כש-$f\ge0$ הטענה נכונה: מוסיפים רק איברים לא שליליים.)
+      - kind: step
+        text: >-
+          (ד) נכון: $V=\iint_D\left(h_2-h_1\right)dA$, והאינטגרל של הפרש הוא הפרש האינטגרלים. כשהתחתון שלילי, $-\iint_Dh_1\,dA$
+          מוסיף את החלק שמתחת ל-$z=0$, כמו שצריך. הטעות היא לשכוח את האיבר השני, לא לכתוב אותו כך.
+      - kind: check
+        text: >-
+          (ד) בעדשה של השיעור: $\iint_D\left(2-r^2\right)dA-\iint_Dr^2\,dA=\frac{3\pi}{2}-\frac\pi2=\pi$, הנפח שחושב שם ✓.
+      - kind: result
+        text: >-
+          (א) נכון. (ב) נכון. (ג) לא נכון ($f=x-1$). (ד) נכון.
+
+challenge:
+  - id: W-12.4-c1
+    stars: 1
+    objectives: [OBJ-12.4-2, OBJ-12.4-3]
+    prompt: >-
+      $E$ היא מנסרה משולשת: אחד הבסיסים שלה הוא המשולש במישור $yz$ שחסום על ידי שני הצירים והישר $y+z=1$, והבסיס השני
+      הוא אותו משולש מוזז למישור $x=1$ (מוסיפים 1 לקואורדינטה $x$ של כל נקודה).
+
+
+      (א) כתבו את הגבולות של $\iiint_Ef\,dV$ בשלושה סדרים: $dz\,dy\,dx$, $dx\,dz\,dy$ ו-$dy\,dx\,dz$.
+
+
+      (ב) חשבו את הנפח בכל אחד משלושת הסדרים.
+
+
+      (ג) הצפיפות של $E$ היא $\rho=x+z$. חשבו את המסה שלו.
+    answer: >-
+      (א) $\int_0^1\!\int_0^1\!\int_0^{1-y}dz\,dy\,dx$; $\int_0^1\!\int_0^{1-y}\!\int_0^1dx\,dz\,dy$;
+      $\int_0^1\!\int_0^1\!\int_0^{1-z}dy\,dx\,dz$. (ב) $\frac12$ בכל סדר. (ג) $M=\frac{5}{12}$.
+    solution:
+      - kind: idea
+        text: >-
+          המנסרה היא $0\le x\le1$ ו-$(y,z)$ במשולש $y\ge0$, $z\ge0$, $y+z\le1$. בכל סדר שואלים: לאיזה כיוון העמודות, ומה
+          ההיטל על המישור שמאונך להן.
+      - kind: step
+        text: >-
+          (א) $dz\,dy\,dx$: עמודות ב-$z$ מ-0 עד הפאה המשופעת $z=1-y$. ההיטל על מישור $xy$ הוא הריבוע $0\le x\le1$, $0\le y\le1$:
+          $\int_0^1\!\int_0^1\!\int_0^{1-y}dz\,dy\,dx$.
+      - kind: step
+        text: >-
+          $dx\,dz\,dy$: עמודות ב-$x$ מ-0 עד 1 (מבסיס לבסיס). ההיטל על מישור $yz$ הוא המשולש: $0\le y\le1$, $0\le z\le1-y$:
+          $\int_0^1\!\int_0^{1-y}\!\int_0^1dx\,dz\,dy$.
+      - kind: step
+        text: >-
+          $dy\,dx\,dz$: עמודות ב-$y$ מ-0 עד $1-z$. ההיטל על מישור $xz$ הוא הריבוע $0\le x\le1$, $0\le z\le1$:
+          $\int_0^1\!\int_0^1\!\int_0^{1-z}dy\,dx\,dz$.
+      - kind: computation
+        text: >-
+          (ב) הראשון: $\int_0^{1-y}dz=1-y$, $\int_0^1(1-y)\,dy=\frac12$, ו-$\int_0^1\frac12\,dx=\frac12$. השני: $\int_0^1dx=1$,
+          ואז השטח של המשולש, $\frac12$. השלישי: $\int_0^{1-z}dy=1-z$, ואז $\int_0^1\!\int_0^1(1-z)\,dx\,dz=\frac12$.
+      - kind: computation
+        text: >-
+          (ג) בסדר $dx\,dz\,dy$: $\int_0^1(x+z)\,dx=\frac12+z$. על המשולש, לפי $z$: $\int_0^{1-y}\left(\frac12+z\right)dz=\frac{1-y}{2}+\frac{(1-y)^2}{2}$. לפי $y$:
+          $\int_0^1\left(\frac{1-y}{2}+\frac{(1-y)^2}{2}\right)dy=\frac14+\frac16=\frac{5}{12}$.
+      - kind: check
+        text: >-
+          המנסרה היא שטח הבסיס $\frac12$ כפול האורך 1 ✓. ובמסה: $\iiint x\,dV=\frac14$ (הממוצע של $x$ הוא $\frac12$, כפול הנפח),
+          ו-$\iiint z\,dV=\frac16$; אותו סכום $\frac{5}{12}$ יוצא גם בסדר $dz\,dy\,dx$ ✓.
+      - kind: result
+        text: >-
+          (ב) $V=\frac12$ בשלושת הסדרים. (ג) $M=\frac{5}{12}$.
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus, Supplementary Problems, Part 5 (Triple Integrals)'
+      year: 2010
+      problem: '5A-2(a); parts (b), the volume in each order, and (c), the mass with density x + z, added'
+      url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/768cfad15f60e810a846cfba8a71f488_MIT18_02SC_SupProb5.pdf
+      verified: '2026-12-01'
+      adapted: true
+
+  - id: W-12.4-c2
+    stars: 1
+    objectives: [OBJ-12.4-1, OBJ-12.4-2, OBJ-12.4-3]
+    prompt: >-
+      פירמידה ישרה עם בסיס ריבועי: הבסיס הוא הריבוע $-\frac a2\le x\le\frac a2$, $-\frac a2\le y\le\frac a2$ במישור $xy$,
+      והקודקוד בנקודה $(0,0,h)$ ($a,h>0$). הוכיחו בעזרת אינטגרל משולש שהנפח שלה $\frac{a^2h}{3}$, בשתי דרכים:
+
+
+      (א) כשהאינטגרל החיצוני לפי $z$.
+
+
+      (ב) כשהאינטגרל הפנימי לפי $z$. (רמז: הגג מורכב מארבעה מישורים; היעזרו בסימטריה.)
+    answer: >-
+      (א) $\int_0^h\!\int_{-s/2}^{s/2}\!\int_{-s/2}^{s/2}dx\,dy\,dz$ עם $s=a\left(1-\frac zh\right)$, שווה $\frac{a^2h}{3}$. (ב) ארבעה
+      חלקים שווים, כל אחד $\int_0^{a/2}\!\int_{-x}^{x}\!\int_0^{h(1-2x/a)}dz\,dy\,dx=\frac{a^2h}{12}$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) בגובה $z$ החתך של הפירמידה הוא ריבוע שצלעו קטנה לינארית מ-$a$ (ב-$z=0$) ל-0 (ב-$z=h$). (ב) מעל כל אחד מארבעת
+          המשולשים שהאלכסונים של הבסיס חותכים, הגג הוא מישור אחד.
+      - kind: step
+        text: >-
+          (א) הצלע בגובה $z$: $s(z)=a\left(1-\frac zh\right)$, והחתך $|x|\le\frac{s}{2}$, $|y|\le\frac s2$. האינטגרל הפנימי לפי
+          $x$ והאמצעי לפי $y$ תלויים ב-$z$, החיצוני מ-0 עד $h$.
+      - kind: computation
+        text: >-
+          שני האינטגרלים הפנימיים נותנים את שטח החתך $s^2=a^2\left(1-\frac zh\right)^2$, ו-$\int_0^ha^2\left(1-\frac zh\right)^2dz=a^2\cdot\frac h3$.
+      - kind: step
+        text: >-
+          (ב) האלכסונים $y=x$ ו-$y=-x$ מחלקים את הבסיס לארבעה משולשים. במשולש הימני, $|y|\le x\le\frac a2$, הגג הוא הפאה
+          שעוברת דרך הקודקוד $(0,0,h)$ והצלע $x=\frac a2$ של הבסיס: $z=h\left(1-\frac{2x}{a}\right)$ (ב-$x=0$ הגובה $h$,
+          ב-$x=\frac a2$ הגובה 0).
+      - kind: computation
+        text: >-
+          לפי $z$ מקבלים את גובה הגג, ולפי $y$, מ-$y=-x$ עד $y=x$: $2hx\left(1-\frac{2x}{a}\right)$. לפי $x$:
+          $\int_0^{a/2}2hx\left(1-\frac{2x}{a}\right)dx=2h\left(\frac{a^2}{8}-\frac{a^2}{12}\right)=\frac{a^2h}{12}$.
+      - kind: computation
+        text: >-
+          מסימטריה (סיבוב ברבע סיבוב סביב ציר $z$ מעביר משולש למשולש) ארבעת החלקים שווים: $V=4\cdot\frac{a^2h}{12}=\frac{a^2h}{3}$.
+      - kind: check
+        text: >-
+          שתי הדרכים נותנות $\frac{a^2h}{3}$, הנוסחה "שליש בסיס כפול גובה" מהתיכון ✓. ובמספרים: $a=4$, $h=8$ נותנים
+          $\frac{128}{3}$. הדרך (א) קצרה יותר: כשהגבולות "מתפרקים" לחלקים בכיוון אחד, כדאי לבחור כיוון אחר.
+      - kind: result
+        text: >-
+          $V=\frac{a^2h}{3}$ בשתי הדרכים.
+    source:
+      name: 'OpenStax, Calculus Volume 3 (Strang, Herman et al.), Section 5.4 Triple Integrals, exercises'
+      year: 2016
+      problem: '237; the two orders of integration, (a) and (b), added'
+      url: https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals
+      verified: '2026-12-01'
+      adapted: true

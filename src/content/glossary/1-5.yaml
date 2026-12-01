@@ -42,6 +42,7 @@
 - id: tetrahedron
   term: ארבעון
   en: tetrahedron
+  reject: [טטרהדר]
   definition: >-
     פירמידה שבסיסה משולש: גוף עם ארבעה קודקודים וארבע פאות משולשות. הנפח של הארבעון שצלעותיו מקודקוד אחד הן
     $\vec a,\vec b,\vec c$ הוא $\frac16|\vec a\cdot(\vec b\times\vec c)|$, שישית מנפח המקבילון שנפרש מאותן צלעות.

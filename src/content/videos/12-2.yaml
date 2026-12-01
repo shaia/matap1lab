@@ -1,0 +1,29 @@
+# Videos of lesson 12.2 (regions that are not rectangles, changing the order). Both ids verified by oEmbed on
+# 2026-12-01 (HTTP 200, title and channel as below); durations from the watch page (lengthSeconds 591 and 1066),
+# descriptions read there; the MIT recitation's content read in its transcript (ocw.mit.edu, BefxsWy1HqY.srt). No
+# Hebrew video on the topic was found (a search for Hebrew lectures on changing the order of integration).
+- id: v-12-2-khan-variable
+  youtubeId: hrIPO8mQqtw
+  title: Double integrals 5 | Double and triple integrals | Multivariable Calculus | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 10
+  why: >-
+    לפי התיאור ("Finding the volume when we have variable boundaries"): אינטגרל כפול כשהגבולות של האינטגרל הפנימי הם
+    פונקציות של המשתנה השני, ולא מספרים. השוו לסעיף "תחום לפי x" ולרצועה של איור 12.2א.
+  verified: '2026-12-01'
+- id: v-12-2-mit-regions
+  youtubeId: BefxsWy1HqY
+  title: Regions of integration | MIT 18.02SC Multivariable Calculus, Fall 2010
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 0
+  minutes: 18
+  why: >-
+    תרגול של MIT (המתרגל Joel Lewis), לפי התמליל: שני תחומים, משולש וגזרה של עיגול, שכל אחד מהם נכתב כאינטגרל נשנה
+    בשני הסדרים, $dx\,dy$ ו-$dy\,dx$. הוא מתחיל בשרטוט, וקורא את הגבולות מהשפה של התחום. השוו לסעיפים "תחום לפי y"
+    ו"החלפת סדר".
+  verified: '2026-12-01'
