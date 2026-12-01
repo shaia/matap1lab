@@ -1,0 +1,398 @@
+# Workbook of lesson 13.2 — flux of a vector field (enrichment).
+# Objectives (src/course.ts):
+#   OBJ-13.2-1  compute the flux of a vector field through a surface with a given normal direction
+#   OBJ-13.2-2  compute flux through a sphere, a cylinder and a graph
+#   OBJ-13.2-3  read flux as the rate of flow through the surface
+# No divergence theorem (not in 80114): closed surfaces are computed face by face.
+# Every number recomputed with sympy in screens/tools/ch13_presets.py.
+lesson: '13.2'
+practice:
+  - id: W-13.2-01
+    level: basic
+    objectives: [OBJ-13.2-1, OBJ-13.2-3]
+    prompt: >-
+      $\vec F=(3,-2,5)$ שדה קבוע. חשבו את השטף שלו דרך המלבן $0\le x\le4$, $0\le y\le2$ במישור $z=0$, עם הנורמל $-\hat k$
+      (כלפי מטה).
+    answer: >-
+      $-40$.
+    solution:
+      - kind: idea
+        text: >-
+          גם השדה וגם הנורמל קבועים על המלבן, ולכן השטף הוא פשוט $\vec F\cdot\hat n$ כפול שטח המלבן.
+      - kind: computation
+        text: >-
+          $\vec F\cdot(-\hat k)=(3,-2,5)\cdot(0,0,-1)=-5$.
+      - kind: computation
+        text: >-
+          שטח המלבן הוא $4\cdot2=8$, ולכן $\Phi=(-5)\cdot8=-40$.
+      - kind: check
+        text: >-
+          הרכיבים $3$ ו-$-2$ משיקים למלבן ואינם עוברים דרכו. הרכיב ה-$z$ הוא $+5$ (עולה למעלה), ואילו הנורמל מצביע למטה, ולכן
+          השטף חייב להיות שלילי ✓.
+      - kind: result
+        text: 'השטף הוא $-40$.'
+
+  - id: W-13.2-02
+    level: basic
+    objectives: [OBJ-13.2-2]
+    prompt: >-
+      חשבו את השטף של $\vec F=(2x,\ 2y,\ 2z)$ החוצה דרך הספירה $x^2+y^2+z^2=9$.
+    answer: >-
+      $216\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          על ספירה ברדיוס $3$, הנורמל החיצוני הוא $\hat n=\frac{(x,y,z)}{3}$, ו-$\vec F\cdot\hat n$ קבוע בכל נקודה: כופלים בשטח
+          הספירה.
+      - kind: computation
+        text: >-
+          $\vec F\cdot\hat n=\frac{2(x^2+y^2+z^2)}{3}=\frac{2\cdot9}{3}=6$.
+      - kind: computation
+        text: >-
+          שטח הספירה הוא $4\pi\cdot3^2=36\pi$, ולכן $\Phi=6\cdot36\pi=216\pi$.
+      - kind: check
+        text: >-
+          בדיקה לפי הפרמטריזציה: $\vec F\cdot(\vec r_\theta\times\vec r_\varphi)=2\vec r\cdot(3\sin\theta\,\vec r)=6\cdot9\sin\theta=54\sin\theta$,
+          ו-$\int_0^{2\pi}\int_0^\pi54\sin\theta\,d\theta\,d\varphi=54\cdot2\cdot2\pi=216\pi$ ✓.
+      - kind: result
+        text: 'השטף החוצה דרך הספירה הוא $216\pi$.'
+
+  - id: W-13.2-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-13.2-1, OBJ-13.2-3]
+    prompt: >-
+      קבעו בלי חישוב אם השטף חיובי, שלילי או $0$, ונמקו:
+
+
+      (א) השדה $\vec F=(4,-1,0)$ דרך המישור $z=3$ ($0\le x\le5$, $0\le y\le5$) עם הנורמל $\hat k$.
+
+
+      (ב) השדה $\vec F=(-x,-y,-z)$ דרך הספירה $x^2+y^2+z^2=4$ עם הנורמל החיצוני.
+
+
+      (ג) השדה $\vec F=(0,0,2)$ דרך חצי הספירה התחתון $x^2+y^2+z^2=4$, $z\le0$, עם הנורמל החיצוני (כלומר כלפי מטה).
+    answer: >-
+      (א) $0$. (ב) שלילי. (ג) שלילי.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים את סימן המכפלה הסקלרית $\vec F\cdot\hat n$ בכל נקודה של המשטח.
+      - kind: step
+        text: >-
+          (א) **0.** $\vec F$ אופקי לגמרי (רכיב $z$ שלו $0$) ולכן משיק למישור $z=3$: $\vec F\cdot\hat k=0$ בכל נקודה.
+      - kind: step
+        text: >-
+          (ב) **שלילי.** $\vec F=(-x,-y,-z)$ מצביע פנימה אל הראשית, הפוך בדיוק לנורמל החיצוני $\hat n=\frac{(x,y,z)}{2}$, ולכן
+          $\vec F\cdot\hat n=-2<0$ בכל נקודה.
+      - kind: step
+        text: >-
+          (ג) **שלילי.** על חצי הספירה התחתון הנורמל החיצוני מצביע כלפי מטה ($n_z\le0$), ואילו $\vec F=(0,0,2)$ עולה למעלה,
+          ולכן $\vec F\cdot\hat n=2n_z\le0$ (וממש שלילי בכל נקודה חוץ מקו המשווה).
+      - kind: result
+        text: '(א) $0$; (ב) שלילי; (ג) שלילי.'
+
+  - id: W-13.2-04
+    level: mid
+    objectives: [OBJ-13.2-1, OBJ-13.2-2]
+    prompt: >-
+      $S$ החלק של המישור $x+2y+z=4$ ברביע הראשון ($x,y,z\ge0$), עם הנורמל כלפי מעלה. חשבו את השטף של $\vec F=(x,y,z)$ דרך $S$.
+    answer: >-
+      $16$.
+    solution:
+      - kind: idea
+        text: >-
+          כותבים את המישור כגרף $z=4-x-2y$ מעל משולש במישור $xy$, ומשתמשים בנוסחת השטף לגרף כלפי מעלה:
+          $\vec F\cdot(-g_x,-g_y,1)\,dA$.
+      - kind: computation
+        text: >-
+          $g(x,y)=4-x-2y$, לכן $g_x=-1$, $g_y=-2$, והנורמל כלפי מעלה הוא $(-g_x,-g_y,1)=(1,2,1)$.
+      - kind: computation
+        text: >-
+          מציבים $z=4-x-2y$ ב-$\vec F$: $\vec F\cdot(1,2,1)=x+2y+(4-x-2y)=4$, קבוע!
+      - kind: computation
+        text: >-
+          תחום הצל $D$ הוא המשולש $x,y\ge0$, $x+2y\le4$ (ניצבים $4$ ו-$2$), ששטחו $\frac12\cdot4\cdot2=4$. לכן $\Phi=\iint_D4\,dA=4\cdot4=16$.
+      - kind: check
+        text: >-
+          על כל נקודה במישור מתקיים $\vec r\cdot(1,2,1)=x+2y+z=4$, ולכן $\vec F\cdot(1,2,1)=4$ הוא פשוט הצד הימני של משוואת
+          המישור! וסימנו חיובי כצפוי (ברביע הראשון כל הרכיבים אי-שליליים) ✓.
+      - kind: result
+        text: 'השטף של $\vec F$ דרך $S$ כלפי מעלה הוא $16$.'
+
+  - id: W-13.2-05
+    level: mid
+    objectives: [OBJ-13.2-1, OBJ-13.2-2]
+    prompt: >-
+      חשבו את השטף של $\vec F=(x^2,\ y^2,\ z^2)$ החוצה דרך שש הפאות של קוביית היחידה $0\le x\le1$, $0\le y\le1$, $0\le z\le1$.
+    answer: >-
+      $3$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים פאה אחר פאה עם הנורמל החיצוני של כל פאה ($\pm\hat\imath$, $\pm\hat\jmath$, $\pm\hat k$) ומחברים את שש התרומות.
+      - kind: computation
+        text: >-
+          פאות $x$: על $x=1$ הנורמל $\hat\imath$ ו-$\vec F\cdot\hat\imath=1^2=1$ על ריבוע בשטח $1$, תרומה $+1$. על $x=0$ הנורמל
+          $-\hat\imath$ ו-$\vec F\cdot(-\hat\imath)=-0^2=0$, תרומה $0$.
+      - kind: computation
+        text: >-
+          באותו אופן בדיוק: פאת $y=1$ תורמת $+1$ ופאת $y=0$ תורמת $0$; פאת $z=1$ תורמת $+1$ ופאת $z=0$ תורמת $0$.
+      - kind: computation
+        text: >-
+          השטף הכולל החוצה: $\Phi=1+0+1+0+1+0=3$.
+      - kind: check
+        text: >-
+          שלושת הצירים סימטריים לחלוטין, ולכן שלושת זוגות הפאות נותנים אותה תרומה ($1$ לכל זוג), ובסך הכול $3>0$ ✓.
+      - kind: result
+        text: 'השטף הכולל החוצה דרך שפת הקובייה הוא $3$.'
+
+  - id: W-13.2-06
+    level: mid
+    objectives: [OBJ-13.2-2]
+    prompt: >-
+      חשבו את השטף של $\vec F=\left(0,\ 0,\ x^2+y^2\right)$ דרך החרוט $z=\sqrt{x^2+y^2}$, $0\le z\le2$, עם הנורמל כלפי מעלה
+      (כלומר פנימה אל ציר $z$).
+    answer: >-
+      $8\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים בפרמטריזציה $\vec r(u,v)=(u\cos v,u\sin v,u)$, בודקים ש-$\vec r_u\times\vec r_v$ מצביע כלפי מעלה, ומבצעים
+          אינטגרל כפול פשוט.
+      - kind: computation
+        text: >-
+          $\vec r_u=(\cos v,\sin v,1)$, $\vec r_v=(-u\sin v,u\cos v,0)$, ולכן $\vec r_u\times\vec r_v=(-u\cos v,\ -u\sin v,\ u)$.
+          הרכיב השלישי הוא $u>0$, כלומר הנורמל מצביע **כלפי מעלה** כנדרש ✓.
+      - kind: computation
+        text: >-
+          מציבים $x^2+y^2=u^2$ ב-$\vec F=(0,0,u^2)$: $\vec F\cdot(\vec r_u\times\vec r_v)=u^2\cdot u=u^3$.
+      - kind: computation
+        text: >-
+          $\Phi=\int_0^{2\pi}\int_0^2 u^3\,du\,dv=2\pi\left[\frac{u^4}{4}\right]_0^2=2\pi\cdot4=8\pi$.
+      - kind: check
+        text: >-
+          בדיקה כגרף: $R=x^2+y^2$ ו-$P=Q=0$, ולכן $\Phi=\iint_{r\le2}(x^2+y^2)\,dA=\int_0^{2\pi}\int_0^2 r^2\cdot r\,dr\,d\theta=8\pi$ ✓.
+      - kind: result
+        text: 'השטף של $\vec F$ דרך החרוט כלפי מעלה הוא $8\pi$.'
+
+  - id: W-13.2-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-13.2-1, OBJ-13.2-3]
+    prompt: >-
+      אתרו את הטעות בכל אחד משני פתרונות השטף הבאים והסבירו איך לתקן אותה:
+
+
+      (א) כדי לחשב $\iint_S\vec F\cdot\hat n\,dS$ על פרמטריזציה $\vec r(u,v)$, סטודנט כתב: "קודם מנרמלים את הנורמל
+      $\hat n=\frac{\vec r_u\times\vec r_v}{|\vec r_u\times\vec r_v|}$, ואז מחשבים $\iint_D\vec F(\vec r(u,v))\cdot\hat n\,du\,dv$."
+
+
+      (ב) כדי לחשב את השטף החוצה דרך שפת גליל סגור ($x^2+y^2\le1$, $0\le z\le2$), סטודנטית לקחה על המכסה $z=2$ את $\hat n=\hat k$
+      ועל הבסיס $z=0$ גם כן את $\hat n=\hat k$.
+    answer: >-
+      (א) חסר הגורם $|\vec r_u\times\vec r_v|$ של $dS$: הנרמול מצטמצם איתו, ונשאר $\vec F\cdot(\vec r_u\times\vec r_v)\,du\,dv$. (ב) על הבסיס $z=0$ הנורמל החיצוני הוא $-\hat k$, לא $\hat k$.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים את שתי הטעויות הנפוצות ביותר בחישוב שטף: החלפת $dS$ ב-$du\,dv$ ובחירת כיוון נורמל הפוך על פאה תחתונה.
+      - kind: step
+        text: >-
+          (א) הסטודנט החליף $dS$ ב-$du\,dv$. בפועל $dS=|\vec r_u\times\vec r_v|\,du\,dv$, ולכן $\hat n\,dS=\frac{\vec r_u\times\vec r_v}{|\vec r_u\times\vec r_v|}|\vec r_u\times\vec r_v|\,du\,dv=(\vec r_u\times\vec r_v)\,du\,dv$.
+          התיקון: לא לחלק באורך אם כופלים ב-$du\,dv$ (או לכפול גם ב-$|\vec r_u\times\vec r_v|$).
+      - kind: step
+        text: >-
+          (ב) בגליל $0\le z\le2$, הגוף נמצא **מעל** הבסיס $z=0$. לכן $\hat k$ על הבסיס מצביע **פנימה** אל תוך הגליל, ולא החוצה
+          ממנו. התיקון: על הבסיס $z=0$ לקחת $\hat n=-\hat k$.
+      - kind: result
+        text: '(א) שכח את $|\vec r_u\times\vec r_v|$ של $dS$; (ב) בבסיס התחתון הנורמל החיצוני הוא $-\hat k$.'
+
+  - id: W-13.2-08
+    level: exam
+    objectives: [OBJ-13.2-2, OBJ-13.2-1]
+    prompt: >-
+      $S$ השפה הסגורה של הגליל $x^2+y^2\le4$, $0\le z\le3$ (מעטפת, מכסה עליון ובסיס תחתון). חשבו את השטף של $\vec F=(x,\ y,\ z^2)$
+      החוצה דרך $S$.
+    answer: >-
+      $60\pi$ ($24\pi$ דרך המעטפת, $36\pi$ דרך המכסה העליון, $0$ דרך הבסיס).
+    solution:
+      - kind: idea
+        text: >-
+          מפרקים את השפה הסגורה לשלושה חלקים, מוודאים שכל חלק מכוון **החוצה** מהגליל, ומחברים.
+      - kind: computation
+        text: >-
+          מעטפת ($x^2+y^2=4$, $0\le z\le3$): $\hat n=\frac{(x,y,0)}{2}$, ולכן $\vec F\cdot\hat n=\frac{x^2+y^2}{2}=2$, קבוע.
+          שטח המעטפת $2\pi\cdot2\cdot3=12\pi$, לכן $\Phi_{\text{lat}}=2\cdot12\pi=24\pi$.
+      - kind: computation
+        text: >-
+          מכסה עליון ($z=3$, $r\le2$): הנורמל החיצוני $\hat k$, ולכן $\vec F\cdot\hat k=z^2=9$, קבוע. שטח העיגול $4\pi$, לכן
+          $\Phi_{\text{top}}=9\cdot4\pi=36\pi$.
+      - kind: computation
+        text: >-
+          בסיס תחתון ($z=0$, $r\le2$): הנורמל החיצוני $-\hat k$, ולכן $\vec F\cdot(-\hat k)=-z^2=0$, ו-$\Phi_{\text{bot}}=0$.
+      - kind: computation
+        text: >-
+          סכום שלושת החלקים: $\Phi=24\pi+36\pi+0=60\pi$.
+      - kind: check
+        text: >-
+          בכל שלושת החלקים השדה יוצא החוצה (או מתאפס בבסיס), ולכן השטף הכולל חיובי; ובשימוש במעטפת עם $\vec r_\theta\times\vec r_z=(2\cos\theta,2\sin\theta,0)$
+          מקבלים $\int_0^3\int_0^{2\pi}4\,d\theta\,dz=24\pi$ ✓.
+      - kind: result
+        text: 'השטף הכולל החוצה דרך השפה הסגורה הוא $60\pi$.'
+
+  - id: W-13.2-09
+    level: exam
+    objectives: [OBJ-13.2-2]
+    prompt: >-
+      חשבו את השטף של $\vec F=(z,\ y,\ x)$ החוצה דרך חצי הספירה העליון $x^2+y^2+z^2=4$, $z\ge0$.
+    answer: >-
+      $\frac{16\pi}{3}$.
+    solution:
+      - kind: idea
+        text: >-
+          על ספירה ברדיוס $2$, $\hat n=\frac{(x,y,z)}{2}$, ולכן $\vec F\cdot\hat n=\frac{2xz+y^2}{2}$. האיבר $xz$ אי-זוגי ב-$x$
+          ומתאפס מסימטריה, ונשאר רק האינטגרל של $\frac{y^2}{2}$ על חצי הספירה.
+      - kind: computation
+        text: >-
+          $\vec F\cdot\hat n=\frac{zx+y^2+xz}{2}=xz+\frac{y^2}{2}$.
+      - kind: step
+        text: >-
+          חצי הספירה סימטרי לשיקוף $x\to-x$, שבו $xz$ מחליף סימן, ולכן $\iint_S xz\,dS=0$.
+      - kind: computation
+        text: >-
+          נשאר $\Phi=\frac12\iint_S y^2\,dS$. בקואורדינטות כדוריות ($R=2$, $y=2\sin\theta\sin\varphi$, $dS=4\sin\theta\,d\theta\,d\varphi$):
+          $\Phi=\frac12\int_0^{2\pi}\int_0^{\pi/2}4\sin^2\theta\sin^2\varphi\cdot4\sin\theta\,d\theta\,d\varphi=8\left(\int_0^{2\pi}\sin^2\varphi\,d\varphi\right)\left(\int_0^{\pi/2}\sin^3\theta\,d\theta\right)$.
+      - kind: computation
+        text: >-
+          $\int_0^{2\pi}\sin^2\varphi\,d\varphi=\pi$, ו-$\int_0^{\pi/2}\sin^3\theta\,d\theta=\int_0^{\pi/2}(1-\cos^2\theta)\sin\theta\,d\theta=\left[-\cos\theta+\frac{\cos^3\theta}{3}\right]_0^{\pi/2}=1-\frac13=\frac23$.
+          לכן $\Phi=8\cdot\pi\cdot\frac23=\frac{16\pi}{3}$.
+      - kind: check
+        text: >-
+          לפי סימטריית הספירה השלמה (דוגמה 6 ב-13.1), על ספירה שלמה ברדיוס $2$ מתקיים $\iint y^2\,dS=\frac13\cdot4\cdot16\pi=\frac{64\pi}{3}$.
+          על חצי הספירה (כי $y^2$ זוגית ב-$z$) זה חצי, $\frac{32\pi}{3}$, וכפול $\frac12$ מקבלים $\frac{16\pi}{3}$ ✓.
+      - kind: result
+        text: 'השטף החוצה דרך חצי הספירה העליון הוא $\frac{16\pi}{3}$.'
+
+  - id: W-13.2-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-13.2-2, OBJ-13.2-3]
+    prompt: >-
+      (א) חשבו את השטף של $\vec F=(x,y,2z)$ החוצה דרך המשטח הסגור שבנוי מחצי הספירה העליון $x^2+y^2+z^2=4$ ($z\ge0$) ומהבסיס
+      העיגולי $x^2+y^2\le4$ במישור $z=0$.
+
+
+      (ב) הסבירו אינטואיטיבית (מבחינת ספיקה של זרימה): מדוע לשדה **קבוע** $\vec v=(0,0,c)$ השטף דרך הכיפה שווה לשטף דרך העיגול
+      שבבסיס (כלפי מעלה), והשטף הכולל החוצה דרך המשטח הסגור הוא $0$?
+    answer: >-
+      (א) $\frac{64\pi}{3}$ (דרך הכיפה $\frac{64\pi}{3}$, דרך הבסיס $0$). (ב) בזרם אחיד בלי מקורות או בורות, כל נפח מים שנכנס דרך הבסיס יוצא דרך הכיפה, ולכן השטף החוצה דרך המשטח הסגור הוא $0$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את שטף הכיפה ואת שטף הבסיס בנפרד, ומפרשים זרם אחיד כשימור נפח של זורם בלתי דחיס.
+      - kind: computation
+        text: >-
+          (א) על הכיפה ($R=2$): $\vec F\cdot\hat n=\frac{x^2+y^2+2z^2}{2}=\frac{4+z^2}{2}=2+\frac{z^2}{2}$.
+          לכן $\Phi_{\text{dome}}=2\cdot8\pi+\frac12\int_0^{2\pi}\int_0^{\pi/2}(4\cos^2\theta)(4\sin\theta)\,d\theta\,d\varphi=16\pi+8\cdot2\pi\cdot\frac13=16\pi+\frac{16\pi}{3}=\frac{64\pi}{3}$.
+      - kind: computation
+        text: >-
+          על הבסיס $z=0$ (נורמל חיצוני $-\hat k$): $\vec F\cdot(-\hat k)=-2z=0$, ולכן $\Phi_{\text{base}}=0$. סך הכול $\frac{64\pi}{3}$.
+      - kind: step
+        text: >-
+          (ב) בזרם אחיד $\vec v=(0,0,c)$ המים נעים ישר למעלה בקצב אחיד בכל מקום, בלי להיווצר ובלי להיעלם בתוך הגוף. כל כמות
+          מים שנכנסת דרך הבסיס מלמטה (שטף חיצוני $-4\pi c$) חייבת לצאת דרך הכיפה מלמעלה (שטף חיצוני $+4\pi c$), ולכן
+          הספיקה כלפי מעלה זהה בשני המשטחים והשטף הכולל החוצה דרך המשטח הסגור הוא $0$.
+      - kind: check
+        text: >-
+          השוו לשטף של $(x,y,2z)$ דרך הספירה השלמה ברדיוס $2$: $2\cdot\frac{64\pi}{3}=\frac{128\pi}{3}$ (כי $\vec F\cdot\hat n$ זוגי ב-$z$,
+          והחצי העליון נותן בדיוק חצי) ✓.
+      - kind: result
+        text: '(א) $\frac{64\pi}{3}$; (ב) בזרם אחיד מה שנכנס דרך הבסיס יוצא דרך הכיפה, ולכן השטף הכולל החוצה הוא $0$.'
+
+challenge:
+  - id: W-13.2-c1
+    stars: 1
+    objectives: [OBJ-13.2-1, OBJ-13.2-2]
+    prompt: >-
+      חשבו את השטף של $\vec F=(-x,\ 2y,\ -z)$ דרך הפרבולואיד $y=3x^2+3z^2$ בחלק שמאחורי המישור $y=6$ ($y\le6$), עם הנורמל
+      שמצביע לכיוון ציר $y$ החיובי.
+    answer: >-
+      $24\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          המשטח הוא גרף $y=g(x,z)$ מעל עיגול במישור $xz$. כותבים פרמטריזציה (או את נוסחת הגרף המתאימה), בודקים בנקודה אחת
+          שהנורמל מצביע לכיוון $+y$, ועוברים לקוטביות במישור $xz$.
+      - kind: step
+        text: >-
+          החיתוך עם $y=6$ נותן $3(x^2+z^2)\le6$, כלומר $x^2+z^2\le2$ (עיגול ברדיוס $\sqrt2$ במישור $xz$).
+          פרמטריזציה: $\vec r(x,z)=\left(x,\ 3x^2+3z^2,\ z\right)$.
+      - kind: computation
+        text: >-
+          $\vec r_x=(1,6x,0)$, $\vec r_z=(0,6z,1)$, לכן $\vec r_x\times\vec r_z=(6x,\ -1,\ 6z)$.
+          הרכיב ה-$y$ הוא $-1<0$ (מצביע לכיוון $-y$), ולכן לכיוון $+y$ הופכים סימן: $\vec n=(-6x,\ 1,\ -6z)$.
+      - kind: computation
+        text: >-
+          מציבים $y=3x^2+3z^2$ ב-$\vec F$:
+          $\vec F\cdot\vec n=(-x)(-6x)+2(3x^2+3z^2)\cdot1+(-z)(-6z)=6x^2+6x^2+6z^2+6z^2=12(x^2+z^2)$.
+      - kind: computation
+        text: >-
+          בקוטביות במישור $xz$ ($0\le r\le\sqrt2$, $0\le\theta\le2\pi$):
+          $\Phi=\int_0^{2\pi}\int_0^{\sqrt2}12r^2\cdot r\,dr\,d\theta=24\pi\left[\frac{r^4}{4}\right]_0^{\sqrt2}=24\pi\cdot\frac44=24\pi$.
+      - kind: check
+        text: >-
+          האינטגרנד $12r^2\ge0$ חיובי בכל מקום, והשדה אכן "נדחף" פנימה אל קערת הפרבולואיד בכיוון $+y$ ($2y\ge0$, ו-$-x,-z$
+          פונים אל ציר $y$ כמו הנורמל $(-6x,1,-6z)$), ולכן השטף חייב להיות חיובי ✓.
+      - kind: result
+        text: 'השטף של $\vec F$ בכיוון ציר $y$ החיובי הוא $24\pi$.'
+    source:
+      name: "Paul Dawkins, Paul's Online Notes, Calculus III, Section 17.4 Surface Integrals of Vector Fields (Practice Problems)"
+      year: 2026
+      problem: 'Problem 2'
+      url: https://tutorial.math.lamar.edu/Problems/CalcIII/SurfIntVectorField.aspx
+      verified: '2026-12-01'
+      adapted: true
+
+  - id: W-13.2-c2
+    stars: 1
+    objectives: [OBJ-13.2-1, OBJ-13.2-2]
+    prompt: >-
+      $S$ הוא חלק מעטפת הגליל $x^2+z^2=9$ שבין המישור $y=2$ לבין המישור המשופע $y=10-x$, עם הנורמל שמצביע **פנימה** אל ציר $y$.
+      חשבו את השטף של $\vec F=(-x,\ 4+y,\ -z)$ דרך $S$.
+    answer: >-
+      $144\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרמטרים את הגליל סביב ציר $y$, בודקים ש-$\vec r_u\times\vec r_v$ מצביע פנימה אל ציר $y$, ורואים שהמכפלה הסקלרית
+          מצטמצמת לקבוע $9$ אף שהגבול העליון ב-$y$ תלוי בזווית!
+      - kind: step
+        text: >-
+          פרמטריזציה: $\vec r(u,v)=(3\cos u,\ v,\ 3\sin u)$, עם $0\le u\le2\pi$ ו-$2\le v\le10-3\cos u$ (שימו לב: לכל $u$,
+          $10-3\cos u\ge7>2$, ולכן המישור המשופע תמיד מעל $y=2$).
+      - kind: computation
+        text: >-
+          $\vec r_u=(-3\sin u,\ 0,\ 3\cos u)$, $\vec r_v=(0,\ 1,\ 0)$, לכן
+          $\vec r_u\times\vec r_v=(-3\cos u,\ 0,\ -3\sin u)$.
+          בדיקת כיוון ב-$u=0$, הנקודה $(3,v,0)$: הנורמל הוא $(-3,0,0)$ — מצביע **פנימה** אל ציר $y$, בדיוק כנדרש ✓.
+      - kind: computation
+        text: >-
+          מציבים $\vec r(u,v)$ ב-$\vec F=(-3\cos u,\ 4+v,\ -3\sin u)$:
+          $\vec F\cdot(\vec r_u\times\vec r_v)=9\cos^2u + 0 + 9\sin^2u = 9$.
+      - kind: computation
+        text: >-
+          מחשבים את האינטגרל הנשנה (קודם $v$, ואז $u$):
+          $\Phi=\int_0^{2\pi}\int_2^{10-3\cos u}9\,dv\,du=9\int_0^{2\pi}(8-3\cos u)\,du=9\bigl[8u-3\sin u\bigr]_0^{2\pi}=9\cdot16\pi=144\pi$.
+      - kind: check
+        text: >-
+          האורך הממוצע של הגליל בין $y=2$ ל-$y=10-x$ הוא $10-2=8$ (כי הממוצע של $x$ על המעגל הוא $0$). שטח המעטפת המדויק הוא
+          $2\pi\cdot3\cdot8=48\pi$, ועל המעטפת $\vec F\cdot\hat n_{\text{in}}=3$ קבוע, לכן $\Phi=3\cdot48\pi=144\pi$ ✓.
+      - kind: result
+        text: 'השטף של $\vec F$ פנימה דרך חלק מעטפת הגליל הוא $144\pi$.'
+    source:
+      name: "Paul Dawkins, Paul's Online Notes, Calculus III, Section 17.4 Surface Integrals of Vector Fields (Assignment Problems)"
+      year: 2026
+      problem: 'Problem 6'
+      url: https://tutorial.math.lamar.edu/ProblemsNS/CalcIII/SurfIntVectorField.aspx
+      verified: '2026-12-01'
+      adapted: true

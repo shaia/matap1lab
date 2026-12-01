@@ -1,0 +1,26 @@
+# Videos of lesson 13.2 (flux of a vector field). Both ids verified by oEmbed on 2026-12-01 (HTTP 200, exact titles
+# and channels as below); durations read from the YouTube watch pages (502s and 382s).
+- id: v-13-2-khan-flux-concept
+  youtubeId: ivg3dLTarbs
+  title: 'Conceptual understanding of flux in three dimensions | Multivariable Calculus | Khan Academy'
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 8
+  why: >-
+    לפי הכותרת והתיאור: הבנה אינטואיטיבית של שטף של זרימה תלת-ממדית דרך משטח דו-ממדי. השוו לאיור 13.2א: למה רק הרכיב
+    הניצב $\vec F\cdot\hat n$ תורם לשטף, ומה קורה כשהמשטח מוטה.
+  verified: '2026-12-01'
+- id: v-13-2-khan-unit-normal
+  youtubeId: usH9VUi2-Xg
+  title: 'Constructing a unit normal vector to a surface | Multivariable Calculus | Khan Academy'
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 6
+  why: >-
+    לפי הכותרת והתיאור: בניית וקטור הנורמל היחידה $\hat n$ מתוך פרמטריזציה של משטח. שימו לב לקיצור הדרך שראינו בשיעור:
+    כשמכפילים $\hat n\,dS$, האורך $|\vec r_u\times\vec r_v|$ מצטמצם ונשאר $\vec r_u\times\vec r_v$.
+  verified: '2026-12-01'

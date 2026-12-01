@@ -1,0 +1,402 @@
+# Workbook of lesson 13.1 — surface area and scalar surface integrals (enrichment).
+# Objectives (src/course.ts):
+#   OBJ-13.1-1  compute the surface area of a parametrised surface and of a graph
+#   OBJ-13.1-2  compute the surface integral of a scalar function
+#   OBJ-13.1-3  use surface integrals for the mass and the centre of mass of a shell
+# Every number recomputed with sympy in screens/tools/ch13_presets.py.
+lesson: '13.1'
+practice:
+  - id: W-13.1-01
+    level: basic
+    objectives: [OBJ-13.1-1]
+    prompt: >-
+      חשבו את שטח הפנים של החלק של המישור $3x+4y+12z=12$ שנמצא ברביע הראשון של המרחב ($x,y,z\ge0$).
+    answer: >-
+      $\frac{13}{2}=6.5$.
+    solution:
+      - kind: idea
+        text: >-
+          מבודדים את $z$ כדי לקבל גרף מעל משולש במישור $xy$; הנגזרות החלקיות קבועות, ולכן השטח הוא $\sqrt{1+f_x^2+f_y^2}$
+          כפול שטח המשולש שבצל.
+      - kind: computation
+        text: >-
+          $z=f(x,y)=1-\frac{1}{4}x-\frac{1}{3}y$, ולכן $f_x=-\frac{1}{4}$ ו-$f_y=-\frac{1}{3}$.
+      - kind: computation
+        text: >-
+          $\sqrt{1+f_x^2+f_y^2}=\sqrt{1+\frac{1}{16}+\frac{1}{9}}=\sqrt{\frac{144+9+16}{144}}=\sqrt{\frac{169}{144}}=\frac{13}{12}$.
+      - kind: computation
+        text: >-
+          הצל במישור $xy$ הוא המשולש $x,y\ge0$, $3x+4y\le12$, עם ניצבים $4$ ו-$3$, ולכן $A(D)=\frac12\cdot4\cdot3=6$.
+      - kind: computation
+        text: >-
+          $A(S)=\frac{13}{12}\cdot6=\frac{13}{2}$.
+      - kind: check
+        text: >-
+          שטח הצל הוא $6$, ושטח המישור המשופע $\frac{13}{2}=6.5>6$. בדיקה במכפלה וקטורית (1.4): הקודקודים $(4,0,0),(0,3,0),(0,0,1)$,
+          ו-$\frac12|(-4,3,0)\times(-4,0,1)|=\frac12|(3,4,12)|=\frac{13}{2}$ ✓.
+      - kind: result
+        text: 'שטח הפנים של החלק של המישור הוא $\frac{13}{2}$.'
+
+  - id: W-13.1-02
+    level: basic
+    objectives: [OBJ-13.1-1]
+    prompt: >-
+      כתבו פרמטריזציה למעטפת הגליל $x^2+z^2=16$ שבין $y=-1$ ל-$y=5$, וחשבו את שטח הפנים שלה בעזרת $\iint_D|\vec r_u\times\vec r_v|\,du\,dv$.
+    answer: >-
+      $\vec r(u,v)=(4\cos u,\ v,\ 4\sin u)$, $0\le u\le2\pi$, $-1\le v\le5$; השטח $48\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          במשוואה חסר המשתנה $y$, ולכן ציר הגליל הוא ציר $y$: $x$ ו-$z$ נעים על מעגל ברדיוס $4$, ו-$y$ חופשי בקטע $[-1,5]$.
+      - kind: step
+        text: >-
+          פרמטריזציה: $\vec r(u,v)=(4\cos u,\ v,\ 4\sin u)$ על $D=[0,2\pi]\times[-1,5]$.
+      - kind: computation
+        text: >-
+          $\vec r_u=(-4\sin u,\ 0,\ 4\cos u)$ ו-$\vec r_v=(0,\ 1,\ 0)$. לכן
+          $\vec r_u\times\vec r_v=(-4\cos u,\ 0,\ -4\sin u)$, ואורכו $|\vec r_u\times\vec r_v|=4$.
+      - kind: computation
+        text: >-
+          $A(S)=\int_{-1}^5\int_0^{2\pi}4\,du\,dv=4\cdot2\pi\cdot6=48\pi$.
+      - kind: check
+        text: >-
+          מעטפת גליל שנפרסת למלבן: היקף $2\pi\cdot4=8\pi$ כפול אורך $5-(-1)=6$ נותן $48\pi$ ✓.
+      - kind: result
+        text: 'שטח מעטפת הגליל הוא $48\pi$.'
+
+  - id: W-13.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-13.1-1, OBJ-13.1-2]
+    prompt: >-
+      קבעו לכל טענה אם היא נכונה או שגויה, ונמקו בקצרה.
+
+
+      (א) לגרף $z=f(x,y)$ מעל תחום $D$, תמיד מתקיים $A(S)\ge A(D)$.
+
+
+      (ב) על ספירה ברדיוס $R$ סביב הראשית, $\iint_S\left(x^2+y^2+z^2\right)dS=0$ כי הספירה היא משטח סגור.
+
+
+      (ג) אם $f(x,y,z)\ge0$ על משטח $S$ ומכפילים את הפרמטר $u$ בקבוע ($u=2s$), האינטגרל $\iint_S f\,dS$ גדל פי $2$.
+    answer: >-
+      (א) נכון. (ב) לא נכון: הערך הוא $4\pi R^4>0$. (ג) לא נכון: האינטגרל אינו תלוי בפרמטריזציה.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים כל טענה בעזרת נוסחת $dS$: אי-שוויון על השורש לגרף, סימן של אינטגרנד חיובי, ואי-תלות בפרמטריזציה.
+      - kind: step
+        text: >-
+          (א) **נכון.** $A(S)=\iint_D\sqrt{1+f_x^2+f_y^2}\,dA$. מכיוון ש-$f_x^2+f_y^2\ge0$, הגורם $\sqrt{1+f_x^2+f_y^2}\ge1$
+          בכל נקודה, ולכן $A(S)\ge\iint_D1\,dA=A(D)$ (עם שוויון רק כש-$f$ קבועה).
+      - kind: step
+        text: >-
+          (ב) **לא נכון.** על הספירה $x^2+y^2+z^2=R^2>0$ בכל נקודה, ולכן $\iint_S R^2\,dS=R^2\cdot4\pi R^2=4\pi R^4>0$.
+          אינטגרל משטחי של פונקציה סקלרית על משטח סגור אינו מתאפס אוטומטית.
+      - kind: step
+        text: >-
+          (ג) **לא נכון.** תחת $u=2s$, תחום הפרמטר $s$ קטן פי $2$ (כי $du=2\,ds$), ואילו $\vec r_s=2\vec r_u$ גדול פי $2$:
+          הגורם $2$ מצטמצם עם $ds=\frac12du$, והאינטגרל המשטחי תלוי רק במשטח ובפונקציה, לא בפרמטריזציה.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון ($4\pi R^4$); (ג) לא נכון (אינו תלוי בפרמטריזציה).'
+
+  - id: W-13.1-04
+    level: mid
+    objectives: [OBJ-13.1-2]
+    prompt: >-
+      $S$ החלק של המישור $z=2x+2y$ שנמצא מעל המשולש $D=\{(x,y)\mid 0\le x\le1,\ 0\le y\le x\}$. חשבו $\iint_S y\,dS$.
+    answer: >-
+      $\frac12$.
+    solution:
+      - kind: idea
+        text: >-
+          כותבים את המשטח כגרף: הגורם $\sqrt{1+f_x^2+f_y^2}$ קבוע ושווה ל-$3$, ונשאר אינטגרל כפול פשוט של $y$ על המשולש $D$.
+      - kind: computation
+        text: >-
+          $f_x=2$, $f_y=2$, לכן $dS=\sqrt{1+4+4}\,dA=3\,dA$.
+      - kind: computation
+        text: >-
+          $\iint_S y\,dS=3\int_0^1\int_0^x y\,dy\,dx=3\int_0^1\frac{x^2}{2}\,dx=\frac32\left[\frac{x^3}{3}\right]_0^1=\frac12$.
+      - kind: check
+        text: >-
+          שטח המשולש $D$ הוא $\frac12$, ולכן שטח $S$ הוא $\frac32$. הממוצע של $y$ על המשולש (גובה מרכז הכובד) הוא $\frac13$,
+          ו-$\frac13\cdot\frac32=\frac12$ ✓.
+      - kind: result
+        text: '$\iint_S y\,dS=\frac12$.'
+
+  - id: W-13.1-05
+    level: mid
+    objectives: [OBJ-13.1-1]
+    prompt: >-
+      חשבו את שטח הפנים של הכיפה הכדורית (חלק מהספירה $x^2+y^2+z^2=16$) שנמצאת מעל המישור $z=2$.
+    answer: >-
+      $16\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים בפרמטריזציה הכדורית עם $R=4$ וב-$dS=16\sin\theta\,d\theta\,d\varphi$, ומתרגמים את התנאי $z\ge2$ לתחום של $\theta$.
+      - kind: step
+        text: >-
+          על הספירה $z=4\cos\theta$, ולכן $z\ge2$ פירושו $\cos\theta\ge\frac12$. בקטע $[0,\pi]$ זה $0\le\theta\le\frac{\pi}{3}$,
+          עם $0\le\varphi\le2\pi$.
+      - kind: computation
+        text: >-
+          $A(S)=\int_0^{2\pi}\int_0^{\pi/3}16\sin\theta\,d\theta\,d\varphi=32\pi\bigl[-\cos\theta\bigr]_0^{\pi/3}=32\pi\left(1-\frac12\right)=16\pi$.
+      - kind: check
+        text: >-
+          גובה הכיפה הוא $h=4-2=2$, ושטח חצי הספירה ($h=4$) הוא $32\pi$. הכיפה שלנו היא בדיוק חצי מהגובה ולכן חצי מהשטח,
+          $16\pi=2\pi Rh$ (נוסחת ארכימדס לכיפה כדורית) ✓.
+      - kind: result
+        text: 'שטח הכיפה הכדורית הוא $16\pi$.'
+
+  - id: W-13.1-06
+    level: mid
+    objectives: [OBJ-13.1-2]
+    prompt: >-
+      $S$ החלק של החרוט $z=\sqrt{x^2+y^2}$ שבין $z=1$ ל-$z=3$. חשבו $\iint_S\left(x^2+y^2\right)dS$.
+    answer: >-
+      $40\sqrt2\,\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          בפרמטריזציה $\vec r(u,v)=(u\cos v,u\sin v,u)$, המרחק מציר $z$ הוא $u$ וגם $z=u$, ולכן $x^2+y^2=u^2$ ו-$dS=\sqrt2\,u\,du\,dv$.
+      - kind: step
+        text: >-
+          מ-$1\le z\le3$ ו-$z=u$ מקבלים $1\le u\le3$ ו-$0\le v\le2\pi$.
+      - kind: computation
+        text: >-
+          $\iint_S(x^2+y^2)\,dS=\int_0^{2\pi}\int_1^3 u^2\cdot\sqrt2\,u\,du\,dv=2\pi\sqrt2\left[\frac{u^4}{4}\right]_1^3=2\pi\sqrt2\cdot\frac{81-1}{4}=40\sqrt2\,\pi$.
+      - kind: check
+        text: >-
+          האינטגרנד $u^2$ נמצא בין $1$ ל-$9$. שטח החרוט הקטום הוא $\int_0^{2\pi}\int_1^3\sqrt2\,u\,du\,dv=8\sqrt2\,\pi$, ולכן האינטגרל
+          חייב להיות בין $8\sqrt2\,\pi$ ל-$72\sqrt2\,\pi$; ואכן $40\sqrt2\,\pi$ נמצא באמצע ✓.
+      - kind: result
+        text: '$\iint_S(x^2+y^2)\,dS=40\sqrt2\,\pi$.'
+
+  - id: W-13.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-13.1-2, OBJ-13.1-3]
+    prompt: >-
+      ענו בלי לבצע חישוב אינטגרלים מפורש, ונמקו:
+
+
+      (א) על ספירת היחידה $S$, האם $\iint_S y^3\,dS$ חיובי, שלילי או $0$?
+
+
+      (ב) על ספירת היחידה $S$, האם $\iint_S(2+z)\,dS$ חיובי, שלילי או $0$?
+
+
+      (ג) שתי קליפות חצי-כדוריות ($z\ge0$, רדיוס $1$): לראשונה צפיפות אחידה $\sigma_1=1$, ולשנייה צפיפות $\sigma_2=1-z$
+      (עבה יותר ליד הבסיס). לאיזו קליפה $\bar z$ גדול יותר?
+    answer: >-
+      (א) $0$. (ב) חיובי (בדיוק $8\pi$). (ג) לקליפה ההומוגנית ($\sigma_1=1$) $\bar z$ גדול יותר.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים בסימטריית שיקוף לאינטגרלים של פונקציות אי-זוגיות, בחיוביות האינטגרנד, ובהזזת מסה למטה/למעלה עבור מרכז המסה.
+      - kind: step
+        text: >-
+          (א) **0.** הספירה סימטרית לשיקוף $y\to-y$, ו-$y^3$ מחליפה סימן בשיקוף, ולכן התרומות ב-$y>0$ וב-$y<0$ מתקזזות בזוגות.
+      - kind: step
+        text: >-
+          (ב) **חיובי.** על ספירת היחידה $-1\le z\le1$, ולכן $2+z\ge1>0$ בכל נקודה. (יתרה מכך, $\iint_S z\,dS=0$ מסימטריה,
+          ולכן הערך המדויק הוא $\iint_S 2\,dS=8\pi>0$.)
+      - kind: step
+        text: >-
+          (ג) **לקליפה ההומוגנית $\sigma_1=1$.** הצפיפות $\sigma_2=1-z$ מקטינה את המשקל של הנקודות הגבוהות ($z$ קרוב ל-$1$)
+          ומגדילה יחסית את המשקל ליד הבסיס ($z$ קרוב ל-$0$), ולכן מרכז המסה של הקליפה השנייה נמוך מ-$\frac12$.
+      - kind: result
+        text: '(א) $0$; (ב) חיובי ($8\pi$); (ג) לקליפה ההומוגנית $\bar z$ גדול יותר.'
+
+  - id: W-13.1-08
+    level: exam
+    objectives: [OBJ-13.1-3, OBJ-13.1-2]
+    prompt: >-
+      קליפה גלילית פתוחה (מעטפת בלבד, בלי מכסים) בצורת $x^2+y^2=4$, $0\le z\le3$, עשויה מחומר שצפיפותו השטחית היא $\sigma(x,y,z)=1+z$.
+      חשבו את המסה $M$ ואת מרכז המסה $(\bar x,\bar y,\bar z)$ שלה.
+    answer: >-
+      $M=30\pi$, ומרכז המסה $\left(0,0,\frac95\right)=(0,0,1.8)$.
+    solution:
+      - kind: idea
+        text: >-
+          על מעטפת גליל ברדיוס $2$, $dS=2\,d\theta\,dz$. סימטריה סביב ציר $z$ נותנת $\bar x=\bar y=0$, ונשארים שני אינטגרלים
+          פשוטים ב-$z$ בלבד.
+      - kind: computation
+        text: >-
+          המסה: $M=\int_0^{2\pi}\int_0^3(1+z)\cdot2\,dz\,d\theta=4\pi\left[z+\frac{z^2}{2}\right]_0^3=4\pi\left(3+\frac92\right)=30\pi$.
+      - kind: computation
+        text: >-
+          המומנט ב-$z$: $\iint_S z\sigma\,dS=\int_0^{2\pi}\int_0^3\left(z+z^2\right)\cdot2\,dz\,d\theta=4\pi\left[\frac{z^2}{2}+\frac{z^3}{3}\right]_0^3=4\pi\left(\frac92+9\right)=54\pi$.
+      - kind: computation
+        text: >-
+          $\bar z=\frac{54\pi}{30\pi}=\frac95=1.8$, ומסימטריה סביב ציר $z$ (הגליל ו-$\sigma$ אינם תלויים ב-$\theta$): $\bar x=\bar y=0$.
+      - kind: check
+        text: >-
+          לקליפה גלילית הומוגנית בגובה $3$, מרכז המסה באמצע: $\bar z=1.5$. כאן הצפיפות $1+z$ גדלה עם הגובה, ולכן מרכז המסה
+          עולה ל-$1.8>1.5$ ונשאר בתחום $[0,3]$ ✓.
+      - kind: result
+        text: 'המסה $M=30\pi$, ומרכז המסה $\left(0,0,\frac95\right)$.'
+
+  - id: W-13.1-09
+    level: exam
+    objectives: [OBJ-13.1-1]
+    prompt: >-
+      חשבו את שטח הפנים של סיבוב אחד של המשטח הבורגי $\vec r(u,v)=(u\cos v,\ u\sin v,\ v)$ על $0\le u\le1$, $0\le v\le2\pi$.
+      (רמז: לאינטגרל של $\sqrt{1+u^2}$ השתמשו בטבלת אינטגרלים מפרק 7 או בהצבה $u=\sinh t$.)
+    answer: >-
+      $\pi\left(\sqrt2+\ln\left(1+\sqrt2\right)\right)\approx7.212$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים $\vec r_u\times\vec r_v$ ואורכו (כפי שפגשנו בשיעור 11.2), ואז פותרים אינטגרל מופרד ב-$u$ וב-$v$.
+      - kind: computation
+        text: >-
+          $\vec r_u=(\cos v,\sin v,0)$, $\vec r_v=(-u\sin v,u\cos v,1)$, לכן $\vec r_u\times\vec r_v=(\sin v,-\cos v,u)$,
+          ואורכו $|\vec r_u\times\vec r_v|=\sqrt{\sin^2v+\cos^2v+u^2}=\sqrt{1+u^2}$.
+      - kind: computation
+        text: >-
+          $A(S)=\int_0^{2\pi}\int_0^1\sqrt{1+u^2}\,du\,dv=2\pi\int_0^1\sqrt{1+u^2}\,du$.
+      - kind: computation
+        text: >-
+          מהטבלה (או בהצבה $u=\sinh t$, $du=\cosh t\,dt$): $\int\sqrt{1+u^2}\,du=\frac12u\sqrt{1+u^2}+\frac12\ln\left(u+\sqrt{1+u^2}\right)+C$.
+          בהצבת הגבולות $0$ ו-$1$:
+          $2\pi\left[\frac{\sqrt2}{2}+\frac12\ln\left(1+\sqrt2\right)-0\right]=\pi\left(\sqrt2+\ln\left(1+\sqrt2\right)\right)$.
+      - kind: check
+        text: >-
+          ב-$0\le u\le1$ מתקיים $1\le\sqrt{1+u^2}\le\sqrt2$, ולכן השטח חייב להיות בין $2\pi\approx6.28$ ל-$2\sqrt2\,\pi\approx8.89$;
+          ואכן $\pi(\sqrt2+\ln(1+\sqrt2))\approx7.21$ ✓.
+      - kind: result
+        text: 'שטח הפנים הוא $\pi\left(\sqrt2+\ln\left(1+\sqrt2\right)\right)$.'
+
+  - id: W-13.1-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-13.1-3, OBJ-13.1-2]
+    prompt: >-
+      קליפה חרוטית הומוגנית ($\sigma=1$) בצורת $z=3\sqrt{x^2+y^2}$ עבור $0\le z\le3$ (רדיוס הבסיס העליון $R=1$).
+
+
+      (א) חשבו את המסה $M$ ואת מומנט ההתמד שלה סביב ציר $z$, $I_z=\iint_S(x^2+y^2)\,dS$, ובטאו את $I_z$ בעזרת $M$ ו-$R=1$.
+
+
+      (ב) הסבירו אינטואיטיבית למה היחס $\frac{I_z}{MR^2}$ קטן מ-$1$ (היחס של קליפה גלילית באותו רדיוס) וגדול מ-$\frac{3}{10}$
+      (היחס של חרוט מלא).
+    answer: >-
+      (א) $M=\sqrt{10}\,\pi$, $I_z=\frac{\sqrt{10}\,\pi}{2}=\frac12MR^2$. (ב) בחרוט חלול חלק מהמסה קרוב לציר (בניגוד לגליל שבו כולה במרחק $R$), אך כל המסה על המעטפת (רחוקה יותר מהציר מאשר בחרוט מלא).
+    solution:
+      - kind: idea
+        text: >-
+          מפרמטרים את החרוט ב-$(u\cos v,u\sin v,3u)$ עם $0\le u\le1$, מחשבים את $dS=\sqrt{10}\,u\,du\,dv$, ומשווים את התפלגות
+          המסה ביחס לציר הסיבוב.
+      - kind: computation
+        text: >-
+          $\vec r_u=(\cos v,\sin v,3)$, $\vec r_v=(-u\sin v,u\cos v,0)$, לכן $\vec r_u\times\vec r_v=(-3u\cos v,-3u\sin v,u)$,
+          ו-$|\vec r_u\times\vec r_v|=\sqrt{10}\,u$.
+      - kind: computation
+        text: >-
+          $M=\int_0^{2\pi}\int_0^1\sqrt{10}\,u\,du\,dv=2\pi\sqrt{10}\cdot\frac12=\sqrt{10}\,\pi$.
+      - kind: computation
+        text: >-
+          $I_z=\int_0^{2\pi}\int_0^1 u^2\cdot\sqrt{10}\,u\,du\,dv=2\pi\sqrt{10}\cdot\frac14=\frac{\sqrt{10}\,\pi}{2}=\frac12M\cdot1^2$.
+      - kind: step
+        text: >-
+          (ב) בקליפה גלילית כל המסה נמצאת במרחק המקסימלי $R$ מהציר, ולכן $I_z=MR^2$. בקליפה החרוטית הרדיוס גדל מ-$0$ בקודקוד עד
+          $R$ בשפה, ולכן המרחק הממוצע בריבוע קטן מ-$R^2$ (יוצא בדיוק $\frac12R^2$). לעומת חרוט מלא, שבו יש מסה גם בפנים קרוב
+          לציר ($I_z=\frac{3}{10}MR^2$), בקליפה החלולה המסה מרוכזת על המעטפת החיצונית ולכן $I_z$ גדול יותר.
+      - kind: check
+        text: >-
+          שטח מעטפת החרוט: $\pi R\ell=\pi\cdot1\cdot\sqrt{1+9}=\sqrt{10}\,\pi=M$ ✓, והיחס $\frac{3}{10}<\frac12<1$ ✓.
+      - kind: result
+        text: '$M=\sqrt{10}\,\pi$, $I_z=\frac{\sqrt{10}\,\pi}{2}=\frac12MR^2$, בהתאם להתפלגות המסה בין קליפה גלילית לחרוט מלא.'
+
+challenge:
+  - id: W-13.1-c1
+    stars: 1
+    objectives: [OBJ-13.1-2]
+    prompt: >-
+      $S$ הוא השמינית של הספירה ברדיוס $3$ סביב הראשית שבה $x\le0$, $y\ge0$ ו-$z\ge0$.
+
+
+      (א) קבעו את תחומי הזוויות $\theta$ ו-$\varphi$ של $S$ בקואורדינטות הכדוריות של הקורס ($\theta$ מציר $z$).
+
+
+      (ב) חשבו $\iint_S xz\,dS$, ובדקו שהסימן של התוצאה מתאים לתחום.
+    answer: >-
+      (א) $0\le\theta\le\frac{\pi}{2}$, $\frac{\pi}{2}\le\varphi\le\pi$. (ב) $-27$.
+    solution:
+      - kind: idea
+        text: >-
+          מתרגמים את תנאי הרביע והגובה לתחומי $\theta$ ו-$\varphi$, מציבים $x,z$ ו-$dS=9\sin\theta\,d\theta\,d\varphi$, ומפרידים
+          למכפלת שני אינטגרלים חד-ממדיים.
+      - kind: step
+        text: >-
+          (א) $z=3\cos\theta\ge0$ נותן $0\le\theta\le\frac{\pi}{2}$. במישור $xy$, הרביע השני ($x\le0$, $y\ge0$) הוא
+          $\frac{\pi}{2}\le\varphi\le\pi$.
+      - kind: computation
+        text: >-
+          (ב) מציבים $x=3\sin\theta\cos\varphi$, $z=3\cos\theta$ ו-$dS=9\sin\theta\,d\theta\,d\varphi$:
+          $\iint_S xz\,dS=\int_{\pi/2}^\pi\int_0^{\pi/2}(9\sin\theta\cos\theta\cos\varphi)\cdot9\sin\theta\,d\theta\,d\varphi=81\left(\int_{\pi/2}^\pi\cos\varphi\,d\varphi\right)\left(\int_0^{\pi/2}\sin^2\theta\cos\theta\,d\theta\right)$.
+      - kind: computation
+        text: >-
+          $\int_{\pi/2}^\pi\cos\varphi\,d\varphi=\bigl[\sin\varphi\bigr]_{\pi/2}^\pi=0-1=-1$, ובהצבה $w=\sin\theta$:
+          $\int_0^{\pi/2}\sin^2\theta\cos\theta\,d\theta=\left[\frac{\sin^3\theta}{3}\right]_0^{\pi/2}=\frac13$.
+      - kind: computation
+        text: >-
+          מכפילים: $81\cdot(-1)\cdot\frac13=-27$.
+      - kind: check
+        text: >-
+          סימן: על כל $S$ מתקיים $x\le0$ ו-$z\ge0$, ולכן $xz\le0$ והאינטגרל חייב להיות שלילי. אומדן: שטח שמינית הספירה הוא
+          $\frac{36\pi}{8}=\frac{9\pi}{2}\approx14.1$, ו-$|xz|\le\frac{R^2}{2}=4.5$, כך שהאינטגרל בין $-64$ ל-$0$, ואכן $-27$
+          בטווח ✓.
+      - kind: result
+        text: 'תחומי הזוויות $0\le\theta\le\frac{\pi}{2}$, $\frac{\pi}{2}\le\varphi\le\pi$, ו-$\iint_S xz\,dS=-27$.'
+    source:
+      name: "Paul Dawkins, Paul's Online Notes, Calculus III, Section 17.3 Surface Integrals (Practice Problems)"
+      year: 2026
+      problem: 'Problem 4; part (a) and sign check added'
+      url: https://tutorial.math.lamar.edu/Problems/CalcIII/SurfaceIntegrals.aspx
+      verified: '2026-12-01'
+      adapted: true
+
+  - id: W-13.1-c2
+    stars: 1
+    objectives: [OBJ-13.1-1, OBJ-13.1-2]
+    prompt: >-
+      $S$ החלק של הפרבולואיד $x=4-y^2-z^2$ שנמצא לפני המישור $x=-2$ (כלומר $x\ge-2$). חשבו את האינטגרל המשטחי
+      $\iint_S\left(x+y^2+z^2\right)dS$. (רמז: לפני שגוזרים, בדקו למה שווה האינטגרנד על הנקודות של $S$!)
+    answer: >-
+      $\frac{248\pi}{3}$.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים במשוואת המשטח כדי לפשט את האינטגרנד לקבוע $4$ מראש! אחר כך נותר לחשב $4$ כפול שטח הפנים של הפרבולואיד
+          כגרף $x=g(y,z)$ מעל עיגול במישור $yz$.
+      - kind: step
+        text: >-
+          על המשטח $x=4-y^2-z^2$, ולכן $x+y^2+z^2=4$ בכל נקודה של $S$! מכאן $\iint_S(x+y^2+z^2)\,dS=4\,A(S)$.
+      - kind: step
+        text: >-
+          תחום הצל $D$ במישור $yz$: התנאי $x=4-y^2-z^2\ge-2$ נותן $y^2+z^2\le6$, עיגול ברדיוס $\sqrt6$.
+      - kind: computation
+        text: >-
+          לגרף $x=g(y,z)=4-y^2-z^2$: $g_y=-2y$, $g_z=-2z$, ולכן $dS=\sqrt{1+4y^2+4z^2}\,dy\,dz$.
+      - kind: computation
+        text: >-
+          בקואורדינטות קוטביות במישור $yz$ ($0\le r\le\sqrt6$, $0\le\theta\le2\pi$):
+          $4A(S)=4\int_0^{2\pi}\int_0^{\sqrt6}\sqrt{1+4r^2}\,r\,dr\,d\theta$.
+          הצבה $w=1+4r^2$, $dw=8r\,dr$, גבולות $w=1$ עד $w=1+4\cdot6=25$:
+          $4\cdot2\pi\int_1^{25}w^{1/2}\,\frac{dw}{8}=\pi\left[\frac23w^{3/2}\right]_1^{25}=\frac{2\pi}{3}(125-1)=\frac{248\pi}{3}$.
+      - kind: check
+        text: >-
+          שטח הצל במישור $yz$ הוא $6\pi$, ולכן $4A(D)=24\pi\approx75.4$. שטח הפרבולואיד גדול מהצל שלו ($\frac{62\pi}{3}\approx64.9>18.85$),
+          ו-$4$ כפולו הוא $\frac{248\pi}{3}\approx259.7$ ✓.
+      - kind: result
+        text: '$\iint_S\left(x+y^2+z^2\right)dS=\frac{248\pi}{3}$.'
+    source:
+      name: "Paul Dawkins, Paul's Online Notes, Calculus III, Section 17.3 Surface Integrals (Assignment Problems)"
+      year: 2026
+      problem: 'Problem 2; simplification hint added'
+      url: https://tutorial.math.lamar.edu/ProblemsNS/CalcIII/SurfaceIntegrals.aspx
+      verified: '2026-12-01'
+      adapted: true

@@ -1,0 +1,26 @@
+# Videos of lesson 13.1 (surface area and scalar surface integrals). Both ids verified by oEmbed on 2026-12-01
+# (HTTP 200, exact titles and channels as below); durations read from the YouTube watch pages (3001s and 1334s).
+- id: v-13-1-technion-surfaces
+  youtubeId: 6U43f6oMeRw
+  title: 'חדו"א 2מ - הרצאה 41 - אינטגרציה על משטחים'
+  channel: 'הטכניון - מכון טכנולוגי לישראל'
+  lang: he
+  captions: []
+  start: 0
+  minutes: 50
+  why: >-
+    הרצאה אקדמית מלאה בעברית (פרופ׳ אורי אליאש, הטכניון, קורס חדו״א 2מ) על אינטגרציה על משטחים. כדאי להשוות את אופן
+    הבנייה של אלמנט שטח הפנים $dS=|\vec r_u\times\vec r_v|\,du\,dv$ והמעבר לאינטגרל כפול עם המתכון שבשיעור.
+  verified: '2026-12-01'
+- id: v-13-1-khan-surface-integral
+  youtubeId: 9k97m8oWnaY
+  title: 'Introduction to the surface integral | Multivariable Calculus | Khan Academy'
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 22
+  why: >-
+    לפי הכותרת והתיאור: הצגת רעיון האינטגרל המשטחי מהמעבר ממישור הפרמטרים אל משטח במרחב. השוו לאיור 13.1א: משבצת קטנה
+    ב-$D$ שנשלחת לחתיכה על המשטח, וגורם המתיחה $|\vec r_u\times\vec r_v|$.
+  verified: '2026-12-01'
