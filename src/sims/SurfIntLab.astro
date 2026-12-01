@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 13 figure: <Spread figure={SurfIntLab} figureProps={{ mode, surf, fn, preset, … }}>.
+ * mode: 'area' (lesson 13.1), 'flux' (lesson 13.2). The props, step keys, task ids and data-* hooks for e2e specs
+ * are documented at the top of SurfIntLab.tsx; presets live in src/math/surfint.ts.
+ */
+import SurfIntLab, { type SurfIntLabProps } from './SurfIntLab';
+type Props = SurfIntLabProps;
+---
+
+<SurfIntLab client:visible {...Astro.props} />

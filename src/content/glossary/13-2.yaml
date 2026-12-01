@@ -15,3 +15,26 @@
     האינטגרל המשטחי של הרכיב הנורמלי של שדה: $\iint_S\vec F\cdot\hat n\,dS$. כש-$\vec F$ שדה מהירות של זורם, זה הנפח שעובר
     דרך המשטח ביחידת זמן, בכיוון של $\hat n$. מחליף סימן כשהופכים את כיוון הנורמל.
   lesson: '13.2'
+- id: normal-component
+  term: הרכיב הנורמלי
+  en: normal component
+  symbol: '\vec F\cdot\hat n'
+  definition: >-
+    ההיטל של השדה $\vec F$ על נורמל היחידה $\hat n$ של המשטח: $\vec F\cdot\hat n=|\vec F|\cos\alpha$, כש-$\alpha$ הזווית
+    ביניהם. רק הרכיב הזה חוצה את המשטח; הרכיב שמשיק למשטח אינו תורם לשטף.
+  lesson: '13.2'
+- id: flow-rate
+  term: ספיקה
+  en: volumetric flow rate
+  symbol: '\Phi=\iint_S\vec v\cdot\hat n\,dS'
+  definition: >-
+    נפח הזורם שעובר דרך משטח $S$ ביחידת זמן בכיוון של $\hat n$: השטף של שדה המהירות $\vec v$. נמדדת בנפח לזמן (למשל מטר
+    מעוקב לשנייה).
+  lesson: '13.2'
+- id: closed-surface
+  term: משטח סגור
+  en: closed surface
+  definition: >-
+    משטח שסוגר גוף תלת-ממדי בלי שפה פתוחה, כמו ספירה, קובייה או גליל סגור עם מכסה ובסיס. המוסכמה הסטנדרטית לכיוון
+    הנורמל היא החוצה מהגוף.
+  lesson: '13.2'

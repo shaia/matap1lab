@@ -20,6 +20,20 @@
   en: surface integral of a function
   symbol: '\iint_S f\,dS'
   definition: >-
-    הסכום של ערכי $f$ על המשטח, כשכל חתיכה נשקלת בשטח שלה: $\iint_Sf\,dS=\iint_Df(\vec r(u,v))\,|\vec r_u\times\vec r_v|\,du\,dv$.
+    הסכום של ערכי $f$ על המשטח, כשכל חתיכה משוקללת בשטח שלה: $\iint_Sf\,dS=\iint_Df(\vec r(u,v))\,|\vec r_u\times\vec r_v|\,du\,dv$.
     עם צפיפות שטחית $\sigma$ הוא נותן מסה של קליפה, ועם $x\sigma$, $y\sigma$, $z\sigma$ את המומנטים של מרכז המסה.
+  lesson: '13.1'
+- id: surface-density
+  term: צפיפות שטחית
+  en: surface mass density
+  symbol: '\sigma(x,y,z)'
+  definition: >-
+    מסה ליחידת שטח על קליפה דקה. המסה של חתיכה קטנה היא $\sigma\,\Delta S$, והמסה הכוללת היא $\iint_S\sigma\,dS$.
+  lesson: '13.1'
+- id: thin-shell
+  term: קליפה דקה
+  en: thin shell
+  definition: >-
+    גוף שכל המסה שלו מרוכזת על משטח $S$ בלי עובי (למשל כיפה, כדור חלול או גליל דק). את המסה, מרכז המסה ומומנט ההתמד
+    שלה מחשבים באינטגרל משטחי, ולא באינטגרל משולש.
   lesson: '13.1'
