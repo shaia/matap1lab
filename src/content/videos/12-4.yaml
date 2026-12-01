@@ -1,0 +1,28 @@
+# Videos of lesson 12.4 (triple integrals). Both ids verified by oEmbed on 2026-12-01 (HTTP 200, title and channel as
+# below); durations from the watch page (lengthSeconds 638 and 708), descriptions read there ("Introduction to the
+# triple integral"; "Figuring out the boundaries of integration."). No Hebrew video on the topic was found (a search
+# for Hebrew lectures on triple integrals returned only written notes).
+- id: v-12-4-khan-intro
+  youtubeId: vr0sTKbV7lI
+  title: Triple integrals 1 | Double and triple integrals | Multivariable Calculus | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 11
+  why: >-
+    לפי התיאור ("Introduction to the triple integral") ומקומו בסדרה של Khan Academy (הסרטון הראשון על אינטגרלים
+    משולשים): מבוא לאינטגרל משולש. השוו לסעיף "סכום על תיבות קטנות" ולתיבה של איור 12.4א.
+  verified: '2026-12-01'
+- id: v-12-4-khan-bounds
+  youtubeId: ZN2PfqZ4ihM
+  title: Triple integrals 3 | Double and triple integrals | Multivariable Calculus | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 12
+  why: >-
+    לפי התיאור ("Figuring out the boundaries of integration"): איך מוצאים את הגבולות של אינטגרל משולש. השוו לסעיף
+    "גוף בין שני משטחים" ולעמודות של איור 12.4א.
+  verified: '2026-12-01'

@@ -1,0 +1,497 @@
+# Workbook of lesson 12.1 — double integral over a rectangle, Fubini's theorem.
+# Objectives (src/course.ts):
+#   OBJ-12.1-1  double integral as a limit of Riemann sums and as a volume
+#   OBJ-12.1-2  compute a double integral on a rectangle as an iterated integral, in both orders
+#   OBJ-12.1-3  split an integrand that is a product of a function of x and a function of y
+# Order of knowledge: chapters 1–11 and 12.1 (rectangles only: no region between graphs, no polar coordinates).
+# Every number recomputed with sympy in screens/tools/lesson-12-1.py.
+lesson: '12.1'
+practice:
+  - id: W-12.1-01
+    level: basic
+    objectives: [OBJ-12.1-1]
+    prompt: >-
+      $f(x,y)=x+y^2$ על המלבן $R=[0,4]\times[0,2]$. מחלקים את $R$ לרשת של $2\times2$ תאים שווים.
+
+
+      (א) חשבו את סכום רימן עם נקודות הדגימה באמצע כל תא.
+
+
+      (ב) חשבו את סכום רימן עם הפינה השמאלית התחתונה של כל תא.
+
+
+      (ג) הערך המדויק הוא $\iint_Rf\,dA=\frac{80}{3}$. איזה משני הסכומים קרוב אליו יותר?
+    answer: >-
+      (א) $26$. (ב) $12$. (ג) סכום האמצעים: $26$ לעומת $\frac{80}{3}\approx26.67$.
+    solution:
+      - kind: idea
+        text: >-
+          $\Delta x=\frac{4-0}{2}=2$ ו-$\Delta y=\frac{2-0}{2}=1$, ולכן כל תא הוא מלבן $2\times1$ עם $\Delta A=2$. בכל תא מחשבים
+          את $f$ בנקודת הדגימה, מחברים, וכופלים ב-$\Delta A$.
+      - kind: computation
+        text: >-
+          (א) התאים: $[0,2]\times[0,1]$, $[2,4]\times[0,1]$, $[0,2]\times[1,2]$, $[2,4]\times[1,2]$. האמצעים $(1,0.5)$, $(3,0.5)$,
+          $(1,1.5)$, $(3,1.5)$, עם ערכים $1.25$, $3.25$, $3.25$, $5.25$. הסכום $(1.25+3.25+3.25+5.25)\cdot2=13\cdot2=26$.
+      - kind: computation
+        text: >-
+          (ב) הפינות השמאליות התחתונות $(0,0)$, $(2,0)$, $(0,1)$, $(2,1)$, עם ערכים $0$, $2$, $1$, $3$. הסכום $6\cdot2=12$.
+      - kind: step
+        text: >-
+          (ג) $\frac{80}{3}\approx26.67$. סכום האמצעים רחוק ממנו ב-$0.67$, והפינתי ב-$14.67$. הפינה השמאלית התחתונה היא
+          הנקודה הנמוכה ביותר בכל תא, כי $f$ עולה כשמגדילים את $x$ ואת $y$, ולכן הסכום שלה קטן מהאינטגרל.
+      - kind: check
+        text: >-
+          הערך המדויק בדרך של השיעור: $\iint x\,dA=\left(\int_0^4x\,dx\right)\cdot2=16$ ו-$\iint y^2\,dA=4\int_0^2y^2\,dy=\frac{32}{3}$,
+          יחד $\frac{80}{3}$ ✓. ובחסם: $0\le f\le8$ על שטח 8, ושני הסכומים בין 0 ל-64 ✓.
+      - kind: result
+        text: >-
+          (א) $26$. (ב) $12$. (ג) סכום האמצעים קרוב יותר.
+
+  - id: W-12.1-02
+    level: basic
+    objectives: [OBJ-12.1-2]
+    prompt: >-
+      חשבו את $\iint_R\left(6x^2y-2x\right)dA$, כש-$R=[0,2]\times[1,2]$, בשני הסדרים.
+    answer: >-
+      $20$ בשני הסדרים.
+    solution:
+      - kind: idea
+        text: >-
+          משפט פוביני: אינטגרל פנימי כשהמשתנה השני קבוע, ואחר כך החיצוני. $0\le x\le2$ ו-$1\le y\le2$.
+      - kind: computation
+        text: >-
+          פנימי לפי $y$, $x$ קבוע: $\int_1^2\left(6x^2y-2x\right)dy=6x^2\cdot\frac{y^2}{2}\Big|_1^2-2x\cdot y\Big|_1^2=9x^2-2x$.
+      - kind: computation
+        text: >-
+          חיצוני: $\int_0^2\left(9x^2-2x\right)dx=3x^3\Big|_0^2-x^2\Big|_0^2=24-4=20$.
+      - kind: computation
+        text: >-
+          בסדר השני, $y$ קבוע: $\int_0^2\left(6x^2y-2x\right)dx=2x^3y\Big|_0^2-x^2\Big|_0^2=16y-4$, ו-$\int_1^2(16y-4)\,dy=8y^2\Big|_1^2-4=24-4=20$.
+      - kind: check
+        text: >-
+          שני הסדרים נתנו $20$ ✓. שימו לב לאיבר $-2x$ בסדר הראשון: הוא קבוע לגבי $y$, ולכן האינטגרל שלו על $[1,2]$, קטע
+          באורך 1, הוא $-2x\cdot1$ ולא $-x^2$.
+      - kind: result
+        text: >-
+          $\iint_R\left(6x^2y-2x\right)dA=20$.
+
+  - id: W-12.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-1]
+    prompt: >-
+      קבעו את הסימן של כל אחד מהאינטגרלים (חיובי, שלילי או אפס), עם כמה שפחות חישוב, ונמקו.
+
+
+      (א) $\iint_{[0,1]\times[0,1]}\left(4-x^2-y^2\right)dA$.
+
+
+      (ב) $\iint_{[0,\pi]\times[0,1]}y\cos x\,dA$.
+
+
+      (ג) $\iint_{[0,1]\times[0,1]}(x-2y)\,dA$.
+    answer: >-
+      (א) חיובי, בין 2 ל-4 (הערך $\frac{10}{3}$). (ב) אפס. (ג) שלילי ($-\frac12$).
+    solution:
+      - kind: idea
+        text: >-
+          האינטגרל הוא נפח מסומן: כשהפונקציה חיובית בכל התחום הוא חיובי, ובין המינימום כפול השטח למקסימום כפול השטח. כשהיא
+          מחליפה סימן, צריך לבדוק מה גובר, ולפעמים מכפלה על מלבן עונה מיד.
+      - kind: step
+        text: >-
+          (א) על הריבוע $x^2+y^2\le2$, ולכן $2\le f\le4$. השטח 1, והאינטגרל בין 2 ל-4: חיובי.
+      - kind: step
+        text: >-
+          (ב) מכפלה על מלבן: $\left(\int_0^\pi\cos x\,dx\right)\left(\int_0^1y\,dy\right)=0\cdot\frac12=0$. הנפח שמעל המישור (ב-$x<\frac\pi2$,
+          שם $\cos x>0$) מתקזז עם הנפח שמתחתיו.
+      - kind: computation
+        text: >-
+          (ג) הפונקציה מחליפה סימן, ולכן מחשבים. בלינאריות: $\iint x\,dA=\frac12$ ו-$\iint2y\,dA=1$, וההפרש $\frac12-1=-\frac12$:
+          שלילי.
+      - kind: check
+        text: >-
+          (א) בחישוב: $4-\int_0^1x^2\,dx-\int_0^1y^2\,dy=4-\frac13-\frac13=\frac{10}{3}$, בין 2 ל-4 ✓. (ג) בתמונה: $x-2y<0$ מעל
+          הישר $y=\frac x2$, וזה רוב הריבוע (שלושה רבעים מהשטח), אז סביר שהשלילי גובר ✓.
+      - kind: result
+        text: >-
+          (א) חיובי. (ב) אפס. (ג) שלילי.
+
+  - id: W-12.1-04
+    level: mid
+    objectives: [OBJ-12.1-3]
+    prompt: >-
+      חשבו את $\iint_R\sin x\cdot y\,e^{y^2}\,dA$, כש-$R=\left[0,\frac\pi2\right]\times[0,1]$.
+    answer: >-
+      $\frac{e-1}{2}\approx0.859$.
+    solution:
+      - kind: idea
+        text: >-
+          האינטגרנד הוא מכפלה של $g(x)=\sin x$ ב-$h(y)=y\,e^{y^2}$, והתחום מלבן: האינטגרל הוא מכפלה של שני אינטגרלים של משתנה
+          אחד.
+      - kind: computation
+        text: >-
+          $\int_0^{\pi/2}\sin x\,dx=-\cos x\Big|_0^{\pi/2}=0-(-1)=1$.
+      - kind: computation
+        text: >-
+          $\int_0^1y\,e^{y^2}\,dy$: בהצבה $w=y^2$, $dw=2y\,dy$ (שיעור 8.2), עם הגבולות $w=0$ ו-$w=1$:
+          $\frac12\int_0^1e^w\,dw=\frac{e-1}{2}$.
+      - kind: computation
+        text: >-
+          $\iint_R\sin x\cdot y\,e^{y^2}\,dA=1\cdot\frac{e-1}{2}=\frac{e-1}{2}$.
+      - kind: check
+        text: >-
+          כאינטגרל נשנה, פנימי לפי $y$: $\sin x\int_0^1y\,e^{y^2}\,dy=\frac{e-1}{2}\sin x$, ואז $\int_0^{\pi/2}\frac{e-1}{2}\sin x\,dx=\frac{e-1}{2}$
+          ✓. ובחסם: $0\le f\le e\approx2.72$ על שטח $\frac\pi2\approx1.57$, והתוצאה $0.859$ בטווח ✓.
+      - kind: result
+        text: >-
+          $\frac{e-1}{2}\approx0.859$.
+
+  - id: W-12.1-05
+    level: mid
+    objectives: [OBJ-12.1-2]
+    prompt: >-
+      $R=[0,2]\times[0,1]$ (כלומר $0\le x\le2$, $0\le y\le1$).
+
+
+      (א) באיזה סדר כדאי לחשב את $\iint_R\frac{x}{1+xy}\,dA$? נמקו.
+
+
+      (ב) חשבו אותו.
+    answer: >-
+      (א) פנימי לפי $y$. (ב) $3\ln3-2\approx1.296$.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים את האינטגרל הפנימי בשני הסדרים. כש-$x$ קבוע, המונה $x$ הוא בדיוק הנגזרת לפי $y$ של המכנה $1+xy$.
+      - kind: step
+        text: >-
+          (א) לפי $y$: $\int\frac{x}{1+xy}\,dy=\ln(1+xy)$, שורה אחת. לפי $x$, עם $y$ קבוע, צריך לחלק פולינומים ($\frac{x}{1+xy}=\frac1y-\frac{1}{y(1+xy)}$),
+          ויוצא $\frac2y-\frac{\ln(1+2y)}{y^2}$, ואת האינטגרל שלו לפי $y$ אפשר לחשב רק בדרך ארוכה (אינטגרציה בחלקים ואחריה שברים חלקיים, והגבול ליד $y=0$ דורש
+          זהירות); יוצא אותו $3\ln3-2$. לכן מתחילים לפי $y$.
+      - kind: computation
+        text: >-
+          (ב) $\int_0^1\frac{x}{1+xy}\,dy=\ln(1+xy)\Big|_{y=0}^{y=1}=\ln(1+x)-\ln1=\ln(1+x)$.
+      - kind: computation
+        text: >-
+          $\int_0^2\ln(1+x)\,dx$ בחלקים (שיעור 7.3), עם $u=\ln(1+x)$, $dv=dx$ ו-$v=1+x$ (בחירה שחוסכת חילוק):
+          $(1+x)\ln(1+x)\Big|_0^2-\int_0^2(1+x)\cdot\frac{1}{1+x}\,dx=3\ln3-2$.
+      - kind: check
+        text: >-
+          חישוב נומרי של האינטגרל הכפול (ראיה, לא הוכחה) נותן $1.29584$, ו-$3\ln3-2\approx1.29584$ ✓. ובחסם: $0\le\frac{x}{1+xy}\le2$
+          על שטח 2, והתוצאה בין 0 ל-4 ✓.
+      - kind: result
+        text: >-
+          (א) פנימי לפי $y$. (ב) $3\ln3-2\approx1.296$.
+
+  - id: W-12.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-2]
+    prompt: >-
+      סטודנטית חישבה את $\int_1^3\!\int_0^2\left(x^2+4xy\right)dy\,dx$ כך:
+
+      $\int_0^2\left(x^2+4xy\right)dy=x^2+2xy^2\Big|_0^2=x^2+8x$, ולכן התוצאה $\int_1^3\left(x^2+8x\right)dx=\frac{122}{3}$.
+
+
+      (א) מצאו את הטעות, וחשבו את הערך הנכון.
+
+
+      (ב) בדקו את התשובה בסדר השני.
+    answer: >-
+      (א) $\int_0^2x^2\,dy=2x^2$, לא $x^2$; הערך הנכון $\frac{148}{3}\approx49.33$. (ב) גם בסדר השני $\frac{148}{3}$.
+    solution:
+      - kind: idea
+        text: >-
+          באינטגרל הפנימי לפי $y$ המשתנה $x$ קבוע. אינטגרל של קבוע על קטע הוא הקבוע כפול אורך הקטע.
+      - kind: step
+        text: >-
+          (א) הטעות באיבר $x^2$: הוא קבוע לגבי $y$, ולכן $\int_0^2x^2\,dy=x^2\cdot(2-0)=2x^2$. הסטודנטית כתבה $x^2$, כאילו
+          הפונקציה הקדומה של קבוע היא הקבוע עצמו. האיבר השני נכון: $\int_0^24xy\,dy=2xy^2\Big|_0^2=8x$.
+      - kind: computation
+        text: >-
+          האינטגרל הפנימי הנכון: $2x^2+8x$. החיצוני: $\int_1^3\left(2x^2+8x\right)dx=\frac23\left(27-1\right)+4\left(9-1\right)=\frac{52}{3}+32=\frac{148}{3}$.
+      - kind: computation
+        text: >-
+          (ב) בסדר השני, $y$ קבוע: $\int_1^3\left(x^2+4xy\right)dx=\frac{27-1}{3}+2y\left(9-1\right)=\frac{26}{3}+16y$. ואז
+          $\int_0^2\left(\frac{26}{3}+16y\right)dy=\frac{52}{3}+32=\frac{148}{3}$.
+      - kind: check
+        text: >-
+          שני הסדרים מסכימים ✓, והפער מהתוצאה של הסטודנטית, $\frac{148}{3}-\frac{122}{3}=\frac{26}{3}$, הוא בדיוק
+          $\int_1^3x^2\,dx$: האיבר שהיא ספרה פעם אחת במקום פעמיים ✓. סימן אזהרה: אחרי האינטגרל לפי $y$ על קטע באורך 2, כל איבר
+          שלא תלוי ב-$y$ צריך לצאת מוכפל ב-2.
+      - kind: result
+        text: >-
+          (א) $\int_0^2x^2\,dy=2x^2$; הערך הנכון $\frac{148}{3}$. (ב) $\frac{148}{3}$ גם בסדר השני.
+
+  - id: W-12.1-07
+    level: mid
+    objectives: [OBJ-12.1-1, OBJ-12.1-3]
+    prompt: >-
+      מה הערך הממוצע של $f(x,y)=e^{x+y}$ על המלבן $R=[0,\ln2]\times[0,\ln3]$? תנו ערך מדויק ומספר עשרוני, ובדקו שהוא
+      סביר.
+    answer: >-
+      $\frac{2}{\ln2\cdot\ln3}\approx2.626$.
+    solution:
+      - kind: idea
+        text: >-
+          הערך הממוצע הוא האינטגרל חלקי השטח. $e^{x+y}=e^x\cdot e^y$ היא מכפלה, והתחום מלבן.
+      - kind: computation
+        text: >-
+          $\iint_Re^{x+y}\,dA=\left(\int_0^{\ln2}e^x\,dx\right)\left(\int_0^{\ln3}e^y\,dy\right)=(2-1)(3-1)=2$.
+      - kind: computation
+        text: >-
+          השטח: $\ln2\cdot\ln3\approx0.6931\cdot1.0986\approx0.7615$. הממוצע: $\frac{2}{\ln2\cdot\ln3}\approx2.626$.
+      - kind: check
+        text: >-
+          על $R$ הפונקציה בין $e^0=1$ (בראשית) ל-$e^{\ln2+\ln3}=6$ (בפינה הנגדית), והממוצע $2.626$ ביניהם ✓. הוא קרוב יותר ל-1
+          מאשר ל-6, כמו שמתאים לפונקציה קמורה שגדלה מהר רק בפינה ✓.
+      - kind: result
+        text: >-
+          $\bar f=\frac{2}{\ln2\cdot\ln3}\approx2.626$.
+
+  - id: W-12.1-08
+    level: exam
+    objectives: [OBJ-12.1-1, OBJ-12.1-2]
+    prompt: >-
+      $R=[0,1]\times[1,2]$ (כלומר $0\le x\le1$, $1\le y\le2$), ו-$f(x,y)=\frac{1}{(x+y)^2}$.
+
+
+      (א) חשבו את $\iint_Rf\,dA$ כשהאינטגרל הפנימי לפי $x$.
+
+
+      (ב) חשבו אותו שוב כשהאינטגרל הפנימי לפי $y$.
+
+
+      (ג) בלי החישוב: מצאו מספרים $m_0$, $M_0$ כך ש-$m_0\le\iint_Rf\,dA\le M_0$, ובדקו את התשובה.
+    answer: >-
+      (א), (ב) $\ln\frac43\approx0.288$. (ג) $\frac19\le\iint_Rf\,dA\le1$.
+    solution:
+      - kind: idea
+        text: >-
+          כש-$y$ קבוע, $\frac{1}{(x+y)^2}$ היא $(x+y)^{-2}$, ופונקציה קדומה לפי $x$ היא $-\frac{1}{x+y}$; ובאותה צורה לפי $y$. לחסמים:
+          מינימום ומקסימום של $f$ על $R$ כפול השטח.
+      - kind: computation
+        text: >-
+          (א) $\int_0^1\frac{dx}{(x+y)^2}=-\frac{1}{x+y}\Big|_{x=0}^{x=1}=\frac1y-\frac{1}{y+1}$.
+      - kind: computation
+        text: >-
+          $\int_1^2\left(\frac1y-\frac{1}{y+1}\right)dy=\left(\ln2-\ln1\right)-\left(\ln3-\ln2\right)=2\ln2-\ln3=\ln\frac43$.
+      - kind: computation
+        text: >-
+          (ב) $\int_1^2\frac{dy}{(x+y)^2}=-\frac{1}{x+y}\Big|_{y=1}^{y=2}=\frac{1}{x+1}-\frac{1}{x+2}$, ו-$\int_0^1\left(\frac{1}{x+1}-\frac{1}{x+2}\right)dx=\left(\ln2-\ln1\right)-\left(\ln3-\ln2\right)=\ln\frac43$.
+      - kind: step
+        text: >-
+          (ג) על $R$ הסכום $x+y$ בין $1$ (ב-$(0,1)$) ל-$3$ (ב-$(1,2)$), ולכן $\frac19\le f\le1$. השטח 1, ולכן
+          $\frac19\le\iint_Rf\,dA\le1$.
+      - kind: check
+        text: >-
+          $\ln\frac43\approx0.288$, בין $\frac19\approx0.111$ ל-1 ✓, ושני הסדרים מסכימים ✓. ובנקודת האמצע $\left(\frac12,\frac32\right)$
+          הפונקציה $\frac14$, והאינטגרל קרוב לזה, כצפוי מסכום אמצעים של תא אחד ✓.
+      - kind: result
+        text: >-
+          (א), (ב) $\iint_Rf\,dA=\ln\frac43\approx0.288$. (ג) $\frac19\le\iint_Rf\,dA\le1$.
+
+  - id: W-12.1-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-12.1-1, OBJ-12.1-3]
+    prompt: >-
+      הכריעו אם כל טענה נכונה, ונמקו (הסבר או דוגמה נגדית). בכל הטענות $R=[a,b]\times[c,d]$ ו-$f$, $g$, $h$ רציפות.
+
+
+      (א) אם $\int_c^dh(y)\,dy=0$, אז $\iint_Rg(x)\,h(y)\,dA=0$, לכל $g$.
+
+
+      (ב) $\iint_R\bigl(g(x)+h(y)\bigr)dA=(d-c)\int_a^bg(x)\,dx+(b-a)\int_c^dh(y)\,dy$.
+
+
+      (ג) אם $\iint_Rf\,dA>0$, אז יש נקודה ב-$R$ שבה $f>0$.
+
+
+      (ד) $\iint_Rf^2\,dA=\left(\iint_Rf\,dA\right)^2$.
+    answer: >-
+      (א) נכון. (ב) נכון. (ג) נכון. (ד) לא נכון ($f=1$ על $[0,2]\times[0,1]$: $2\ne4$).
+    solution:
+      - kind: idea
+        text: >-
+          שלושה כלים: הפירוק של מכפלה על מלבן, הלינאריות, והשוואה של סכומי רימן (אם $f\le0$ בכל מקום, כל סכום רימן $\le0$).
+      - kind: step
+        text: >-
+          (א) נכון. מכפלה על מלבן: $\iint_Rg(x)h(y)\,dA=\left(\int_a^bg\,dx\right)\cdot0=0$.
+      - kind: step
+        text: >-
+          (ב) נכון. בלינאריות $\iint(g+h)\,dA=\iint g(x)\cdot1\,dA+\iint1\cdot h(y)\,dA$, וכל אחד מכפלה על מלבן:
+          $\left(\int_a^bg\,dx\right)(d-c)+(b-a)\left(\int_c^dh\,dy\right)$.
+      - kind: step
+        text: >-
+          (ג) נכון. אילו $f\le0$ בכל $R$, היה כל איבר $f(x_i^*,y_j^*)\,\Delta A\le0$, כל סכום רימן $\le0$, וגם הגבול $\le0$, בסתירה
+          לנתון.
+      - kind: step
+        text: >-
+          (ד) לא נכון. דוגמה נגדית: $f=1$ על $R=[0,2]\times[0,1]$. אז $\iint_R1^2\,dA=2$, ואילו $\left(\iint_R1\,dA\right)^2=4$.
+      - kind: check
+        text: >-
+          (ב) על דוגמה: $g=x^2$, $h=e^y$ על $[0,1]\times[0,2]$. האגף הימני $2\cdot\frac13+1\cdot\left(e^2-1\right)=e^2-\frac13$, וחישוב
+          ישיר כאינטגרל נשנה נותן אותו ערך, $e^2-\frac13\approx7.056$ ✓. (ד): עם $f=1$ האגף השמאלי הוא השטח והימני ריבוע השטח, ולכן
+          השוויון נשבר בכל מלבן ששטחו אינו 1 (במלבן בשטח 1 שני האגפים 1, ולכן דוגמה נגדית צריכה שטח אחר) ✓.
+      - kind: result
+        text: >-
+          (א) נכון. (ב) נכון. (ג) נכון. (ד) לא נכון.
+
+  - id: W-12.1-10
+    level: exam
+    objectives: [OBJ-12.1-1, OBJ-12.1-2, OBJ-12.1-3]
+    prompt: >-
+      בריכה מלבנית תופסת את המלבן $R=[0,10]\times[0,5]$ (במטרים), והעומק שלה בנקודה $(x,y)$ הוא
+      $d(x,y)=1+\frac x5+\frac{y^2}{25}$ מטרים.
+
+
+      (א) הערכה: חלקו את $R$ לשני ריבועים $5\times5$, וחשבו את סכום רימן של $d$ עם נקודות הדגימה במרכזי הריבועים.
+
+
+      (ב) חשבו את נפח המים המדויק כשהבריכה מלאה.
+
+
+      (ג) מה העומק הממוצע? ולמה ההערכה של (א) יצאה קטנה מהנפח?
+    answer: >-
+      (א) $112.5$ מ״ק. (ב) $\frac{350}{3}\approx116.7$ מ״ק. (ג) $\frac73\approx2.33$ מטרים.
+    solution:
+      - kind: idea
+        text: >-
+          הנפח הוא $\iint_Rd\,dA$, הגבול של סכומי רימן. את הערך המדויק מפרקים בלינאריות לשלושה איברים, כל אחד מכפלה על מלבן.
+      - kind: computation
+        text: >-
+          (א) המרכזים $(2.5,2.5)$ ו-$(7.5,2.5)$, עם $\Delta A=25$. $d(2.5,2.5)=1+0.5+0.25=1.75$ ו-$d(7.5,2.5)=1+1.5+0.25=2.75$.
+          הסכום $(1.75+2.75)\cdot25=112.5$.
+      - kind: computation
+        text: >-
+          (ב) $\iint_R1\,dA=50$. $\iint_R\frac x5\,dA=\frac15\left(\int_0^{10}x\,dx\right)\cdot5=\frac15\cdot50\cdot5=50$.
+          $\iint_R\frac{y^2}{25}\,dA=\frac{1}{25}\cdot10\cdot\int_0^5y^2\,dy=\frac{1}{25}\cdot10\cdot\frac{125}{3}=\frac{50}{3}$.
+      - kind: computation
+        text: >-
+          הנפח: $50+50+\frac{50}{3}=\frac{350}{3}\approx116.7$ מטרים מעוקבים.
+      - kind: computation
+        text: >-
+          (ג) העומק הממוצע: $\frac{350/3}{50}=\frac73\approx2.33$ מטרים.
+      - kind: step
+        text: >-
+          ההסבר להערכה: לאיברים $1$ ו-$\frac x5$ סכום האמצעים מדויק. בפונקציה לינארית מה שהאמצע מפסיד בחצי אחד של התא הוא
+          מרוויח בחצי השני, ואכן החלק שלהם בסכום הוא $(1+0.5)\cdot25+(1+1.5)\cdot25=100$, בדיוק $50+50$. כל ההפרש בא מ-$\frac{y^2}{25}$:
+          בשני הריבועים הדגימה ב-$y=2.5$ נותנת $\frac{6.25}{25}=0.25$, ואילו הממוצע של $\frac{y^2}{25}$ על $0\le y\le5$ הוא
+          $\frac15\int_0^5\frac{y^2}{25}\,dy=\frac13$. הפרבולה מעוקמת כלפי מעלה, והערך שלה באמצע הקטע נמוך מהממוצע שלה.
+      - kind: check
+        text: >-
+          $112.5+50\cdot\left(\frac13-0.25\right)=112.5+\frac{50}{12}\approx116.67$ ✓. והעומק הממוצע $2.33$ בין העומק המזערי, 1
+          (בפינה $(0,0)$), למרבי, $1+2+1=4$ (בפינה $(10,5)$) ✓.
+      - kind: result
+        text: >-
+          (א) $112.5$ מ״ק. (ב) $\frac{350}{3}\approx116.7$ מ״ק. (ג) $\frac73\approx2.33$ מטרים.
+
+challenge:
+  - id: W-12.1-c1
+    stars: 1
+    objectives: [OBJ-12.1-1, OBJ-12.1-3]
+    prompt: >-
+      $R$ הוא הריבוע $0\le x\le1$, $0\le y\le1$, ו-$I=\iint_R\frac{x}{1+x^2+y^2}\,dA$.
+
+
+      (א) השתמשו בתכונה "אם $f\le g$ על $R$ אז $\iint_Rf\,dA\le\iint_Rg\,dA$" כדי להראות ש-$I<0.35$, בלי לחשב את $I$.
+
+
+      (ב) באותה דרך הראו ש-$I>0.2$.
+
+
+      (ג) חשבו את האינטגרל הפנימי לפי $x$, והסבירו למה את האינטגרל החיצוני קשה לחשב בנוסחה.
+    answer: >-
+      (א) $I\le\frac{\ln2}{2}\approx0.3466<0.35$. (ב) $I\ge\frac12\ln\frac32\approx0.2027>0.2$. (ג) $\frac12\ln\frac{2+y^2}{1+y^2}$;
+      בחישוב נומרי $I\approx0.2878$.
+    solution:
+      - kind: idea
+        text: >-
+          מחליפים את המכנה בביטוי פשוט יותר שתלוי רק ב-$x$: חוסמים את $y^2$ מלמטה ב-0 ומלמעלה ב-1. אז האינטגרנד החוסם הוא פונקציה
+          של $x$ כפול 1, מכפלה על מלבן.
+      - kind: step
+        text: >-
+          (א) $y^2\ge0$, ולכן $1+x^2+y^2\ge1+x^2$, ול-$x\ge0$: $\frac{x}{1+x^2+y^2}\le\frac{x}{1+x^2}$ בכל הריבוע.
+      - kind: computation
+        text: >-
+          $\iint_R\frac{x}{1+x^2}\,dA=\left(\int_0^1\frac{x}{1+x^2}\,dx\right)\cdot1=\frac12\ln\left(1+x^2\right)\Big|_0^1=\frac{\ln2}{2}\approx0.3466$
+          (הצבה $w=1+x^2$). לכן $I\le0.3466<0.35$.
+      - kind: step
+        text: >-
+          (ב) $y^2\le1$, ולכן $1+x^2+y^2\le2+x^2$ ו-$\frac{x}{1+x^2+y^2}\ge\frac{x}{2+x^2}$. אז
+          $I\ge\int_0^1\frac{x}{2+x^2}\,dx=\frac12\ln\left(2+x^2\right)\Big|_0^1=\frac12\ln\frac32\approx0.2027>0.2$.
+      - kind: computation
+        text: >-
+          (ג) עם $y$ קבוע, בהצבה $w=1+x^2+y^2$, $dw=2x\,dx$: $\int_0^1\frac{x\,dx}{1+x^2+y^2}=\frac12\ln\left(1+x^2+y^2\right)\Big|_{x=0}^{x=1}=\frac12\ln\frac{2+y^2}{1+y^2}$.
+      - kind: step
+        text: >-
+          החיצוני הוא $\frac12\int_0^1\left(\ln\left(2+y^2\right)-\ln\left(1+y^2\right)\right)dy$. כל איבר דורש אינטגרציה בחלקים ואחריה
+          $\arctan$, ויוצא ביטוי עם $\ln$, $\arctan$ ו-$\sqrt2$; החסמים של (א)–(ב) נותנים את הסדר גודל בשתי שורות.
+      - kind: check
+        text: >-
+          חישוב נומרי (ראיה, לא הוכחה) נותן $I\approx0.2878$, ואכן $0.2027<0.2878<0.3466$ ✓. ובממוצע: האינטגרנד בין 0 (ב-$x=0$)
+          ל-$\frac12$ (ב-$(1,0)$), והשטח 1 ✓.
+      - kind: result
+        text: >-
+          (א) $I\le\frac{\ln2}{2}<0.35$. (ב) $I\ge\frac12\ln\frac32>0.2$. (ג) הפנימי $\frac12\ln\frac{2+y^2}{1+y^2}$, ו-$I\approx0.288$.
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus, Supplementary Problems, Part 3 (Double Integrals)'
+      year: 2010
+      problem: '3A-7(b); the lower bound (b) and the inner integral (c) added'
+      url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/20dccbe7a22d354fb8d7fb0a630f2f05_MIT18_02SC_SupProb3.pdf
+      verified: '2026-12-01'
+      adapted: true
+
+  - id: W-12.1-c2
+    stars: 1
+    objectives: [OBJ-12.1-2, OBJ-12.1-3]
+    prompt: >-
+      (א) חשבו את $\int_1^2\!\int_2^4\frac{\ln x}{x\,y^3}\,dy\,dx$.
+
+
+      (ב) חשבו את $\int_1^2\!\int_2^4\frac{\ln x}{x\,y^3}\,dx\,dy$ (אותם מספרים, הדיפרנציאלים בסדר הפוך).
+
+
+      (ג) התוצאות שונות. למה זו אינה דוגמה נגדית למשפט פוביני?
+    answer: >-
+      (א) $\frac{3\ln^22}{64}\approx0.0225$. (ב) $\frac{9\ln^22}{16}\approx0.270$. (ג) אלה אינטגרלים על שני מלבנים שונים.
+    solution:
+      - kind: idea
+        text: >-
+          קוראים כל אינטגרל נשנה מבפנים החוצה: הגבולות הפנימיים שייכים לדיפרנציאל הפנימי. בשני המקרים האינטגרנד מכפלה של
+          $\frac{\ln x}{x}$ ב-$y^{-3}$ על מלבן, ולכן מכפלה של שני אינטגרלים.
+      - kind: step
+        text: >-
+          (א) הפנימי $\int_2^4\cdots\,dy$: $2\le y\le4$; החיצוני: $1\le x\le2$. המלבן $[1,2]\times[2,4]$.
+      - kind: computation
+        text: >-
+          $\int_1^2\frac{\ln x}{x}\,dx=\frac{(\ln x)^2}{2}\Big|_1^2=\frac{\ln^22}{2}$ (הצבה $w=\ln x$), ו-$\int_2^4y^{-3}\,dy=-\frac{1}{2y^2}\Big|_2^4=\frac18-\frac{1}{32}=\frac{3}{32}$.
+          המכפלה: $\frac{\ln^22}{2}\cdot\frac{3}{32}=\frac{3\ln^22}{64}$.
+      - kind: step
+        text: >-
+          (ב) הפנימי $\int_2^4\cdots\,dx$: $2\le x\le4$; החיצוני: $1\le y\le2$. המלבן $[2,4]\times[1,2]$.
+      - kind: computation
+        text: >-
+          $\int_2^4\frac{\ln x}{x}\,dx=\frac{(\ln4)^2-(\ln2)^2}{2}=\frac{4\ln^22-\ln^22}{2}=\frac{3\ln^22}{2}$, ו-$\int_1^2y^{-3}\,dy=\frac12-\frac18=\frac38$.
+          המכפלה: $\frac{3\ln^22}{2}\cdot\frac38=\frac{9\ln^22}{16}$.
+      - kind: step
+        text: >-
+          (ג) משפט פוביני אומר ששני הסדרים שווים **על אותו מלבן**: $\int_1^2\!\int_2^4f\,dy\,dx=\int_2^4\!\int_1^2f\,dx\,dy$. כשמחליפים
+          רק את הדיפרנציאלים, הגבולות עוברים למשתנה האחר, ומקבלים אינטגרל על מלבן אחר, $[2,4]\times[1,2]$ במקום
+          $[1,2]\times[2,4]$. שני מספרים שונים על שני גופים שונים: אין סתירה.
+      - kind: check
+        text: >-
+          החלפת הסדר הנכונה של (א), $\int_2^4\!\int_1^2\frac{\ln x}{x\,y^3}\,dx\,dy$, נותנת $\frac{3}{32}\cdot\frac{\ln^22}{2}=\frac{3\ln^22}{64}$, כמו (א) ✓.
+          ובגודל: ב-(ב) $x$ גדול יותר (שם $\frac{\ln x}{x}$ גדולה יותר) ו-$y$ קטן יותר ($y^{-3}$ גדולה יותר), ולכן (ב) גדול יותר, פי 12 ✓.
+      - kind: result
+        text: >-
+          (א) $\frac{3\ln^22}{64}$. (ב) $\frac{9\ln^22}{16}$. (ג) הם אינטגרלים על שני מלבנים שונים; משפט פוביני משווה סדרים על אותו
+          מלבן.
+    source:
+      name: 'Harvard University, Math 21a: Multivariable Calculus, Fall 2019, Homework 20: Double integrals'
+      year: 2019
+      problem: 'Problem 1'
+      url: https://people.math.harvard.edu/~knill/teaching/math21a2019/handouts/hw20.pdf
+      verified: '2026-12-01'
+      adapted: true

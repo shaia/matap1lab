@@ -1,0 +1,32 @@
+# Videos of lesson 12.7 (area, volume, centre of mass, moment of inertia). Both ids verified by oEmbed on 2026-12-01
+# (HTTP 200, title and channel as below); durations from the watch page (lengthSeconds 936 and 3090). The recitation's
+# content is read from its transcript on MIT OCW (18.02SC Recitation 35); the lecture segment 1853–3089 s is the one MIT
+# OCW cuts out as "Clip: Applications: Moment of Inertia" (18.02SC session 52, its start/end on the clip page). No Hebrew
+# video on the topic was found (searches for Hebrew lectures on the centre of mass and the moment of inertia by double
+# integrals).
+- id: v-12-7-mit-density
+  youtubeId: -pr1TLyPyDw
+  title: Integrals with density | MIT 18.02SC Multivariable Calculus, Fall 2010
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 0
+  minutes: 16
+  why: >-
+    תרגול של MIT (לפי התמליל): ריבוע היחידה עם הצפיפות $xy$. המתרגל מחשב את המסה, $\frac14$, ואת מרכז המסה, $\left(\frac23,\frac23\right)$,
+    ומסביר את הנוסחה בעזרת נדנדה, ממוצע משוקלל של מקומות; ואחר כך את מומנט ההתמד סביב הראשית וסביב ציר $x$. השוו לסעיפים
+    "מרכז מסה" ו"מומנט התמד". (בתמליל הוא אומר פעם אחת שהצפיפות היא "יחס של שטח למסה": הכוונה מסה ליחידת שטח.)
+  verified: '2026-12-01'
+- id: v-12-7-mit-inertia
+  youtubeId: 60e4hdCi1D4
+  title: 'Lec 17: Double integrals in polar coords; applications | MIT 18.02 Multivariable Calculus, Fall 2007'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 1853
+  end: 3089
+  minutes: 21
+  why: >-
+    הקטע מהרצאה 17 של MIT שהאתר של הקורס חותך תחת הכותרת "Applications: Moment of Inertia": מומנט התמד כאינטגרל כפול,
+    בהרצאה באנגלית. השוו לסעיף "מומנט התמד" ולאיור 12.7ב.
+  verified: '2026-12-01'

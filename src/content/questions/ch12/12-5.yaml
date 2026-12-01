@@ -53,44 +53,48 @@ questions:
     objectives: [OBJ-12.5-1]
     level: mid
     prompt: >-
-      חשבו בקואורדינטות גליליות את הנפח של הגוף שבין הפרבולואיד $z=x^2+y^2$ למישור $z=4$.
-    answer: 25.1327412287183
+      חשבו בקואורדינטות גליליות את הנפח של הגוף שבין הפרבולואיד $z=x^2+y^2$ למישור $z=9$.
+    answer: 127.234502470387
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $r^2\le z\le4$, $0\le r\le2$: $\int_0^{2\pi}\!\int_0^2\left(4-r^2\right)r\,dr\,d\theta=2\pi(8-4)=8\pi$.
+      נכון. $r^2\le z\le9$, $0\le r\le3$: $\int_0^{2\pi}\!\int_0^3\left(9-r^2\right)r\,dr\,d\theta=2\pi\left(\frac{81}{2}-\frac{81}{4}\right)=\frac{81\pi}{2}$.
     wrongFeedback: >-
-      בגליליות הפרבולואיד הוא $z=r^2$, והוא פוגש את המישור ב-$r=2$. הגובה של העמודה $4-r^2$, כפול $r$.
+      בגליליות הפרבולואיד הוא $z=r^2$, והוא פוגש את המישור ב-$r=3$. הגובה של העמודה $9-r^2$, כפול $r$.
     commonWrong:
-      - value: 33.5103216382911
+      - value: 113.097335529233
         feedback: >-
-          $\frac{32\pi}{3}$ יוצא בלי הגורם $r$: $\int_0^2\left(4-r^2\right)dr=\frac{16}{3}$.
+          $36\pi$ יוצא בלי הגורם $r$: $\int_0^3\left(9-r^2\right)dr=18$.
         misconception: MC-c12-polar-no-r
-      - value: 50.2654824574367
+      - value: 254.469004940773
         feedback: >-
-          $16\pi$ הוא הנפח של הגליל $r\le2$, $0\le z\le4$: לא החסרתם את מה שמתחת לפרבולואיד.
+          $81\pi$ הוא הנפח של הגליל $r\le3$, $0\le z\le9$: לא החסרתם את מה שמתחת לפרבולואיד.
         misconception: MC-c12-volume-top-only
-    hints: ['$\int_0^2\left(4r-r^3\right)dr=8-4$.']
+    hints: ['$\int_0^3\left(9r-r^3\right)dr=\frac{81}{2}-\frac{81}{4}$.']
 
   - id: Q-12.5-cyl-mass
     type: numeric
-    objectives: [OBJ-12.5-1]
+    objectives: [OBJ-12.5-1, OBJ-12.5-3]
     level: exam
     prompt: >-
-      גליל מלא $x^2+y^2\le1$, $0\le z\le2$ עשוי מחומר שצפיפותו שווה למרחק מציר הגליל: $\rho=\sqrt{x^2+y^2}$. חשבו את המסה.
-    answer: 4.18879020478639
+      גוף ממלא את החרוט שבין המשטח $z=\sqrt{x^2+y^2}$ למישור $z=1$, וצפיפותו שווה לגובה: $\rho=z$. חשבו את המסה שלו.
+    answer: 0.785398163397448
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $\rho=r$ ו-$dV=r\,dr\,d\theta\,dz$: $M=\int_0^2\!\int_0^{2\pi}\!\int_0^1r\cdot r\,dr\,d\theta\,dz=2\cdot2\pi\cdot\frac13=\frac{4\pi}{3}$.
-      בדיקה: הנפח $2\pi$, והצפיפות בין 0 ל-1, ולכן המסה קטנה מ-$2\pi$.
+      נכון. בגליליות החרוט הוא $z=r$, והוא פוגש את המישור ב-$r=1$: $r\le z\le1$, $0\le r\le1$. האינטגרל לפי $z$ נותן
+      $\frac{1-r^2}{2}$, ולכן $M=2\pi\int_0^1\frac{1-r^2}{2}\,r\,dr=2\pi\cdot\frac18=\frac\pi4$. בדיקה: הנפח $\frac\pi3$
+      (חרוט עם בסיס ברדיוס 1 וגובה 1), והצפיפות בין 0 ל-1, ולכן המסה קטנה מ-$\frac\pi3$.
     wrongFeedback: >-
-      תרגמו את הצפיפות לגליליות ($\rho=r$) והכפילו באלמנט הנפח, שגם בו יש $r$.
+      עמודה במרחק $r$ מהציר מתחילה על החרוט, $z=r$, ונגמרת במישור $z=1$. האינטגרנד $z$ כפול $r$ של אלמנט הנפח.
     commonWrong:
-      - value: 6.28318530717959
+      - value: 2.0943951023932
         feedback: >-
-          $2\pi$ יוצא מ-$\int_0^1r\,dr$ בלי הגורם $r$ של אלמנט הנפח (וזה במקרה גם הנפח של הגליל). האינטגרנד הוא
-          $r\cdot r=r^2$.
+          $\frac{2\pi}{3}$ יוצא בלי הגורם $r$: $\int_0^1\frac{1-r^2}{2}\,dr=\frac13$.
         misconception: MC-c12-polar-no-r
-    hints: ['$\int_0^1r^2\,dr=\frac13$.']
+      - value: 1.0471975511966
+        feedback: >-
+          $\frac\pi3$ הוא הנפח של החרוט, $\iiint1\,dV$. המסה היא האינטגרל של הצפיפות $\rho=z$, שקטנה מ-1 בגוף.
+        misconception: MC-c12-integral-is-size
+    hints: ['$\int_r^1z\,dz=\frac{1-r^2}{2}$ ו-$\int_0^1\frac{r-r^3}{2}\,dr=\frac18$.']
 
   - id: Q-12.5-sph-element
     type: mc
@@ -104,7 +108,7 @@ questions:
       - text: '$r^2\sin\theta\,dr\,d\theta\,d\varphi$'
         correct: true
         feedback: >-
-          נכון. התיבה הקטנה היא בקירוב $dr$ על $r\,d\theta$ (קשת על מעגל אורך) על $r\sin\theta\,d\varphi$ (קשת על מעגל רוחב
+          נכון. התיבה הקטנה היא בקירוב $dr$ על $r\,d\theta$ (קשת על קו אורך, מעגל ברדיוס $r$ סביב הראשית) על $r\sin\theta\,d\varphi$ (קשת על מעגל רוחב
           שהרדיוס שלו $r\sin\theta$).
       - text: '$r^2\,dr\,d\theta\,d\varphi$'
         feedback: >-
@@ -161,7 +165,7 @@ questions:
         misconception: MC-c12-spherical-ranges
       - text: '$0\le r\le R^2$, $0\le\theta\le\frac\pi2$, $0\le\varphi\le2\pi$'
         feedback: >-
-          $x^2+y^2+z^2=r^2$, ולכן הספרה $x^2+y^2+z^2=R^2$ היא $r=R$, לא $r=R^2$.
+          $x^2+y^2+z^2=r^2$, ולכן הספירה $x^2+y^2+z^2=R^2$ היא $r=R$, לא $r=R^2$.
         misconception: MC-c12-polar-limits
 
   - id: Q-12.5-sph-integrand
@@ -261,10 +265,10 @@ questions:
       - text: 'לא נכון: יש כדור, ולכן צריך כדוריות'
         feedback: >-
           בכדוריות דופן הגליל היא $r\sin\theta=1$, ואז הגבול של $r$ תלוי ב-$\theta$ ומתחלף באמצע. הדופן הישרה מתאימה
-          לגליליות, והספרה רק נותנת את הגבולות של $z$.
+          לגליליות, והספירה רק נותנת את הגבולות של $z$.
         misconception: MC-c12-coords-mismatch
     reasons:
-      - text: 'בגליליות דופן הגליל היא $r=1$ והספרה נותנת גבולות ל-$z$: $z=\pm\sqrt{4-r^2}$'
+      - text: 'בגליליות דופן הגליל היא $r=1$ והספירה נותנת גבולות ל-$z$: $z=\pm\sqrt{4-r^2}$'
         correct: true
         feedback: 'בדיוק. כל חלק של השפה הוא גבול פשוט של קואורדינטה אחת.'
       - text: 'גליליות תמיד עדיפות על כדוריות'
@@ -281,26 +285,32 @@ questions:
     objectives: [OBJ-12.5-2, OBJ-12.5-3]
     level: exam
     prompt: >-
-      "גביע גלידה": הגוף שבתוך הכדור $x^2+y^2+z^2\le1$ ומעל החרוט $z=\sqrt{x^2+y^2}$. חשבו את הנפח שלו.
-    answer: 0.613434123007073
+      חשבו את הנפח של הגוף שבתוך הכדור $x^2+y^2+z^2\le9$ ומעל החרוט $z=\frac{1}{\sqrt3}\sqrt{x^2+y^2}$.
+    answer: 28.2743338823081
     tolerance: 0.001
     correctFeedback: >-
-      נכון. החרוט $z=\sqrt{x^2+y^2}$ הוא $\theta=\frac\pi4$, והגוף: $0\le r\le1$, $0\le\theta\le\frac\pi4$,
-      $0\le\varphi\le2\pi$. הנפח $\frac13\cdot\left(1-\cos\frac\pi4\right)\cdot2\pi=\frac{\pi\left(2-\sqrt2\right)}{3}$.
+      נכון. על החרוט $r\cos\theta=\frac{1}{\sqrt3}\,r\sin\theta$, כלומר $\tan\theta=\sqrt3$, $\theta=\frac\pi3$. הגוף:
+      $0\le r\le3$, $0\le\theta\le\frac\pi3$, $0\le\varphi\le2\pi$, והנפח $9\cdot\left(1-\cos\frac\pi3\right)\cdot2\pi=9\pi$.
     wrongFeedback: >-
-      בכדוריות החרוט הוא זווית קבועה מציר $z$. מצאו אותה ($\tan\theta=1$), וחשבו עם $dV=r^2\sin\theta\,dr\,d\theta\,d\varphi$.
+      בכדוריות החרוט הוא זווית קבועה מציר $z$: הציבו $z=r\cos\theta$ ו-$\sqrt{x^2+y^2}=r\sin\theta$. "מעל החרוט" הוא
+      קרוב יותר לציר $z$. אחר כך $dV=r^2\sin\theta\,dr\,d\theta\,d\varphi$.
     commonWrong:
-      - value: 1.48096097938612
+      - value: 48.9725828342770
         feedback: >-
-          $\frac{\sqrt2\pi}{3}$ יוצא עם $\cos\theta$ במקום $\sin\theta$ באלמנט הנפח (המוסכמה של הזווית מהמישור). עם $\theta$
-          מציר $z$: $\int_0^{\pi/4}\sin\theta\,d\theta=1-\frac{\sqrt2}{2}$.
+          $9\sqrt3\,\pi$ יוצא עם $\cos\theta$ במקום $\sin\theta$ באלמנט הנפח (המוסכמה של זווית מהמישור). עם $\theta$
+          מציר $z$: $\int_0^{\pi/3}\sin\theta\,d\theta=1-\frac12$.
         misconception: MC-c12-spherical-element
-    hints: ['על החרוט $z=\sqrt{x^2+y^2}$, כלומר $r\cos\theta=r\sin\theta$.']
+      - value: 7.57608493028580
+        feedback: >-
+          $9\pi\left(2-\sqrt3\right)$ יוצא עם $\theta\le\frac\pi6$: זו הזווית של החרוט $z=\sqrt3\sqrt{x^2+y^2}$. כאן
+          $\tan\theta=\frac{\sqrt{x^2+y^2}}{z}=\sqrt3$, כלומר $\theta=\frac\pi3$: חרוט רחב.
+        misconception: MC-c12-spherical-ranges
+    hints: ['$\tan\theta=\frac{r\sin\theta}{r\cos\theta}$ הוא המרחק מציר $z$ חלקי הגובה.']
 
   - id: Q-12.5-shell
     type: numeric
     objectives: [OBJ-12.5-2, OBJ-12.5-3]
-    level: exam
+    level: mid
     prompt: >-
       קליפה כדורית עבה $1\le x^2+y^2+z^2\le4$ עשויה מחומר שצפיפותו הפוכה למרחק מהמרכז: $\rho=\frac{1}{\sqrt{x^2+y^2+z^2}}$.
       חשבו את המסה.
@@ -320,3 +330,32 @@ questions:
           $\frac{28\pi}{3}$ הוא הנפח של הקליפה. המסה היא האינטגרל של הצפיפות, שקטנה מ-1 בקליפה.
         misconception: MC-c12-integral-is-size
     hints: ['$\int_1^2r\,dr=\frac32$.']
+
+  - id: Q-12.5-two-r
+    type: mc
+    objectives: [OBJ-12.5-2, OBJ-12.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בקואורדינטות כדוריות ($r$ המרחק מהראשית, $\theta$ הזווית מציר $z$ החיובי, $\varphi$ האזימוט), מהי המשוואה של
+      הגליל $x^2+y^2=1$?
+    choices:
+      - text: '$r\sin\theta=1$'
+        correct: true
+        feedback: >-
+          נכון. $x^2+y^2=r^2\sin^2\theta$, ולכן המרחק מציר $z$ הוא $r\sin\theta$. על הגליל הוא 1. בגליליות אותו גליל הוא
+          פשוט $r=1$, אבל שם $r$ הוא המרחק מציר $z$.
+      - text: '$r=1$'
+        feedback: >-
+          בכדוריות $r=1$ הוא הספירה $x^2+y^2+z^2=1$: ה-$r$ של כדוריות הוא המרחק מהראשית, לא מציר $z$. למשל הנקודה
+          $(1,0,5)$ על הגליל רחוקה מהראשית $\sqrt{26}$.
+        misconception: MC-c12-r-two-meanings
+      - text: '$r\cos\theta=1$'
+        feedback: >-
+          $r\cos\theta=z$, הגובה, ולכן זה המישור $z=1$. המרחק מציר $z$ הוא הניצב שמול הזווית $\theta$: $r\sin\theta$.
+        misconception: MC-c12-r-two-meanings
+      - text: '$\theta=\frac\pi4$'
+        feedback: >-
+          זווית קבועה מציר $z$ היא חרוט ($\theta=\frac\pi4$ הוא $z=\sqrt{x^2+y^2}$), לא גליל: על חרוט המרחק מהציר גדל
+          עם הגובה, ועל הגליל הוא קבוע.
+        misconception: MC-c12-coords-mismatch

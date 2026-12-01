@@ -1,0 +1,33 @@
+# Videos of lesson 12.6 (general change of variables). Both ids verified by oEmbed on 2026-12-01 (HTTP 200, title and
+# channel as below); durations from the watch page (lengthSeconds 606 and 2995), descriptions read there; the MIT segment's
+# start and end from the lecture's transcript (ocw.mit.edu, the .srt of UZb9hZIAvL4): the Jacobian of a change of variables
+# from 26:02, "two Jacobians … the inverse of each other" from 33:04, the worked example u = x, v = xy from 37:07. No
+# Hebrew video on the topic was found (a search for Hebrew lectures on the Jacobian in a double integral).
+- id: v-12-6-bazett
+  youtubeId: wUF-lyyWpUc
+  title: 'Change of Variables & The Jacobian | Multi-variable Integration'
+  channel: Dr. Trefor Bazett
+  lang: en
+  captions: []
+  start: 0
+  minutes: 10
+  why: >-
+    לפי התיאור: הכללה של ההצבה באינטגרל של משתנה אחד להחלפת משתנים באינטגרל כפול, שבה בונים מערכת קואורדינטות
+    חדשה שבה התחום "המבולגן" הופך לנוח, אולי למלבן, ומכפילים במקדם, היעקוביאן; האינטואיציה של המקדם ודוגמה מחושבת.
+    השוו לסעיפים "מתאים לאינטגרל" ו"בוחרים החלפה לפי השפה".
+  verified: '2026-12-01'
+- id: v-12-6-mit
+  youtubeId: UZb9hZIAvL4
+  title: 'Lec 18: Change of variables | MIT 18.02 Multivariable Calculus, Fall 2007'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 1560
+  end: 2995
+  minutes: 24
+  why: >-
+    קטע מהרצאה של MIT (לפי התמליל): מ-26:00 ההגדרה של היעקוביאן של החלפת משתנים והקשר בין $du\,dv$ ל-$dx\,dy$ עם ערך
+    מוחלט; מ-33:00 "שני היעקוביאנים", של ההעתקה ושל ההפוכה, ושהם הופכיים זה לזה; מ-37:00 דוגמה מלאה עם $u=x$, $v=xy$,
+    כולל הגבולות החדשים. בהרצאה מחשבים לרוב את $\frac{\partial(u,v)}{\partial(x,y)}$ ומחלקים בו: השוו לסעיף "היעקוביאן
+    של ההעתקה ההפוכה".
+  verified: '2026-12-01'

@@ -1,0 +1,28 @@
+# Videos of lesson 12.1 (double integral over a rectangle, Fubini). Both ids verified by oEmbed on 2026-12-01 (HTTP
+# 200, title and channel as below); durations from the watch page (lengthSeconds 629 and 591), descriptions read there
+# ("Introduction to the double integral"; "Figuring out the volume under z=xy^2"). No Hebrew video on the topic was
+# found (searches for Hebrew lectures on double integrals and Fubini's theorem).
+- id: v-12-1-khan-intro
+  youtubeId: 85zGYB-34jQ
+  title: Double integral 1 | Double and triple integrals | Multivariable Calculus | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 11
+  why: >-
+    לפי הכותרת והתיאור ("Introduction to the double integral"), והוא הראשון בסדרה: מבוא לאינטגרל הכפול, מהשטח מתחת
+    לעקום אל הנפח מתחת למשטח. השוו לתיבות של איור 12.1א ולסעיף "מסכומי רימן לאינטגרל כפול".
+  verified: '2026-12-01'
+- id: v-12-1-khan-volume
+  youtubeId: TdLD2Zh-nUQ
+  title: Double integrals 2 | Double and triple integrals | Multivariable Calculus | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 10
+  why: >-
+    לפי התיאור ("Figuring out the volume under z=xy^2"): חישוב הנפח מתחת למשטח מעל מלבן. השוו לפרוסות של איור 12.1ב
+    ולמתכון של משפט פוביני.
+  verified: '2026-12-01'

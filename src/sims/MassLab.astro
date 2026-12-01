@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 12.7 figure: <Spread figure={MassLab} figureProps={{ mode, f, … }}>.
+ * mode: balance, inertia. The props, step keys, task ids and the data-* hooks for e2e specs are documented at the top of
+ * MassLab.tsx; the plate ids are those of the registry LM in src/math/lamina.ts.
+ */
+import MassLab, { type MassLabProps } from './MassLab';
+type Props = MassLabProps;
+---
+
+<MassLab client:visible {...Astro.props} />

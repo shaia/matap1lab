@@ -1,0 +1,473 @@
+# Workbook of lesson 12.6 — general change of variables in a double integral.
+# Objectives (src/course.ts):
+#   OBJ-12.6-1  change variables in a double integral with the absolute value of the Jacobian
+#   OBJ-12.6-2  choose a substitution that turns an awkward region into a rectangle
+#   OBJ-12.6-3  use that the Jacobian of the inverse map is the reciprocal
+# Order of knowledge: chapters 1–11, 12.1–12.6 (the Jacobian as an area factor from 11.3; Fubini and products from 12.1;
+# polar from 12.3). No Green, no surface integrals.
+# Every number recomputed with sympy in screens/tools/lesson-12-6.py (each value also by an independent Cartesian
+# computation: a polygon triangulation, an iterated integral in x, y, or an mpmath quadrature).
+lesson: '12.6'
+practice:
+  - id: W-12.6-01
+    level: basic
+    objectives: [OBJ-12.6-1]
+    prompt: >-
+      ההעתקה $x=2u$, $y=u+3v$ שולחת את ריבוע היחידה $0\le u,v\le1$ על מקבילית $D$.
+
+
+      (א) מצאו את הקודקודים של $D$ ואת $\frac{\partial(x,y)}{\partial(u,v)}$.
+
+
+      (ב) חשבו את $\iint_Dy\,dA$.
+    answer: >-
+      (א) $(0,0)$, $(2,1)$, $(2,4)$, $(0,3)$; היעקוביאן $6$. (ב) $12$.
+    solution:
+      - kind: idea
+        text: >-
+          $x,y$ נתונים כפונקציות של $u,v$: היעקוביאן מחושב ישירות, והאינטגרנד ב-$u,v$ הוא $u+3v$.
+      - kind: computation
+        text: >-
+          (א) הפינות: $(0,0)\mapsto(0,0)$, $(1,0)\mapsto(2,1)$, $(1,1)\mapsto(2,4)$, $(0,1)\mapsto(0,3)$. הנגזרות $x_u=2$, $x_v=0$,
+          $y_u=1$, $y_v=3$, ולכן $\frac{\partial(x,y)}{\partial(u,v)}=2\cdot3-0\cdot1=6$, ו-$dA=6\,du\,dv$.
+      - kind: computation
+        text: >-
+          (ב) $\iint_Dy\,dA=\int_0^1\!\int_0^1(u+3v)\cdot6\,du\,dv=6\left(\frac12+\frac32\right)=12$.
+      - kind: check
+        text: >-
+          השטח $\iint_{D^*}6\,du\,dv=6$: המקבילית נפרשת מ-$(2,1)$ ומ-$(0,3)$, ו-$|2\cdot3-0\cdot1|=6$ ✓. המרכז שלה, הממוצע של
+          הקודקודים, הוא $(1,2)$, והיא סימטרית סביבו, ולכן הממוצע של $y$ הוא 2 והאינטגרל $6\cdot2=12$ ✓.
+      - kind: result
+        text: >-
+          $\iint_Dy\,dA=12$.
+
+  - id: W-12.6-02
+    level: basic
+    objectives: [OBJ-12.6-3, OBJ-12.6-2]
+    prompt: >-
+      $D$ הוא התחום $0\le x+y\le2$, $0\le3x-2y\le5$.
+
+
+      (א) עם $u=x+y$, $v=3x-2y$, מהו $D^*$? חשבו את $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$ בלי לפתור את $x,y$.
+
+
+      (ב) מה השטח של $D$?
+    answer: >-
+      (א) $D^*=[0,2]\times[0,5]$, המקדם $\frac15$. (ב) $2$.
+    solution:
+      - kind: idea
+        text: >-
+          כש-$u,v$ נתונים כפונקציות של $x,y$ מחשבים את $\frac{\partial(u,v)}{\partial(x,y)}$ ולוקחים הופכי וערך מוחלט.
+      - kind: computation
+        text: >-
+          (א) $D^*$: $0\le u\le2$, $0\le v\le5$. $\frac{\partial(u,v)}{\partial(x,y)}=1\cdot(-2)-1\cdot3=-5$, ולכן
+          $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac15$.
+      - kind: computation
+        text: >-
+          (ב) השטח $\iint_{D^*}\frac15\,du\,dv=\frac15\cdot2\cdot5=2$.
+      - kind: check
+        text: >-
+          פותרים: $x=\frac{2u+v}{5}$, $y=\frac{3u-v}{5}$. הקודקודים $(0,0)$, $(\tfrac45,\tfrac65)$, $(\tfrac95,\tfrac15)$, $(1,-1)$.
+          המקבילית נפרשת מ-$(\tfrac45,\tfrac65)$ ומ-$(1,-1)$, והשטח $\left|\tfrac45\cdot(-1)-\tfrac65\cdot1\right|=2$ ✓. גם היעקוביאן
+          של ההעתקה שפתרנו: $\frac25\cdot\left(-\frac15\right)-\frac15\cdot\frac35=-\frac15$, ההופכי של $-5$ ✓.
+      - kind: result
+        text: >-
+          $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac15$, והשטח של $D$ הוא $2$.
+
+  - id: W-12.6-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.6-1]
+    prompt: >-
+      סטודנטית רוצה את השטח של הריבוע $D=[0,1]\times[0,1]$ ומשתמשת בהעתקה $x=u^2$, $y=v$ על $D^*=[-1,1]\times[0,1]$, שהתמונה
+      שלה היא בדיוק $D$.
+
+
+      (א) חשבו את $\frac{\partial(x,y)}{\partial(u,v)}$. איפה הוא שלילי?
+
+
+      (ב) היא מחשבת $\iint_{D^*}|2u|\,du\,dv$. מה יוצא, ולמה זה לא השטח של $D$?
+
+
+      (ג) איך מתקנים?
+    answer: >-
+      (א) $2u$, שלילי כש-$u<0$. (ב) $2$, פעמיים השטח: ההעתקה אינה חד-חד-ערכית. (ג) $D^*=[0,1]\times[0,1]$, ואז יוצא $1$.
+    solution:
+      - kind: idea
+        text: >-
+          הנוסחה סוכמת את התמונות של כל התאים של $D^*$. היא נותנת את האינטגרל על $D$ רק אם כל נקודה של $D$ באה מנקודה אחת של $D^*$.
+      - kind: computation
+        text: >-
+          (א) $x_u=2u$, $x_v=0$, $y_u=0$, $y_v=1$: $\frac{\partial(x,y)}{\partial(u,v)}=2u$, שלילי בחצי $u<0$. הערך המוחלט מטפל בסימן;
+          הבעיה בסעיף (ב) אחרת.
+      - kind: computation
+        text: >-
+          (ב) $\int_0^1\!\int_{-1}^{1}|2u|\,du\,dv=2\int_0^12u\,du=2$. אבל השטח של $D$ הוא 1.
+      - kind: step
+        text: >-
+          הנקודות $(u,v)$ ו-$(-u,v)$ הולכות לאותה נקודה $(u^2,v)$: החצי $u<0$ של $D^*$ והחצי $u>0$ מכסים כל אחד את כל $D$. ההעתקה
+          אינה חד-חד-ערכית, והנוסחה סופרת את $D$ פעמיים.
+      - kind: computation
+        text: >-
+          (ג) לוקחים $D^*=[0,1]\times[0,1]$: שם ההעתקה חד-חד-ערכית, ו-$\int_0^1\!\int_0^12u\,du\,dv=1$.
+      - kind: check
+        text: >-
+          השטח של ריבוע היחידה הוא 1 ✓, ופעמיים זה 2, בדיוק מה שיצא בסעיף (ב) ✓.
+      - kind: result
+        text: >-
+          החישוב נותן $2$ כי ההעתקה מכסה את $D$ פעמיים; עם $0\le u\le1$ יוצא השטח הנכון, $1$.
+
+  - id: W-12.6-04
+    level: mid
+    objectives: [OBJ-12.6-2, OBJ-12.6-3]
+    prompt: >-
+      $D$ הוא התחום ברביע הראשון שבין הישרים $y=x$ ו-$y=3x$ ובין הישרים $x+y=1$ ו-$x+y=4$.
+
+
+      (א) בחרו $u,v$ שהופכים את $D$ למלבן, וכתבו את $D^*$.
+
+
+      (ב) חשבו את $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$ כפונקציה של $u,v$.
+
+
+      (ג) חשבו את השטח של $D$.
+    answer: >-
+      (א) $u=\frac yx$, $v=x+y$, $D^*=[1,3]\times[1,4]$. (ב) $\frac{v}{(1+u)^2}$. (ג) $\frac{15}{8}$.
+    solution:
+      - kind: idea
+        text: >-
+          על ישר דרך הראשית $\frac yx$ קבוע, ועל ישר $x+y=c$ הסכום קבוע. את היעקוביאן ההפוך מחשבים מהנוסחאות, וכותבים אותו ב-$u,v$.
+      - kind: computation
+        text: >-
+          (א) $u=\frac yx$, $v=x+y$. הישרים $y=x$, $y=3x$ הם $u=1$, $u=3$, והישרים $x+y=1$, $x+y=4$ הם $v=1$, $v=4$:
+          $D^*=[1,3]\times[1,4]$.
+      - kind: computation
+        text: >-
+          (ב) $u_x=-\frac{y}{x^2}$, $u_y=\frac1x$, $v_x=v_y=1$. $\frac{\partial(u,v)}{\partial(x,y)}=-\frac{y}{x^2}-\frac1x=-\frac{x+y}{x^2}$.
+      - kind: step
+        text: >-
+          ב-$u,v$: $v=x+y=x(1+u)$, ולכן $x=\frac{v}{1+u}$ ו-$\frac{x+y}{x^2}=\frac{v}{x^2}=\frac{(1+u)^2}{v}$. ההופכי בערך מוחלט:
+          $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac{v}{(1+u)^2}$.
+      - kind: computation
+        text: >-
+          (ג) $\int_1^4\!\int_1^3\frac{v}{(1+u)^2}\,du\,dv=\left[-\frac1{1+u}\right]_1^3\cdot\left[\frac{v^2}{2}\right]_1^4=\frac14\cdot\frac{15}{2}=\frac{15}{8}$.
+      - kind: check
+        text: >-
+          חישוב גאומטרי: התחום הוא הפרש של שני משולשים עם קודקוד בראשית בין הקרניים $y=x$ ו-$y=3x$. המשולש עד $x+y=1$ הוא
+          $(0,0)$, $(\tfrac12,\tfrac12)$, $(\tfrac14,\tfrac34)$, ושטחו $\frac12\left|\tfrac12\cdot\tfrac34-\tfrac12\cdot\tfrac14\right|=\frac18$. המשולש עד
+          $x+y=4$ גדול ממנו פי 4 בכל כיוון, ולכן שטחו פי 16: $2$. ההפרש $2-\frac18=\frac{15}{8}$ ✓.
+      - kind: result
+        text: >-
+          $D^*=[1,3]\times[1,4]$, המקדם $\frac{v}{(1+u)^2}$, והשטח $\frac{15}{8}$.
+
+  - id: W-12.6-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.6-3]
+    prompt: >-
+      בחצי המישור $x>0$ מגדירים $u=x^2$, $v=y$.
+
+
+      (א) חשבו את $\frac{\partial(u,v)}{\partial(x,y)}$, ואת $\frac{\partial(x,y)}{\partial(u,v)}$ ישירות מ-$x=\sqrt u$, $y=v$.
+
+
+      (ב) סטודנט כותב: "קיבלתי $2x$ ו-$\frac1{2\sqrt u}$; המכפלה $\frac{2x}{2\sqrt u}=\frac{x}{\sqrt u}$ אינה 1, ולכן הכלל על
+      ההעתקה ההפוכה לא עובד כאן." מצאו את הטעות.
+
+
+      (ג) קשרו לשיעור 5.4: איזה כלל במשתנה אחד אומר אותו דבר?
+    answer: >-
+      (א) $2x$ ו-$\frac1{2\sqrt u}$. (ב) המכפלה נלקחת בנקודות מתאימות, $u=x^2$, ושם $\frac{x}{\sqrt{x^2}}=1$. (ג) הנגזרת של
+      פונקציה הפוכה, $\left(\sqrt u\right)'=\frac{1}{2\sqrt u}=\frac1{(x^2)'}$.
+    solution:
+      - kind: idea
+        text: >-
+          שני היעקוביאנים הופכיים זה לזה **בנקודות שמתאימות זו לזו**: $(x,y)$ ו-$(u,v)=(x^2,y)$. כדי להשוות, כותבים את שניהם
+          באותם משתנים.
+      - kind: computation
+        text: >-
+          (א) $u_x=2x$, $u_y=0$, $v_x=0$, $v_y=1$: $\frac{\partial(u,v)}{\partial(x,y)}=2x$. מהכיוון השני $x_u=\frac1{2\sqrt u}$, $x_v=0$,
+          $y_u=0$, $y_v=1$: $\frac{\partial(x,y)}{\partial(u,v)}=\frac{1}{2\sqrt u}$.
+      - kind: step
+        text: >-
+          (ב) הסטודנט כפל ביטוי ב-$x$ בביטוי ב-$u$ כאילו הם משתנים בלתי תלויים. אבל הנקודה $(x,y)$ מתאימה לנקודה $u=x^2$, ושם
+          $\sqrt u=x$ (כי $x>0$). המכפלה $\frac{x}{\sqrt{x^2}}=\frac xx=1$.
+      - kind: step
+        text: >-
+          (ג) במשתנה אחד, $f(x)=x^2$ ו-$f^{-1}(u)=\sqrt u$: $\left(f^{-1}\right)'(u)=\frac{1}{f'(x)}$ כש-$u=f(x)$ (שיעור 5.4). כאן $y$ לא
+          משתנה, ולכן היעקוביאנים הם בדיוק הנגזרות האלה.
+      - kind: check
+        text: >-
+          מספרים: ב-$x=3$ היעקוביאן $2x=6$, והנקודה המתאימה $u=9$, שבה $\frac1{2\sqrt9}=\frac16$. המכפלה $6\cdot\frac16=1$ ✓. ובמשמעות:
+          פס צר ליד $x=3$ מתרחב פי 6 כשעוברים ל-$u$, ופס ליד $u=9$ מתכווץ פי 6 בדרך חזרה ✓.
+      - kind: result
+        text: >-
+          $\frac{\partial(u,v)}{\partial(x,y)}=2x$, $\frac{\partial(x,y)}{\partial(u,v)}=\frac1{2\sqrt u}$, והמכפלה בנקודות מתאימות היא 1.
+
+  - id: W-12.6-06
+    level: mid
+    objectives: [OBJ-12.6-1, OBJ-12.6-2]
+    prompt: >-
+      $E$ היא האליפסה $\frac{x^2}{9}+y^2\le1$. חשבו את $\iint_Ex^2\,dA$ בעזרת $x=3r\cos\theta$, $y=r\sin\theta$.
+    answer: >-
+      $\frac{27\pi}{4}$.
+    solution:
+      - kind: idea
+        text: >-
+          קוטביות "מתוחות" הופכות את האליפסה למלבן $0\le r\le1$, $0\le\theta\le2\pi$; היעקוביאן הוא $3r$.
+      - kind: computation
+        text: >-
+          $\frac{x^2}{9}+y^2=r^2\cos^2\theta+r^2\sin^2\theta=r^2\le1$, ולכן $D^*$: $0\le r\le1$, $0\le\theta\le2\pi$.
+      - kind: computation
+        text: >-
+          $\frac{\partial(x,y)}{\partial(r,\theta)}=3\cos\theta\cdot r\cos\theta-(-3r\sin\theta)\cdot\sin\theta=3r$.
+      - kind: computation
+        text: >-
+          $\iint_Ex^2\,dA=\int_0^{2\pi}\!\int_0^19r^2\cos^2\theta\cdot3r\,dr\,d\theta=27\int_0^1r^3\,dr\int_0^{2\pi}\cos^2\theta\,d\theta=27\cdot\frac14\cdot\pi$.
+      - kind: check
+        text: >-
+          ישירות בקרטזיות: לכל $x$ בין $-3$ ל-$3$, $y$ נע על קטע באורך $2\sqrt{1-x^2/9}$, ו-$\int_{-3}^{3}2x^2\sqrt{1-x^2/9}\,dx=\frac{27\pi}{4}$
+          (חישוב במחשב) ✓. והשטח באותה החלפה: $\int_0^{2\pi}\!\int_0^13r\,dr\,d\theta=3\pi=\pi\cdot3\cdot1$ ✓.
+      - kind: result
+        text: >-
+          $\iint_Ex^2\,dA=\frac{27\pi}{4}\approx21.21$.
+
+  - id: W-12.6-07
+    level: mid
+    objectives: [OBJ-12.6-1, OBJ-12.6-2, OBJ-12.6-3]
+    prompt: >-
+      $D$ הוא התחום $1\le xy\le3$, $1\le y\le2$ (עם $x>0$). חשבו את $\iint_Dy\cos(xy)\,dA$ בעזרת $u=xy$, $v=y$, ובדקו
+      בחישוב ישיר בסדר $dx\,dy$.
+    answer: >-
+      $\sin3-\sin1\approx-0.700$.
+    solution:
+      - kind: idea
+        text: >-
+          השפה: שתי היפרבולות ($xy$ קבוע) ושני ישרים אופקיים ($y$ קבוע). המקדם הוא ההופכי של $\frac{\partial(u,v)}{\partial(x,y)}$.
+      - kind: computation
+        text: >-
+          $D^*=[1,3]\times[1,2]$. $u_x=y$, $u_y=x$, $v_x=0$, $v_y=1$: $\frac{\partial(u,v)}{\partial(x,y)}=y=v$, ולכן
+          $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac1v$.
+      - kind: computation
+        text: >-
+          האינטגרנד $y\cos(xy)=v\cos u$, והמקדם מבטל את $v$:
+          $\int_1^2\!\int_1^3v\cos u\cdot\frac1v\,du\,dv=\int_1^2\!\int_1^3\cos u\,du\,dv=\sin3-\sin1$.
+      - kind: check
+        text: >-
+          ישירות: לכל $y$, $x$ נע בין $\frac1y$ ל-$\frac3y$, ו-$\int_{1/y}^{3/y}y\cos(xy)\,dx=\big[\sin(xy)\big]_{x=1/y}^{x=3/y}=\sin3-\sin1$.
+          אחר כך $\int_1^2(\sin3-\sin1)\,dy=\sin3-\sin1$ ✓. הסימן: $\cos u$ שלילי ברוב הקטע $[1,3]$ (מ-$\frac\pi2\approx1.57$ והלאה),
+          ולכן תוצאה שלילית סבירה ✓.
+      - kind: result
+        text: >-
+          $\iint_Dy\cos(xy)\,dA=\sin3-\sin1\approx-0.700$.
+
+  - id: W-12.6-08
+    level: exam
+    objectives: [OBJ-12.6-1, OBJ-12.6-2, OBJ-12.6-3]
+    prompt: >-
+      $D$ הוא התחום ברביע הראשון שחסום על ידי $x^2-y^2=1$, $x^2-y^2=4$, $xy=1$ ו-$xy=2$.
+
+
+      (א) בחרו החלפה שהופכת את $D$ למלבן, וכתבו את $D^*$.
+
+
+      (ב) חשבו את $\frac{\partial(u,v)}{\partial(x,y)}$, והראו ש-$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac{1}{2(x^2+y^2)}$.
+
+
+      (ג) חשבו את $\iint_D(x^2+y^2)\,dA$ ואת $\iint_Dxy\left(x^2+y^2\right)dA$.
+    answer: >-
+      (א) $u=x^2-y^2$, $v=xy$, $D^*=[1,4]\times[1,2]$. (ב) $2(x^2+y^2)$. (ג) $\frac32$ ו-$\frac94$.
+    solution:
+      - kind: idea
+        text: >-
+          שתי משפחות של היפרבולות: על אחת $x^2-y^2$ קבוע, על השנייה $xy$ קבוע. את המקדם לא צריך לכתוב ב-$u,v$ עד הסוף: בשני
+          האינטגרלים הגורם $x^2+y^2$ מתבטל.
+      - kind: computation
+        text: >-
+          (א) $u=x^2-y^2$, $v=xy$; $D^*$: $1\le u\le4$, $1\le v\le2$.
+      - kind: computation
+        text: >-
+          (ב) $u_x=2x$, $u_y=-2y$, $v_x=y$, $v_y=x$: $\frac{\partial(u,v)}{\partial(x,y)}=2x\cdot x-(-2y)\cdot y=2(x^2+y^2)>0$. ההופכי:
+          $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac{1}{2(x^2+y^2)}$.
+      - kind: step
+        text: >-
+          אם רוצים אותו ב-$u,v$: $(x^2+y^2)^2=(x^2-y^2)^2+4x^2y^2=u^2+4v^2$, ולכן המקדם $\frac{1}{2\sqrt{u^2+4v^2}}$. כאן לא נצטרך את זה.
+      - kind: computation
+        text: >-
+          (ג) $\iint_D(x^2+y^2)\,dA=\iint_{D^*}(x^2+y^2)\cdot\frac{1}{2(x^2+y^2)}\,du\,dv=\frac12\cdot3\cdot1=\frac32$.
+      - kind: computation
+        text: >-
+          $\iint_Dxy(x^2+y^2)\,dA=\iint_{D^*}\frac{v}{2}\,du\,dv=\frac12\cdot3\cdot\frac32=\frac94$.
+      - kind: check
+        text: >-
+          חישוב במחשב בקואורדינטות $x,y$ (לכל $y$, $x$ בין $\max\left(\sqrt{1+y^2},\frac1y\right)$ ל-$\min\left(\sqrt{4+y^2},\frac2y\right)$) נותן
+          $1.5$ ו-$2.25$ ✓. והיחס בין שני האינטגרלים, $\frac{9/4}{3/2}=\frac32$, הוא ממוצע משוקלל של $xy$, שנע על $D$ בין 1 ל-2 ✓.
+      - kind: result
+        text: >-
+          $\iint_D(x^2+y^2)\,dA=\frac32$, $\iint_Dxy(x^2+y^2)\,dA=\frac94$.
+
+  - id: W-12.6-09
+    level: exam
+    objectives: [OBJ-12.6-1, OBJ-12.6-2]
+    prompt: >-
+      $T$ הוא המשולש $x\ge0$, $y\ge0$, $x+y\le1$. נתונה ההעתקה $x=u(1-v)$, $y=uv$.
+
+
+      (א) הראו שההעתקה שולחת את הריבוע $[0,1]\times[0,1]$ על $T$, ומצאו את $u$ ואת $v$ כפונקציות של $x,y$.
+
+
+      (ב) חשבו את $\frac{\partial(x,y)}{\partial(u,v)}$. איפה הוא מתאפס, ומה ההעתקה עושה שם?
+
+
+      (ג) חשבו את $\iint_Te^{y/(x+y)}\,dA$.
+    answer: >-
+      (א) $u=x+y$, $v=\frac{y}{x+y}$. (ב) $u$; מתאפס על הצלע $u=0$, שכולה הולכת לראשית. (ג) $\frac{e-1}{2}$.
+    solution:
+      - kind: idea
+        text: >-
+          $u=x+y$ קבוע על ישרים מקבילים ליתר, ו-$v=\frac{y}{x+y}$ קבוע על קרניים מהראשית. האינטגרנד הוא $e^v$, והוא מבקש בדיוק את
+          ההחלפה הזו.
+      - kind: computation
+        text: >-
+          (א) $x+y=u(1-v)+uv=u$ ו-$\frac{y}{x+y}=\frac{uv}{u}=v$. כש-$0\le u\le1$ ו-$0\le v\le1$: $x,y\ge0$ ו-$x+y=u\le1$, כלומר
+          הנקודה ב-$T$; ולהפך, כל נקודה של $T$ חוץ מהראשית נותנת $u=x+y\in(0,1]$ ו-$v\in[0,1]$.
+      - kind: computation
+        text: >-
+          (ב) $x_u=1-v$, $x_v=-u$, $y_u=v$, $y_v=u$: $\frac{\partial(x,y)}{\partial(u,v)}=(1-v)u-(-u)v=u$. הוא מתאפס על הצלע $u=0$
+          של הריבוע, וכל הצלע הזו הולכת לנקודה אחת, הראשית. זה קו, בלי שטח, ולכן הנוסחה עדיין תקפה.
+      - kind: computation
+        text: >-
+          (ג) $\iint_Te^{y/(x+y)}\,dA=\int_0^1\!\int_0^1e^v\,u\,du\,dv=\frac12\,(e-1)$.
+      - kind: check
+        text: >-
+          עם $f=1$: $\int_0^1\!\int_0^1u\,du\,dv=\frac12$, השטח של $T$ ✓. האינטגרנד בין $e^0=1$ ל-$e$, ולכן התוצאה בין $\frac12$ ל-$\frac e2$;
+          $\frac{e-1}{2}\approx0.859$ שם ✓. וחישוב במחשב בקואורדינטות $x,y$ נותן $0.8591$ ✓.
+      - kind: result
+        text: >-
+          $\frac{\partial(x,y)}{\partial(u,v)}=u$, ו-$\iint_Te^{y/(x+y)}\,dA=\frac{e-1}{2}\approx0.859$.
+
+  - id: W-12.6-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-12.6-1, OBJ-12.6-2]
+    prompt: >-
+      $D$ הוא התחום $x^2-xy+y^2\le3$ (אליפסה "מסובבת").
+
+
+      (א) הראו שעם $u=x+y$, $v=x-y$ מתקבל $x^2-xy+y^2=\frac{u^2+3v^2}{4}$. מה היתרון, גם אם $D^*$ אינו מלבן?
+
+
+      (ב) המשיכו בהחלפה שנייה, $u=2\sqrt3\,r\cos\theta$, $v=2r\sin\theta$, וחשבו את השטח של $D$.
+
+
+      (ג) חשבו את $\iint_D(x+y)^2\,dA$.
+    answer: >-
+      (א) האיבר $xy$ נעלם, ו-$D^*$ היא האליפסה $u^2+3v^2\le12$ עם צירים לאורך הצירים. (ב) $2\sqrt3\,\pi$. (ג) $6\sqrt3\,\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          האיבר $xy$ מסובב את האליפסה. החלפה לינארית שמיישרת את הצירים שלה, ואחריה קוטביות מתוחות, הופכות אותה למלבן. בכל
+          שלב כופלים במקדם של השלב.
+      - kind: computation
+        text: >-
+          (א) $x=\frac{u+v}{2}$, $y=\frac{u-v}{2}$: $x^2+y^2=\frac{u^2+v^2}{2}$ ו-$xy=\frac{u^2-v^2}{4}$, ולכן
+          $x^2-xy+y^2=\frac{2u^2+2v^2-u^2+v^2}{4}=\frac{u^2+3v^2}{4}$. $D^*$: $u^2+3v^2\le12$, אליפסה עם חצאי צירים $2\sqrt3$ ו-2
+          על הצירים: לא מלבן, אבל עכשיו קוטביות מתוחות מתאימות לה. המקדם $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac12$.
+      - kind: computation
+        text: >-
+          (ב) עם $u=2\sqrt3\,r\cos\theta$, $v=2r\sin\theta$: $u^2+3v^2=12r^2$, ולכן $0\le r\le1$, $0\le\theta\le2\pi$. היעקוביאן
+          $\frac{\partial(u,v)}{\partial(r,\theta)}=2\sqrt3\cdot2r=4\sqrt3\,r$.
+      - kind: computation
+        text: >-
+          השטח: $\iint_D1\,dA=\int_0^{2\pi}\!\int_0^1\frac12\cdot4\sqrt3\,r\,dr\,d\theta=2\sqrt3\,\pi$.
+      - kind: computation
+        text: >-
+          (ג) $(x+y)^2=u^2=12r^2\cos^2\theta$:
+          $\int_0^{2\pi}\!\int_0^112r^2\cos^2\theta\cdot\frac12\cdot4\sqrt3\,r\,dr\,d\theta=24\sqrt3\cdot\frac14\cdot\pi=6\sqrt3\,\pi$.
+      - kind: check
+        text: >-
+          חישוב במחשב בקואורדינטות $x,y$ (לכל $x$ בין $-2$ ל-2, $y$ בין שני השורשים של $y^2-xy+x^2-3=0$) נותן $10.883$ ו-$32.648$,
+          כמו $2\sqrt3\,\pi$ ו-$6\sqrt3\,\pi$ ✓. וגם: לפי $\pi ab$, השטח של $D^*$ הוא $\pi\cdot2\sqrt3\cdot2=4\sqrt3\,\pi$, וחצי ממנו
+          $2\sqrt3\,\pi$ ✓.
+      - kind: result
+        text: >-
+          השטח $2\sqrt3\,\pi\approx10.88$, ו-$\iint_D(x+y)^2\,dA=6\sqrt3\,\pi\approx32.65$.
+
+challenge:
+  - id: W-12.6-c1
+    stars: 1
+    objectives: [OBJ-12.6-1, OBJ-12.6-2, OBJ-12.6-3]
+    prompt: >-
+      $R$ הוא המשולש שקודקודיו $(0,0)$, $(2,0)$ ו-$(1,1)$. חשבו את $\iint_R\cos\left(\frac{x-y}{x+y}\right)dA$ בעזרת $u=x+y$,
+      $v=x-y$.
+    answer: >-
+      $\sin1\approx0.841$.
+    solution:
+      - kind: idea
+        text: >-
+          האינטגרנד הוא $\cos\frac vu$: את $\cos\frac{x-y}{x+y}$ אי אפשר לבצע לפי $x$ או לפי $y$ בצורה נוחה, אבל לפי $v$ עם $u$ קבוע
+          זה קל. התחום החדש אינו מלבן אלא משולש, וזה בסדר: ההחלפה כדאית בגלל האינטגרנד.
+      - kind: computation
+        text: >-
+          $\frac{\partial(u,v)}{\partial(x,y)}=1\cdot(-1)-1\cdot1=-2$, ולכן $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac12$.
+      - kind: computation
+        text: >-
+          הצלעות: $y=0$ נותן $u=v$; $y=x$ נותן $v=0$; $x+y=2$ (הצלע מ-$(2,0)$ ל-$(1,1)$) נותן $u=2$. הקודקודים $(0,0)$, $(2,0)$,
+          $(1,1)$ הולכים ל-$(0,0)$, $(2,2)$, $(2,0)$, ולכן $D^*$: $0\le u\le2$, $0\le v\le u$.
+      - kind: computation
+        text: >-
+          $\frac12\int_0^2\!\int_0^u\cos\frac vu\,dv\,du=\frac12\int_0^2\Big[u\sin\frac vu\Big]_{v=0}^{v=u}du=\frac12\int_0^2u\sin1\,du=\sin1$.
+      - kind: check
+        text: >-
+          עם $f=1$: $\frac12\int_0^2\!\int_0^u dv\,du=\frac12\cdot2=1$, השטח של המשולש, $\frac12\cdot2\cdot1$ ✓. ב-$R$, $0\le\frac{x-y}{x+y}\le1$,
+          ולכן האינטגרנד בין $\cos1\approx0.54$ ל-1, והתוצאה $\sin1\approx0.84$ ביניהם (השטח 1) ✓. חישוב ישיר בקואורדינטות $x,y$
+          (במחשב) נותן $0.8415$ ✓.
+      - kind: result
+        text: >-
+          $\iint_R\cos\left(\frac{x-y}{x+y}\right)dA=\sin1\approx0.841$.
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus (Fall 2010), Supplementary Problems, part 3: Double Integrals'
+      year: 2010
+      problem: '3D-2 (Changing Variables in Multiple Integrals); the area and range checks added'
+      url: https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/20dccbe7a22d354fb8d7fb0a630f2f05_MIT18_02SC_SupProb3.pdf
+      verified: '2026-12-01'
+      adapted: true
+
+  - id: W-12.6-c2
+    stars: 1
+    objectives: [OBJ-12.6-1, OBJ-12.6-3]
+    prompt: >-
+      $R$ הוא המשולש שחסום על ידי החלק החיובי של ציר $x$, החלק השלילי של ציר $y$ והישר $2x-3y=4$. חשבו את
+      $\iint_R(2x-3y)^2(x+y)^2\,dA$ בעזרת $u=x+y$, $v=2x-3y$.
+    answer: >-
+      $\frac{1792}{243}\approx7.374$.
+    solution:
+      - kind: idea
+        text: >-
+          האינטגרנד הוא $u^2v^2$, והמקדם ההופכי של $\left|\frac{\partial(u,v)}{\partial(x,y)}\right|$. כדי לכתוב את $D^*$ מתרגמים כל צלע
+          של המשולש למשוואה ב-$u,v$.
+      - kind: computation
+        text: >-
+          $\frac{\partial(u,v)}{\partial(x,y)}=1\cdot(-3)-1\cdot2=-5$, ולכן $dA=\frac15\,du\,dv$.
+      - kind: computation
+        text: >-
+          הצלעות: על ציר $x$ ($y=0$): $u=x$, $v=2x$, כלומר $v=2u$. על ציר $y$ ($x=0$): $u=y$, $v=-3y$, כלומר $v=-3u$. והישר $2x-3y=4$ הוא
+          $v=4$. הקודקודים $(0,0)$, $(2,0)$, $(0,-\tfrac43)$ הולכים ל-$(0,0)$, $(2,4)$, $(-\tfrac43,4)$: $D^*$ הוא המשולש
+          $0\le v\le4$, $-\frac v3\le u\le\frac v2$.
+      - kind: computation
+        text: >-
+          $\frac15\int_0^4\!\int_{-v/3}^{v/2}u^2v^2\,du\,dv=\frac15\int_0^4v^2\cdot\frac{v^3}{3}\left(\frac18+\frac1{27}\right)dv=\frac{4^6}{90}\cdot\frac{35}{216}=\frac{1792}{243}$.
+      - kind: check
+        text: >-
+          עם $f=1$: $\frac15\int_0^4\left(\frac v2+\frac v3\right)dv=\frac15\cdot\frac56\cdot8=\frac43$, השטח של המשולש, $\frac12\cdot2\cdot\frac43$ ✓.
+          חישוב ישיר בקואורדינטות $x,y$ (במחשב) נותן אותו ערך ✓. הסימן: האינטגרנד אי-שלילי, והתוצאה חיובית ✓.
+      - kind: result
+        text: >-
+          $\iint_R(2x-3y)^2(x+y)^2\,dA=\frac{1792}{243}\approx7.374$.
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus (Fall 2010), Supplementary Problems, part 3: Double Integrals'
+      year: 2010
+      problem: '3D-4 (Changing Variables in Multiple Integrals); the area check added'
+      url: https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/20dccbe7a22d354fb8d7fb0a630f2f05_MIT18_02SC_SupProb3.pdf
+      verified: '2026-12-01'
+      adapted: true

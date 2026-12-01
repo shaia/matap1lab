@@ -1,0 +1,16 @@
+---
+/**
+ * Chapter 12 figure: <Spread figure={TripleLab} figureProps={{ mode, f, … }}>.
+ * mode: column (lesson 12.4), coords (lesson 12.5). The props, step keys, task ids and the data-* hooks for e2e specs are
+ * documented at the top of TripleLab.tsx; the preset ids are those of the registries TS and CS in src/math/tripleint.ts.
+ * The KaTeX of every formula a readout shows (texTable()) is rendered here, at build time, in strict mode (a broken
+ * formula fails the build) and handed to the island.
+ */
+import TripleLab, { type TripleLabProps } from './TripleLab';
+import { texTable } from '~/math/tripleint';
+import { tex } from '~/lib/tex';
+type Props = Omit<TripleLabProps, 'texHtml'>;
+const texHtml = Object.fromEntries(Object.entries(texTable()).map(([k, e]) => [k, tex(`$${e.tex}$`, `TripleLab ${k}`)]));
+---
+
+<TripleLab client:visible {...Astro.props} texHtml={texHtml} />

@@ -1,0 +1,31 @@
+# Videos of lesson 12.8 (Green's theorem; enrichment). Both ids verified by oEmbed on 2026-12-01 (HTTP 200, title and
+# channel as below); durations from the watch page (lengthSeconds 459 and 631). The Bazett video has no description on
+# YouTube; its `why` rests on the title and on the course page that embeds it (web.uvic.ca/~tbazett/VectorCalculus,
+# section "Green's Theorem (Circulation Form)": the circulation around a closed path as the sum of the local
+# circulation densities). The Khan Academy description: "Using Green's Theorem to solve a line integral of a vector
+# field". No Hebrew video on Green's theorem was found (a search for Hebrew lectures).
+- id: v-12-8-bazett-circulation
+  youtubeId: 1eSfO6sVQns
+  title: "16.4 Part II: Green's Theorem (Circulation Form)"
+  channel: DrTreforUvic
+  lang: en
+  captions: []
+  start: 0
+  minutes: 8
+  why: >-
+    לפי הכותרת ולפי דף הקורס שבו הסרטון משובץ: משפט גרין בצורת הסירקולציה, שמקשר את הסירקולציה סביב עקום סגור (תכונה
+    של העקום כולו) לצפיפות הסירקולציה, הרוטור, בכל נקודה (תכונה מקומית), כסכום של כל התרומות המקומיות. השוו לאיור
+    12.8א ולסעיף "מהתא הקטן לתחום כולו".
+  verified: '2026-12-01'
+- id: v-12-8-khan-example
+  youtubeId: gGXnILbrhsM
+  title: "Green's theorem example 1 | Multivariable Calculus | Khan Academy"
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 11
+  why: >-
+    לפי הכותרת והתיאור ("Using Green's Theorem to solve a line integral of a vector field"): חישוב של אינטגרל קווי של
+    שדה על עקום סגור בעזרת משפט גרין, כאינטגרל כפול. השוו לסעיף "שני הכיוונים" ולדוגמה 5.
+  verified: '2026-12-01'

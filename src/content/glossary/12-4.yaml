@@ -17,3 +17,14 @@
     $M=\iiint_E\rho\,dV$ או $M=\iint_D\rho\,dA$. צפיפות קבועה נקראת אחידה, והגוף הומוגני.
   reject: []
   lesson: '12.4'
+- id: solid-between-surfaces
+  term: גוף בין שני משטחים
+  en: solid between two surfaces (z-simple solid)
+  symbol: 'h_1(x,y)\le z\le h_2(x,y),\ (x,y)\in D'
+  definition: >-
+    גוף $E$ שכל ישר אנכי דרך נקודה $(x,y)$ של תחום $D$ במישור $xy$ חותך אותו בקטע אחד, מ-$z=h_1(x,y)$ עד
+    $z=h_2(x,y)$, ושמעל נקודות מחוץ ל-$D$ אין בו נקודות. $D$ הוא ההיטל של $E$ על מישור $xy$, ו-$E$ הוא איחוד
+    ה"עמודות" שמעל הנקודות של $D$. אז $\iiint_Ef\,dV=\iint_D\left(\int_{h_1}^{h_2}f\,dz\right)dA$. באותו אופן גוף בין
+    שני משטחים בכיוון $x$ (מעל תחום במישור $yz$) או בכיוון $y$ (מעל תחום במישור $xz$).
+  reject: []
+  lesson: '12.4'

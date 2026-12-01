@@ -111,12 +111,14 @@ questions:
     answer: 1.5707963267949
     tolerance: 0.001
     correctFeedback: >-
-      נכון. המשטחים נחתכים כש-$x^2+y^2=2y$, כלומר $x^2+(y-1)^2=1$: ההיטל $D$ הוא עיגול ברדיוס 1 סביב $(0,1)$. הנפח
-      $\iint_D\left(2y-x^2-y^2\right)dA=\iint_D\left(1-x^2-(y-1)^2\right)dA$, ובקוטביות סביב $(0,1)$:
-      $\int_0^{2\pi}\!\int_0^1\left(1-\rho^2\right)\rho\,d\rho\,d\theta=2\pi\cdot\frac14=\frac\pi2$.
+      נכון. המשטחים נחתכים כש-$x^2+y^2=2y$, ולכן ההיטל $D$ הוא העיגול $x^2+(y-1)^2\le1$, ובקוטביות (שיעור 12.3)
+      $0\le\theta\le\pi$, $0\le r\le2\sin\theta$. הגובה של העמודה $2y-x^2-y^2=2r\sin\theta-r^2$, והאינטגרל הפנימי
+      $\int_0^{2\sin\theta}\left(2r\sin\theta-r^2\right)r\,dr=\frac{16\sin^4\theta}{3}-4\sin^4\theta=\frac43\sin^4\theta$. לכן
+      $V=\frac43\int_0^\pi\sin^4\theta\,d\theta=\frac43\cdot\frac{3\pi}{8}=\frac\pi2$ (עם
+      $\sin^4\theta=\frac{3-4\cos2\theta+\cos4\theta}{8}$, שיעור 7.5).
     wrongFeedback: >-
-      מצאו את ההיטל (איפה $x^2+y^2=2y$), והשלימו לריבוע. הגובה של העמודה הוא העליון פחות התחתון. (אפשר גם בקוטביות רגילות:
-      $0\le\theta\le\pi$, $0\le r\le2\sin\theta$.)
+      מצאו את ההיטל (איפה $x^2+y^2=2y$): בקוטביות $0\le\theta\le\pi$, $0\le r\le2\sin\theta$. הגובה של העמודה הוא העליון
+      פחות התחתון, כפול $r$.
     commonWrong:
       - value: 6.28318530717959
         feedback: >-
@@ -135,10 +137,10 @@ questions:
       - text: 'בכדוריות: $0\le r\le2$, $0\le\theta\le\frac\pi4$, $0\le\varphi\le2\pi$, עם $z=r\cos\theta$ ו-$dV=r^2\sin\theta\,dr\,d\theta\,d\varphi$'
         correct: true
         feedback: >-
-          נכון. הספרה היא $r=2$ והחרוט $\theta=\frac\pi4$: כל השפה "קואורדינטה = קבוע", והגבולות כולם מספרים.
+          נכון. הספירה היא $r=2$ והחרוט $\theta=\frac\pi4$: כל השפה "קואורדינטה = קבוע", והגבולות כולם מספרים.
       - text: 'בקרטזיות, על הריבוע $[-2,2]\times[-2,2]$ ו-$\sqrt{x^2+y^2}\le z\le2$'
         feedback: >-
-          הריבוע גדול מההיטל, והגג הוא הספרה $z=\sqrt{4-x^2-y^2}$, לא $z=2$. גם עם התיקונים הגבולות מסובכים.
+          הריבוע גדול מההיטל, והגג הוא הספירה $z=\sqrt{4-x^2-y^2}$, לא $z=2$. גם עם התיקונים הגבולות מסובכים.
         misconception: MC-c12-bounding-rectangle
       - text: 'בכדוריות: $0\le r\le2$, $\frac\pi4\le\theta\le\pi$, $0\le\varphi\le2\pi$'
         feedback: >-
@@ -226,7 +228,7 @@ questions:
     correctFeedback: >-
       נכון. $\iint\left(x^2+y^2\right)dA=2\cdot\iint x^2\,dA=2\cdot\frac23\cdot2=\frac83$.
     wrongFeedback: >-
-      ריבוע המרחק מציר $z$ הוא $x^2+y^2$. האינטגרל מתפרק לשני מחוברים שווים מסימטריה.
+      ריבוע המרחק מציר $z$ הוא $x^2+y^2$. האינטגרל מתפרק לשני איברים שווים מסימטריה.
     commonWrong:
       - value: 1.33333333333333
         feedback: >-

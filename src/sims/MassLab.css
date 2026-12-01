@@ -1,0 +1,86 @@
+/* MassLab readout and controls. Colours come from tokens.css only. */
+
+.sim-readout .q bdi,
+.sim-readout .rtl-row bdi {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+/* a slider wrapped for its data-control hook takes the full row, like a bare slider */
+.ml-ctl {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.ml-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.ml-lab {
+  color: var(--ink-2);
+}
+.ml-select select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+.ml-select select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* the shading's legend: "נמוכה" at the start (right), the ramp, "גבוהה" at the end (left); the ramp runs from
+   transparent at the start to accent at 0.55 alpha, as on the canvas */
+.ml-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ml-ramp {
+  display: inline-block;
+  width: 72px;
+  height: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.ml-ramp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, transparent, var(--accent));
+  opacity: 0.55;
+}
+.ml-flat {
+  width: 24px;
+}
+.ml-flat::before {
+  background: var(--accent);
+  opacity: 0.3;
+}
+
+/* Hebrew sentences in the readout: the global .q is an LTR quantity; here a row is a Hebrew sentence with
+   LTR islands (<bdi dir="ltr">), so it runs right to left and may wrap. */
+.rtl-q {
+  display: contents;
+}
+.rtl-row {
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.rtl-q .q,
+.rtl-q .rtl-row {
+  direction: rtl;
+  white-space: normal;
+}

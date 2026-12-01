@@ -1,0 +1,16 @@
+---
+/**
+ * Chapter 12.1–12.2 figure: <Spread figure={DoubleLab} figureProps={{ mode, f, … }}>.
+ * mode: riemann (12.1), slice (12.1), region (12.2). The props, step keys, task ids and the data-* hooks for e2e specs are
+ * documented at the top of DoubleLab.tsx; the preset ids are those of the registries DR (rectangles) and DG (regions) in
+ * src/math/doubleint.ts. The KaTeX of every formula the readouts show (doubleTex()) is rendered here, at build time, in
+ * strict mode (a broken formula fails the build) and handed to the island.
+ */
+import DoubleLab, { type DoubleLabProps } from './DoubleLab';
+import { doubleTex } from '~/math/doubleint';
+import { tex } from '~/lib/tex';
+type Props = Omit<DoubleLabProps, 'texHtml'>;
+const texHtml = Object.fromEntries(Object.entries(doubleTex()).map(([k, t]) => [k, tex(`$${t}$`, `DoubleLab ${k}`)]));
+---
+
+<DoubleLab client:visible {...Astro.props} texHtml={texHtml} />

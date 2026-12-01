@@ -1,0 +1,477 @@
+# Workbook of lesson 12.2 — regions that are not rectangles, changing the order of integration.
+# Objectives (src/course.ts):
+#   OBJ-12.2-1  describe a plane region as a region between two graphs, by x or by y
+#   OBJ-12.2-2  compute a double integral over a general region
+#   OBJ-12.2-3  change the order of integration, including when only one order can be computed
+# Order of knowledge: chapters 1–11 and 12.1–12.2 (no polar coordinates of 12.3, no change of variables of 12.6, no
+# centre of mass of 12.7). Every number recomputed with sympy in screens/tools/lesson-12-2.py.
+lesson: '12.2'
+practice:
+  - id: W-12.2-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.2-1]
+    prompt: >-
+      $T$ הוא המשולש עם הקודקודים $(0,0)$, $(4,0)$ ו-$(0,2)$.
+
+
+      (א) תארו את $T$ לפי $x$ (רצועות אנכיות) ולפי $y$ (רצועות אופקיות).
+
+
+      (ב) בדקו את שני התיאורים: חשבו בכל אחד מהם את השטח של $T$, והשוו לנוסחה של שטח משולש.
+    answer: >-
+      (א) $0\le x\le4$, $0\le y\le2-\frac x2$; $0\le y\le2$, $0\le x\le4-2y$. (ב) $4$ בשניהם.
+    solution:
+      - kind: idea
+        text: >-
+          משרטטים את המשולש. שתי צלעות על הצירים, והשלישית היא הישר דרך $(4,0)$ ו-$(0,2)$. ברצועה אנכית קוראים את הישר בצורה
+          $y=\dots$, ובאופקית בצורה $x=\dots$.
+      - kind: computation
+        text: >-
+          הישר דרך $(4,0)$ ו-$(0,2)$: השיפוע $\frac{2-0}{0-4}=-\frac12$, והחיתוך עם ציר $y$ הוא 2, לכן $y=2-\frac x2$. בצורה
+          $x=\dots$: $\frac x2=2-y$, כלומר $x=4-2y$.
+      - kind: step
+        text: >-
+          (א) לפי $x$: $x$ נע מ-0 עד 4. רצועה אנכית במקום $x$ מתחילה על ציר $x$ ($y=0$) ונגמרת על הישר: $0\le y\le2-\frac x2$.
+      - kind: step
+        text: >-
+          לפי $y$: $y$ נע מ-0 עד 2. רצועה אופקית בגובה $y$ מתחילה על ציר $y$ ($x=0$) ונגמרת על הישר: $0\le x\le4-2y$.
+      - kind: computation
+        text: >-
+          (ב) $\int_0^4\left(2-\frac x2\right)dx=8-4=4$, ו-$\int_0^2(4-2y)\,dy=8-4=4$.
+      - kind: check
+        text: >-
+          שטח משולש ישר זווית עם ניצבים 4 ו-2: $\frac{4\cdot2}{2}=4$ ✓. ובנקודה: $(1,1)$ בתוך המשולש, ואכן $1\le2-\frac12$ ו-$1\le4-2$ ✓.
+      - kind: result
+        text: >-
+          לפי $x$: $0\le x\le4$, $0\le y\le2-\frac x2$. לפי $y$: $0\le y\le2$, $0\le x\le4-2y$. השטח $4$.
+
+  - id: W-12.2-02
+    level: basic
+    objectives: [OBJ-12.2-2]
+    prompt: >-
+      $D$ הוא התחום שבין העקומים $y=x^2$ ו-$y=\sqrt x$. חשבו את $\iint_Dxy\,dA$.
+    answer: >-
+      $\frac1{12}$.
+    solution:
+      - kind: idea
+        text: >-
+          מוצאים את נקודות החיתוך, בודקים בנקודה אחת מי העקום העליון, ומחשבים לפי $x$: קודם לפי $y$ מהתחתון לעליון.
+      - kind: step
+        text: >-
+          חיתוך: $x^2=\sqrt x$, כלומר $x^4=x$, ו-$x=0$ או $x=1$. ב-$x=\frac14$: $\sqrt x=\frac12$ ו-$x^2=\frac1{16}$, ולכן $\sqrt x$ למעלה.
+          התחום: $0\le x\le1$, $x^2\le y\le\sqrt x$.
+      - kind: computation
+        text: >-
+          הפנימי, כש-$x$ קבוע: $\int_{x^2}^{\sqrt x}xy\,dy=x\left[\frac{y^2}{2}\right]_{x^2}^{\sqrt x}=\frac x2\left(x-x^4\right)=\frac{x^2-x^5}{2}$.
+      - kind: computation
+        text: >-
+          החיצוני: $\int_0^1\frac{x^2-x^5}{2}\,dx=\frac12\left(\frac13-\frac16\right)=\frac1{12}$.
+      - kind: check
+        text: >-
+          התחום סימטרי סביב הישר $y=x$ (החלפת $x$ ו-$y$ מעבירה כל עקום לשני), וגם $xy$ סימטרי, ולכן בסדר $dx\,dy$ חייב לצאת אותו
+          חישוב בדיוק: $\int_0^1\!\int_{y^2}^{\sqrt y}xy\,dx\,dy=\frac1{12}$ ✓. וגם הסימן: $xy>0$ בתוך התחום ✓.
+      - kind: result
+        text: >-
+          $\iint_Dxy\,dA=\frac1{12}$.
+
+  - id: W-12.2-03
+    level: basic
+    objectives: [OBJ-12.2-3]
+    prompt: >-
+      החליפו את סדר האינטגרציה ב-$\int_0^3\!\int_0^{9-x^2}f(x,y)\,dy\,dx$. בדקו את התשובה עם $f=1$.
+    answer: >-
+      $\int_0^9\!\int_0^{\sqrt{9-y}}f(x,y)\,dx\,dy$; עם $f=1$ שני הצדדים $18$.
+    solution:
+      - kind: idea
+        text: >-
+          קוראים את התחום מהגבולות, משרטטים, וקוראים אותו ברצועות אופקיות.
+      - kind: step
+        text: >-
+          התחום: $0\le x\le3$, ובכל $x$ מציר $x$ עד הפרבולה $y=9-x^2$. זה החלק של "כיפת" הפרבולה ברביע הראשון, מהקודקוד $(0,9)$
+          עד $(3,0)$.
+      - kind: step
+        text: >-
+          $y$ נע מ-0 עד 9. רצועה אופקית בגובה $y$ מתחילה על ציר $y$ ($x=0$) ונגמרת על הפרבולה. מ-$y=9-x^2$ עם $x\ge0$:
+          $x=\sqrt{9-y}$. לכן $0\le x\le\sqrt{9-y}$.
+      - kind: computation
+        text: >-
+          בדיקה עם $f=1$: $\int_0^3\left(9-x^2\right)dx=27-9=18$, ו-$\int_0^9\sqrt{9-y}\,dy=\left[-\frac23(9-y)^{3/2}\right]_0^9=\frac23\cdot27=18$.
+      - kind: check
+        text: >-
+          השטחים שווים ✓. ובנקודה: $(1,1)$ בתחום ($1\le9-1$), ואכן גם $1\le\sqrt{9-1}$ ✓.
+      - kind: result
+        text: >-
+          $\int_0^3\!\int_0^{9-x^2}f\,dy\,dx=\int_0^9\!\int_0^{\sqrt{9-y}}f\,dx\,dy$.
+
+  - id: W-12.2-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.2-1, OBJ-12.2-2]
+    prompt: >-
+      סטודנטית רצתה את השטח הכלוא בין הישר $y=x$ לעקום $y=x^3$. היא מצאה את נקודות החיתוך $x=-1$, $x=0$, $x=1$, כתבה
+      $\int_{-1}^{1}\!\int_{x^3}^{x}dy\,dx$, וקיבלה $0$.
+
+
+      (א) הסבירו למה יצא $0$, אף ששטח אינו יכול להיות $0$ כאן.
+
+
+      (ב) כתבו אינטגרל נכון, וחשבו את השטח.
+    answer: >-
+      (א) ב-$-1<x<0$ העקום $y=x^3$ מעל הישר, והגבולות שם הפוכים: החלק השמאלי נספר במינוס ומבטל את הימני. (ב) $\frac12$.
+    solution:
+      - kind: idea
+        text: >-
+          בכל רצועה אנכית בודקים מי למעלה. כשהעליון מתחלף, הגבולות מתחלפים, ומפצלים את התחום בנקודת ההחלפה.
+      - kind: step
+        text: >-
+          (א) ב-$x=\frac12$: $x=\frac12>\frac18=x^3$, הישר למעלה. ב-$x=-\frac12$: $x=-\frac12<-\frac18=x^3$, העקום למעלה. לכן ב-$-1<x<0$
+          הגבול "התחתון" $x^3$ גדול מה"עליון" $x$, והאינטגרל הפנימי $x-x^3$ שלילי.
+      - kind: computation
+        text: >-
+          $\int_0^1\left(x-x^3\right)dx=\frac12-\frac14=\frac14$, ו-$\int_{-1}^0\left(x-x^3\right)dx=-\frac12+\frac14=-\frac14$: הסכום $0$.
+      - kind: step
+        text: >-
+          (ב) שני חלקים: $\int_{-1}^{0}\!\int_{x}^{x^3}dy\,dx+\int_0^1\!\int_{x^3}^{x}dy\,dx$.
+      - kind: computation
+        text: >-
+          $\int_{-1}^0\left(x^3-x\right)dx=\frac14$ ו-$\int_0^1\left(x-x^3\right)dx=\frac14$. השטח $\frac14+\frac14=\frac12$.
+      - kind: check
+        text: >-
+          שני החלקים שווים, כי התחום סימטרי סביב הראשית: הסיבוב בחצי סיבוב, $(x,y)\mapsto(-x,-y)$, מעביר כל אחד מהעקומים לעצמו
+          ואת החלק הימני לשמאלי ✓.
+      - kind: result
+        text: >-
+          (א) האינטגרל סופר את החלק השמאלי במינוס. (ב) השטח $\frac12$.
+
+  - id: W-12.2-05
+    level: mid
+    objectives: [OBJ-12.2-2, OBJ-12.2-3]
+    prompt: >-
+      $D$ הוא התחום $1\le x\le e$, $0\le y\le\ln x$.
+
+
+      (א) חשבו את $\iint_D\frac yx\,dA$ לפי $x$.
+
+
+      (ב) תארו את $D$ לפי $y$, וחשבו שוב.
+    answer: >-
+      (א) $\frac16$. (ב) $0\le y\le1$, $e^y\le x\le e$; שוב $\frac16$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי $x$ האינטגרל הפנימי פשוט, והחיצוני דורש הצבה $u=\ln x$. לפי $y$ קוראים את העקום $y=\ln x$ בצורה $x=e^y$.
+      - kind: computation
+        text: >-
+          (א) הפנימי: $\int_0^{\ln x}\frac yx\,dy=\frac1x\cdot\frac{(\ln x)^2}{2}$. החיצוני, בהצבה $u=\ln x$, $du=\frac{dx}x$, מ-$u=0$ עד
+          $u=1$: $\int_0^1\frac{u^2}{2}\,du=\frac16$.
+      - kind: step
+        text: >-
+          (ב) $y$ נע מ-0 (ב-$x=1$) עד $\ln e=1$ (ב-$x=e$). רצועה אופקית בגובה $y$ מתחילה על העקום, $x=e^y$, ונגמרת על הישר
+          $x=e$. לכן $0\le y\le1$, $e^y\le x\le e$.
+      - kind: computation
+        text: >-
+          הפנימי: $\int_{e^y}^{e}\frac yx\,dx=y\left(\ln e-\ln e^y\right)=y(1-y)$. החיצוני: $\int_0^1\left(y-y^2\right)dy=\frac12-\frac13=\frac16$.
+      - kind: check
+        text: >-
+          שני הסדרים נותנים $\frac16$ ✓. ובנקודה: $(2,0.5)$ בתחום, כי $0.5\le\ln2\approx0.69$, ואכן גם $e^{0.5}\approx1.65\le2$ ✓.
+      - kind: result
+        text: >-
+          $\iint_D\frac yx\,dA=\frac16$.
+
+  - id: W-12.2-06
+    level: mid
+    objectives: [OBJ-12.2-1, OBJ-12.2-3]
+    prompt: >-
+      החליפו את סדר האינטגרציה ב-$\int_0^1\!\int_{y^2}^{2-y}f(x,y)\,dx\,dy$. בדקו את התשובה עם $f=1$.
+    answer: >-
+      $\int_0^1\!\int_0^{\sqrt x}f\,dy\,dx+\int_1^2\!\int_0^{2-x}f\,dy\,dx$; עם $f=1$ שני הצדדים $\frac76$.
+    solution:
+      - kind: idea
+        text: >-
+          משרטטים את התחום מהגבולות, וקוראים אותו ברצועות אנכיות. אם הקצה העליון מתחלף, צריך שני אינטגרלים.
+      - kind: step
+        text: >-
+          התחום: $0\le y\le1$, ובגובה $y$ מהפרבולה $x=y^2$ עד הישר $x=2-y$. שני העקומים נפגשים ב-$y^2=2-y$, כלומר $y=1$, בנקודה
+          $(1,1)$. הפינות: $(0,0)$, $(2,0)$ ו-$(1,1)$; למטה ציר $x$.
+      - kind: step
+        text: >-
+          ברצועות אנכיות $x$ נע מ-0 עד 2, והקצה התחתון תמיד על ציר $x$. הקצה העליון: ב-$0\le x\le1$ על הפרבולה, $y=\sqrt x$;
+          ב-$1\le x\le2$ על הישר, $y=2-x$. שני חלקים.
+      - kind: computation
+        text: >-
+          בדיקה עם $f=1$. בסדר הנתון: $\int_0^1\left(2-y-y^2\right)dy=2-\frac12-\frac13=\frac76$. בסדר החדש:
+          $\int_0^1\sqrt x\,dx+\int_1^2(2-x)\,dx=\frac23+\frac12=\frac76$.
+      - kind: check
+        text: >-
+          השטחים שווים ✓. ובנקודה מכל חלק: $(0.5,0.5)$ ב-$x\le1$ מקיימת $0.5\le\sqrt{0.5}\approx0.71$ ✓, ו-$(1.5,0.3)$ מקיימת
+          $0.3\le2-1.5$ ✓; בתיאור הנתון שתיהן מקיימות $y^2\le x\le2-y$ ✓.
+      - kind: result
+        text: >-
+          $\int_0^1\!\int_{y^2}^{2-y}f\,dx\,dy=\int_0^1\!\int_0^{\sqrt x}f\,dy\,dx+\int_1^2\!\int_0^{2-x}f\,dy\,dx$.
+
+  - id: W-12.2-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.2-1, OBJ-12.2-3]
+    prompt: >-
+      נכון או לא נכון? נמקו, או תנו דוגמה נגדית.
+
+
+      (א) $\int_0^1\!\int_0^{1}f\,dy\,dx=\int_0^1\!\int_0^{1}f\,dx\,dy$ לכל $f$ רציפה.
+
+
+      (ב) $\int_0^2\!\int_0^{x}f\,dy\,dx=\int_0^2\!\int_0^{y}f\,dx\,dy$ לכל $f$ רציפה.
+
+
+      (ג) ב-$\int_0^2\!\int_{x/2}^{1}f\,dy\,dx$ החלפת הסדר נותנת $\int_0^1\!\int_0^{2y}f\,dx\,dy$.
+    answer: >-
+      (א) נכון. (ב) לא נכון (עם $f=x$: $\frac83$ לעומת $\frac43$). (ג) נכון.
+    solution:
+      - kind: idea
+        text: >-
+          כל צד מתאר תחום. אם התחום זהה, שני הצדדים שווים (פוביני); אם התחומים שונים, מחפשים $f$ שמבדילה ביניהם.
+      - kind: step
+        text: >-
+          (א) נכון: שני הצדדים מתארים את הריבוע $[0,1]\times[0,1]$, והגבולות קבועים, כמו בשיעור 12.1.
+      - kind: step
+        text: >-
+          (ב) לא נכון. משמאל: $0\le x\le2$, $0\le y\le x$, המשולש **מתחת** לאלכסון, עם הקודקודים $(0,0)$, $(2,0)$, $(2,2)$. מימין:
+          $0\le y\le2$, $0\le x\le y$, המשולש **מעל** האלכסון. החלפת סדר נכונה של השמאלי היא $\int_0^2\!\int_y^2f\,dx\,dy$.
+      - kind: computation
+        text: >-
+          דוגמה נגדית $f=x$: משמאל $\int_0^2x\cdot x\,dx=\frac83$; מימין $\int_0^2\frac{y^2}{2}\,dy=\frac43$.
+      - kind: step
+        text: >-
+          (ג) נכון. התחום: $0\le x\le2$, מהישר $y=\frac x2$ עד $y=1$, המשולש עם הקודקודים $(0,0)$, $(0,1)$, $(2,1)$. ברצועה אופקית
+          בגובה $y$, $0\le y\le1$, נכנסים דרך ציר $y$ ויוצאים דרך הישר $x=2y$.
+      - kind: check
+        text: >-
+          ב-(ב) עם $f=1$ שני הצדדים נותנים $2$: שני המשולשים שווים בשטח. לכן שטח שווה לא מוכיח שהתחומים זהים ✓. ב-(ג) עם $f=1$:
+          $\int_0^2\left(1-\frac x2\right)dx=1$ ו-$\int_0^12y\,dy=1$ ✓.
+      - kind: result
+        text: >-
+          (א) נכון. (ב) לא נכון. (ג) נכון.
+
+  - id: W-12.2-08
+    level: exam
+    objectives: [OBJ-12.2-3]
+    prompt: >-
+      חשבו את $\int_0^1\!\int_{x^2}^{1}x^3\sin\left(y^3\right)dy\,dx$. הסבירו למה צריך להחליף סדר.
+    answer: >-
+      $\frac{1-\cos1}{12}\approx0.0383$.
+    solution:
+      - kind: idea
+        text: >-
+          ל-$\sin\left(y^3\right)$ אין פונקציה קדומה אלמנטרית לפי $y$ (כמו ל-$\sin\left(x^2\right)$ של שיעור 7.6; עובדה שמשתמשים בה בלי הוכחה), ולכן הסדר הנתון נתקע באינטגרל הפנימי. בסדר ההפוך האינטגרל
+          הפנימי הוא של $x^3$ לפי $x$, והוא נותן חזקה של $y$ שמתאימה להצבה $t=y^3$.
+      - kind: step
+        text: >-
+          התחום: $0\le x\le1$, מהפרבולה $y=x^2$ עד $y=1$. זה החלק של הריבוע $[0,1]^2$ שמעל הפרבולה. ברצועות אופקיות: $0\le y\le1$,
+          ובגובה $y$ מציר $y$ ($x=0$) עד הפרבולה, $x=\sqrt y$.
+      - kind: computation
+        text: >-
+          $\int_0^1\!\int_0^{\sqrt y}x^3\sin\left(y^3\right)dx\,dy$. הפנימי: $\sin\left(y^3\right)$ קבוע לפי $x$, ו-$\int_0^{\sqrt y}x^3\,dx=\frac{(\sqrt y)^4}{4}=\frac{y^2}{4}$.
+      - kind: computation
+        text: >-
+          החיצוני: $\int_0^1\frac{y^2}{4}\sin\left(y^3\right)dy$. בהצבה $t=y^3$, $dt=3y^2\,dy$, מ-$t=0$ עד $t=1$:
+          $\frac1{12}\int_0^1\sin t\,dt=\frac{1-\cos1}{12}$.
+      - kind: check
+        text: >-
+          חישוב נומרי של האינטגרל בסדר הנתון, בתוכנה, נותן $0.038308$, כמו $\frac{1-\cos1}{12}\approx0.038308$ ✓.
+          וסדר גודל: על התחום $0\le x^3\sin\left(y^3\right)\le1$, והשטח $\frac23$, אז הערך בין 0 ל-$\frac23$ ✓.
+      - kind: result
+        text: >-
+          $\frac{1-\cos1}{12}\approx0.0383$.
+
+  - id: W-12.2-09
+    level: exam
+    objectives: [OBJ-12.2-1, OBJ-12.2-2]
+    prompt: >-
+      $G$ הוא הגוף שמעל המשולש $T$ עם הקודקודים $(0,0)$, $(2,0)$, $(0,2)$ במישור $xy$, ומתחת למשטח $z=1+xy$.
+
+
+      (א) כתבו את הנפח של $G$ כאינטגרל כפול על $T$, בשני הסדרים.
+
+
+      (ב) חשבו את הנפח.
+
+
+      (ג) מה הגובה הממוצע של המשטח מעל $T$?
+    answer: >-
+      (א) $\int_0^2\!\int_0^{2-x}(1+xy)\,dy\,dx=\int_0^2\!\int_0^{2-y}(1+xy)\,dx\,dy$. (ב) $\frac83$. (ג) $\frac43$.
+    solution:
+      - kind: idea
+        text: >-
+          הנפח מתחת לגרף של פונקציה חיובית הוא האינטגרל הכפול שלה (שיעור 12.1). את $T$ מתארים ברצועות; הממוצע הוא האינטגרל חלקי
+          השטח.
+      - kind: step
+        text: >-
+          (א) הצלע השלישית היא הישר $x+y=2$. לפי $x$: $0\le x\le2$, $0\le y\le2-x$. לפי $y$: $0\le y\le2$, $0\le x\le2-y$. על $T$,
+          $1+xy\ge1>0$, ולכן הנפח הוא $\iint_T(1+xy)\,dA$.
+      - kind: computation
+        text: >-
+          (ב) הפנימי: $\int_0^{2-x}(1+xy)\,dy=(2-x)+\frac{x(2-x)^2}{2}$.
+      - kind: computation
+        text: >-
+          החיצוני: $\int_0^2(2-x)\,dx=2$, ו-$\int_0^2x(2-x)^2\,dx=\int_0^2\left(4x-4x^2+x^3\right)dx=8-\frac{32}{3}+4=\frac43$. הנפח
+          $2+\frac12\cdot\frac43=\frac83$.
+      - kind: computation
+        text: >-
+          (ג) השטח של $T$ הוא $\frac{2\cdot2}{2}=2$, והגובה הממוצע $\frac{8/3}{2}=\frac43$.
+      - kind: check
+        text: >-
+          בסדר השני יוצא אותו חישוב, עם $x$ ו-$y$ מוחלפים (גם $T$ וגם $1+xy$ סימטריים בהחלפה), ולכן אותו $\frac83$ ✓. והממוצע
+          סביר: הגובה נע בין 1 (על הצירים) ל-2 (ב-$(1,1)$, $1+1\cdot1$), ו-$\frac43$ ביניהם ✓.
+      - kind: result
+        text: >-
+          (ב) הנפח $\frac83$. (ג) הגובה הממוצע $\frac43$.
+
+  - id: W-12.2-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-12.2-1, OBJ-12.2-2, OBJ-12.2-3]
+    prompt: >-
+      $D$ הוא התחום שבין הישר $x+y=2$ לקשת של המעגל $x^2+y^2=4$ ברביע הראשון (הקטע של העיגול שמעבר למיתר).
+
+
+      (א) תארו את $D$ לפי $x$ ולפי $y$.
+
+
+      (ב) חשבו את $\iint_Dx\,dA$. באיזה סדר החישוב קצר יותר, ולמה?
+    answer: >-
+      (א) $0\le x\le2$, $2-x\le y\le\sqrt{4-x^2}$; $0\le y\le2$, $2-y\le x\le\sqrt{4-y^2}$. (ב) $\frac43$; בסדר $dx\,dy$ אין שורשים
+      באינטגרל החיצוני.
+    solution:
+      - kind: idea
+        text: >-
+          הישר והמעגל נפגשים ב-$(2,0)$ וב-$(0,2)$. ברצועה (בכל כיוון) נכנסים דרך הישר ויוצאים דרך המעגל. כשהאינטגרנד הוא $x$,
+          אינטגרציה **לפי $x$** קודם מעלה את $x$ בריבוע, ו-$x^2$ על המעגל הוא $4-y^2$: השורש נעלם.
+      - kind: step
+        text: >-
+          (א) לפי $x$: $0\le x\le2$, מהישר $y=2-x$ עד המעגל $y=\sqrt{4-x^2}$ (החצי העליון). לפי $y$, באותו אופן: $0\le y\le2$,
+          $2-y\le x\le\sqrt{4-y^2}$. בדיקה מי למעלה ב-$x=1$: $\sqrt3\approx1.73>1$ ✓.
+      - kind: computation
+        text: >-
+          (ב) לפי $y$ קודם (סדר $dy\,dx$): $\int_0^2x\left(\sqrt{4-x^2}-2+x\right)dx$. החלק $\int_0^2x\sqrt{4-x^2}\,dx$ דורש הצבה
+          $w=4-x^2$ ונותן $\frac83$; השאר $\int_0^2\left(x^2-2x\right)dx=\frac83-4=-\frac43$. יחד $\frac43$.
+      - kind: computation
+        text: >-
+          לפי $x$ קודם (סדר $dx\,dy$): הפנימי $\left[\frac{x^2}{2}\right]_{2-y}^{\sqrt{4-y^2}}=\frac{\left(4-y^2\right)-(2-y)^2}{2}=2y-y^2$,
+          פולינום, והחיצוני $\int_0^2\left(2y-y^2\right)dy=4-\frac83=\frac43$.
+      - kind: check
+        text: >-
+          שני הסדרים נותנים $\frac43$ ✓. וסדר גודל: השטח של $D$ הוא רבע עיגול פחות משולש, $\pi-2\approx1.14$, ו-$x$ נע בין 0 ל-2,
+          אז האינטגרל בין 0 ל-$2.28$ ✓.
+      - kind: result
+        text: >-
+          $\iint_Dx\,dA=\frac43$. הסדר $dx\,dy$ קצר יותר: האינטגרל הפנימי של $x$ נותן $x^2$, ועל המעגל $x^2=4-y^2$ בלי שורש.
+
+challenge:
+  - id: W-12.2-c1
+    stars: 1
+    objectives: [OBJ-12.2-1, OBJ-12.2-2]
+    prompt: >-
+      $R$ הוא התחום הסופי שבין הפרבולה $y^2=x$ לישר שעובר דרך $(2,0)$ בשיפוע 1.
+
+
+      (א) כתבו את $\iint_Rf\,dA$ כאינטגרל נשנה בסדר $dx\,dy$ ובסדר $dy\,dx$. באיזה מהם צריך לפצל?
+
+
+      (ב) חשבו את השטח של $R$ בשני הסדרים.
+
+
+      (ג) חשבו את $\iint_Ry\,dA$, ואת הממוצע של $y$ על $R$.
+    answer: >-
+      (א) $\int_{-1}^{2}\!\int_{y^2}^{y+2}f\,dx\,dy$; לפי $x$ שני חלקים: $\int_0^1\!\int_{-\sqrt x}^{\sqrt x}f\,dy\,dx+\int_1^4\!\int_{x-2}^{\sqrt x}f\,dy\,dx$.
+      (ב) $\frac92$. (ג) $\frac94$, והממוצע $\frac12$.
+    solution:
+      - kind: idea
+        text: >-
+          הפרבולה $y^2=x$ "שוכבת": היא גרף של $x$ כפונקציה של $y$. לכן ברצועות אופקיות כל רצועה נכנסת דרך הפרבולה ויוצאת דרך הישר,
+          ובאנכיות הקצה התחתון מתחלף.
+      - kind: step
+        text: >-
+          הישר: $y=x-2$, כלומר $x=y+2$. החיתוך: $y^2=y+2$, כלומר $y^2-y-2=(y-2)(y+1)=0$, ו-$y=-1$ או $y=2$. הנקודות $(1,-1)$
+          ו-$(4,2)$.
+      - kind: step
+        text: >-
+          (א) לפי $y$: $-1\le y\le2$, ובגובה $y$ מהפרבולה $x=y^2$ עד הישר $x=y+2$ (ב-$y=0$: $0\le2$ ✓). אינטגרל אחד.
+      - kind: step
+        text: >-
+          לפי $x$: $x$ נע מ-0 (קודקוד הפרבולה) עד 4. הקצה העליון תמיד על הענף העליון, $y=\sqrt x$. הקצה התחתון: ב-$0\le x\le1$ על
+          הענף התחתון, $y=-\sqrt x$; ב-$1\le x\le4$ על הישר, $y=x-2$. שני חלקים, והפיצול ב-$x=1$, הנקודה $(1,-1)$.
+      - kind: computation
+        text: >-
+          (ב) לפי $y$: $\int_{-1}^2\left(y+2-y^2\right)dy=\frac32+6-3=\frac92$. לפי $x$: $\int_0^12\sqrt x\,dx=\frac43$, ו-$\int_1^4\left(\sqrt x-x+2\right)dx=\frac{14}{3}-\frac{15}{2}+6=\frac{19}{6}$.
+          יחד $\frac43+\frac{19}{6}=\frac92$.
+      - kind: computation
+        text: >-
+          (ג) לפי $y$ (אינטגרל אחד): $\int_{-1}^2y\left(y+2-y^2\right)dy=\left[\frac{y^3}{3}+y^2-\frac{y^4}{4}\right]_{-1}^{2}$. ב-$y=2$
+          הסוגריים $\frac83+4-4=\frac83$, וב-$y=-1$ הם $-\frac13+1-\frac14=\frac5{12}$. ההפרש $\frac{32}{12}-\frac5{12}=\frac{27}{12}=\frac94$.
+      - kind: computation
+        text: >-
+          הממוצע של $y$: $\frac{9/4}{9/2}=\frac12$.
+      - kind: check
+        text: >-
+          לפי $x$ החלק הראשון של $\iint y\,dA$ הוא $0$: על $0\le x\le1$ התחום סימטרי סביב ציר $x$ ו-$y$ אי-זוגית. החלק השני,
+          $\int_1^4\frac{x-(x-2)^2}{2}\,dx=\frac94$, נותן אותו ערך ✓. וממוצע $\frac12$ סביר: $y$ נע מ-$(-1)$ עד 2 ✓.
+      - kind: result
+        text: >-
+          (א) לפי $y$ אינטגרל אחד, לפי $x$ שניים. (ב) השטח $\frac92$. (ג) $\iint_Ry\,dA=\frac94$, הממוצע $\frac12$.
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus, Supplementary Problems, Part 3 (Double Integrals)'
+      year: 2010
+      problem: '3A-2(d); parts (b) the area and (c) the integral of y, added'
+      url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/20dccbe7a22d354fb8d7fb0a630f2f05_MIT18_02SC_SupProb3.pdf
+      verified: '2026-12-01'
+      adapted: true
+
+  - id: W-12.2-c2
+    stars: 1
+    objectives: [OBJ-12.2-3]
+    prompt: >-
+      חשבו בעזרת החלפת סדר. התחילו בכל סעיף בשרטוט של התחום.
+
+
+      (א) $\int_0^{1/4}\!\int_{\sqrt t}^{1/2}\frac{e^u}{u}\,du\,dt$.
+
+
+      (ב) $\int_0^1\!\int_{\sqrt[3]{x}}^{1}\frac{1}{1+u^4}\,du\,dx$.
+    answer: >-
+      (א) $1-\frac{\sqrt e}{2}\approx0.1756$. (ב) $\frac{\ln2}{4}\approx0.1733$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) ל-$\frac{e^u}u$ אין פונקציה קדומה אלמנטרית (שיעור 7.6). ב-(ב) ל-$\frac1{1+u^4}$ יש, אבל רק דרך שברים חלקיים ארוכים
+          (שני גורמים ריבועיים). אחרי החלפת סדר האינטגרל הפנימי הוא של קבוע, ונותן את האורך של הרצועה: חזקה של $u$ שמסדרת את
+          החיצוני.
+      - kind: step
+        text: >-
+          (א) התחום, במישור עם הצירים $t$ ו-$u$: $0\le t\le\frac14$, $\sqrt t\le u\le\frac12$. העקום $u=\sqrt t$ הוא $t=u^2$, והתחום
+          הוא $0\le u\le\frac12$, $0\le t\le u^2$ (מתחת לפרבולה $t=u^2$; הפינה $\left(\frac14,\frac12\right)$). שימו לב: $\frac{e^u}{u}$ אינו חסום ליד הפינה $(0,0)$, ולכן משפט פוביני של הקורס, לפונקציה רציפה על התחום, לא מכסה אותו כמו שהוא. כאן האינטגרנד חיובי, ולפונקציה חיובית מותר להחליף סדר גם כך (משפט שמשתמשים בו בלי הוכחה).
+      - kind: computation
+        text: >-
+          $\int_0^{1/2}\!\int_0^{u^2}\frac{e^u}{u}\,dt\,du=\int_0^{1/2}u^2\cdot\frac{e^u}{u}\,du=\int_0^{1/2}ue^u\,du$. בחלקים (שיעור 7.4):
+          $\left[(u-1)e^u\right]_0^{1/2}=-\frac12\sqrt e-(-1)=1-\frac{\sqrt e}{2}$.
+      - kind: step
+        text: >-
+          (ב) התחום: $0\le x\le1$, $\sqrt[3]x\le u\le1$. העקום $u=\sqrt[3]x$ הוא $x=u^3$, והתחום הוא $0\le u\le1$, $0\le x\le u^3$.
+      - kind: computation
+        text: >-
+          $\int_0^1\!\int_0^{u^3}\frac{dx}{1+u^4}\,du=\int_0^1\frac{u^3}{1+u^4}\,du$. בהצבה $w=1+u^4$, $dw=4u^3\,du$, מ-1 עד 2:
+          $\frac14\int_1^2\frac{dw}{w}=\frac{\ln2}{4}$.
+      - kind: check
+        text: >-
+          חישוב נומרי בסדר הנתון נותן $0.17564$ ו-$0.17329$, כמו $1-\frac{\sqrt e}2\approx0.17564$ ו-$\frac{\ln2}4\approx0.17329$ ✓. ב-(א)
+          האינטגרנד $\frac{e^u}u$ גדול ליד $u=0$, אבל התחום שם צר (ב-$u$ קטן $t$ עד $u^2$), והאינטגרל סופי ✓.
+      - kind: result
+        text: >-
+          (א) $1-\frac{\sqrt e}{2}$. (ב) $\frac{\ln2}{4}$.
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus, Supplementary Problems, Part 3 (Double Integrals)'
+      year: 2010
+      problem: '3A-5(b) and 3A-5(c)'
+      url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/20dccbe7a22d354fb8d7fb0a630f2f05_MIT18_02SC_SupProb3.pdf
+      verified: '2026-12-01'
+      adapted: true

@@ -1,0 +1,31 @@
+# Videos of lesson 12.5 (cylindrical and spherical coordinates in triple integrals). Both ids verified by oEmbed on
+# 2026-12-01 (HTTP 200, title and channel as below); durations from the watch page (lengthSeconds 2922 and 3065), the
+# descriptions read there ("Lecture 25: Triple integrals in rectangular and cylindrical coordinates.", "Lecture 26:
+# Spherical coordinates; surface area."). The ids were found on the MIT OCW pages of the lectures (transcript file names)
+# and confirmed by oEmbed. No Hebrew video on triple integrals in cylindrical or spherical coordinates was found (searches
+# in Hebrew for lectures on triple integrals in spherical coordinates, and for the Bar-Ilan physics channel of lesson 2.4).
+- id: v-12-5-mit-cylindrical
+  youtubeId: 44R5HgbrUmc
+  title: 'Lec 25: Triple integrals in rectangular & cylindrical | MIT 18.02 Multivariable Calculus, Fall 2007'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 0
+  minutes: 49
+  why: >-
+    לפי הכותרת והתיאור: הרצאה מלאה של MIT על אינטגרלים משולשים בקואורדינטות קרטזיות ובגליליות. החלק הקרטזי חוזר על
+    שיעור 12.4; בחלק על הגליליות השוו את אלמנט הנפח ואת הגבולות לסעיף "קואורדינטות גליליות" ולעמודה של איור 12.5א.
+  verified: '2026-12-01'
+- id: v-12-5-mit-spherical
+  youtubeId: RMBGQtwkoyU
+  title: 'Lec 26: Spherical coordinates; surface area | MIT 18.02 Multivariable Calculus, Fall 2007'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 0
+  minutes: 51
+  why: >-
+    לפי הכותרת והתיאור: הרצאה של MIT על קואורדינטות כדוריות ועל שטח פנים. החלק על הקואורדינטות הכדוריות שייך לשיעור
+    הזה; שטח פנים הוא נושא של פרק 13. בדקו איזו אות מסמנת בהרצאה את הזווית מציר z ואיזו את האזימוט, ותרגמו למוסכמה
+    של הקורס (θ מציר z, φ האזימוט) לפני שאתם משווים את אלמנט הנפח לסעיף "קואורדינטות כדוריות".
+  verified: '2026-12-01'

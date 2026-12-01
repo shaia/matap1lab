@@ -4,8 +4,9 @@
 #   OBJ-12.2-2  compute a double integral over a general region
 #   OBJ-12.2-3  change the order of integration, including when only one order can be computed
 # Recomputed with sympy (screens/tools/recompute-ch12.py). From the notes: the triangle of p. 73 (value -2/105, not
-# written there), the region under y = x^2 of p. 74 (80/3; the notes' reversed order changes the integrand, see the
-# index), and e^{y^2} of p. 75 ((e-1)/2).
+# written there). The notes' p. 74 (80/3) and p. 75 ((e-1)/2) examples are worked in the lesson, so parabola-inner,
+# parabola-value, rank-swap, ey2 and only-one-order got new integrands after the review of 2026-12-01 (recomputed in
+# screens/tools/lesson-12-2.py).
 chapter: 12
 questions:
   - id: Q-12.2-describe-triangle
@@ -112,18 +113,18 @@ questions:
     level: basic
     prompt: >-
       $D$ הוא התחום שמתחת ל-$y=x^2$ ומעל ציר $x$, כש-$0\le x\le2$. כותבים
-      $\iint_D\left(xy^2+x^3y\right)dA=\int_0^2\left(\int_0^{x^2}\left(xy^2+x^3y\right)dy\right)dx$. חשבו את האינטגרל הפנימי,
+      $\iint_D\left(xy^2+y\right)dA=\int_0^2\left(\int_0^{x^2}\left(xy^2+y\right)dy\right)dx$. חשבו את האינטגרל הפנימי,
       כפונקציה של $x$.
-    answer: '5*x^7/6'
-    answerTex: '$\int_0^{x^2}\left(xy^2+x^3y\right)dy=\frac{x^7}{3}+\frac{x^7}{2}=\frac{5x^7}{6}$'
+    answer: 'x^7/3 + x^4/2'
+    answerTex: '$\int_0^{x^2}\left(xy^2+y\right)dy=\frac{x^7}{3}+\frac{x^4}{2}$'
     variables: [x]
     domain: [0, 2]
     correctFeedback: >-
-      נכון. $\left[\frac{xy^3}{3}+\frac{x^3y^2}{2}\right]_{y=0}^{y=x^2}=\frac{x\cdot x^6}{3}+\frac{x^3\cdot x^4}{2}$.
+      נכון. $\left[\frac{xy^3}{3}+\frac{y^2}{2}\right]_{y=0}^{y=x^2}=\frac{x\cdot x^6}{3}+\frac{x^4}{2}$.
     wrongFeedback: >-
       חשבו פונקציה קדומה לפי $y$ ($x$ קבוע), והציבו את הגבול העליון $y=x^2$: כל $y$ הופך ל-$x^2$.
     commonWrong:
-      - expr: '64*x/3 + 8*x^3'
+      - expr: '64*x/3 + 8'
         feedback: >-
           הצבתם $y=4$, כאילו התחום הוא המלבן $[0,2]\times[0,4]$. הגבול העליון של $y$ מעל $x$ מסוים הוא $x^2$.
         misconception: MC-c12-bounding-rectangle
@@ -156,20 +157,20 @@ questions:
     objectives: [OBJ-12.2-2]
     level: mid
     prompt: >-
-      חשבו את $\iint_D\left(xy^2+x^3y\right)dA$, כש-$D$ התחום שמתחת ל-$y=x^2$ ומעל ציר $x$, $0\le x\le2$.
-    answer: 26.6666666666667
+      חשבו את $\iint_D\left(xy^2+y\right)dA$, כש-$D$ התחום שמתחת ל-$y=x^2$ ומעל ציר $x$, $0\le x\le2$.
+    answer: 13.8666666666667
     tolerance: 0.001
     correctFeedback: >-
-      נכון. האינטגרל הפנימי הוא $\frac{5x^7}{6}$, ו-$\int_0^2\frac{5x^7}{6}\,dx=\frac{5}{6}\cdot\frac{256}{8}=\frac{80}{3}$.
-      בסדר ההפוך, $\int_0^4\!\int_{\sqrt y}^{2}\left(xy^2+x^3y\right)dx\,dy$, יוצא אותו מספר.
+      נכון. האינטגרל הפנימי הוא $\frac{x^7}{3}+\frac{x^4}{2}$, ו-$\int_0^2\left(\frac{x^7}{3}+\frac{x^4}{2}\right)dx=\frac{256}{24}+\frac{32}{10}=\frac{208}{15}$.
+      בסדר ההפוך, $\int_0^4\!\int_{\sqrt y}^{2}\left(xy^2+y\right)dx\,dy$, יוצא אותו מספר.
     wrongFeedback: >-
       לפי $y$ קודם, מ-0 עד $x^2$, ואחר כך לפי $x$ מ-0 עד 2.
     commonWrong:
-      - value: 74.6666666666667
+      - value: 58.6666666666667
         feedback: >-
-          $\frac{224}{3}$ הוא האינטגרל על המלבן $[0,2]\times[0,4]$ (גבול פנימי 4 במקום $x^2$), כולל החלק שמעל הפרבולה.
+          $\frac{176}{3}$ הוא האינטגרל על המלבן $[0,2]\times[0,4]$ (גבול פנימי 4 במקום $x^2$), כולל החלק שמעל הפרבולה.
         misconception: MC-c12-bounding-rectangle
-    hints: ['$\int_0^2x^7\,dx=\frac{2^8}{8}$.']
+    hints: ['$\int_0^2x^7\,dx=\frac{2^8}{8}$ ו-$\int_0^2x^4\,dx=\frac{2^5}{5}$.']
 
   - id: Q-12.2-reverse-limits
     type: mc
@@ -202,22 +203,23 @@ questions:
     objectives: [OBJ-12.2-3]
     level: mid
     prompt: >-
-      סדרו את שלבי החלפת הסדר ב-$\int_0^1\!\int_x^1e^{y^2}\,dy\,dx$.
+      סדרו את שלבי החלפת הסדר ב-$\int_0^4\!\int_{\sqrt x}^2\cos\left(y^3\right)dy\,dx$.
     help: סדרו את שלבי השיטה מהראשון לאחרון.
     items:
       - id: a
-        label: 'קוראים את התחום מהגבולות: $0\le x\le1$ ו-$x\le y\le1$.'
+        label: 'קוראים את התחום מהגבולות: $0\le x\le4$ ו-$\sqrt x\le y\le2$.'
       - id: b
-        label: 'משרטטים: המשולש עם הקודקודים $(0,0)$, $(0,1)$, $(1,1)$, מעל הישר $y=x$.'
+        label: 'משרטטים: התחום מעל העקום $y=\sqrt x$ (כלומר $x=y^2$) ומתחת לישר $y=2$, עם הפינות $(0,0)$, $(0,2)$, $(4,2)$.'
       - id: c
-        label: 'קובעים את הטווח של המשתנה החיצוני החדש, במספרים: $0\le y\le1$.'
+        label: 'קובעים את הטווח של המשתנה החיצוני החדש, במספרים: $0\le y\le2$.'
       - id: d
-        label: 'לכל $y$ קבוע קוראים את הרצועה האופקית: $0\le x\le y$.'
+        label: 'לכל $y$ קבוע קוראים את הרצועה האופקית: $0\le x\le y^2$.'
       - id: e
-        label: 'כותבים $\int_0^1\!\int_0^ye^{y^2}\,dx\,dy$ ומחשבים את הפנימי: $ye^{y^2}$.'
+        label: 'כותבים $\int_0^2\!\int_0^{y^2}\cos\left(y^3\right)dx\,dy$ ומחשבים את הפנימי: $y^2\cos\left(y^3\right)$.'
     order: [a, b, c, d, e]
     correctFeedback: >-
-      נכון. השרטוט הוא לב השיטה: הגבולות החדשים נקראים ממנו, ולא מהגבולות הישנים. התוצאה $\int_0^1ye^{y^2}dy=\frac{e-1}{2}$.
+      נכון. השרטוט הוא לב השיטה: הגבולות החדשים נקראים ממנו, ולא מהגבולות הישנים. בהצבה $t=y^3$ התוצאה
+      $\int_0^2y^2\cos\left(y^3\right)dy=\frac{\sin8}{3}$.
     wrongFeedback: >-
       אי-אפשר לכתוב גבולות חדשים לפני שיודעים מהו התחום. מתחילים מקריאת התחום ושרטוטו; קודם הגבולות החיצוניים (מספרים),
       ואחר כך הפנימיים.
@@ -227,13 +229,21 @@ questions:
     objectives: [OBJ-12.2-3]
     level: mid
     prompt: >-
-      חשבו את $\int_0^1\!\int_x^1e^{y^2}\,dy\,dx$. (ל-$e^{y^2}$ אין פונקציה קדומה אלמנטרית.)
-    answer: 0.859140914229523
+      חשבו את $\int_0^1\!\int_{2x}^2e^{y^2}\,dy\,dx$. (ל-$e^{y^2}$ אין פונקציה קדומה אלמנטרית.)
+    answer: 13.3995375082861
     tolerance: 0.001
     correctFeedback: >-
-      נכון. בסדר ההפוך: $\int_0^1\!\int_0^ye^{y^2}\,dx\,dy=\int_0^1ye^{y^2}\,dy=\frac12e^{y^2}\Big|_0^1=\frac{e-1}{2}$.
+      נכון. התחום: $0\le x\le1$, $2x\le y\le2$, המשולש עם הקודקודים $(0,0)$, $(0,2)$, $(1,2)$. בסדר ההפוך:
+      $\int_0^2\!\int_0^{y/2}e^{y^2}\,dx\,dy=\int_0^2\frac y2e^{y^2}\,dy=\frac14e^{y^2}\Big|_0^2=\frac{e^4-1}{4}$.
     wrongFeedback: >-
-      החליפו את הסדר: התחום הוא המשולש $0\le x\le y\le1$. האינטגרל הפנימי לפי $x$ של $e^{y^2}$ נותן גורם $y$.
+      החליפו את הסדר: שרטטו את המשולש שמעל הישר $y=2x$ ומתחת ל-$y=2$, וקראו אותו ברצועות אופקיות. האינטגרל הפנימי לפי $x$
+      של $e^{y^2}$ נותן גורם שמתאים להצבה.
+    commonWrong:
+      - value: 26.7990750165721
+        feedback: >-
+          $\frac{e^4-1}{2}$ הוא האינטגרל על המשולש $0\le x\le y\le2$: לקחתם את הרצועה האופקית עד $x=y$. הישר הוא $y=2x$, כלומר
+          $x=\frac y2$, והרצועה באורך $\frac y2$.
+        misconception: MC-c12-region-wrong-side
     hints: ['אחרי החלפת הסדר, הציבו $t=y^2$.']
 
   - id: Q-12.2-only-one-order
@@ -242,28 +252,28 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      נכון או לא נכון: "את $\int_0^1\!\int_x^1e^{y^2}\,dy\,dx$ אי-אפשר לחשב במדויק, כי ל-$e^{y^2}$ אין פונקציה קדומה
-      אלמנטרית."
+      נכון או לא נכון: "את $\int_0^1\!\int_{\sqrt y}^1\sin\left(x^3\right)dx\,dy$ אי-אפשר לחשב במדויק, כי ל-$\sin\left(x^3\right)$ אין
+      פונקציה קדומה אלמנטרית."
     choices:
       - text: לא נכון
         correct: true
-        feedback: 'נכון. הקושי שייך לסדר האינטגרציה, לא לאינטגרל הכפול. התוצאה $\frac{e-1}{2}$.'
+        feedback: 'נכון. הקושי שייך לסדר האינטגרציה, לא לאינטגרל הכפול. התוצאה $\frac{1-\cos1}{3}$.'
       - text: נכון
         feedback: >-
-          בסדר $dy\,dx$ באמת נתקעים, אבל האינטגרל הכפול הוא אותו מספר בכל סדר. בסדר השני הוא ניתן לחישוב.
+          בסדר $dx\,dy$ באמת נתקעים, אבל האינטגרל הכפול הוא אותו מספר בכל סדר. בסדר השני הוא ניתן לחישוב.
         misconception: MC-c12-stuck-means-impossible
     reasons:
-      - text: 'בסדר $dx\,dy$ האינטגרל הפנימי $\int_0^ye^{y^2}\,dx=ye^{y^2}$, ול-$ye^{y^2}$ יש פונקציה קדומה $\frac12e^{y^2}$'
+      - text: 'התחום הוא $0\le x\le1$, $0\le y\le x^2$; בסדר $dy\,dx$ הפנימי $\int_0^{x^2}\sin\left(x^3\right)dy=x^2\sin\left(x^3\right)$, ולזה יש פונקציה קדומה $-\frac13\cos\left(x^3\right)$'
         correct: true
-        feedback: 'בדיוק. הגורם $y$, שמגיע מאורך הרצועה האופקית, הוא בדיוק מה שחסר כדי להציב $t=y^2$.'
+        feedback: 'בדיוק. הגורם $x^2$, האורך של הרצועה האנכית, הוא מה שחסר כדי להציב $t=x^3$.'
       - text: 'אפשר רק לקרב נומרית, למשל בכלל סימפסון'
         feedback: >-
           קירוב נומרי אפשרי, אבל לא הכרחי: החלפת סדר נותנת ערך מדויק.
         misconception: MC-c12-stuck-means-impossible
-      - text: 'אפשר להחליף את הסדר כך: $\int_0^1\!\int_x^1e^{y^2}\,dx\,dy$, ואז הפנימי קל'
+      - text: 'אפשר להחליף את הסדר כך: $\int_0^1\!\int_{\sqrt y}^1\sin\left(x^3\right)dy\,dx$, ואז הפנימי קל'
         feedback: >-
-          זו החלפה של הדיפרנציאלים בלבד. הגבול הפנימי $x$ תלוי עכשיו במשתנה של האינטגרציה. צריך לתאר מחדש את התחום:
-          $0\le y\le1$, $0\le x\le y$.
+          זו החלפה של הדיפרנציאלים בלבד. הגבול הפנימי $\sqrt y$ תלוי עכשיו במשתנה של האינטגרציה. צריך לתאר מחדש את התחום:
+          $0\le x\le1$, $0\le y\le x^2$.
         misconception: MC-c12-swap-keep-limits
 
   - id: Q-12.2-tent
@@ -286,7 +296,7 @@ questions:
           $\frac43$ הוא $\int_0^2\!\int_0^xy\,dy\,dx$: השתמשתם רק בישר $y=x$ כגבול עליון, ולכן חישבתם על משולש גדול יותר עם
           הקודקוד $(2,2)$. מימין ל-$x=1$ הגבול העליון הוא $y=2-x$.
         misconception: MC-c12-region-wrong-side
-    hints: ['ברצועה אופקית בגובה $y$: הצלע השמאלית $x=y$, והימנית $x=2-y$.']
+    hints: ['שרטטו את המשולש. באיזה כיוון כל רצועה נכנסת ויוצאת תמיד דרך אותן שתי צלעות?']
 
   - id: Q-12.2-sin-y
     type: numeric

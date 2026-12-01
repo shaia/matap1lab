@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 12.8 figure (Green's theorem, enrichment): <Spread figure={GreenLab} figureProps={{ mode, f, region, … }}>.
+ * mode: cells (12.8), area (12.8). The props, step keys, task ids and the data-* hooks for e2e specs are documented at the
+ * top of GreenLab.tsx; the preset ids are those of the registries GF and GR in src/math/green.ts.
+ */
+import GreenLab, { type GreenLabProps } from './GreenLab';
+type Props = GreenLabProps;
+---
+
+<GreenLab client:visible {...Astro.props} />

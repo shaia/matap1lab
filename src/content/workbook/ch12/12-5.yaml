@@ -1,0 +1,538 @@
+# Workbook of lesson 12.5 — cylindrical and spherical coordinates in triple integrals.
+# Objectives (src/course.ts):
+#   OBJ-12.5-1  pass to cylindrical coordinates in a triple integral, with the Jacobian
+#   OBJ-12.5-2  pass to spherical coordinates in a triple integral, with the Jacobian
+#   OBJ-12.5-3  choose the coordinate system that fits a given solid
+# Convention: spherical (r, θ, φ), θ from the positive z-axis (0 ≤ θ ≤ π), φ the azimuth; dV = r² sin θ dr dθ dφ.
+# Order of knowledge: chapters 1–11, 12.1–12.5 (no change of variables of 12.6, no centre of mass of 12.7: an average
+# height is ∭z dV / V). Every number recomputed with sympy in screens/tools/lesson-12-5.py.
+lesson: '12.5'
+practice:
+  - id: W-12.5-01
+    level: basic
+    objectives: [OBJ-12.5-1]
+    prompt: >-
+      $E$ הוא הגליל המלא $x^2+y^2\le4$, $0\le z\le5$. חשבו את $\iiint_E\sqrt{x^2+y^2}\,dV$.
+    answer: >-
+      $\frac{80\pi}{3}\approx83.78$.
+    solution:
+      - kind: idea
+        text: >-
+          בגליליות הגליל הוא תיבה, $0\le\theta\le2\pi$, $0\le r\le2$, $0\le z\le5$, והאינטגרנד הוא המרחק מציר $z$:
+          $\sqrt{x^2+y^2}=r$. כופלים באלמנט הנפח $r\,dr\,d\theta\,dz$.
+      - kind: computation
+        text: >-
+          האינטגרנד כפול הגורם: $r\cdot r=r^2$. לכן
+          $\iiint_E\sqrt{x^2+y^2}\,dV=\int_0^{2\pi}\!\int_0^2\!\int_0^5r^2\,dz\,dr\,d\theta$.
+      - kind: computation
+        text: >-
+          מכפלה של שלושה אינטגרלים: $\int_0^5dz=5$, $\int_0^2r^2\,dr=\frac83$, $\int_0^{2\pi}d\theta=2\pi$. ביחד
+          $5\cdot\frac83\cdot2\pi=\frac{80\pi}{3}$.
+      - kind: check
+        text: >-
+          הנפח של הגליל $20\pi$, והמרחק מהציר בגליל הוא בין 0 ל-2; לכן האינטגרל בין 0 ל-$40\pi$, וממוצע המרחק
+          $\frac{80\pi/3}{20\pi}=\frac43$, יותר מ-1, האמצע של הטווח: רוב הנפח רחוק מהציר ✓. (בלי הגורם $r$ היה יוצא
+          $\int_0^2r\,dr\cdot5\cdot2\pi=20\pi$.)
+      - kind: result
+        text: >-
+          $\frac{80\pi}{3}$.
+
+  - id: W-12.5-02
+    level: basic
+    objectives: [OBJ-12.5-2]
+    prompt: >-
+      $B$ הוא כדור היחידה $x^2+y^2+z^2\le1$. חשבו את $\iiint_Be^{\left(x^2+y^2+z^2\right)^{3/2}}\,dV$. נסו לחשוב איך
+      האינטגרל היה נראה בקרטזיות.
+    answer: >-
+      $\frac{4\pi}{3}(e-1)\approx7.20$.
+    solution:
+      - kind: idea
+        text: >-
+          בכדוריות $x^2+y^2+z^2=r^2$, ולכן האינטגרנד הוא $e^{r^3}$, והכדור הוא $0\le r\le1$, $0\le\theta\le\pi$,
+          $0\le\varphi\le2\pi$. עם הגורם $r^2\sin\theta$ מופיע בדיוק $r^2$, הנגזרת של $r^3$ (עד כדי 3).
+      - kind: computation
+        text: >-
+          $\iiint_Be^{r^3}\,dV=\int_0^{2\pi}\!\int_0^\pi\!\int_0^1e^{r^3}r^2\sin\theta\,dr\,d\theta\,d\varphi$: מכפלה של
+          שלושה אינטגרלים.
+      - kind: computation
+        text: >-
+          בהצבה $u=r^3$, $du=3r^2\,dr$: $\int_0^1e^{r^3}r^2\,dr=\frac13\int_0^1e^u\,du=\frac{e-1}{3}$.
+          $\int_0^\pi\sin\theta\,d\theta=2$, $\int_0^{2\pi}d\varphi=2\pi$.
+      - kind: computation
+        text: >-
+          ביחד: $\frac{e-1}{3}\cdot2\cdot2\pi=\frac{4\pi}{3}(e-1)$.
+      - kind: check
+        text: >-
+          בכדור $0\le r\le1$, ולכן האינטגרנד בין $e^0=1$ ל-$e$, והאינטגרל בין הנפח $\frac{4\pi}{3}$ ל-$e\cdot\frac{4\pi}{3}$.
+          אכן $\frac{4\pi}{3}(e-1)=\frac{4\pi}{3}\cdot1.718$ ✓. בקרטזיות האינטגרל הפנימי היה $\int e^{(x^2+y^2+z^2)^{3/2}}dz$,
+          שאין לו פונקציה קדומה אלמנטרית.
+      - kind: result
+        text: >-
+          $\frac{4\pi}{3}(e-1)$.
+
+  - id: W-12.5-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.5-1, OBJ-12.5-2, OBJ-12.5-3]
+    prompt: >-
+      כתבו את המשוואה של כל אחד מהמשטחים גם בקואורדינטות גליליות וגם בקואורדינטות כדוריות, ואמרו באיזו מהשתיים
+      המשוואה היא "קואורדינטה אחת שווה לקבוע".
+
+
+      (א) הגליל $x^2+y^2=4$. (ב) הספירה $x^2+y^2+z^2=4$. (ג) החרוט $z=\sqrt{x^2+y^2}$. (ד) המישור $z=1$.
+    answer: >-
+      (א) גליליות $r=2$; כדוריות $r\sin\theta=2$. (ב) גליליות $r^2+z^2=4$; כדוריות $r=2$. (ג) גליליות $z=r$;
+      כדוריות $\theta=\frac\pi4$. (ד) גליליות $z=1$; כדוריות $r\cos\theta=1$.
+    solution:
+      - kind: idea
+        text: >-
+          בגליליות $x^2+y^2=r^2$ ($r$ המרחק מציר $z$), ו-$z$ נשאר. בכדוריות $x^2+y^2+z^2=r^2$ ($r$ המרחק מהראשית),
+          $z=r\cos\theta$ והמרחק מציר $z$ הוא $r\sin\theta$. אותה אות $r$, שני מרחקים שונים.
+      - kind: computation
+        text: >-
+          (א) בגליליות $r^2=4$, כלומר $r=2$: קואורדינטה קבועה. בכדוריות $r^2\sin^2\theta=4$, כלומר $r\sin\theta=2$.
+      - kind: computation
+        text: >-
+          (ב) בגליליות $r^2+z^2=4$. בכדוריות $r^2=4$, כלומר $r=2$: קואורדינטה קבועה.
+      - kind: computation
+        text: >-
+          (ג) בגליליות $z=r$. בכדוריות $r\cos\theta=r\sin\theta$, $\tan\theta=1$, כלומר $\theta=\frac\pi4$: קואורדינטה
+          קבועה (וגם $z=r$ בגליליות הוא גבול פשוט של $z$).
+      - kind: computation
+        text: >-
+          (ד) בגליליות $z=1$: קואורדינטה קבועה. בכדוריות $r\cos\theta=1$, כלומר $r=\frac{1}{\cos\theta}$ (ל-$\theta<\frac\pi2$).
+      - kind: check
+        text: >-
+          נקודה על החרוט ועל הספירה: $(1,1,\sqrt2)$. בכדוריות $r=\sqrt{1+1+2}=2$ ✓ ו-$\cos\theta=\frac{\sqrt2}{2}$, כלומר
+          $\theta=\frac\pi4$ ✓; בגליליות $r=\sqrt2$ ו-$z=\sqrt2=r$ ✓, $r^2+z^2=4$ ✓. והנקודה $(2,0,0)$ על הגליל: בכדוריות
+          $r=2$, $\theta=\frac\pi2$, $r\sin\theta=2$ ✓.
+      - kind: result
+        text: >-
+          (א) $r=2$ / $r\sin\theta=2$; (ב) $r^2+z^2=4$ / $r=2$; (ג) $z=r$ / $\theta=\frac\pi4$; (ד) $z=1$ / $r\cos\theta=1$.
+
+  - id: W-12.5-04
+    level: mid
+    objectives: [OBJ-12.5-2]
+    prompt: >-
+      מודל של כוכב לכת: כדור ברדיוס $R$ שהצפיפות שלו יורדת באופן לינארי מ-$\rho_0$ במרכז ל-0 על פני השטח,
+      $\rho=\rho_0\left(1-\frac{r}{R}\right)$, כאשר $r$ המרחק מהמרכז.
+
+
+      (א) חשבו את המסה.
+
+
+      (ב) השוו למסה של כדור באותו גודל עם צפיפות קבועה $\rho_0$, ומצאו את הצפיפות הממוצעת.
+
+
+      (ג) לאורך כל רדיוס הצפיפות הממוצעת היא $\frac{\rho_0}{2}$. למה הצפיפות הממוצעת של הכוכב קטנה מזה?
+    answer: >-
+      (א) $M=\frac{\pi\rho_0R^3}{3}$. (ב) רבע מהמסה עם צפיפות קבועה; הצפיפות הממוצעת $\frac{\rho_0}{4}$. (ג) רוב הנפח
+      קרוב לפני השטח, שם הצפיפות קטנה: הקליפה $\frac R2\le r\le R$ מכילה $\frac78$ מהנפח.
+    solution:
+      - kind: idea
+        text: >-
+          הצפיפות תלויה רק ב-$r$, והכדור הוא תיבה בכדוריות. האינטגרלים לפי שתי הזוויות נותנים $4\pi$, ונשאר
+          $M=\int_0^R\rho(r)\,4\pi r^2\,dr$: סכום של קליפות דקות.
+      - kind: computation
+        text: >-
+          (א) $M=\int_0^{2\pi}\!\int_0^\pi\!\int_0^R\rho_0\left(1-\frac rR\right)r^2\sin\theta\,dr\,d\theta\,d\varphi
+          =4\pi\rho_0\int_0^R\left(r^2-\frac{r^3}{R}\right)dr$.
+      - kind: computation
+        text: >-
+          $\int_0^R\left(r^2-\frac{r^3}{R}\right)dr=\frac{R^3}{3}-\frac{R^3}{4}=\frac{R^3}{12}$, ולכן
+          $M=4\pi\rho_0\cdot\frac{R^3}{12}=\frac{\pi\rho_0R^3}{3}$.
+      - kind: computation
+        text: >-
+          (ב) עם צפיפות קבועה $\rho_0$ המסה $\rho_0\cdot\frac43\pi R^3$. היחס $\frac{\pi\rho_0R^3/3}{4\pi\rho_0R^3/3}=\frac14$, והצפיפות
+          הממוצעת (המסה חלקי הנפח) $\frac{\rho_0}{4}$.
+      - kind: step
+        text: >-
+          (ג) הצפיפות הממוצעת של הכוכב שוקלת כל נקודה לפי הנפח שסביבה. הנפח של הכדור $r\le\frac R2$ הוא
+          $\left(\frac12\right)^3=\frac18$ מהנפח כולו, ולכן $\frac78$ מהנפח נמצאים בקליפה $\frac R2\le r\le R$, שבה
+          $\rho\le\frac{\rho_0}{2}$. הגורם $r^2$ באלמנט הנפח הוא שנותן משקל גדול לחלק החיצוני.
+      - kind: check
+        text: >-
+          הצפיפות הממוצעת $\frac{\rho_0}{4}$ נמצאת בין 0 ל-$\rho_0$, ומתחת ל-$\frac{\rho_0}{2}$ כמו שהנימוק של (ג) צופה ✓.
+          וביחידות: $\rho_0$ (מסה לנפח) כפול $R^3$ (נפח) נותן מסה ✓.
+      - kind: result
+        text: >-
+          $M=\frac{\pi\rho_0R^3}{3}$, רבע מהמסה עם צפיפות קבועה $\rho_0$; צפיפות ממוצעת $\frac{\rho_0}{4}$.
+
+  - id: W-12.5-05
+    level: mid
+    objectives: [OBJ-12.5-1, OBJ-12.5-3]
+    prompt: >-
+      $E$ הוא הגוף שמתחת לפרבולואיד $z=4-x^2-y^2$, מעל המישור $z=0$ ומחוץ לגליל $x^2+y^2=1$ (כיפה שקדחו בה חור לאורך
+      ציר $z$).
+
+
+      (א) תארו את $E$ בקואורדינטות גליליות, וחשבו את הנפח שלו.
+
+
+      (ב) ל-$E$ צפיפות $\rho=\frac{1}{\sqrt{x^2+y^2}}$ (החומר צפוף ליד החור). חשבו את המסה שלו.
+    answer: >-
+      (א) $0\le\theta\le2\pi$, $1\le r\le2$, $0\le z\le4-r^2$; $V=\frac{9\pi}{2}\approx14.14$. (ב) $M=\frac{10\pi}{3}\approx10.47$.
+    solution:
+      - kind: idea
+        text: >-
+          כל השפה פשוטה בגליליות: דופן החור היא $r=1$, הרצפה $z=0$, והפרבולואיד $z=4-r^2$. עמודות אנכיות מ-$z=0$ עד
+          $z=4-r^2$ מעל הצל, שהוא טבעת.
+      - kind: computation
+        text: >-
+          (א) הפרבולואיד פוגש את הרצפה כש-$4-r^2=0$, ב-$r=2$, ולכן הצל הוא הטבעת $1\le r\le2$, $0\le\theta\le2\pi$, והעמודה
+          $0\le z\le4-r^2$.
+      - kind: computation
+        text: >-
+          $V=\int_0^{2\pi}\!\int_1^2\!\int_0^{4-r^2}r\,dz\,dr\,d\theta=2\pi\int_1^2\left(4r-r^3\right)dr
+          =2\pi\left[2r^2-\frac{r^4}{4}\right]_1^2=2\pi\left(4-\frac74\right)=\frac{9\pi}{2}$.
+      - kind: computation
+        text: >-
+          (ב) בגליליות $\rho=\frac1r$, והוא מבטל את $r$ של אלמנט הנפח:
+          $M=\int_0^{2\pi}\!\int_1^2\!\int_0^{4-r^2}\frac1r\cdot r\,dz\,dr\,d\theta=2\pi\int_1^2\left(4-r^2\right)dr=2\pi\left(4-\frac73\right)=\frac{10\pi}{3}$.
+      - kind: check
+        text: >-
+          (א) הכיפה כולה, $r\le2$, היא $2\pi\int_0^2\left(4r-r^3\right)dr=8\pi$, והחלק שבתוך החור, $r\le1$, הוא
+          $2\pi\left(2-\frac14\right)=\frac{7\pi}{2}$; ההפרש $8\pi-\frac{7\pi}{2}=\frac{9\pi}{2}$ ✓. גודל: הגוף נמצא מעל טבעת בשטח
+          $3\pi$ ובגובה 3 לכל היותר, ולכן $V\le9\pi$ ✓. (ב) בגוף $1\le r\le2$, ולכן $\frac12\le\rho\le1$ והמסה בין
+          $\frac12V=\frac{9\pi}{4}$ ל-$V=\frac{9\pi}{2}$; אכן $\frac{10\pi}{3}$ ביניהם ✓.
+      - kind: result
+        text: >-
+          $V=\frac{9\pi}{2}$, $M=\frac{10\pi}{3}$.
+
+  - id: W-12.5-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.5-2]
+    prompt: >-
+      נכון או לא נכון? נמקו.
+
+
+      (א) בקואורדינטות כדוריות, חצי הכדור $x^2+y^2+z^2\le4$, $x\ge0$ הוא $0\le r\le2$, $0\le\theta\le\pi$, $0\le\varphi\le\pi$.
+
+
+      (ב) הגורם $r^2\sin\theta$ שלילי בחצי הכדור התחתון, ולכן שם האינטגרל "מחסיר" נפח.
+
+
+      (ג) הגורם $r^2\sin\theta$ מתאפס על כל ציר $z$, ובכל זאת האינטגרל על כדור לא מאבד נפח.
+
+
+      (ד) $\iiint_Bz\,dV=0$ לכל כדור $B$ שמרכזו בראשית.
+    answer: >-
+      (א) לא נכון: $x\ge0$ הוא $-\frac\pi2\le\varphi\le\frac\pi2$; הטווח $0\le\varphi\le\pi$ הוא $y\ge0$. (ב) לא נכון:
+      $0\le\theta\le\pi$, ושם $\sin\theta\ge0$. (ג) נכון. (ד) נכון.
+    solution:
+      - kind: idea
+        text: >-
+          $x=r\sin\theta\cos\varphi$, $y=r\sin\theta\sin\varphi$, $z=r\cos\theta$, עם $0\le\theta\le\pi$. הסימן של $x$ נקבע
+          על ידי $\cos\varphi$, הסימן של $y$ על ידי $\sin\varphi$, והסימן של $z$ על ידי $\cos\theta$.
+      - kind: computation
+        text: >-
+          (א) לא נכון. $x\ge0$ כש-$\cos\varphi\ge0$, כלומר $-\frac\pi2\le\varphi\le\frac\pi2$ (או, עם טווח מ-0 עד $2\pi$, שני
+          החלקים $0\le\varphi\le\frac\pi2$ ו-$\frac{3\pi}{2}\le\varphi\le2\pi$). $0\le\varphi\le\pi$ הוא $\sin\varphi\ge0$,
+          כלומר $y\ge0$: חצי כדור אחר, באותו נפח.
+      - kind: computation
+        text: >-
+          (ב) לא נכון. בחצי התחתון $\frac\pi2<\theta\le\pi$, ושם $\sin\theta\ge0$; מה שמחליף סימן הוא $\cos\theta$, כלומר $z$.
+          אלמנט הנפח הוא נפח, ולכן אף פעם לא שלילי.
+      - kind: computation
+        text: >-
+          (ג) נכון. ציר $z$ הוא קו, ולקו אין נפח. התאים שנוגעים בציר הם "פרוסות עוגה" דקות שהצלע $r\sin\theta\,\Delta\varphi$
+          שלהן קטנה, והנפח שלהן שואף ל-0, אבל הם עדיין נספרים.
+      - kind: computation
+        text: >-
+          (ד) נכון. $\iiint_Bz\,dV=\int_0^R\!r^3\,dr\cdot\int_0^\pi\cos\theta\sin\theta\,d\theta\cdot2\pi$, ו-$\int_0^\pi\cos\theta\sin\theta\,d\theta=\left[\frac{\sin^2\theta}{2}\right]_0^\pi=0$.
+      - kind: check
+        text: >-
+          (א) הנקודה $(-1,1,0)$ נמצאת בכדור, עם $x<0$, אבל $\varphi=\frac{3\pi}{4}$ שלה בתוך $[0,\pi]$: הטווח הזה מכיל
+          נקודות עם $x<0$ ✓. (ד) סימטריה: לכל נקודה $(x,y,z)$ בכדור גם $(x,y,-z)$ בכדור, והערכים של $z$ מתבטלים ✓.
+      - kind: result
+        text: >-
+          (א) לא נכון. (ב) לא נכון. (ג) נכון. (ד) נכון.
+
+  - id: W-12.5-07
+    level: mid
+    objectives: [OBJ-12.5-2, OBJ-12.5-3]
+    prompt: >-
+      $E$ הוא החלק של הכדור $x^2+y^2+z^2\le4$ שמתחת לחרוט $z=\sqrt3\sqrt{x^2+y^2}$ ומעל החרוט $z=\frac{1}{\sqrt3}\sqrt{x^2+y^2}$.
+      תארו את $E$ בקואורדינטות כדוריות וחשבו את הנפח שלו.
+    answer: >-
+      $0\le r\le2$, $\frac\pi6\le\theta\le\frac\pi3$, $0\le\varphi\le2\pi$; $V=\frac{8\pi}{3}\left(\sqrt3-1\right)\approx6.13$.
+    solution:
+      - kind: idea
+        text: >-
+          כל חרוט שקודקודו בראשית סביב ציר $z$ הוא זווית קבועה מציר $z$. מוצאים את שתי הזוויות, והגוף הוא "תיבה" בכדוריות.
+      - kind: computation
+        text: >-
+          על החרוט $z=\sqrt3\sqrt{x^2+y^2}$: $r\cos\theta=\sqrt3\,r\sin\theta$, $\tan\theta=\frac{1}{\sqrt3}$, $\theta=\frac\pi6$.
+          על החרוט $z=\frac{1}{\sqrt3}\sqrt{x^2+y^2}$: $\tan\theta=\sqrt3$, $\theta=\frac\pi3$.
+      - kind: step
+        text: >-
+          "מתחת" לחרוט הצר (רחוק יותר מציר $z$) הוא $\theta\ge\frac\pi6$, ו"מעל" החרוט הרחב הוא $\theta\le\frac\pi3$. לכן
+          $0\le r\le2$, $\frac\pi6\le\theta\le\frac\pi3$, $0\le\varphi\le2\pi$.
+      - kind: computation
+        text: >-
+          $V=\int_0^2r^2\,dr\cdot\int_{\pi/6}^{\pi/3}\sin\theta\,d\theta\cdot2\pi=\frac83\left(\cos\frac\pi6-\cos\frac\pi3\right)2\pi
+          =\frac83\cdot\frac{\sqrt3-1}{2}\cdot2\pi=\frac{8\pi}{3}\left(\sqrt3-1\right)$.
+      - kind: check
+        text: >-
+          הגוף הוא ההפרש בין שני "גביעי גלידה" ברדיוס 2: עם $\theta\le\frac\pi3$ הנפח $\frac{16\pi}{3}\left(1-\frac12\right)$
+          ועם $\theta\le\frac\pi6$ הנפח $\frac{16\pi}{3}\left(1-\frac{\sqrt3}{2}\right)$. ההפרש $\frac{16\pi}{3}\cdot\frac{\sqrt3-1}{2}$, אותו
+          מספר ✓. והוא קטן מחצי הכדור, $\frac{16\pi}{3}\approx16.8$ ✓.
+      - kind: result
+        text: >-
+          $V=\frac{8\pi}{3}\left(\sqrt3-1\right)$.
+
+  - id: W-12.5-08
+    level: exam
+    objectives: [OBJ-12.5-1, OBJ-12.5-2, OBJ-12.5-3]
+    prompt: >-
+      המישור $z=1$ חותך מהכדור $x^2+y^2+z^2\le4$ "כיפה": החלק שבו $z\ge1$.
+
+
+      (א) כתבו את הנפח של הכיפה כאינטגרל משולש בקואורדינטות גליליות, וחשבו אותו.
+
+
+      (ב) כתבו אותו גם בקואורדינטות כדוריות, וחשבו.
+
+
+      (ג) איזו מערכת נוחה יותר כאן, ולמה?
+    answer: >-
+      (א) $\int_0^{2\pi}\!\int_0^{\sqrt3}\!\int_1^{\sqrt{4-r^2}}r\,dz\,dr\,d\theta=\frac{5\pi}{3}$. (ב)
+      $\int_0^{2\pi}\!\int_0^{\pi/3}\!\int_{1/\cos\theta}^{2}r^2\sin\theta\,dr\,d\theta\,d\varphi=\frac{5\pi}{3}$. (ג) גליליות:
+      הגבולות פשוטים יותר והאינטגרל קל יותר.
+    solution:
+      - kind: idea
+        text: >-
+          בגליליות: עמודות מ-$z=1$ עד הספירה $z=\sqrt{4-r^2}$, מעל העיגול שבו הן נפגשות. בכדוריות: קרניים מהראשית, שנכנסות
+          לכיפה במישור $r\cos\theta=1$ ויוצאות בספירה $r=2$.
+      - kind: computation
+        text: >-
+          (א) המישור והספירה נפגשים כש-$r^2+1=4$, כלומר ב-$r=\sqrt3$. הנפח:
+          $2\pi\int_0^{\sqrt3}\left(\sqrt{4-r^2}-1\right)r\,dr=2\pi\left(\left[-\frac{(4-r^2)^{3/2}}{3}\right]_0^{\sqrt3}-\frac32\right)
+          =2\pi\left(\frac{8-1}{3}-\frac32\right)=2\pi\cdot\frac56=\frac{5\pi}{3}$.
+      - kind: computation
+        text: >-
+          (ב) המישור הוא $r=\frac{1}{\cos\theta}$. הקרן פוגשת את הכיפה כש-$\frac{1}{\cos\theta}\le2$, כלומר
+          $\cos\theta\ge\frac12$, $0\le\theta\le\frac\pi3$. הנפח:
+          $2\pi\int_0^{\pi/3}\frac{8-\cos^{-3}\theta}{3}\sin\theta\,d\theta=\frac{2\pi}{3}\left[8\left(1-\cos\frac\pi3\right)-\int_0^{\pi/3}\frac{\sin\theta}{\cos^3\theta}\,d\theta\right]$.
+      - kind: computation
+        text: >-
+          בהצבה $u=\cos\theta$: $\int_0^{\pi/3}\frac{\sin\theta}{\cos^3\theta}\,d\theta=\int_{1/2}^1u^{-3}\,du=\left[-\frac{1}{2u^2}\right]_{1/2}^1=-\frac12+2=\frac32$.
+          לכן הנפח $\frac{2\pi}{3}\left(4-\frac32\right)=\frac{2\pi}{3}\cdot\frac52=\frac{5\pi}{3}$.
+      - kind: step
+        text: >-
+          (ג) בשתי המערכות הגבולות נכונים, אבל בגליליות שני הגבולות של $z$ פשוטים, והאינטגרל אחד בהצבה; בכדוריות המישור
+          נותן גבול $\frac{1}{\cos\theta}$ לא נוח ואינטגרל נוסף בהצבה. המישור $z=1$ הוא "קואורדינטה קבועה" בגליליות ולא
+          בכדוריות.
+      - kind: check
+        text: >-
+          הנוסחה לנפח של כיפה בגובה $h$ מכדור ברדיוס $R$, $\frac{\pi h^2(3R-h)}{3}$, עם $h=1$ ו-$R=2$, נותנת $\frac{5\pi}{3}$ ✓.
+          והגבולות: הנקודה $(0,0,1.5)$ בכיפה, ובגליליות $r=0$, $1\le1.5\le2$ ✓; בכדוריות $r=1.5$, $\theta=0$, $1\le1.5\le2$ ✓.
+      - kind: result
+        text: >-
+          $\frac{5\pi}{3}$ בשתי המערכות; הגליליות נוחות יותר.
+
+  - id: W-12.5-09
+    level: exam
+    objectives: [OBJ-12.5-1, OBJ-12.5-2]
+    prompt: >-
+      $H$ הוא חצי הכדור העליון $x^2+y^2+z^2\le4$, $z\ge0$.
+
+
+      (א) חשבו את $\iiint_Hz\,dV$ בקואורדינטות כדוריות.
+
+
+      (ב) חשבו אותו שוב בקואורדינטות גליליות.
+
+
+      (ג) הגובה הממוצע של נקודה ב-$H$ הוא $\frac{1}{V}\iiint_Hz\,dV$, כאשר $V$ הנפח. חשבו אותו. האם הוא מעל או מתחת
+      לאמצע הגובה, 1? למה?
+    answer: >-
+      (א) $4\pi$. (ב) $4\pi$. (ג) $V=\frac{16\pi}{3}$ והגובה הממוצע $\frac34$, מתחת ל-1: רוב הנפח של חצי הכדור קרוב
+      לבסיס הרחב.
+    solution:
+      - kind: idea
+        text: >-
+          בכדוריות $H$ הוא $0\le r\le2$, $0\le\theta\le\frac\pi2$, $0\le\varphi\le2\pi$, ו-$z=r\cos\theta$. בגליליות:
+          עמודות מ-$z=0$ עד $z=\sqrt{4-r^2}$ מעל העיגול $r\le2$.
+      - kind: computation
+        text: >-
+          (א) האינטגרנד כפול הגורם: $r\cos\theta\cdot r^2\sin\theta=r^3\cos\theta\sin\theta$. $\int_0^2r^3\,dr=4$,
+          $\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta=\left[\frac{\sin^2\theta}{2}\right]_0^{\pi/2}=\frac12$, $\int_0^{2\pi}d\varphi=2\pi$.
+          ביחד $4\cdot\frac12\cdot2\pi=4\pi$.
+      - kind: computation
+        text: >-
+          (ב) $\int_0^{2\pi}\!\int_0^2\!\int_0^{\sqrt{4-r^2}}z\,r\,dz\,dr\,d\theta=2\pi\int_0^2\frac{4-r^2}{2}\,r\,dr
+          =\pi\left[2r^2-\frac{r^4}{4}\right]_0^2=\pi(8-4)=4\pi$.
+      - kind: computation
+        text: >-
+          (ג) $V=\frac12\cdot\frac43\pi\cdot2^3=\frac{16\pi}{3}$, והגובה הממוצע $\frac{4\pi}{16\pi/3}=\frac34$.
+      - kind: step
+        text: >-
+          $\frac34<1$: החתך האופקי של חצי הכדור בגובה $z$ הוא עיגול בשטח $\pi\left(4-z^2\right)$, גדול ליד הבסיס וקטן
+          ליד הקודקוד. יש יותר נפח למטה, והממוצע יורד.
+      - kind: check
+        text: >-
+          שני החישובים של (א) ו-(ב) מסכימים ✓. ובפרוסות: $\int_0^2z\cdot\pi\left(4-z^2\right)dz=\pi(8-4)=4\pi$ ✓. הגובה הממוצע
+          בין 0 ל-2 ✓.
+      - kind: result
+        text: >-
+          $\iiint_Hz\,dV=4\pi$; הגובה הממוצע $\frac34$.
+
+  - id: W-12.5-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-12.5-1, OBJ-12.5-3]
+    prompt: >-
+      סטודנטית מחשבת את הנפח של החלק של הכדור $x^2+y^2+z^2\le9$ שבתוך הגליל $x^2+y^2\le4$. היא כותבת: "בכדוריות
+      הגליל הוא $r\le2$, ולכן הנפח $\int_0^{2\pi}\!\int_0^\pi\!\int_0^2r^2\sin\theta\,dr\,d\theta\,d\varphi=\frac{32\pi}{3}$."
+
+
+      (א) מה הגוף שהיא חישבה בפועל, ואיפה הטעות?
+
+
+      (ב) חשבו את הנפח הנכון.
+
+
+      (ג) בדקו את התשובה בעזרת שני גופים פשוטים שמכילים את הגוף או מוכלים בו.
+    answer: >-
+      (א) היא חישבה את הכדור ברדיוס 2; בכדוריות $r$ הוא המרחק מהראשית, והגליל הוא $r\sin\theta\le2$. (ב)
+      $\frac{4\pi}{3}\left(27-5\sqrt5\right)\approx66.27$. (ג) בין $\frac{32\pi}{3}\approx33.5$ ל-$24\pi\approx75.4$.
+    solution:
+      - kind: idea
+        text: >-
+          ה-$r$ של כדוריות הוא המרחק מהראשית, וה-$r$ של גליליות הוא המרחק מציר $z$. דופן הגליל היא "קואורדינטה קבועה"
+          רק בגליליות.
+      - kind: step
+        text: >-
+          (א) בכדוריות $r\le2$ הוא הכדור $x^2+y^2+z^2\le4$, ו-$\frac{32\pi}{3}$ הוא הנפח שלו. הגליל $x^2+y^2\le4$ בכדוריות
+          הוא $r\sin\theta\le2$; היא לקחה את ה-$r$ של הגליליות לתוך הכדוריות.
+      - kind: computation
+        text: >-
+          (ב) בגליליות: הדופן $r=2$, והספירה $x^2+y^2+z^2=9$ נותנת $-\sqrt{9-r^2}\le z\le\sqrt{9-r^2}$. הגבולות:
+          $0\le\theta\le2\pi$, $0\le r\le2$.
+      - kind: computation
+        text: >-
+          $V=2\pi\int_0^2 2\sqrt{9-r^2}\,r\,dr=4\pi\left[-\frac{(9-r^2)^{3/2}}{3}\right]_0^2=\frac{4\pi}{3}\left(27-5^{3/2}\right)=\frac{4\pi}{3}\left(27-5\sqrt5\right)$,
+          בהצבה $u=9-r^2$.
+      - kind: check
+        text: >-
+          (ג) הכדור ברדיוס 2 מוכל בגוף (הוא בתוך הגליל ובתוך הכדור ברדיוס 3), ולכן $V\ge\frac{32\pi}{3}\approx33.5$. הגוף
+          מוכל בגליל $r\le2$, $-3\le z\le3$, ולכן $V\le\pi\cdot4\cdot6=24\pi\approx75.4$. ואכן $66.27$ בין שניהם ✓. בגליל הדופן
+          פוגשת את הספירה בגובה $z=\pm\sqrt5\approx\pm2.24$, כך שהגוף ממלא את רוב הגליל, והנפח קרוב לחסם העליון ✓.
+      - kind: result
+        text: >-
+          $V=\frac{4\pi}{3}\left(27-5\sqrt5\right)\approx66.27$.
+
+challenge:
+  - id: W-12.5-c1
+    stars: 1
+    objectives: [OBJ-12.5-1, OBJ-12.5-2, OBJ-12.5-3]
+    prompt: >-
+      $E$ הוא הגוף שבתוך הספירה $x^2+y^2+z^2=16$ ומחוץ לגליל $x^2+y^2=4$ (כדור שקדחו בו חור גלילי לאורך ציר $z$).
+
+
+      (א) כתבו את הנפח של $E$ כאינטגרל משולש בקואורדינטות גליליות, וכאינטגרל משולש בקואורדינטות כדוריות.
+
+
+      (ב) חשבו את הנפח בשתי הדרכים.
+
+
+      (ג) הגובה של החור (אורך הדופן הגלילית שנשארה) הוא $h$. הראו ש-$V=\frac{\pi h^3}{6}$.
+    answer: >-
+      (א) גליליות: $0\le\theta\le2\pi$, $2\le r\le4$, $-\sqrt{16-r^2}\le z\le\sqrt{16-r^2}$; כדוריות: $0\le\varphi\le2\pi$,
+      $\frac\pi6\le\theta\le\frac{5\pi}{6}$, $\frac{2}{\sin\theta}\le r\le4$. (ב) $V=32\sqrt3\,\pi\approx174.1$. (ג)
+      $h=2\sqrt{12}=4\sqrt3$, ו-$\frac{\pi(4\sqrt3)^3}{6}=32\sqrt3\,\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          בגליליות הדופן של החור היא $r=2$ והספירה נותנת את הגבולות של $z$. בכדוריות הדופן היא $r\sin\theta=2$: הקרן
+          נכנסת לגוף בדופן ויוצאת בספירה $r=4$, ורק הקרניים שבהן $\frac{2}{\sin\theta}\le4$ פוגשות את הגוף.
+      - kind: computation
+        text: >-
+          (א) גליליות: $V=\int_0^{2\pi}\!\int_2^4\!\int_{-\sqrt{16-r^2}}^{\sqrt{16-r^2}}r\,dz\,dr\,d\theta$. כדוריות:
+          $\frac{2}{\sin\theta}\le4$ כש-$\sin\theta\ge\frac12$, כלומר $\frac\pi6\le\theta\le\frac{5\pi}{6}$, ו-
+          $V=\int_0^{2\pi}\!\int_{\pi/6}^{5\pi/6}\!\int_{2/\sin\theta}^{4}r^2\sin\theta\,dr\,d\theta\,d\varphi$.
+      - kind: computation
+        text: >-
+          (ב) בגליליות: $V=2\pi\int_2^42r\sqrt{16-r^2}\,dr=2\pi\left[-\frac{2(16-r^2)^{3/2}}{3}\right]_2^4=2\pi\cdot\frac23\cdot12^{3/2}$.
+          $12^{3/2}=12\sqrt{12}=24\sqrt3$, ולכן $V=2\pi\cdot16\sqrt3=32\sqrt3\,\pi$.
+      - kind: computation
+        text: >-
+          בכדוריות: האינטגרל לפי $r$ נותן $\frac13\left(64-\frac{8}{\sin^3\theta}\right)\sin\theta=\frac13\left(64\sin\theta-\frac{8}{\sin^2\theta}\right)$.
+          $\int_{\pi/6}^{5\pi/6}64\sin\theta\,d\theta=64\left(\cos\frac\pi6-\cos\frac{5\pi}{6}\right)=64\sqrt3$, ו-
+          $\int_{\pi/6}^{5\pi/6}\frac{d\theta}{\sin^2\theta}=\left[-\frac{\cos\theta}{\sin\theta}\right]_{\pi/6}^{5\pi/6}=\sqrt3+\sqrt3=2\sqrt3$:
+          לפי כלל המנה, $\left(\frac{\cos\theta}{\sin\theta}\right)'=\frac{-\sin^2\theta-\cos^2\theta}{\sin^2\theta}=-\frac{1}{\sin^2\theta}$,
+          ולכן $-\frac{\cos\theta}{\sin\theta}$ היא פונקציה קדומה של $\frac{1}{\sin^2\theta}$.
+          לכן $V=\frac{2\pi}{3}\left(64\sqrt3-16\sqrt3\right)=\frac{2\pi}{3}\cdot48\sqrt3=32\sqrt3\,\pi$.
+      - kind: computation
+        text: >-
+          (ג) הדופן $r=2$ פוגשת את הספירה בגובה $z=\pm\sqrt{16-4}=\pm\sqrt{12}$, ולכן $h=2\sqrt{12}=4\sqrt3$, ו-
+          $\frac{\pi h^3}{6}=\frac{\pi\cdot64\cdot3\sqrt3}{6}=32\sqrt3\,\pi$.
+      - kind: check
+        text: >-
+          שתי המערכות נותנות אותו מספר ✓. והגודל: הנפח קטן מהכדור כולו, $\frac{256\pi}{3}\approx268.1$, ומה שהוסר
+          ($\approx94$) קטן מהגליל $r\le2$ בגובה 8, $32\pi\approx100.5$, שמכיל אותו ✓.
+      - kind: result
+        text: >-
+          $V=32\sqrt3\,\pi\approx174.1$.
+    source:
+      name: 'G. Strang, E. Herman, Calculus Volume 3 (OpenStax)'
+      year: 2016
+      problem: 'Section 5.5 (Triple Integrals in Cylindrical and Spherical Coordinates), exercise 291; the book measures the polar angle φ from the z-axis (here θ); the computation in both systems and part (c) added'
+      url: https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates
+      verified: '2026-12-01'
+      adapted: true
+
+  - id: W-12.5-c2
+    stars: 1
+    objectives: [OBJ-12.5-2, OBJ-12.5-3]
+    prompt: >-
+      $E$ הוא הגוף שמתואר בקואורדינטות כדוריות ($\theta$ מציר $z$ החיובי) על ידי $1\le r\le1+\cos\theta$.
+
+
+      (א) לאילו ערכים של $\theta$ יש ב-$E$ נקודות? תארו את החתך של $E$ בחצי מישור שעובר דרך ציר $z$, ושרטטו אותו.
+
+
+      (ב) חשבו את הנפח של $E$.
+
+
+      (ג) בדקו את התשובה בדרך אחרת: הגוף $0\le r\le1+\cos\theta$ פחות חלק של כדור היחידה.
+    answer: >-
+      (א) $0\le\theta\le\frac\pi2$: בחצי המרחב $z\ge0$, בין הספירה $r=1$ למשטח $r=1+\cos\theta$; על ציר $z$ העובי 1
+      (מ-$r=1$ עד $r=2$), והוא יורד ל-0 במישור $xy$. (ב) $\frac{11\pi}{6}$. (ג) $\frac{5\pi}{2}-\frac{2\pi}{3}=\frac{11\pi}{6}$.
+    solution:
+      - kind: idea
+        text: >-
+          לכל כיוון $(\theta,\varphi)$ הקרן מהראשית נמצאת ב-$E$ בין $r=1$ ל-$r=1+\cos\theta$, ולכן יש נקודות רק כש-$1+\cos\theta\ge1$.
+          הגבולות כבר נתונים בכדוריות, ונשאר לחשב עם $r^2\sin\theta$.
+      - kind: computation
+        text: >-
+          (א) $1\le1+\cos\theta$ כש-$\cos\theta\ge0$, כלומר $0\le\theta\le\frac\pi2$: $E$ נמצא מעל המישור $xy$. בחצי המישור
+          של אזימוט קבוע החתך הוא האזור שבין רבע מעגל היחידה לבין הקרדיואידה $r=1+\cos\theta$ (שיעור 2.3, עם $\theta$
+          הזווית מהציר האנכי): על ציר $z$ ($\theta=0$) מ-$r=1$ עד $r=2$, ובמישור $xy$ ($\theta=\frac\pi2$) שני הגבולות
+          נפגשים ב-$r=1$. $\varphi$ חופשית, ולכן $E$ הוא גוף סיבוב סביב ציר $z$: "כיפה" עבה על החצי העליון של ספרת היחידה.
+      - kind: computation
+        text: >-
+          (ב) $V=\int_0^{2\pi}\!\int_0^{\pi/2}\!\int_1^{1+\cos\theta}r^2\sin\theta\,dr\,d\theta\,d\varphi
+          =\frac{2\pi}{3}\int_0^{\pi/2}\left[(1+\cos\theta)^3-1\right]\sin\theta\,d\theta$.
+      - kind: computation
+        text: >-
+          בהצבה $u=1+\cos\theta$, $du=-\sin\theta\,d\theta$ ($u$ יורד מ-2 ל-1): $\int_0^{\pi/2}(1+\cos\theta)^3\sin\theta\,d\theta=\int_1^2u^3\,du=\frac{16-1}{4}=\frac{15}{4}$,
+          ו-$\int_0^{\pi/2}\sin\theta\,d\theta=1$. לכן $V=\frac{2\pi}{3}\left(\frac{15}{4}-1\right)=\frac{2\pi}{3}\cdot\frac{11}{4}=\frac{11\pi}{6}$.
+      - kind: check
+        text: >-
+          (ג) הגוף $0\le r\le1+\cos\theta$, $0\le\theta\le\frac\pi2$ מכיל את חצי כדור היחידה העליון, ו-$E$ הוא ההפרש ביניהם.
+          הנפח שלו $\frac{2\pi}{3}\int_0^{\pi/2}(1+\cos\theta)^3\sin\theta\,d\theta=\frac{2\pi}{3}\cdot\frac{15}{4}=\frac{5\pi}{2}$, וחצי
+          הכדור $\frac{2\pi}{3}$: $\frac{5\pi}{2}-\frac{2\pi}{3}=\frac{11\pi}{6}$ ✓. וגודל: $E$ בתוך חצי הכדור $r\le2$, $z\ge0$,
+          שנפחו $\frac{16\pi}{3}\approx16.8$, ו-$\frac{11\pi}{6}\approx5.76$ ✓.
+      - kind: result
+        text: >-
+          $\frac{11\pi}{6}$.
+    source:
+      name: 'J. Feldman, A. Rechnitzer, E. Yeager, CLP-3 Multivariable Calculus (LibreTexts edition)'
+      year: 2022
+      problem: 'Section 3.7 (Triple Integrals in Spherical Coordinates), Stage 2 exercise 7 (the region 1 ≤ ρ ≤ 1 + cos φ: picture and volume); written in the course letters (θ for the book''s φ), part (c) added'
+      url: https://math.libretexts.org/Bookshelves/Calculus/CLP-3_Multivariable_Calculus_(Feldman_Rechnitzer_and_Yeager)/03%3A_Multiple_Integrals/3.07%3A_Triple_Integrals_in_Spherical_Coordinates
+      verified: '2026-12-01'
+      adapted: true

@@ -1,0 +1,491 @@
+# Workbook of lesson 12.7 — applications: area, volume, centre of mass, moment of inertia.
+# Objectives (src/course.ts):
+#   OBJ-12.7-1  compute areas and volumes with double and triple integrals
+#   OBJ-12.7-2  compute the mass and the centre of mass of a body with a given density
+#   OBJ-12.7-3  compute a moment of inertia about an axis
+# Order of knowledge: chapters 1–11 and 12.1–12.7 (no Green's theorem, no surface integrals, no parallel-axis theorem).
+# Every number recomputed with sympy in screens/tools/lesson-12-7.py.
+lesson: '12.7'
+practice:
+  - id: W-12.7-01
+    level: basic
+    objectives: [OBJ-12.7-1]
+    prompt: >-
+      $D$ הוא התחום שבין הישר $y=\frac x2$ לעקום $y=\sqrt x$, כש-$0\le x\le4$.
+
+
+      (א) חשבו את השטח של $D$ כאינטגרל כפול, פעם ברצועות אנכיות ופעם ברצועות אופקיות.
+
+
+      (ב) חשבו את הנפח של הגוף שמעל $D$ ומתחת למישור $z=x$.
+    answer: >-
+      (א) $\frac43$ בשני הסדרים. (ב) $\frac{32}{15}$.
+    solution:
+      - kind: idea
+        text: >-
+          השטח הוא $\iint_D1\,dA$, והנפח הוא $\iint_D\left(h_2-h_1\right)dA$, העליון פחות התחתון, עם המשטח העליון $h_2=x$ והתחתון
+          $h_1=0$. קודם מתארים את $D$ בשני הסדרים.
+      - kind: step
+        text: >-
+          ב-$0<x<4$, $\sqrt x>\frac x2$ (למשל ב-$x=1$: $1>\frac12$), והם נחתכים ב-$x=0$ וב-$x=4$. לפי $x$: $0\le x\le4$,
+          $\frac x2\le y\le\sqrt x$. לפי $y$: $y=\sqrt x$ פירושו $x=y^2$, ו-$y=\frac x2$ פירושו $x=2y$, ולכן $0\le y\le2$,
+          $y^2\le x\le2y$.
+      - kind: computation
+        text: >-
+          (א) ברצועות אנכיות: $\int_0^4\left(\sqrt x-\frac x2\right)dx=\frac23\cdot8-4=\frac43$. ברצועות אופקיות:
+          $\int_0^2\left(2y-y^2\right)dy=4-\frac83=\frac43$.
+      - kind: computation
+        text: >-
+          (ב) $V=\iint_Dx\,dA=\int_0^4x\left(\sqrt x-\frac x2\right)dx=\int_0^4\left(x^{3/2}-\frac{x^2}{2}\right)dx=\frac25\cdot32-\frac{64}{6}$,
+          כלומר $\frac{64}{5}-\frac{32}{3}=\frac{32}{15}$.
+      - kind: check
+        text: >-
+          בסדר השני: $\int_0^2\!\int_{y^2}^{2y}x\,dx\,dy=\int_0^2\frac{4y^2-y^4}{2}\,dy=\frac{16}{3}-\frac{16}{5}=\frac{32}{15}$ ✓. וגם:
+          $\frac{V}{A}=\frac{32/15}{4/3}=\frac85$ הוא הגובה הממוצע $x$ מעל $D$, בין 0 ל-4 ✓.
+      - kind: result
+        text: >-
+          (א) $A=\frac43$. (ב) $V=\frac{32}{15}$.
+
+  - id: W-12.7-02
+    level: basic
+    objectives: [OBJ-12.7-2]
+    prompt: >-
+      לוח דק תופס את המלבן $0\le x\le1$, $0\le y\le2$, וצפיפותו $\rho(x,y)=xy+1$. חשבו את המסה שלו ואת מרכז המסה.
+    answer: >-
+      $M=3$, $(\bar x,\bar y)=\left(\frac59,\frac{10}{9}\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          $M=\iint_D\rho\,dA$, $\bar x=\frac1M\iint_Dx\,\rho\,dA$, $\bar y=\frac1M\iint_Dy\,\rho\,dA$. על מלבן כל איבר שהוא מכפלה של
+          פונקציה של $x$ בפונקציה של $y$ מתפרק למכפלה של שני אינטגרלים חד-ממדיים.
+      - kind: computation
+        text: >-
+          $M=\int_0^1x\,dx\int_0^2y\,dy+\int_0^1\!\int_0^21\,dy\,dx=\frac12\cdot2+2=3$.
+      - kind: computation
+        text: >-
+          $\iint_Dx\,\rho\,dA=\iint_D\left(x^2y+x\right)dA=\frac13\cdot2+\frac12\cdot2=\frac53$, ולכן $\bar x=\frac{5/3}{3}=\frac59$.
+      - kind: computation
+        text: >-
+          $\iint_Dy\,\rho\,dA=\iint_D\left(xy^2+y\right)dA=\frac12\cdot\frac83+1\cdot2=\frac{10}{3}$, ולכן $\bar y=\frac{10/3}{3}=\frac{10}{9}$.
+      - kind: check
+        text: >-
+          בצפיפות אחידה המרכז היה $\left(\frac12,1\right)$. הצפיפות $xy+1$ גדלה לכיוון הפינה $(1,2)$, והמרכז זז לשם: $\frac59>\frac12$ ו-$\frac{10}{9}>1$ ✓.
+          ושני הערכים בטווח, $0\le\frac59\le1$ ו-$0\le\frac{10}9\le2$ ✓.
+      - kind: result
+        text: >-
+          $M=3$, ומרכז המסה $\left(\frac59,\frac{10}{9}\right)$.
+
+  - id: W-12.7-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.7-2]
+    prompt: >-
+      בלי לחשב אינטגרלים, קבעו בכל סעיף אם $\bar x=0$, אם $\bar y=0$, ומה הסימן של כל אחד מהם כשהוא לא אפס. נמקו.
+
+
+      (א) העיגול $x^2+y^2\le4$ עם הצפיפות $\rho=1+y^2$.
+
+
+      (ב) הריבוע $[-1,1]\times[-1,1]$ עם הצפיפות $\rho=e^x$.
+
+
+      (ג) חצי העיגול $x^2+y^2\le4$, $y\ge0$, בצפיפות אחידה.
+    answer: >-
+      (א) $\bar x=\bar y=0$. (ב) $\bar y=0$, $\bar x>0$. (ג) $\bar x=0$, $\bar y>0$.
+    solution:
+      - kind: idea
+        text: >-
+          סימטריה ביחס לישר נותנת את מרכז המסה עליו רק כש**גם** הצורה **וגם** הצפיפות לא משתנות בשיקוף. כשהסימטריה חסרה, מרכז
+          המסה זז לכיוון הצד הכבד יותר.
+      - kind: step
+        text: >-
+          (א) העיגול סימטרי ביחס לשני הצירים. $\rho(-x,y)=1+y^2=\rho(x,y)$, ולכן $\bar x=0$; $\rho(x,-y)=1+(-y)^2=\rho(x,y)$, ולכן
+          $\bar y=0$. הצפיפות לא אחידה, אבל היא סימטרית: היא כבדה למעלה ולמטה באותה מידה.
+      - kind: step
+        text: >-
+          (ב) $\rho=e^x$ לא תלויה ב-$y$, והריבוע סימטרי ביחס לציר $x$: $\bar y=0$. אבל $e^x$ גדולה מימין ($e^x>1>e^{-x}$ ב-$x>0$):
+          כל תא מימין לציר $y$ כבד מהתאום שלו משמאל, ולכן $\bar x>0$.
+      - kind: step
+        text: >-
+          (ג) חצי העיגול סימטרי ביחס לציר $y$ והצפיפות אחידה: $\bar x=0$. כל הלוח ב-$y\ge0$, ולכן $\bar y\ge0$, ולמעשה $\bar y>0$
+          כי כל השטח, חוץ מהקוטר שעל ציר $x$, נמצא מעל $y=0$ ממש.
+      - kind: check
+        text: >-
+          (ב) בחישוב: $\bar x=\frac{\int_{-1}^1xe^x\,dx}{\int_{-1}^1e^x\,dx}=\frac{2/e}{e-1/e}=\frac{2}{e^2-1}\approx0.31$ (אינטגרציה בחלקים:
+          $\int xe^x\,dx=(x-1)e^x$), חיובי ובטווח $[-1,1]$ ✓.
+      - kind: result
+        text: >-
+          (א) $\bar x=\bar y=0$. (ב) $\bar y=0$ ו-$\bar x>0$. (ג) $\bar x=0$ ו-$\bar y>0$.
+
+  - id: W-12.7-04
+    level: mid
+    objectives: [OBJ-12.7-1]
+    prompt: >-
+      המישור $z=1$ חותך מהכדור $x^2+y^2+z^2\le4$ "כיפה": החלק שמעל המישור. חשבו את הנפח של הכיפה כאינטגרל כפול של העליון
+      פחות התחתון, בקואורדינטות קוטביות.
+    answer: >-
+      $\frac{5\pi}{3}$.
+    solution:
+      - kind: idea
+        text: >-
+          מעל כל נקודה של ההיטל $D$ העמודה מ-$z=1$ עד הספירה, $z=\sqrt{4-x^2-y^2}$. ההיטל הוא העיגול שבו הספירה נמצאת מעל
+          המישור, והגובה תלוי רק ב-$r$: קוטביות.
+      - kind: step
+        text: >-
+          הספירה פוגשת את המישור כש-$x^2+y^2+1=4$, כלומר $r=\sqrt3$. לכן $D$: $0\le r\le\sqrt3$, $0\le\theta\le2\pi$, והגובה
+          $\sqrt{4-r^2}-1$ (חיובי ב-$r<\sqrt3$).
+      - kind: computation
+        text: >-
+          $V=\int_0^{2\pi}\!\int_0^{\sqrt3}\left(\sqrt{4-r^2}-1\right)r\,dr\,d\theta$. החלק הראשון בהצבה $t=4-r^2$, $r\,dr=-\frac12dt$,
+          מ-$t=4$ עד $t=1$: $\frac12\int_1^4\sqrt t\,dt=\frac13\left(8-1\right)=\frac73$. החלק השני: $\int_0^{\sqrt3}r\,dr=\frac32$.
+      - kind: computation
+        text: >-
+          $V=2\pi\left(\frac73-\frac32\right)=2\pi\cdot\frac56=\frac{5\pi}{3}$.
+      - kind: check
+        text: >-
+          בפרוסות (שיעור 8.5): בגובה $z$ החתך עיגול ברדיוס $\sqrt{4-z^2}$, ו-$\int_1^2\pi\left(4-z^2\right)dz=\pi\left(4-\frac73\right)=\frac{5\pi}{3}$ ✓.
+          טעות נפוצה היא לשכוח את "פחות התחתון": $2\pi\cdot\frac73=\frac{14\pi}{3}$ הוא הנפח מתחת לספירה עד $z=0$, כולל הגליל
+          שמתחת לכיפה.
+      - kind: result
+        text: >-
+          $V=\frac{5\pi}{3}\approx5.24$.
+
+  - id: W-12.7-05
+    level: mid
+    objectives: [OBJ-12.7-2]
+    prompt: >-
+      לוח דק תופס את חצי הטבעת $1\le x^2+y^2\le4$, $y\ge0$, וצפיפותו בכל נקודה שווה למרחק שלה מהראשית.
+
+
+      (א) חשבו את המסה.
+
+
+      (ב) מצאו את מרכז המסה.
+    answer: >-
+      (א) $M=\frac{7\pi}{3}$. (ב) $\left(0,\ \frac{45}{14\pi}\right)\approx(0,\ 1.023)$.
+    solution:
+      - kind: idea
+        text: >-
+          חצי טבעת והצפיפות $\rho=\sqrt{x^2+y^2}=r$: קוטביות, $1\le r\le2$, $0\le\theta\le\pi$, עם $dA=r\,dr\,d\theta$. הלוח
+          והצפיפות סימטריים ביחס לציר $y$, ולכן $\bar x=0$.
+      - kind: computation
+        text: >-
+          (א) $M=\int_0^\pi\!\int_1^2r\cdot r\,dr\,d\theta=\pi\cdot\frac{8-1}{3}=\frac{7\pi}{3}$.
+      - kind: computation
+        text: >-
+          (ב) $y=r\sin\theta$, ולכן $\iint_Dy\,\rho\,dA=\int_0^\pi\!\int_1^2r\sin\theta\cdot r\cdot r\,dr\,d\theta=\int_0^\pi\sin\theta\,d\theta\cdot\int_1^2r^3\,dr$,
+          כלומר $2\cdot\frac{16-1}{4}=\frac{15}{2}$.
+      - kind: computation
+        text: >-
+          $\bar y=\frac{15/2}{7\pi/3}=\frac{45}{14\pi}\approx1.023$.
+      - kind: check
+        text: >-
+          $\bar y$ בין 0 ל-2 ✓. בצפיפות אחידה היה יוצא $\bar y=\frac{\iint y\,dA}{A}=\frac{2\cdot7/3}{3\pi/2}=\frac{28}{9\pi}\approx0.990$; הצפיפות
+          $r$ מכבידה את הקשת החיצונית, שרובה גבוהה יותר, והמרכז עולה מעט ✓.
+      - kind: result
+        text: >-
+          (א) $M=\frac{7\pi}{3}$. (ב) מרכז המסה $\left(0,\frac{45}{14\pi}\right)\approx(0,\ 1.023)$.
+
+  - id: W-12.7-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.7-2]
+    prompt: >-
+      לוח דק תופס את המלבן $0\le x\le2$, $0\le y\le1$, וצפיפותו $\rho=1+x$. סטודנטית טוענת: "הלוח מתאזן על הקו $x=1$, כי
+      חצי מהשטח נמצא מכל צד שלו".
+
+
+      (א) חשבו את המומנט סביב הקו $x=1$ של כל אחד משני החצאים. לאן הלוח נוטה?
+
+
+      (ב) מצאו את קו האיזון האנכי.
+
+
+      (ג) מצאו את הקו האנכי שמחלק את **המסה** לשני חצאים שווים. האם הלוח מתאזן עליו?
+    answer: >-
+      (א) $-\frac23$ משמאל, $\frac43$ מימין: נוטה ימינה. (ב) $x=\frac76$. (ג) $x=\sqrt5-1\approx1.236$; לא, שם הוא נוטה שמאלה.
+    solution:
+      - kind: idea
+        text: >-
+          הלוח מתאזן על הקו $x=c$ כשהמומנט $\iint_D(x-c)\,\rho\,dA$ מתאפס, כלומר ב-$c=\bar x$. מסה כפול זרוע מנוף, לא שטח ולא מסה
+          לבדם.
+      - kind: computation
+        text: >-
+          (א) $(x-1)(1+x)=x^2-1$, והאינטגרנד לא תלוי ב-$y$ (הגובה 1). משמאל: $\int_0^1\left(x^2-1\right)dx=\frac13-1=-\frac23$.
+          מימין: $\int_1^2\left(x^2-1\right)dx=\frac73-1=\frac43$. המומנט הכולל $\frac23>0$: הלוח נוטה ימינה.
+      - kind: computation
+        text: >-
+          (ב) $M=\int_0^2(1+x)\,dx=4$ ו-$\iint_Dx\,\rho\,dA=\int_0^2\left(x+x^2\right)dx=2+\frac83=\frac{14}{3}$, ולכן $\bar x=\frac{14/3}{4}=\frac76$.
+      - kind: computation
+        text: >-
+          (ג) המסה משמאל ל-$x=m$ היא $\int_0^m(1+x)\,dx=m+\frac{m^2}{2}$, וחצי המסה הוא 2: $m^2+2m-4=0$, ו-$m=-1+\sqrt5\approx1.236$
+          (השורש החיובי).
+      - kind: step
+        text: >-
+          $\sqrt5-1\approx1.236>\frac76\approx1.167$: הקו של חצי המסה מימין לקו האיזון, ולכן סביבו המומנט שלילי, $4\left(\frac76-(\sqrt5-1)\right)\approx-0.28$,
+          והלוח נוטה שמאלה. החלק השמאלי קל יותר, אבל הוא רחב יותר ומגיע רחוק יותר מהקו.
+      - kind: check
+        text: >-
+          הסדר של שלושת הקווים: $1<\frac76<\sqrt5-1$. קו האיזון מימין לאמצע, כי הצד הימני צפוף יותר, אבל לא עד הקו של חצי המסה ✓.
+      - kind: result
+        text: >-
+          (א) $-\frac23$ ו-$\frac43$: נוטה ימינה. (ב) $x=\frac76$. (ג) $x=\sqrt5-1$, ושם הלוח נוטה שמאלה: הוא לא קו האיזון.
+
+  - id: W-12.7-07
+    level: mid
+    objectives: [OBJ-12.7-3]
+    prompt: >-
+      לוח דק תופס את המשולש $0\le y\le x\le1$ (הקודקודים $(0,0)$, $(1,0)$, $(1,1)$), וצפיפותו $\rho=x$. חשבו את המסה ואת
+      $I_x$, $I_y$ ו-$I_z$ (סביב הציר הניצב ללוח דרך הראשית).
+    answer: >-
+      $M=\frac13$, $I_x=\frac1{15}$, $I_y=\frac15$, $I_z=\frac4{15}$.
+    solution:
+      - kind: idea
+        text: >-
+          המשולש לפי $x$: $0\le x\le1$, $0\le y\le x$. $I_x=\iint y^2\rho\,dA$, $I_y=\iint x^2\rho\,dA$, ו-$I_z=I_x+I_y$.
+      - kind: computation
+        text: >-
+          $M=\int_0^1\!\int_0^xx\,dy\,dx=\int_0^1x^2\,dx=\frac13$.
+      - kind: computation
+        text: >-
+          $I_x=\int_0^1\!\int_0^xy^2x\,dy\,dx=\int_0^1x\cdot\frac{x^3}{3}\,dx=\frac13\cdot\frac15=\frac1{15}$.
+      - kind: computation
+        text: >-
+          $I_y=\int_0^1\!\int_0^xx^2\cdot x\,dy\,dx=\int_0^1x^4\,dx=\frac15$, ו-$I_z=\frac1{15}+\frac15=\frac4{15}$.
+      - kind: check
+        text: >-
+          $I_x$ בסדר השני, $0\le y\le1$, $y\le x\le1$: $\int_0^1y^2\int_y^1x\,dx\,dy=\int_0^1y^2\cdot\frac{1-y^2}{2}\,dy=\frac12\left(\frac13-\frac15\right)=\frac1{15}$ ✓.
+          ו-$I_x<I_y$: כל נקודה של המשולש מקיימת $y\le x$, כלומר קרובה יותר לציר $x$ מאשר לציר $y$ ✓.
+      - kind: result
+        text: >-
+          $M=\frac13$, $I_x=\frac1{15}$, $I_y=\frac15$, $I_z=\frac4{15}$.
+
+  - id: W-12.7-08
+    level: exam
+    objectives: [OBJ-12.7-1, OBJ-12.7-2, OBJ-12.7-3]
+    prompt: >-
+      $E$ הוא הגוף שבין המישור $z=0$ לפרבולואיד $z=1-x^2-y^2$, בצפיפות $\rho=1$.
+
+
+      (א) חשבו את הנפח של $E$.
+
+
+      (ב) מצאו את מרכז המסה של $E$.
+
+
+      (ג) חשבו את מומנט ההתמד של $E$ סביב ציר $z$, והשוו ל-$M\cdot1^2$.
+    answer: >-
+      (א) $\frac\pi2$. (ב) $\left(0,0,\frac13\right)$. (ג) $\frac\pi6=\frac13M$.
+    solution:
+      - kind: idea
+        text: >-
+          גליליות: הפרבולואיד הוא $z=1-r^2$, והוא פוגש את $z=0$ ב-$r=1$. לכן $E$: $0\le\theta\le2\pi$, $0\le r\le1$,
+          $0\le z\le1-r^2$, ו-$dV=r\,dz\,dr\,d\theta$. סימטריה סביב ציר $z$ נותנת $\bar x=\bar y=0$.
+      - kind: computation
+        text: >-
+          (א) $V=2\pi\int_0^1r\left(1-r^2\right)dr=2\pi\left(\frac12-\frac14\right)=\frac\pi2$.
+      - kind: computation
+        text: >-
+          (ב) $\iiint_Ez\,dV=2\pi\int_0^1r\cdot\frac{\left(1-r^2\right)^2}{2}\,dr$. בהצבה $w=1-r^2$, $r\,dr=-\frac12dw$:
+          $\pi\cdot\frac12\int_0^1w^2\,dw=\frac\pi6$. לכן $\bar z=\frac{\pi/6}{\pi/2}=\frac13$.
+      - kind: computation
+        text: >-
+          (ג) $d^2=r^2$: $I_z=2\pi\int_0^1r^2\cdot r\left(1-r^2\right)dr=2\pi\left(\frac14-\frac16\right)=\frac\pi6$. עם $M=\frac\pi2$:
+          $I_z=\frac13M$, שליש מ-$M\cdot1^2$.
+      - kind: check
+        text: >-
+          (ב) בפרוסות: בגובה $z$ החתך עיגול ברדיוס $\sqrt{1-z}$, בשטח $\pi(1-z)$, ו-$\bar z=\frac{\int_0^1z\,\pi(1-z)\,dz}{\int_0^1\pi(1-z)\,dz}=\frac{\pi/6}{\pi/2}=\frac13$ ✓;
+          מתחת ל-$\frac12$, כי הגוף רחב למטה ✓. (ג) $\frac{I_z}{M}$ הוא הממוצע של $r^2$, ו-$r^2\le1$ בכל $E$, ולכן $I_z<M$ ✓.
+      - kind: result
+        text: >-
+          (א) $V=\frac\pi2$. (ב) $\left(0,0,\frac13\right)$. (ג) $I_z=\frac\pi6=\frac13M$.
+
+  - id: W-12.7-09
+    level: exam
+    objectives: [OBJ-12.7-1, OBJ-12.7-2, OBJ-12.7-3]
+    prompt: >-
+      לוח הומוגני (בצפיפות 1) תופס את העיגול $x^2+y^2\le2x$.
+
+
+      (א) תארו את העיגול בקואורדינטות קוטביות, וחשבו את השטח שלו באינטגרל כפול.
+
+
+      (ב) חשבו את $\bar x$ בקוטביות, ובדקו את התוצאה בדרך אחרת.
+
+
+      (ג) חשבו את מומנט ההתמד $I_z$ סביב הציר הניצב למישור דרך **הראשית**. למה הוא גדול ממומנט ההתמד של עיגול היחידה
+      שמרכזו בראשית, $\frac\pi2$?
+    answer: >-
+      (א) $-\frac\pi2\le\theta\le\frac\pi2$, $0\le r\le2\cos\theta$; השטח $\pi$. (ב) $\bar x=1$. (ג) $\frac{3\pi}{2}$.
+    solution:
+      - kind: idea
+        text: >-
+          השלמה לריבוע: $(x-1)^2+y^2\le1$, עיגול ברדיוס 1 סביב $(1,0)$, שעובר בראשית. בקוטביות $r^2\le2r\cos\theta$, כלומר
+          $r\le2\cos\theta$: קרן בזווית $\theta$ נכנסת בראשית ויוצאת ב-$r=2\cos\theta$.
+      - kind: computation
+        text: >-
+          (א) $r\le2\cos\theta$ דורש $\cos\theta\ge0$: $-\frac\pi2\le\theta\le\frac\pi2$. השטח
+          $\int_{-\pi/2}^{\pi/2}\!\int_0^{2\cos\theta}r\,dr\,d\theta=\int_{-\pi/2}^{\pi/2}2\cos^2\theta\,d\theta=\pi$.
+      - kind: computation
+        text: >-
+          (ב) $x=r\cos\theta$: $\iint_Dx\,dA=\int_{-\pi/2}^{\pi/2}\cos\theta\int_0^{2\cos\theta}r^2\,dr\,d\theta=\frac83\int_{-\pi/2}^{\pi/2}\cos^4\theta\,d\theta$.
+      - kind: computation
+        text: >-
+          $\cos^4\theta=\left(\frac{1+\cos2\theta}{2}\right)^2=\frac38+\frac{\cos2\theta}{2}+\frac{\cos4\theta}{8}$ (שיעור 7.5), ועל
+          $\left[-\frac\pi2,\frac\pi2\right]$ שני הקוסינוסים נותנים 0: $\int\cos^4\theta\,d\theta=\frac{3\pi}{8}$. לכן $\iint_Dx\,dA=\frac83\cdot\frac{3\pi}{8}=\pi$,
+          ו-$\bar x=\frac\pi\pi=1$. בדרך אחרת: העיגול סימטרי ביחס לישר $x=1$, ולכן $\bar x=1$ ✓ (ו-$\bar y=0$ מסימטריה ביחס לציר $x$).
+      - kind: computation
+        text: >-
+          (ג) $d^2=x^2+y^2=r^2$: $I_z=\int_{-\pi/2}^{\pi/2}\!\int_0^{2\cos\theta}r^3\,dr\,d\theta=\int_{-\pi/2}^{\pi/2}4\cos^4\theta\,d\theta=4\cdot\frac{3\pi}{8}=\frac{3\pi}{2}$.
+      - kind: step
+        text: >-
+          אותה צורה ואותה מסה $\pi$, אבל הציר כבר לא במרכז: הנקודות של העיגול הזה נמצאות עד מרחק 2 מהראשית, וממוצע $r^2$ עליהן
+          $\frac{3\pi/2}{\pi}=\frac32$, לעומת $\frac{\pi/2}{\pi}=\frac12$ בעיגול שמרכזו בראשית.
+      - kind: check
+        text: >-
+          (ג) בדרך אחרת: $x^2+y^2=\left((x-1)^2+y^2\right)+2x-1$. האינטגרל של האיבר הראשון הוא מומנט ההתמד של עיגול היחידה
+          סביב המרכז שלו, ובקוטביות סביב $(1,0)$, עם $s$ המרחק מ-$(1,0)$, הוא $\int_0^{2\pi}\!\int_0^1s^2\cdot s\,ds\,d\theta=\frac\pi2$. האיבר השני
+          נותן $2\iint_Dx\,dA=2\pi$ מ-(ב), והשלישי $-A=-\pi$. ביחד $\frac\pi2+2\pi-\pi=\frac{3\pi}{2}$ ✓.
+      - kind: result
+        text: >-
+          (א) $-\frac\pi2\le\theta\le\frac\pi2$, $0\le r\le2\cos\theta$, השטח $\pi$. (ב) $\bar x=1$. (ג) $I_z=\frac{3\pi}{2}$.
+
+  - id: W-12.7-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-12.7-3]
+    prompt: >-
+      שלוש דיסקות דקות ברדיוס 1, כולן סביב ציר $z$ (הניצב לדיסקה דרך מרכזה): $A$ בצפיפות אחידה $\rho=1$; $B$ בצפיפות $\rho=r$,
+      כבדה בשפה; $C$ בצפיפות $\rho=1-r$, כבדה במרכז ($r$ המרחק מהמרכז).
+
+
+      (א) בלי לחשב, סדרו את היחסים $\frac{I_z}{M}$ של שלוש הדיסקות מהקטן לגדול. נמקו.
+
+
+      (ב) חשבו את $M$ ואת $I_z$ של כל אחת, ובדקו את הסדר.
+    answer: >-
+      (א) $C<A<B$. (ב) $A$: $M=\pi$, $I_z=\frac\pi2$; $B$: $M=\frac{2\pi}{3}$, $I_z=\frac{2\pi}{5}$; $C$: $M=\frac\pi3$, $I_z=\frac{\pi}{10}$.
+      היחסים $\frac3{10}<\frac12<\frac35$.
+    solution:
+      - kind: idea
+        text: >-
+          $\frac{I_z}{M}=\frac{\iint r^2\rho\,dA}{\iint\rho\,dA}$ הוא הממוצע של $r^2$, משוקלל לפי המסה. ככל שהמסה מרוכזת רחוק יותר
+          מהמרכז, הממוצע גדול יותר.
+      - kind: step
+        text: >-
+          (א) ב-$B$ המשקל של הנקודות הרחוקות גדול, וב-$C$ של הקרובות. לכן הממוצע של $r^2$ הקטן ביותר ב-$C$ והגדול ביותר ב-$B$:
+          $C<A<B$.
+      - kind: computation
+        text: >-
+          (ב) בקוטביות, $dA=r\,dr\,d\theta$. $A$: $M=2\pi\int_0^1r\,dr=\pi$, $I_z=2\pi\int_0^1r^3\,dr=\frac\pi2$.
+      - kind: computation
+        text: >-
+          $B$: $M=2\pi\int_0^1r^2\,dr=\frac{2\pi}{3}$, $I_z=2\pi\int_0^1r^4\,dr=\frac{2\pi}{5}$.
+      - kind: computation
+        text: >-
+          $C$: $M=2\pi\int_0^1\left(r-r^2\right)dr=2\pi\cdot\frac16=\frac\pi3$, $I_z=2\pi\int_0^1\left(r^3-r^4\right)dr=2\pi\cdot\frac1{20}=\frac{\pi}{10}$.
+      - kind: check
+        text: >-
+          היחסים: $C$: $\frac{\pi/10}{\pi/3}=\frac3{10}$; $A$: $\frac12$; $B$: $\frac{2\pi/5}{2\pi/3}=\frac35$. הסדר $C<A<B$ ✓, וכולם
+          קטנים מ-1, כי $r^2\le1$ בכל הדיסקה ✓. ($\frac{I_z}{M}=1$ היה מתקבל רק אילו כל המסה הייתה על השפה, בטבעת דקה.)
+      - kind: result
+        text: >-
+          $C<A<B$: $\frac{I_z}{M}$ שווה $\frac3{10}$, $\frac12$ ו-$\frac35$. $A$: $M=\pi$, $I_z=\frac\pi2$; $B$: $M=\frac{2\pi}{3}$,
+          $I_z=\frac{2\pi}{5}$; $C$: $M=\frac\pi3$, $I_z=\frac\pi{10}$.
+
+challenge:
+  - id: W-12.7-c1
+    stars: 1
+    objectives: [OBJ-12.7-3]
+    prompt: >-
+      לוח הומוגני (בצפיפות 1) בצורת משולש ישר-זווית ששני הניצבים שלו באורך $a$.
+
+
+      (א) חשבו את מומנט ההתמד שלו סביב אחד הניצבים.
+
+
+      (ב) חשבו את מומנט ההתמד שלו סביב הציר הניצב ללוח דרך קודקוד הזווית הישרה.
+
+
+      (ג) חשבו את מומנט ההתמד שלו סביב היתר. (רמז: אפשר להסיק אותו מ-(א), בלי אינטגרל חדש.)
+    answer: >-
+      (א) $\frac{a^4}{12}$. (ב) $\frac{a^4}{6}$. (ג) $\frac{a^4}{24}$.
+    solution:
+      - kind: idea
+        text: >-
+          מניחים את המשולש כך שהניצבים על הצירים: $D$: $0\le x\le a$, $0\le y\le a-x$; היתר על הישר $x+y=a$. המרחק של נקודה
+          $(x,y)$ של המשולש מהיתר הוא $\frac{a-x-y}{\sqrt2}$: ההיטל של $(a,0)-(x,y)$ על הנורמל ליתר, $\frac{(1,1)}{\sqrt2}$ (שיעור 1.2). ב-(ג) ההעתקה $(x,y)\mapsto(a-x-y,\,y)$ מעבירה את
+          המשולש לעצמו ושומרת שטחים, וכך $(a-x-y)^2$ "הופך" ל-$x^2$.
+      - kind: computation
+        text: >-
+          (א) סביב הניצב שעל ציר $x$: $I_x=\int_0^a\!\int_0^{a-x}y^2\,dy\,dx=\int_0^a\frac{(a-x)^3}{3}\,dx=\frac{a^4}{12}$.
+      - kind: computation
+        text: >-
+          (ב) מסימטריה (החלפת $x$ ב-$y$ מעבירה את המשולש לעצמו) $I_y=I_x=\frac{a^4}{12}$, ולכן סביב הציר הניצב דרך הראשית, קודקוד
+          הזווית הישרה, $I_z=I_x+I_y=\frac{a^4}{6}$.
+      - kind: step
+        text: >-
+          (ג) $I=\iint_D\frac{(a-x-y)^2}{2}\,dA$. ההעתקה $u=a-x-y$, $v=y$ לינארית, עם $\left|\frac{\partial(u,v)}{\partial(x,y)}\right|=|(-1)\cdot1-(-1)\cdot0|=1$,
+          והיא מעבירה את $D$ לעצמו: $u\ge0$, $v\ge0$, $u+v=a-x\le a$, ולהפך. לכן (שיעור 12.6) $\iint_D(a-x-y)^2\,dA=\iint_Du^2\,du\,dv=I_y=\frac{a^4}{12}$.
+      - kind: computation
+        text: >-
+          $I=\frac12\cdot\frac{a^4}{12}=\frac{a^4}{24}$.
+      - kind: check
+        text: >-
+          חישוב ישיר של $\int_0^a\!\int_0^{a-x}\frac{(a-x-y)^2}{2}\,dy\,dx$: האינטגרל הפנימי $\frac{(a-x)^3}{6}$, והחיצוני $\frac{a^4}{24}$ ✓.
+          והסדר הגיוני: סביב היתר הכי קטן, כי כל נקודה של המשולש קרובה ליתר (המרחק המרבי, מקודקוד הזווית הישרה, הוא
+          $\frac{a}{\sqrt2}$, לעומת $a$ מהניצבים) ✓.
+      - kind: result
+        text: >-
+          (א) $\frac{a^4}{12}$. (ב) $\frac{a^4}{6}$. (ג) $\frac{a^4}{24}$.
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus, Supplementary Problems, Part 3 (Double Integrals)'
+      year: 2010
+      problem: '3C-1'
+      url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/20dccbe7a22d354fb8d7fb0a630f2f05_MIT18_02SC_SupProb3.pdf
+      verified: '2026-12-01'
+      adapted: false
+
+  - id: W-12.7-c2
+    stars: 1
+    objectives: [OBJ-12.7-1, OBJ-12.7-2]
+    prompt: >-
+      $D$ הוא התחום שמתחת לקשת אחת של הסינוס: $0\le x\le\pi$, $0\le y\le\sin x$. מצאו את מרכז המסה של לוח שתופס את $D$:
+
+
+      (א) בצפיפות אחידה, $\rho=1$;
+
+
+      (ב) בצפיפות $\rho=y$.
+    answer: >-
+      (א) $\left(\frac\pi2,\frac\pi8\right)$. (ב) $\left(\frac\pi2,\frac{16}{9\pi}\right)\approx(1.571,\ 0.566)$.
+    solution:
+      - kind: idea
+        text: >-
+          בשני המקרים התחום והצפיפות (שתלויה רק ב-$y$) סימטריים ביחס לישר $x=\frac\pi2$, כי $\sin(\pi-x)=\sin x$, ולכן
+          $\bar x=\frac\pi2$. ל-$\bar y$: מסה, מומנט, חלוקה, ברצועות אנכיות.
+      - kind: computation
+        text: >-
+          (א) $A=\int_0^\pi\sin x\,dx=2$. $\iint_Dy\,dA=\int_0^\pi\frac{\sin^2x}{2}\,dx=\frac12\cdot\frac\pi2=\frac\pi4$ (כי
+          $\sin^2x=\frac{1-\cos2x}{2}$, שיעור 7.5). לכן $\bar y=\frac{\pi/4}{2}=\frac\pi8$.
+      - kind: computation
+        text: >-
+          (ב) $M=\iint_Dy\,dA=\frac\pi4$, אותו אינטגרל כמו המומנט של (א). $\iint_Dy\cdot y\,dA=\int_0^\pi\frac{\sin^3x}{3}\,dx$, ובהצבה
+          $w=\cos x$: $\int_0^\pi\sin^3x\,dx=\int_{-1}^1\left(1-w^2\right)dw=\frac43$. לכן המומנט $\frac49$.
+      - kind: computation
+        text: >-
+          $\bar y=\frac{4/9}{\pi/4}=\frac{16}{9\pi}\approx0.566$.
+      - kind: check
+        text: >-
+          שני הערכים של $\bar y$ בין 0 ל-1 ✓, ו-$\frac{16}{9\pi}\approx0.566>\frac\pi8\approx0.393$: צפיפות שגדלה עם $y$ מעלה את
+          מרכז המסה ✓. ו-$\bar x$ בחישוב: $\int_0^\pi x\sin x\,dx=\pi$ (בחלקים), ו-$\frac\pi2=\frac{\pi}{A}$ ✓.
+      - kind: result
+        text: >-
+          (א) $\left(\frac\pi2,\frac\pi8\right)$. (ב) $\left(\frac\pi2,\frac{16}{9\pi}\right)$.
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus, Supplementary Problems, Part 3 (Double Integrals)'
+      year: 2010
+      problem: '3C-2'
+      url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/20dccbe7a22d354fb8d7fb0a630f2f05_MIT18_02SC_SupProb3.pdf
+      verified: '2026-12-01'
+      adapted: false

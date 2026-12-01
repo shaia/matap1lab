@@ -33,26 +33,26 @@ questions:
     objectives: [OBJ-12.4-1]
     level: basic
     prompt: >-
-      הגוף $E$ נמצא מעל משולש $D$ במישור $xy$ ומתחת למישור $z=8-\frac{8}{5}y-\frac54x$. כותבים
-      $\iiint_E(x+y+z)\,dV=\iint_D\left(\int_0^{h}(x+y+z)\,dz\right)dA$ עם $h=8-\frac85y-\frac54x$. חשבו את האינטגרל
-      הפנימי כפונקציה של $x$ ו-$y$ (מותר להשאיר את $h$ כתוב במפורש).
-    answer: '(x+y)*(8-8*y/5-5*x/4) + (8-8*y/5-5*x/4)^2/2'
-    answerTex: '$\int_0^h(x+y+z)\,dz=(x+y)h+\frac{h^2}{2}$, עם $h=8-\frac85y-\frac54x$'
-    variables: [x, y]
+      הגוף $E$ נמצא מעל משולש $D$ במישור $xy$ ומתחת למישור $z=h$, כאשר $h=8-\frac85y-\frac54x$. כותבים
+      $\iiint_E(x+y+z)\,dV=\iint_D\left(\int_0^{h}(x+y+z)\,dz\right)dA$. חשבו את האינטגרל הפנימי. כתבו את התשובה בעזרת
+      $x$, $y$ ו-$h$, בלי להציב את $h$.
+    answer: '(x+y)*h + h^2/2'
+    answerTex: '$\int_0^h(x+y+z)\,dz=(x+y)h+\frac{h^2}{2}$'
+    variables: [x, y, h]
     domain: [0, 2]
     correctFeedback: >-
       נכון. $x+y$ קבוע לגבי $z$ ונותן $(x+y)h$, ו-$\int_0^hz\,dz=\frac{h^2}{2}$.
     wrongFeedback: >-
       באינטגרל לפי $z$, $x$ ו-$y$ קבועים. חשבו פונקציה קדומה לפי $z$ והציבו $z=h$ ו-$z=0$.
     commonWrong:
-      - expr: '(x+y+8-8*y/5-5*x/4)*(8-8*y/5-5*x/4)'
+      - expr: '(x+y+h)*h'
         feedback: >-
           זה $(x+y+z)\cdot z$ ב-$z=h$: התייחסתם ל-$z$ כאילו היה קבוע. $z$ הוא משתנה האינטגרציה, ו-$\int_0^hz\,dz=\frac{h^2}{2}$.
-        misconception: MC-c12-inner-constant
-      - expr: '(x+y)*(8-8*y/5-5*x/4)'
+        misconception: MC-c12-integration-variable-constant
+      - expr: '(x+y)*h'
         feedback: >-
-          חסר המחובר $\int_0^hz\,dz=\frac{h^2}{2}$.
-        misconception: MC-c12-inner-constant
+          חסר האיבר $\int_0^hz\,dz=\frac{h^2}{2}$: האיבר $z$ נעלם, כאילו $z=0$ לאורך כל העמודה.
+        misconception: MC-c12-integration-variable-constant
     hints: ['$\int_0^h z\,dz=\frac{h^2}{2}$.']
 
   - id: Q-12.4-between-expr
@@ -88,7 +88,7 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      $E$ הוא הטטרהדר $x\ge0$, $y\ge0$, $z\ge0$, $x+y+z\le1$. אילו גבולות מתארים את $E$ בסדר $dz\,dy\,dx$?
+      $E$ הוא הארבעון $x\ge0$, $y\ge0$, $z\ge0$, $x+y+z\le1$. אילו גבולות מתארים את $E$ בסדר $dz\,dy\,dx$?
     choices:
       - text: '$0\le x\le1$, $0\le y\le1-x$, $0\le z\le1-x-y$'
         correct: true
@@ -97,7 +97,7 @@ questions:
           רק במשתנים שמחוץ לו.
       - text: '$0\le x\le1$, $0\le y\le1$, $0\le z\le1$'
         feedback: >-
-          זו הקובייה $[0,1]^3$ כולה, פי 6 מהטטרהדר. הגבולות הפנימיים צריכים לתלות במשתנים החיצוניים.
+          זו הקובייה $[0,1]^3$ כולה, פי 6 מהארבעון. הגבולות הפנימיים צריכים לתלות במשתנים החיצוניים.
         misconception: MC-c12-bounding-rectangle
       - text: '$0\le x\le1$, $0\le y\le1-x-z$, $0\le z\le1-x-y$'
         feedback: >-
@@ -116,7 +116,7 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      $E$ הוא הגוף שבין הפרבולואיד $z=x^2+y^2$ למישור $z=4$. איך כדאי לתאר אותו לאינטגרל משולש?
+      $E$ הוא הגוף שבין הפרבולואיד $z=x^2+y^2$ למישור $z=4$. מהו התיאור **הנוח ביותר** שלו לאינטגרל משולש?
     choices:
       - text: 'קודם $z$, מ-$x^2+y^2$ עד 4, ואחר כך על העיגול $x^2+y^2\le4$ במישור $xy$'
         correct: true
@@ -125,7 +125,7 @@ questions:
           ($x^2+y^2=4$). את העיגול אחר כך נוח לתאר בקוטביות.
       - text: 'קודם $x$, אחר כך $y$, ובסוף $z$ מ-0 עד 4, כמו בתיבה'
         feedback: >-
-          אפשרי, אבל צריך לכל $z$ את העיגול $x^2+y^2\le z$, ואת $x$ בין $-\sqrt{z-y^2}$ ל-$\sqrt{z-y^2}$: קשה יותר. בודקים
+          זה תיאור אפשרי, אבל לא הנוח ביותר: צריך לכל $z$ את העיגול $x^2+y^2\le z$, ואת $x$ בין $-\sqrt{z-y^2}$ ל-$\sqrt{z-y^2}$: קשה יותר. בודקים
           איזה סדר נותן גבולות פשוטים.
         misconception: MC-c12-order-by-habit
       - text: 'קודם $z$ מ-0 עד 4, ואחר כך על הריבוע $[-2,2]\times[-2,2]$'
@@ -142,13 +142,13 @@ questions:
     help: סדרו את שלבי השיטה מהראשון לאחרון.
     items:
       - id: a
-        label: 'משרטטים את הגוף ומזהים את המשטח התחתון $z=g(x,y)$ ואת העליון $z=h(x,y)$.'
+        label: 'משרטטים את הגוף ומזהים את המשטח התחתון $z=h_1(x,y)$ ואת העליון $z=h_2(x,y)$.'
       - id: b
         label: 'מוצאים את ההיטל $D$ של הגוף על המישור $xy$ (לרוב: איפה המשטחים נחתכים).'
       - id: c
         label: 'מתארים את $D$ כתחום בין שני גרפים: $a\le x\le b$, $g_1(x)\le y\le g_2(x)$.'
       - id: d
-        label: 'כותבים $\int_a^b\!\int_{g_1(x)}^{g_2(x)}\!\int_{g(x,y)}^{h(x,y)}f\,dz\,dy\,dx$.'
+        label: 'כותבים $\int_a^b\!\int_{g_1(x)}^{g_2(x)}\!\int_{h_1(x,y)}^{h_2(x,y)}f\,dz\,dy\,dx$.'
       - id: e
         label: 'מחשבים מהפנימי החוצה: קודם לפי $z$ ($x,y$ קבועים), אחר כך לפי $y$, ובסוף לפי $x$.'
     order: [a, b, c, d, e]
@@ -162,7 +162,7 @@ questions:
     objectives: [OBJ-12.4-3]
     level: basic
     prompt: >-
-      חשבו את הנפח של הטטרהדר $x\ge0$, $y\ge0$, $z\ge0$, $x+y+z\le1$ כאינטגרל משולש של 1.
+      חשבו את הנפח של הארבעון $x\ge0$, $y\ge0$, $z\ge0$, $x+y+z\le1$ כאינטגרל משולש של 1.
     answer: 0.166666666666667
     tolerance: 0.001
     correctFeedback: >-
@@ -186,7 +186,7 @@ questions:
     answer: 1.5
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $M=\iiint\rho\,dV=3\cdot\iiint x\,dV=3\cdot\frac12=\frac32$ (שלושת המחוברים שווים מסימטריה).
+      נכון. $M=\iiint\rho\,dV=3\cdot\iiint x\,dV=3\cdot\frac12=\frac32$ (שלושת האיברים שווים מסימטריה).
     wrongFeedback: >-
       המסה היא האינטגרל של הצפיפות על הגוף: $\iiint_{[0,1]^3}(x+y+z)\,dV$.
     commonWrong:
@@ -201,22 +201,23 @@ questions:
     objectives: [OBJ-12.4-3, OBJ-12.4-1]
     level: mid
     prompt: >-
-      חשבו את הנפח של הגוף החסום על ידי המישורים $x=0$, $y=0$, $z=0$, $5x+4y=20$ ו-$25x+32y+20z=160$.
-    answer: 36.6666666666667
+      הגוף $E$ עומד על המשולש שקודקודיו $(0,0)$, $(2,0)$, $(0,3)$ במישור $xy$, הקירות שלו אנכיים (המישורים $x=0$, $y=0$
+      ו-$3x+2y=6$), והגג שלו הוא המישור $2x+3y+z=12$. חשבו את הנפח של $E$.
+    answer: 23
     tolerance: 0.001
     correctFeedback: >-
-      נכון. הבסיס הוא המשולש $0\le x\le4$, $0\le y\le5-\frac54x$, והגג $z=8-\frac54x-\frac85y$. הנפח
-      $\int_0^4\!\int_0^{5-5x/4}\left(8-\frac54x-\frac85y\right)dy\,dx=\frac{110}{3}$. בדיקה: הגג מישורי, ולכן הנפח הוא שטח
-      הבסיס (10) כפול ממוצע הגבהים בקודקודים, $\frac{8+3+0}{3}$.
+      נכון. הבסיס הוא המשולש $0\le x\le2$, $0\le y\le3-\frac32x$, והגג $z=12-2x-3y$. הנפח
+      $\int_0^2\!\int_0^{3-3x/2}\left(12-2x-3y\right)dy\,dx=23$. בדיקה: הגג מישורי, ולכן הנפח הוא שטח הבסיס (3) כפול ממוצע
+      הגבהים בקודקודים, $\frac{12+8+3}{3}$.
     wrongFeedback: >-
-      הגבולות: $0\le z\le8-\frac54x-\frac85y$; ההיטל על המישור $xy$ הוא המשולש שבין הצירים לישר $5x+4y=20$.
+      הגבולות: $0\le z\le12-2x-3y$; ההיטל על המישור $xy$ הוא המשולש שבין הצירים לישר $3x+2y=6$.
     commonWrong:
-      - value: 30
+      - value: 33
         feedback: >-
-          30 הוא האינטגרל של הגובה על המלבן $[0,4]\times[0,5]$. מעל הישר $5x+4y=20$ הגוף לא קיים (והגג שם אף מתחת ל-$z=0$),
-          ולכן הגבול של $y$ הוא $5-\frac54x$.
+          33 הוא האינטגרל של הגובה על המלבן $[0,2]\times[0,3]$. מעל הישר $3x+2y=6$ הגוף לא קיים (ובחלק מהמלבן הגג אף מתחת
+          ל-$z=0$, למשל ב-$(2,3)$), ולכן הגבול של $y$ הוא $3-\frac32x$.
         misconception: MC-c12-bounding-rectangle
-    hints: ['$z=\frac{160-25x-32y}{20}$.']
+    hints: ['$z=12-2x-3y$.']
 
   - id: Q-12.4-top-only
     type: twotier
@@ -252,7 +253,7 @@ questions:
     objectives: [OBJ-12.4-3, OBJ-12.4-1]
     level: exam
     prompt: >-
-      לטטרהדר $x\ge0$, $y\ge0$, $z\ge0$, $x+y+z\le1$ צפיפות $\rho=z$ (הוא כבד יותר למעלה). חשבו את המסה שלו.
+      לארבעון $x\ge0$, $y\ge0$, $z\ge0$, $x+y+z\le1$ צפיפות $\rho=z$ (הוא כבד יותר למעלה). חשבו את המסה שלו.
     answer: 0.0416666666666667
     tolerance: 0.001
     correctFeedback: >-
@@ -282,3 +283,33 @@ questions:
     wrongFeedback: >-
       לפי $z$ מ-0 עד $h$, אחר כך לפי $y$ מ-0 עד $5-\frac54x$, ובסוף לפי $x$ מ-0 עד 4.
     hints: ['כתבו את האינטגרל הפנימי בעזרת $h$, ופתחו סוגריים רק לפני האינטגרל לפי $y$.']
+
+  - id: Q-12.4-columns-x
+    type: mc
+    objectives: [OBJ-12.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $E$ הוא הגוף שבין המישור $x=0$ לפרבולואיד $x=4-y^2-z^2$ (הפרבולואיד "שוכב" על הצד, והקודקוד שלו ב-$(4,0,0)$).
+      איזה תיאור של $E$ מתאים לאינטגרל משולש שהאינטגרל הפנימי שלו לפי $x$?
+    choices:
+      - text: '$0\le x\le4-y^2-z^2$, מעל העיגול $y^2+z^2\le4$ במישור $yz$'
+        correct: true
+        feedback: >-
+          נכון. העמודות מקבילות לציר $x$: כל אחת נכנסת דרך המישור $x=0$ ויוצאת דרך הפרבולואיד. ההיטל הוא על מישור $yz$,
+          המישור שמאונך לעמודות, והוא העיגול שבו $4-y^2-z^2\ge0$.
+      - text: '$0\le x\le4-y^2-z^2$, מעל העיגול $x^2+y^2\le4$ במישור $xy$'
+        feedback: >-
+          כשהאינטגרל הפנימי לפי $x$, שני המשתנים החיצוניים הם $y$ ו-$z$, וההיטל נלקח על מישור $yz$. תחום במישור $xy$ היה
+          משאיר את $x$ גם בחוץ, אחרי שכבר עשינו לפיו אינטגרל.
+        misconception: MC-c12-shadow-wrong-plane
+      - text: '$0\le x\le4-y^2-z^2$, מעל הריבוע $-2\le y\le2$, $-2\le z\le2$'
+        feedback: >-
+          זה הריבוע שמכיל את ההיטל. בפינות הריבוע, למשל ב-$(y,z)=(2,2)$, הגבול העליון $4-8=-4$ קטן מהתחתון, ושם אין נקודות
+          של $E$. ההיטל הוא העיגול $y^2+z^2\le4$.
+        misconception: MC-c12-bounding-rectangle
+      - text: '$0\le x\le4$, מעל העיגול $y^2+z^2\le4$ במישור $yz$'
+        feedback: >-
+          זה הגליל שמכיל את $E$. העמודה מעל $(y,z)$ נגמרת בפרבולואיד, ב-$x=4-y^2-z^2$, ולא ב-$x=4$; רק העמודה שמעל
+          $(0,0)$ מגיעה עד 4.
+        misconception: MC-c12-bounding-rectangle
