@@ -1,0 +1,30 @@
+# Videos of lesson 11.1 (vector fields). Both ids verified by oEmbed on 2026-11-30 (HTTP 200, title and channel as
+# below); durations from the watch page (lengthSeconds 305 and 942), descriptions and the chapter list read there. No
+# Hebrew video on vector fields and flow lines was found (a search for Hebrew lectures on שדה וקטורי and קווי זרימה gave
+# text pages only).
+- id: v-11-1-khan-intro
+  youtubeId: 5FWAVmwMXWg
+  title: Vector fields, introduction | Multivariable calculus | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 5
+  why: >-
+    לפי התיאור ("Vector fields let you visualize a function with a two-dimensional input and a two-dimensional output"):
+    שדה וקטורי כפונקציה עם שני משתני קלט ושני רכיבי פלט, שמציירים כחץ בכל נקודה. השוו לסעיף "מה זה שדה וקטורי"
+    ולמתכון השרטוט: מחשבים את השדה בכמה נקודות ומקטינים את כל החצים באותו פקטור.
+  verified: '2026-11-30'
+- id: v-11-1-3b1b-fields
+  youtubeId: rB83DpBJQsE
+  title: "Divergence and curl:  The language of Maxwell's equations, fluid flow, and more"
+  channel: 3Blue1Brown
+  lang: en
+  captions: []
+  start: 0
+  end: 135
+  minutes: 3
+  why: >-
+    רק הפרק הראשון של הסרטון, "Vector fields" (0:00–2:15 לפי רשימת הפרקים בתיאור): שדות וקטוריים מצוירים כחצים, ושדה
+    מהירות של זורם שבו חלקיקים נסחפים לאורך קווי הזרימה. שאר הסרטון, דיברגנץ ורוטור, שייך לשיעור 11.6.
+  verified: '2026-11-30'

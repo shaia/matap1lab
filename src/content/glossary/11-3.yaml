@@ -1,8 +1,36 @@
 # Terms first defined in lesson 11.3 (the derivative matrix of a map and the Jacobian).
+- id: map
+  term: העתקה
+  en: map (transformation)
+  symbol: '(u,v)\mapsto\big(x(u,v),\,y(u,v)\big)'
+  definition: >-
+    פונקציה שמתאימה לכל נקודה $(u,v)$ של תחום במישור נקודה $(x,y)=\big(x(u,v),\,y(u,v)\big)$ של מישור אחר (ובמרחב: לכל
+    $(u,v,w)$ נקודה $(x,y,z)$). מעבר קואורדינטות הוא העתקה: הקוטביות הן ההעתקה $(r,\theta)\mapsto(r\cos\theta,\,r\sin\theta)$.
+  reject: []
+  lesson: '11.3'
+- id: linear-map
+  term: העתקה לינארית
+  en: linear map
+  symbol: '(u,v)\mapsto(au+bv,\ cu+dv)'
+  definition: >-
+    העתקה מהצורה $(u,v)\mapsto(au+bv,\ cu+dv)$ עם מספרים קבועים $a,b,c,d$. מטריצת הנגזרות שלה היא הטבלה הקבועה
+    $\begin{pmatrix}a&b\\c&d\end{pmatrix}$. היא שולחת את ריבוע היחידה למקבילית שנפרשת מהעמודות $(a,c)$ ו-$(b,d)$, ששטחה
+    $|ad-bc|$, וכל שטח היא כופלת פי $|ad-bc|$.
+  reject: []
+  lesson: '11.3'
+- id: coordinate-cell
+  term: תא ברשת הקואורדינטות
+  en: coordinate cell (grid cell)
+  definition: >-
+    החלק של המישור שבין שני קווי רשת קרובים של כל קואורדינטה: הנקודות עם $u_0\le u\le u_0+\Delta u$ ו-$v_0\le v\le v_0+\Delta v$.
+    במישור $uv$ הוא מלבן; התמונה שלו במישור $xy$ היא "מלבן עקום", למשל חתיכה של טבעת בקוטביות. במרחב: תיבה קטנה
+    $\Delta u\times\Delta v\times\Delta w$ ותמונתה.
+  reject: []
+  lesson: '11.3'
 - id: jacobian-matrix
   term: מטריצת הנגזרות
   en: Jacobian matrix (derivative matrix)
-  symbol: 'J=\begin{pmatrix}\partial_x F_1 & \partial_y F_1\\ \partial_x F_2 & \partial_y F_2\end{pmatrix}'
+  symbol: 'J=\begin{pmatrix}x_u & x_v\\ y_u & y_v\end{pmatrix}'
   definition: >-
     לפונקציה $F=(F_1,\dots,F_m)$ של $n$ משתנים: הטבלה של כל הנגזרות החלקיות, שורה לכל רכיב ועמודה לכל משתנה. השורה
     ה-$i$ היא $\nabla F_i$. היא נותנת את הקירוב הלינארי $F(\vec x+\Delta\vec x)\approx F(\vec x)+J\,\Delta\vec x$. נקראת גם
@@ -15,5 +43,6 @@
   definition: >-
     הדטרמיננטה של מטריצת הנגזרות של מעבר קואורדינטות $(u,v)\mapsto(x,y)$. הערך המוחלט שלו הוא מקדם שינוי השטח:
     תא קטן $\Delta u\,\Delta v$ הופך לתא בשטח $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\Delta u\,\Delta v$ בקירוב.
-    בקוטביות הוא $r$, בגליליות $r$, ובכדוריות $r^2\sin\theta$.
+    הסימן שלו אומר אם ההעתקה שומרת על הכיוון (חיובי) או הופכת אותו, כמו שיקוף (שלילי). בקוטביות הוא $r$, בגליליות
+    $r$, ובכדוריות $r^2\sin\theta$.
   lesson: '11.3'

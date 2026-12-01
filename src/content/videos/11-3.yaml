@@ -1,0 +1,28 @@
+# Videos of lesson 11.3 (change of coordinates and the Jacobian). Both ids verified by oEmbed on 2026-11-30 (HTTP 200,
+# title and channel as below); durations from the watch page (lengthSeconds 382 and 533), descriptions read there. No
+# Hebrew video on the topic was found (a search for Hebrew lectures on the Jacobian and polar coordinates).
+- id: v-11-3-khan-matrix
+  youtubeId: bohL918kXQk
+  title: The Jacobian matrix
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 7
+  why: >-
+    לפי הכותרת והתיאור ("An introduction to how the jacobian matrix represents what a multivariable function looks
+    like locally, as a linear transformation"): איך העתקה של המישור נראית מקרוב כמו העתקה לינארית, ואיך מטריצת הנגזרות
+    מתארת אותה. השוו לסעיף "מטריצת הנגזרות" ולמקבילית המקווקוות באיור 11.3ב.
+  verified: '2026-11-30'
+- id: v-11-3-khan-det
+  youtubeId: p46QWyHQE6M
+  title: The Jacobian Determinant
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 9
+  why: >-
+    לפי הכותרת והתיאור ("How to interpret the determinant of a Jacobian matrix, along with some examples"): המשמעות של
+    הדטרמיננטה של מטריצת הנגזרות, פי כמה ההעתקה מותחת שטח ליד נקודה. השוו לסעיף "תא קטן הופך כמעט למקבילית".
+  verified: '2026-11-30'

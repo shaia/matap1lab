@@ -1,0 +1,383 @@
+---
+chapter: 11
+title: 'סיכום פרק 11: העתקות, שדות וקטוריים ואינטגרלים קוויים'
+---
+
+## הרעיון הגדול
+
+בפרק 10 פונקציה קיבלה נקודה והחזירה מספר. בפרק הזה הפלט הוא וקטור או נקודה, ושלוש תמונות מתארות אותו. שדה וקטורי מצמיד לכל נקודה חץ, עם כיוון ועם אורך: מהירות של זורם, כוח, שדה חשמלי. משרטטים אותו בהצבה של כמה נקודות, וקו זרימה הוא עקום שהשדה הוא המהירות שלו בכל רגע. משטח בפרמטריזציה שולח שני פרמטרים לנקודה במרחב, והעתקה שולחת מישור למישור, כמו מעבר לקוטביות. בשתיהן הכלי הוא הקירוב הלינארי של פרק 10, רכיב אחר רכיב. במשטח, הנגזרות החלקיות $\vec r_u$ ו-$\vec r_v$ משיקות לו, והמכפלה הווקטורית שלהן היא הנורמל. בהעתקה, הנגזרות נכנסות לטבלה, מטריצת הנגזרות, והדטרמיננטה שלה, היעקוביאן, אומרת פי כמה גדל תא קטן: $r$ בקוטביות ובגליליות, $r^2\sin\theta$ בכדוריות. בגורמים האלה ישתמש פרק 12.
+
+החלק השני של הפרק סוכם לאורך עקום. האינטגרל לפי אורך, $\int_Cf\,ds$, סוכם ערך כפול אורך: אורך, מסה של תיל, ממוצע, והוא לא תלוי בכיוון. האינטגרל של שדה, $\int_C\vec F\cdot d\vec r$, סוכם את הרכיב המשיק כפול התזוזה: עבודה, והוא מחליף סימן כשהופכים את הכיוון. בדרך כלל הוא תלוי בדרך, אבל לשדה גרדיאנט לא: לפי המשפט היסודי לאינטגרלים קוויים העבודה היא הפרש של ערכי הפוטנציאל בקצוות, ועל כל עקום סגור היא אפס. המבחן $P_y=Q_x$ בא משוויון הנגזרות המעורבות. הוא הכרחי תמיד ומספיק בתחום בלי חורים, ושדה המערבולת מראה מה חור עושה. בסוף, דיברגנץ ורוטור מודדים את אותם שני דברים בנקודה אחת: כמה יוצא מעיגול קטן, וכמה הזרם מסובב סביבו, שניהם ליחידת שטח. הזהויות $\nabla\times\nabla f=\vec0$ ו-$\nabla\cdot\left(\nabla\times\vec F\right)=0$ הופכות אותם לכלי בדיקה: רוטור שונה מאפס פירושו שאין פוטנציאל.
+
+## מה חייבים לזכור
+
+### שדות וקטוריים (<LessonLink id="11.1">שיעור 11.1</LessonLink>)
+
+- **שדה וקטורי.** <LessonLink id="11.1" anchor="field-def">$\vec F(x,y)=\bigl(P(x,y),Q(x,y)\bigr)$ מצמיד וקטור לכל נקודה של תחום $D$, ו-$P$, $Q$ הן שתי פונקציות רגילות של שני משתנים. במרחב $\vec F=(P,Q,R)$, שלושה רכיבים שכל אחד מהם פונקציה של שלושה משתנים</LessonLink>. <LessonLink id="11.1" anchor="field-length">החץ נושא כיוון **וגם** אורך: $(x,y)$ ו-$\frac{(x,y)}{\sqrt{x^2+y^2}}$ מצביעים לאותו כיוון ובכל זאת הם שדות שונים, לראשון האורך $\sqrt{x^2+y^2}$ ולשני 1</LessonLink>.
+- **שרטוט.** <LessonLink id="11.1" anchor="sketch-points">מחשבים את השדה בכמה נקודות, קודם על הצירים; מכל נקודה מציירים את החץ שלה, עם הזנב בנקודה; מקטינים את כל החצים באותו פקטור ואומרים איזה (או מציירים את כולם באורך אחיד ורושמים את האורך בנפרד); ומחפשים תבנית. את כיוון הסיבוב מכריעה הצבה: ב-$(1,0)$ השדה $(-y,x)$ הוא $(0,1)$, נגד כיוון השעון, והשדה $(y,-x)$ הוא $(0,-1)$, עם כיוון השעון</LessonLink>. <LessonLink id="11.1" anchor="sketch">$\vec F\cdot(x,y)=0$ בכל נקודה פירושו חצים משיקים למעגלים סביב הראשית; כפולה חיובית של $(x,y)$ פירושה חצים החוצה מהראשית</LessonLink>.
+- **השדות הבסיסיים.** <LessonLink id="11.1" anchor="basic-fields">קבוע: אותו חץ בכל נקודה, כמו $\left(1,\frac12\right)$. רדיאלי $(x,y)$: החוצה מהראשית, באורך $r=\sqrt{x^2+y^2}$; $(-x,-y)$ פונה פנימה, ו-$\hat r=\frac{(x,y)}{r}$ באורך 1. סיבובי $(-y,x)$: מאונך לווקטור המקום, נגד כיוון השעון, באורך $r$. מערבולת $\frac{(-y,x)}{x^2+y^2}$: אותו כיוון, באורך $\frac1r$, לא מוגדר בראשית. שדות מחברים נקודה-נקודה: $(x,y)+(-y,x)=(x-y,\ x+y)$</LessonLink>.
+- **שדה גרדיאנט.** <LessonLink id="11.1" anchor="gradient-field">$\nabla f=(f_x,f_y)$, ובמרחב $(f_x,f_y,f_z)$. בכל נקודה שבה $\nabla f\ne\vec0$ החץ מאונך לקו הגובה, פונה לצד שבו $f$ גדלה, וארוך במקום שבו קווי הגובה צפופים. $(x,y)=\nabla\frac{x^2+y^2}{2}$, וגם השדה הקבוע $\left(1,\frac12\right)$ הוא גרדיאנט, של $x+\frac y2$</LessonLink>. <LessonLink id="11.1" anchor="grad-order">הרכיב הראשון הוא הנגזרת לפי $x$: ל-$x^2y$ הגרדיאנט $(2xy,\ x^2)$, ו-$(x^2,\ 2xy)$ הוא שדה אחר</LessonLink>. <LessonLink id="11.1" anchor="grad-rate">האורך הוא קצב, לא ערך: ל-$3x+4y$ האורך 5 בכל נקודה, אף ש-$f$ מקבלת כל ערך</LessonLink>.
+- **קו זרימה.** <LessonLink id="11.1" anchor="flow-lines">עקום עם $\vec r\,'(t)=\vec F\bigl(\vec r(t)\bigr)$ לכל $t$, כלומר $x'=P$ ו-$y'=Q$ לאורכו. בודקים מועמד: גוזרים רכיב-רכיב, מציבים את העקום בשדה, ומשווים לכל $t$. ל-$(-y,x)$ העקום $(\cos t,\ \sin t)$ הוא קו זרימה</LessonLink>. <LessonLink id="11.1" anchor="flow-speed">המהירות **שווה** לשדה, לא רק מקבילה לו: בשדה $(x,y)$ העקום $\left(e^t,0\right)$ הוא קו זרימה, ו-$(t,0)$, על אותה קרן, אינו</LessonLink>. <LessonLink id="11.1" anchor="flow-shape">לצורה בלבד: $\frac{dy}{dx}=\frac QP$ כש-$P\ne0$. לשדה $(1,x)$ קווי הזרימה הם הפרבולות $y=\frac{x^2}{2}+C$</LessonLink>.
+- **קווי הזרימה של השדות הבסיסיים.** <LessonLink id="11.1" anchor="basic-flows">קבוע: ישרים מקבילים. רדיאלי: הקרניים $\left(x_0e^t,\ y_0e^t\right)$, והראשית עצמה נשארת במקום. סיבובי: המעגלים $(R\cos t,\ R\sin t)$, סיבוב שלם בזמן $2\pi$ בכל רדיוס</LessonLink>. <LessonLink id="11.1" anchor="vortex-period">מערבולת: מעגלים במהירות $\frac1R$, סיבוב שלם בזמן $2\pi R^2$; הפקק במרחק 1 מהיר פי 4 מזה שבמרחק 2: המהירות שלו כפולה, והמעגל שלו קצר פי 2</LessonLink>. <LessonLink id="11.1" anchor="no-crossing">דרך נקודה שבה $\vec F\ne\vec0$ עובר קו זרימה אחד בלבד (משפט שהקורס משתמש בו בלי הוכחה): קווי זרימה לא נחתכים</LessonLink>.
+- **קווי הזרימה של $\nabla f$.** <LessonLink id="11.1" anchor="grad-flow">הם חוצים את קווי הגובה בזווית ישרה: מסלולי העלייה התלולה ביותר של שיעור 10.4, ולא קווי הגובה עצמם. לאורכם $f$ רק עולה, $\frac{d}{dt}f\bigl(\vec r(t)\bigr)=|\nabla f|^2\ge0$. ל-$(x,-y)=\nabla\frac{x^2-y^2}{2}$ קווי הזרימה הם $\left(x_0e^t,\ y_0e^{-t}\right)$, על ההיפרבולות $xy=x_0y_0$</LessonLink>.
+- **בפיזיקה.** <LessonLink id="11.1" anchor="physics">שדה המהירות של זורם וקווי הזרימה שלו; כוח הכבידה של מסה בראשית, $\vec F=-\frac{GM}{r^3}(x,y,z)$, רדיאלי פנימה באורך $\frac{GM}{r^2}$; השדה המגנטי של תיל ישר, מערבולת; $\vec E=-\nabla V$ וזרם החום $\vec q=-k\,\nabla T$</LessonLink>.
+
+$$
+\vec F=\bigl(P(x,y),\,Q(x,y)\bigr),\qquad \nabla f=(f_x,\,f_y)
+$$
+
+$$
+(x,y),\qquad (-y,\,x),\qquad \frac{(-y,\,x)}{x^2+y^2}
+$$
+
+$$
+\vec r\,'(t)=\vec F\bigl(\vec r(t)\bigr),\qquad \frac{dy}{dx}=\frac{Q}{P}
+$$
+
+בבלוק הראשון: שדה וקטורי ושדה גרדיאנט. בבלוק השני: הרדיאלי, הסיבובי והמערבולת. בבלוק האחרון: ההגדרה של קו זרימה, והמשוואה לצורה שלו.
+
+### משטחים בפרמטריזציה (<LessonLink id="11.2">שיעור 11.2</LessonLink>)
+
+- **ההגדרה וקווי הרשת.** <LessonLink id="11.2" anchor="definition">$\vec r(u,v)=\bigl(x(u,v),\,y(u,v),\,z(u,v)\bigr)$, $(u,v)\in D$: שני פרמטרים, נקודה במרחב. כש-$v=v_0$ קבוע מקבלים עקום $u$, וכש-$u=u_0$ קבוע עקום $v$: קווי הרשת, ודרך כל נקודה עובר אחד מכל סוג. לאותו משטח יש פרמטריזציות רבות; בכל אחת בודקים שהנקודות על המשטח ושהן מכסות את כולו</LessonLink>.
+- **מישור וגרף.** <LessonLink id="11.2" anchor="plane-param">מישור: $\vec r_0+u\,\vec a+v\,\vec b$, עם $\vec a$, $\vec b$ לא מקבילים שבתוכו. ממשוואה מבודדים משתנה אחד: $2x-y+z=4$ הוא $(u,\ v,\ 4-2u+v)$</LessonLink>. <LessonLink id="11.2" anchor="graph-param">גרף $z=f(x,y)$: $\bigl(u,\ v,\ f(u,v)\bigr)$, וקווי הרשת הם החתכים של שיעור 10.2</LessonLink>.
+- **ספירה.** <LessonLink id="11.2" anchor="sphere-param">$(R\sin\theta\cos\varphi,\ R\sin\theta\sin\varphi,\ R\cos\theta)$, עם $0\le\theta\le\pi$ הזווית מציר $z$ ו-$0\le\varphi\le2\pi$ הזווית במישור $xy$. הגובה $R\cos\theta$, והמרחק מציר $z$ הוא $R\sin\theta$. $\varphi$ קבועה: קו אורך; $\theta$ קבועה: מעגל רוחב, ובקוטב הוא נקודה. בסיכומי ההרצאות שהקורס נבנה לפיהם הזווית האנכית היא זווית רוחב מהמישור $xy$, ושם $z=R\sin\varphi$: בכל מקור בודקים קודם ממה נמדדת כל זווית</LessonLink>.
+- **גליל וחרוט.** <LessonLink id="11.2" anchor="cylinder-param">גליל: $(R\cos\theta,\ R\sin\theta,\ z)$. הציר הוא המשתנה שחסר במשוואה: $y^2+z^2=9$ הוא גליל סביב ציר $x$, $(v,\ 3\cos u,\ 3\sin u)$</LessonLink>. <LessonLink id="11.2" anchor="cone-param">חרוט $z=\sqrt{x^2+y^2}$: $(u\cos v,\ u\sin v,\ u)$, $u\ge0$. בגליל המרחק מהציר קבוע והגובה חופשי, ובחרוט המרחק מהציר גדל יחד עם הגובה</LessonLink>.
+- **משטח סיבוב.** <LessonLink id="11.2" anchor="revolution">העקום $\bigl(a(u),b(u)\bigr)$ במישור $xz$, עם המרחק מהציר $a(u)\ge0$ והגובה $b(u)$, מסתובב סביב ציר $z$: $\bigl(a(u)\cos v,\ a(u)\sin v,\ b(u)\bigr)$. הגליל, החרוט, הספירה, הפרבולואיד והטורוס הם כאלה; המשטח הבורגי $(u\cos v,\ u\sin v,\ v)$ לא</LessonLink>.
+- **וקטורים משיקים.** <LessonLink id="11.2" anchor="tangent-vectors">$\vec r_u=(x_u,y_u,z_u)$ ו-$\vec r_v=(x_v,y_v,z_v)$: נגזרות חלקיות של כל רכיב, וקטורי המהירות של קווי הרשת (שיעור 9.2). שניהם שוכבים במישור המשיק</LessonLink>.
+- **הנורמל.** <LessonLink id="11.2" anchor="normal">$\vec n=\vec r_u\times\vec r_v$, כשהוא שונה מאפס: מאונך לשני הווקטורים המשיקים, ולכן לכל המישור המשיק. לא $\vec r_u+\vec r_v$, שהוא משיק, ולא $\vec r_u\cdot\vec r_v$, שהוא מספר. המתכון: $\vec r_u$ ו-$\vec r_v$ בנקודה, המכפלה הווקטורית בנוסחה של שיעור 1.4, ובדיקה $\vec n\cdot\vec r_u=\vec n\cdot\vec r_v=0$</LessonLink>. <LessonLink id="11.2" anchor="sphere-normal">בספירה $\vec r_\theta\times\vec r_\varphi=R\sin\theta\,\vec r$: רדיאלי, החוצה, באורך $R^2\sin\theta$</LessonLink>. <LessonLink id="11.2" anchor="normal-direction">$\vec r_v\times\vec r_u=-\,\vec r_u\times\vec r_v$: אותו ישר, כיוון הפוך. הנורמל של הקורס הוא $\vec r_u\times\vec r_v$ בסדר שבו הפרמטרים כתובים, והחלפת התפקידים של $u$ ו-$v$ הופכת אותו</LessonLink>.
+- **האורך של הנורמל.** <LessonLink id="11.2" anchor="cell-area">תא קטן $\Delta u\times\Delta v$ נשלח למשבצת על המשטח שצלעותיה בערך $\vec r_u\,\Delta u$ ו-$\vec r_v\,\Delta v$, ושטחה בערך $|\vec r_u\times\vec r_v|\,\Delta u\,\Delta v$. על הספירה $R^2\sin\theta\,\Delta\theta\,\Delta\varphi$: המשבצות קטנות ליד הקטבים</LessonLink>.
+- **כשהנורמל מתאפס.** <LessonLink id="11.2" anchor="degenerate">$\vec r_u\times\vec r_v=\vec0$ פירושו שהפרמטריזציה מתנוונת: צלע שלמה של המלבן נשלחת לנקודה אחת, או ששני הווקטורים המשיקים מקבילים. זה לא אומר שלמשטח אין מישור משיק: בקוטב של הספירה המישור $z=R$ משיק לה, ובקודקוד החרוט אין מישור משיק בשום תיאור</LessonLink>.
+- **המישור המשיק.** <LessonLink id="11.2" anchor="tangent-plane-param">$P=\vec r(u_0,v_0)$, $\vec n=\vec r_u\times\vec r_v$ בנקודה ושונה מאפס, והמישור $\vec n\cdot\bigl((x,y,z)-P\bigr)=0$; בדיקה: $P$ על המישור, ו-$\vec n$ מאונך ל-$\vec r_u$ ול-$\vec r_v$. באוכף $(u,\ v,\ u^2-v^2)$ בנקודה $(1,1)$: $\vec r_u=(1,0,2)$, $\vec r_v=(0,1,-2)$, $\vec n=(-2,2,1)$, והמישור $z=2x-2y$</LessonLink>. <LessonLink id="11.2" anchor="point-and-normal">צריך נקודה **וגם** נורמל: על הספירה ברדיוס 2 המישור $z=0$ עובר בנקודה $(2,0,0)$ וחותך אותה, והמשיק שם הוא $x=2$; ומישור עם $\vec r_u$ בתפקיד הנורמל מאונך למשטח, לא משיק לו</LessonLink>.
+- **הנורמל של גרף.** <LessonLink id="11.2" anchor="graph-normal">ל-$\bigl(u,v,f(u,v)\bigr)$: $\vec r_u\times\vec r_v=(-f_u,\ -f_v,\ 1)$, אף פעם לא אפס. זה מינוס הנורמל $(f_x,f_y,-1)$ של שיעור 10.3: אותו ישר, כיוון הפוך, ואותו מישור משיק</LessonLink>.
+- **בפיזיקה.** <LessonLink id="11.2" anchor="physics">כוח הלחץ על משבצת של קרום פועל בכיוון הנורמל, ובגודל הלחץ כפול $|\vec r_u\times\vec r_v|\,\Delta u\,\Delta v$; קרן אור חוזרת ממראה מעוקלת לפי הזווית שלה עם הנורמל; וכמה זורם דרך משטח תלוי ברכיב המהירות בכיוון הנורמל</LessonLink>.
+
+$$
+\vec r(\theta,\varphi)=(R\sin\theta\cos\varphi,\ R\sin\theta\sin\varphi,\ R\cos\theta)
+$$
+
+$$
+\begin{gathered}
+\vec n=\vec r_u\times\vec r_v\\
+\vec n\cdot\bigl((x,y,z)-\vec r(u_0,v_0)\bigr)=0
+\end{gathered}
+$$
+
+$$
+\begin{gathered}
+\vec r_\theta\times\vec r_\varphi=R\sin\theta\,\vec r,\qquad |\vec r_\theta\times\vec r_\varphi|=R^2\sin\theta\\
+\vec r(u,v)=\bigl(u,v,f(u,v)\bigr)\ \Longrightarrow\ \vec r_u\times\vec r_v=(-f_u,\,-f_v,\,1)
+\end{gathered}
+$$
+
+בבלוק הראשון: הספירה, עם $\theta$ מציר $z$. בבלוק השני: הנורמל והמישור המשיק, כש-$\vec n\ne\vec0$. בבלוק האחרון: הנורמל של הספירה ושל גרף.
+
+### מטריצת הנגזרות והיעקוביאן (<LessonLink id="11.3">שיעור 11.3</LessonLink>)
+
+- **העתקה לינארית.** <LessonLink id="11.3" anchor="linear-map">$(u,v)\mapsto(au+bv,\ cu+dv)$ שולחת את ריבוע היחידה למקבילית שנפרשת מהעמודות $(a,c)$ ו-$(b,d)$ של הטבלה, ששטחה $|ad-bc|$, וכל שטח גדל פי $|ad-bc|$. $(2u,\ 3v)$ שולחת את עיגול היחידה לאליפסה עם חצאי צירים 2 ו-3, ששטחה $6\pi$</LessonLink>. <LessonLink id="11.3" anchor="sign">כש-$ad-bc<0$ ההעתקה הופכת את הכיוון, כמו שיקוף, וכש-$ad-bc=0$ המישור קורס לישר. מקדם השטח הוא הערך המוחלט; הסימן אומר רק אם הכיוון נשמר</LessonLink>.
+- **מטריצת הנגזרות.** <LessonLink id="11.3" anchor="derivative-matrix">להעתקה $(u,v)\mapsto\bigl(x(u,v),\,y(u,v)\bigr)$, הטבלה $J$ של הנגזרות החלקיות בנקודה היא הטבלה של הקירוב הלינארי של שיעור 10.3, רכיב אחר רכיב: $x\approx x_0+x_u\Delta u+x_v\Delta v$ ו-$y\approx y_0+y_u\Delta u+y_v\Delta v$. מקרוב, כל העתקה גזירה נראית לינארית</LessonLink>. <LessonLink id="11.3" anchor="rows">שורה לכל רכיב, עמודה לכל משתנה: השורה הראשונה היא הגרדיאנט של $x(u,v)$, והעמודה הראשונה היא וקטור המהירות של קו הרשת $v=v_0$, כמו $\vec r_u$ בשיעור 11.2</LessonLink>.
+- **תא קטן והיעקוביאן.** <LessonLink id="11.3" anchor="cell">תא $\Delta u\times\Delta v$ עובר כמעט למקבילית שנפרשת מ-$\Delta u\,(x_u,y_u)$ ומ-$\Delta v\,(x_v,y_v)$. היעקוביאן הוא $\frac{\partial(x,y)}{\partial(u,v)}=\det J=x_uy_v-x_vy_u$; הערך המוחלט שלו הוא מקדם שינוי השטח ליד הנקודה, $\Delta A\approx\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\Delta u\,\Delta v$, והסימן הוא הכיוון. זה טיעון, לא הוכחה מלאה</LessonLink>. <LessonLink id="11.3" anchor="matrix-vs-det">$J$ היא טבלה של ארבעה מספרים ועונה על "לאן תזוז הנקודה"; היעקוביאן הוא מספר אחד ועונה רק על "פי כמה גדל שטח". לזהות ולסיבוב ברבע סיבוב אותו יעקוביאן, 1, ומטריצות שונות</LessonLink>.
+- **קוטביות וגליליות.** <LessonLink id="11.3" anchor="polar">$\frac{\partial(x,y)}{\partial(r,\theta)}=r$: התא הוא בקירוב "מלבן" של $\Delta r$ על $r\,\Delta\theta$, ושטחו $r\,\Delta r\,\Delta\theta$, לא $\Delta r\,\Delta\theta$. במדויק $\left(r_0+\frac{\Delta r}{2}\right)\Delta r\,\Delta\theta$, עם $r$ של אמצע התא. בסדר המשתנים $(\theta,r)$ יוצא מינוס $r$: הסדר הופך את הסימן ולא את מקדם השטח. גליליות: $\frac{\partial(x,y,z)}{\partial(r,\theta,z)}=r$, התיבה $\Delta r$ על $r\,\Delta\theta$ על $\Delta z$</LessonLink>.
+- **כדוריות.** <LessonLink id="11.3" anchor="spherical">$\frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}=r^2\sin\theta$, עם $\theta$ מציר $z$: התיבה היא בקירוב $\Delta r$ על $r\,\Delta\theta$ על $r\sin\theta\,\Delta\varphi$, כי $\varphi$ נעה על מעגל רוחב שהרדיוס שלו $r\sin\theta$. אותו דבר יוצא מהדטרמיננטה מסדר 3, בפיתוח לפי השורה הראשונה (שיעור 1.5). הוא אפס בראשית ועל ציר $z$, ושם התאים נמעכים</LessonLink>. <LessonLink id="11.3" anchor="sphere-convention">עם זווית רוחב שנמדדת מהמישור $xy$, כמו בסיכומי ההרצאות ובמפות, המרחק מציר $z$ הוא $r$ כפול **הקוסינוס** שלה, והגורם בהתאם</LessonLink>.
+- **עוד העתקות.** <LessonLink id="11.3" anchor="other-maps">$(u^2-v^2,\ 2uv)$, הריבוע של $u+iv$: היעקוביאן $4(u^2+v^2)$. $(u+v^2,\ v)$: היעקוביאן 1 בכל מקום, והתאים מתעקמים ושומרים על השטח שלהם. הדוגמה של סיכומי ההרצאות, $u=\frac yx$ ו-$v=xy$ ברביע הראשון: $x=\sqrt{v/u}$, $y=\sqrt{uv}$, ו-$\frac{\partial(x,y)}{\partial(u,v)}=-\frac{1}{2u}$</LessonLink>.
+- **מאיפה לאן.** <LessonLink id="11.3" anchor="direction">$\frac{\partial(x,y)}{\partial(u,v)}$ הוא המקדם של תא שעובר מהמישור $uv$ למישור $xy$: הנגזרות של $x$ ו-$y$ לפי $u$ ו-$v$. להעתקה ההפוכה יש יעקוביאן משלה; בדוגמה של סיכומי ההרצאות $\frac{\partial(u,v)}{\partial(x,y)}=-2u$, ההופכי, וזו בדיקה של החישוב, לא משפט שמשתמשים בו</LessonLink>.
+- **בפיזיקה.** <LessonLink id="11.3" anchor="physics">בבעיות עם סימטריה כדורית התיבה הקטנה היא $r^2\sin\theta\,\Delta r\,\Delta\theta\,\Delta\varphi$, ובפרק 12 היא תיכתב $dV=r^2\sin\theta\,dr\,d\theta\,d\varphi$; קליפה דקה מכילה בערך $4\pi r^2\Delta r$; $\sin\theta\,\Delta\theta\,\Delta\varphi$ היא זווית מרחבית; ובזורם שאינו נדחס ההעתקה של הזרימה שומרת על נפחים</LessonLink>.
+
+$$
+\begin{gathered}
+J=\begin{pmatrix}x_u&x_v\\ y_u&y_v\end{pmatrix},\qquad \frac{\partial(x,y)}{\partial(u,v)}=x_uy_v-x_vy_u\\
+\Delta A\approx\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\Delta u\,\Delta v
+\end{gathered}
+$$
+
+$$
+J=\begin{pmatrix}\cos\theta&-r\sin\theta\\ \sin\theta&r\cos\theta\end{pmatrix},\qquad \frac{\partial(x,y)}{\partial(r,\theta)}=r
+$$
+
+$$
+\frac{\partial(x,y,z)}{\partial(r,\theta,z)}=r,\qquad \frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}=r^2\sin\theta
+$$
+
+בבלוק הראשון: מטריצת הנגזרות, היעקוביאן, והשטח של תמונת תא קטן. בבלוק השני: הקוטביות, עם המשתנים בסדר $(r,\theta)$. בבלוק האחרון: גליליות וכדוריות, עם $\theta$ מציר $z$.
+
+### אינטגרלים קוויים (<LessonLink id="11.4">שיעור 11.4</LessonLink>)
+
+- **אינטגרל לפי אורך.** <LessonLink id="11.4" anchor="ds">על עקום חלק (פרמטריזציה עם $\vec r\,'$ רציפה ושונה מאפס) חותכים לחתיכות באורכים $\Delta s_i$, בוחרים בכל אחת נקודה $P_i$, ו-$\int_Cf\,ds$ הוא הגבול של $\sum f(P_i)\,\Delta s_i$. המתכון: פרמטריזציה $\vec r(t)$, $a\le t\le b$; $|\vec r\,'(t)|$; $f\bigl(\vec r(t)\bigr)$; ואינטגרציה של המכפלה מ-$a$ עד $b$. למה: חתיכה קטנה קרובה למיתר, ו-$\Delta s\approx|\vec r\,'|\,\Delta t$, כמו בשיעור 9.3. על הקטע $(2t,t)$, $0\le t\le1$: $\int_Cxy\,ds=\int_0^12t^2\sqrt5\,dt=\frac{2\sqrt5}{3}$, ובלי הגורם $\sqrt5$ יוצא $\frac23$, טעות. ועל הפרבולה $(t,t^2)$: $\int_Cx\,ds=\frac{5\sqrt5-1}{12}$</LessonLink>.
+- **מה זה אומר.** <LessonLink id="11.4" anchor="ds-meaning">עם $f=1$: האורך של העקום. עם צפיפות אורכית $\rho$: המסה של תיל, $\int_C\rho\,ds$. חלקי האורך: הממוצע של $f$ לאורך העקום. וכש-$f\ge0$: השטח של "גדר" בגובה $f$ שעומדת על העקום</LessonLink>.
+- **בלי כיוון.** <LessonLink id="11.4" anchor="ds-direction">$\int_Cf\,ds$ לא תלוי בפרמטריזציה ולא בכיוון שבו עוברים על העקום: ההגדרה משתמשת רק בנקודות ובאורכים, ואורך תמיד חיובי</LessonLink>.
+- **אינטגרל של שדה.** <LessonLink id="11.4" anchor="work">$\int_C\vec F\cdot d\vec r=\int_a^b\vec F\bigl(\vec r(t)\bigr)\cdot\vec r\,'(t)\,dt$, עם $d\vec r=\vec r\,'(t)\,dt$; לשדה כוח זו העבודה. בא מסכום של $\vec F\cdot\Delta\vec r$ על חתיכות קטנות, כמו העבודה של כוח קבוע בשיעור 1.2. המתכון: פרמטריזציה **בכיוון הנתון**, $\vec r\,'$, הצבה בשדה, מכפלה סקלרית, אינטגרציה מ-$a$ עד $b$. $(-y,x)$ על חצי מעגל היחידה העליון, מ-$(1,0)$ ל-$(-1,0)$: $\vec F\cdot\vec r\,'=1$, והעבודה $\pi$</LessonLink>.
+- **רק הרכיב המשיק עובד.** <LessonLink id="11.4" anchor="tangential">עם $\vec T=\frac{\vec r\,'}{|\vec r\,'|}$: $\vec F\cdot\vec r\,'=\bigl(\vec F\cdot\vec T\bigr)|\vec r\,'|$, ולכן $\int_C\vec F\cdot d\vec r=\int_C\bigl(\vec F\cdot\vec T\bigr)\,ds$. שדה שניצב לתנועה לא עושה עבודה, גם כשהוא לא אפס (הכוח המגנטי, הכוח המרכזי בתנועה מעגלית), והעבודה אינה "גודל הכוח כפול אורך הדרך"</LessonLink>.
+- **דיפרנציאלים.** <LessonLink id="11.4" anchor="differentials">$\int_CP\,dx+Q\,dy+R\,dz$, הכתיבה של סיכומי ההרצאות: מציבים את $x(t)$, $y(t)$, $z(t)$ **בכל** המקדמים, ומחליפים **כל** דיפרנציאל בנגזרת שלו כפול $dt$. על $(t,\ 3t,\ t^2)$: $dx=dt$, $dy=3\,dt$, $dz=2t\,dt$. על גרף $y=g(x)$, עם $x$ כפרמטר, $dy=g'(x)\,dx$</LessonLink>.
+- **עקום מכמה חלקים.** <LessonLink id="11.4" anchor="pieces">על עקום חלק למקוטעין $C=C_1+\dots+C_n$ מחברים את האינטגרלים, כל חלק בפרמטריזציה משלו. $\int_Cy\,dx$ מ-$(0,0)$ ל-$(1,1)$ הוא $\frac12$ על האלכסון, ו-0 על הדרך השבורה דרך $(1,0)$: העבודה של שדה תלויה בדרך, לא רק בקצוות</LessonLink>.
+- **הכיוון.** <LessonLink id="11.4" anchor="reverse">העקום ההפוך הוא $\vec r(a+b-t)$, $a\le t\le b$. $\int_{-C}\vec F\cdot d\vec r=-\int_C\vec F\cdot d\vec r$, כי כל $\Delta\vec r$ מתהפך; ו-$\int_{-C}f\,ds=\int_Cf\,ds$, כי האורכים לא מתהפכים</LessonLink>. <LessonLink id="11.4" anchor="reparam">פרמטריזציה אחרת **באותו כיוון**, $t=g(u)$ עם $g'>0$, לא משנה את האינטגרל של השדה: כלל השרשרת וההצבה של שיעור 8.2 (בלי הוכחה מלאה)</LessonLink>.
+- **עקום סגור.** <LessonLink id="11.4" anchor="closed">$\oint_C$, ובלי הוראה אחרת נגד כיוון השעון. הוא לא חייב להיות אפס: $(-y,x)$ על מעגל היחידה נותן $2\pi$, ועם כיוון השעון היה נותן מינוס $2\pi$. ו-$\frac{(x,y)}{x^2+y^2}$ ניצב למעגל סביב הראשית בכל נקודה, ונותן עליו 0</LessonLink>.
+- **בפיזיקה.** <LessonLink id="11.4" anchor="physics">העבודה של הכוח השקול היא השינוי באנרגיה הקינטית; העבודה של חיכוך שלילית וגדלה עם אורך הדרך; המתח בין שתי נקודות הוא מינוס $\int_C\vec E\cdot d\vec r$; בחוק אמפר $\oint_C\vec B\cdot d\vec r$ סביב תיל אינו אפס; ומסה ומטען של תיל הם אינטגרלים לפי אורך</LessonLink>.
+
+$$
+\int_Cf\,ds=\int_a^bf\bigl(\vec r(t)\bigr)\,|\vec r\,'(t)|\,dt
+$$
+
+$$
+\begin{aligned}
+\int_C\vec F\cdot d\vec r&=\int_a^b\vec F\bigl(\vec r(t)\bigr)\cdot\vec r\,'(t)\,dt\\
+&=\int_C\bigl(\vec F\cdot\vec T\bigr)\,ds
+\end{aligned}
+$$
+
+$$
+\int_CP\,dx+Q\,dy+R\,dz=\int_a^b\bigl(P\,x'+Q\,y'+R\,z'\bigr)\,dt
+$$
+
+$$
+\int_{-C}\vec F\cdot d\vec r=-\int_C\vec F\cdot d\vec r,\qquad \int_{-C}f\,ds=\int_Cf\,ds
+$$
+
+בבלוק הראשון: האינטגרל לפי אורך, עם $ds=|\vec r\,'(t)|\,dt$. בבלוק השני: האינטגרל של שדה, והרכיב המשיק. בבלוק השלישי: הכתיבה עם דיפרנציאלים, אחרי ההצבה. בבלוק האחרון: מה קורה כשהופכים את הכיוון.
+
+### שדות משמרים (<LessonLink id="11.5">שיעור 11.5</LessonLink>)
+
+- **שדה משמר ופוטנציאל.** <LessonLink id="11.5" anchor="potential-def">$\vec F$ משמר בתחום $D$ אם יש $\varphi$ עם $\nabla\varphi=\vec F$ בכל נקודה של $D$: $P=\varphi_x$, $Q=\varphi_y$ (ובמרחב $R=\varphi_z$). כאן $\varphi$ היא פונקציה, הפוטנציאל, לא זווית. בתחום שהוא "חתיכה אחת" הפוטנציאל נקבע עד כדי קבוע. בפיזיקה $U=-\varphi$ ו-$\vec F=-\nabla U$. למשל $\left(2xy,\ x^2+1\right)=\nabla\left(x^2y+y\right)$</LessonLink>.
+- **המשפט היסודי לאינטגרלים קוויים.** <LessonLink id="11.5" anchor="ftli">ל-$\varphi$ עם נגזרות חלקיות רציפות ולעקום חלק, או חלק למקוטעין, $C$ מ-$A$ ל-$B$: $\int_C\nabla\varphi\cdot d\vec r=\varphi(B)-\varphi(A)$, סוף פחות התחלה. למה: לאורך העקום $g(t)=\varphi\bigl(\vec r(t)\bigr)$, ולפי כלל השרשרת של שיעור 10.5 $g'(t)=\nabla\varphi\bigl(\vec r(t)\bigr)\cdot\vec r\,'(t)$, האינטגרנד של העבודה; ואז המשפט היסודי של שיעורים 7.1 ו-8.1. בשדה שלמעלה, מ-$(-1.5,-1)$ ל-$(1.5,1)$, העבודה $6.5$ בכל מסלול</LessonLink>.
+- **אי-תלות במסלול.** <LessonLink id="11.5" anchor="path-independence">אם $\vec F=\nabla\varphi$ ב-$D$, העבודה מ-$A$ ל-$B$ זהה לאורך כל עקום ב-$D$, ועל כל עקום סגור ב-$D$, $\oint_C\vec F\cdot d\vec r=0$. מסלול ארוך לא עושה יותר עבודה: מה שהוא צובר בעלייה ב-$\varphi$ הוא מחזיר בירידה</LessonLink>. <LessonLink id="11.5" anchor="converse">ולהפך: שדה רציף עם אי-תלות במסלול בתחום שהוא חתיכה אחת הוא משמר, עם הפוטנציאל $\varphi(x,y)=\int_O^{(x,y)}\vec F\cdot d\vec r$. שלוש התכונות שקולות שם: משמר, אי-תלות במסלול, ואפס על כל עקום סגור</LessonLink>.
+- **התנאי.** <LessonLink id="11.5" anchor="mixed-partials">אם $(P,Q)=\nabla\varphi$ ול-$\varphi$ נגזרות שניות רציפות, $P_y=\varphi_{xy}=\varphi_{yx}=Q_x$: זה תנאי הנגזרות המעורבות. לכן אם $P_y\ne Q_x$ אפילו בנקודה אחת, השדה אינו משמר. $(-y,x)$: $P_y=-1\ne1=Q_x$; $(y,0)$: $P_y=1\ne0=Q_x$, אף שכל החצים אופקיים</LessonLink>. <LessonLink id="11.5" anchor="wrong-pair">כל רכיב נגזר לפי המשתנה **השני**: $P$ לפי $y$ ו-$Q$ לפי $x$. $P_x=Q_y$ אינו המבחן, ו-$(-y,x)$ מקיים אותו</LessonLink>. <LessonLink id="11.5" anchor="sufficient">אם $P_y=Q_x$ בכל המישור, או בתחום בלי חורים (עיגול, מלבן, חצי מישור), השדה משמר שם (בלי הוכחה)</LessonLink>.
+- **במרחב.** <LessonLink id="11.5" anchor="three-d">שלושה שוויונים, $P_y=Q_x$, $P_z=R_x$, $Q_z=R_y$: אחד שנכשל, ואין פוטנציאל; בכל המרחב, או בכדור או בתיבה, שלושתם יחד מבטיחים פוטנציאל (בלי הוכחה). $\left(2xz,\ z^2,\ x^2+2yz\right)$ מקיים את שלושתם, עם $\varphi=x^2z+yz^2$</LessonLink>.
+- **שדה עם חור.** <LessonLink id="11.5" anchor="hole">המערבולת $\frac{(-y,x)}{x^2+y^2}$ מקיימת $P_y=\frac{y^2-x^2}{(x^2+y^2)^2}=Q_x$ בכל נקודה מחוץ לראשית, ובכל זאת על כל מעגל סביב הראשית $\oint_C\vec F\cdot d\vec r=2\pi$: היא אינה משמרת במישור בלי הראשית. בחצי המישור $x>0$ היא $\nabla\arctan\frac yx$, הזווית הקוטבית, והעבודה היא השינוי בזווית לאורך העקום: עקום סגור שאינו מקיף את הראשית נותן 0</LessonLink>. <LessonLink id="11.5" anchor="hole-not-always">חור מבטל רק את **הערובה** של התנאי: $\frac{(x,y)}{x^2+y^2}=\nabla\left(\frac12\ln\left(x^2+y^2\right)\right)$ משמר במישור בלי הראשית. בתחום עם חור מכריעים בפוטנציאל מפורש, או בעקום סגור שהעבודה עליו שונה מאפס</LessonLink>.
+- **מציאת פוטנציאל.** <LessonLink id="11.5" anchor="find-potential">(1) בודקים ש-$P_y=Q_x$ בתחום בלי חורים. (2) $\varphi=\int P\,dx+g(y)$. (3) גוזרים לפי $y$ ומשווים ל-$Q$: מקבלים $g'(y)$, שחייבת להיות פונקציה של $y$ בלבד. (4) אינטגרציה של $g'$. (5) בדיקה: $\nabla\varphi=\vec F$. במרחב "הקבוע" הראשון הוא $g(y,z)$, ואחר כך $h(z)$. עם פוטנציאל ביד, עבודה היא חיסור אחד: לשדה במרחב שלמעלה, מ-$(0,0,0)$ ל-$(1,1,1)$, $\varphi(1,1,1)-\varphi(0,0,0)=2$</LessonLink>. <LessonLink id="11.5" anchor="g-of-y">$\int P\,dx$ לבדו אינו פוטנציאל: ל-$\left(2xy,\ x^2+1\right)$ הוא $x^2y$, והגרדיאנט שלו $\left(2xy,\ x^2\right)$; $g(y)=y$ הוא מה שחסר</LessonLink>. <LessonLink id="11.5" anchor="overlap">לא מחברים $\int P\,dx+\int Q\,dy$: האיבר $x^2y$ מופיע בשניהם ונספר פעמיים. מוסיפים רק את מה שחסר</LessonLink>.
+- **בפיזיקה.** <LessonLink id="11.5" anchor="physics">מהעבודה $W=K(B)-K(A)$ ומ-$W=U(A)-U(B)$ לכוח משמר: $K(B)+U(B)=K(A)+U(A)$, האנרגיה המכנית נשמרת, ומכאן השם. כוח הכובד, קפיץ והכוח החשמלי בין מטענים נייחים משמרים, חיכוך לא. המתח לא תלוי בחוט שבו עוברים, ואילו השדה המגנטי של תיל הוא המערבולת</LessonLink>.
+
+$$
+\int_C\nabla\varphi\cdot d\vec r=\varphi(B)-\varphi(A)
+$$
+
+$$
+\vec F=\nabla\varphi\ \Longrightarrow\ P_y=Q_x,\quad P_z=R_x,\quad Q_z=R_y
+$$
+
+$$
+\varphi=\int P\,dx+g(y),\qquad \varphi_y=Q\ \Longrightarrow\ g'(y)
+$$
+
+$$
+\oint_{x^2+y^2=R^2}\frac{(-y,\,x)}{x^2+y^2}\cdot d\vec r=2\pi
+$$
+
+בבלוק הראשון: המשפט היסודי, לעקום מ-$A$ ל-$B$. בבלוק השני: תנאי הנגזרות המעורבות, הכרחי תמיד ומספיק בתחום בלי חורים. בבלוק השלישי: המתכון למציאת פוטנציאל. בבלוק האחרון: המערבולת על מעגל סביב הראשית, נגד כיוון השעון: התנאי מתקיים, והשדה אינו משמר.
+
+### דיברגנץ ורוטור (<LessonLink id="11.6">שיעור 11.6</LessonLink>)
+
+- **זרימה החוצה ודיברגנץ.** <LessonLink id="11.6" anchor="divergence">הזרימה החוצה דרך עקום סגור היא $\oint_C\vec F\cdot\hat n\,ds$, עם $\hat n$ וקטור היחידה הניצב לעקום והחוצה: רק החלק של $\vec F$ שניצב לעקום חוצה אותו. הדיברגנץ בנקודה הוא הזרימה החוצה ליחידת שטח מעיגול קטן סביבה, $\nabla\cdot\vec F(p)=\lim_{\rho\to0}\frac{1}{\pi\rho^2}\oint_{C_\rho}\vec F\cdot\hat n\,ds$ (בלי הוכחה מלאה). חיובי: מקור; שלילי: בור. ל-$(x,y)$, סביב עיגול ברדיוס $0.5$: $\frac\pi2$, וחלקי השטח $\frac\pi4$, בדיוק 2</LessonLink>.
+- **החישוב.** <LessonLink id="11.6" anchor="div-scalar">$\nabla\cdot\vec F=P_x+Q_y$, ובמרחב $P_x+Q_y+R_z$: מספר בכל נקודה, פונקציה סקלרית, ולא הווקטור $(P_x,Q_y,R_z)$</LessonLink>. <LessonLink id="11.6" anchor="div-compute">כל רכיב נגזר לפי **המשתנה שלו**, $P$ לפי $x$, $Q$ לפי $y$, $R$ לפי $z$, ומחברים. ל-$\left(x^2y,\ y+z,\ xz\right)$: $\nabla\cdot\vec F=2xy+1+x$</LessonLink>. <LessonLink id="11.6" anchor="div-box">למה: בריבוע קטן הצלעות האנכיות מוציאות נטו בערך $P_x\,\Delta x\,\Delta y$, והאופקיות $Q_y\,\Delta x\,\Delta y$. יוצא נטו רק כשהזרם משתנה בכיוון שלו</LessonLink>.
+- **מקור בנקודה.** <LessonLink id="11.6" anchor="div-source">$\frac{(x,y)}{x^2+y^2}$: דיברגנץ 0 בכל נקודה מחוץ לראשית, וזרימה החוצה 0 דרך עיגול שאינו מקיף אותה; סביב הראשית הזרימה החוצה $2\pi$ בכל רדיוס. כל המקור יושב בראשית, שבה השדה לא מוגדר</LessonLink>.
+- **סירקולציה, ורוטור במישור.** <LessonLink id="11.6" anchor="curl">הסירקולציה סביב עקום סגור היא $\oint_C\vec F\cdot d\vec r$, נגד כיוון השעון (שיעור 11.4). המספר $Q_x-P_y$ בנקודה, הרכיב ה-$z$ של הרוטור, הוא הסירקולציה ליחידת שטח סביב עיגול קטן סביבה (בלי הוכחה מלאה); חיובי: הזרם מסובב נגד כיוון השעון. ל-$(-y,x)$ הוא 2. למה: בריבוע הקטן, נגד כיוון השעון, יוצא בערך $\left(Q_x-P_y\right)\Delta x\,\Delta y$</LessonLink>.
+- **גלגל משוטים.** <LessonLink id="11.6" anchor="paddle-wheel">הלהב האופקי מסתובב בקצב $Q_x$, האנכי בקצב מינוס $P_y$, והגלגל הקשיח בממוצע שלהם: $\omega=\frac12\left(Q_x-P_y\right)$, **חצי** מהרוטור. ב-$(-y,x)$ הרוטור 2, והגלגל מסתובב בקצב 1, יחד עם המים</LessonLink>.
+- **הרוטור לא נקבע מצורת קווי הזרימה.** <LessonLink id="11.6" anchor="shear">בזרם $(y,0)$ הקווים ישרים, ובכל זאת $Q_x-P_y=-1$: המים מעל הגלגל מהירים מאלה שמתחתיו, והוא מסתובב עם כיוון השעון, בקצב $\frac12$</LessonLink>. <LessonLink id="11.6" anchor="vortex">במערבולת $\frac{(-y,x)}{x^2+y^2}$ הקווים מעגלים, ובכל זאת $Q_x-P_y=0$ מחוץ לראשית: הסיבוב סביב הראשית והבדל המהירויות מתקזזים, והגלגל לא מסתובב. סביב הראשית הסירקולציה $2\pi$: "סירקולציה ליחידת שטח שווה לרוטור" נכון רק לעיגולים **קטנים** סביב נקודה שבה השדה מוגדר וגזיר</LessonLink>.
+- **רוטור במרחב.** <LessonLink id="11.6" anchor="curl-3d">$\nabla\times\vec F=(R_y-Q_z,\,P_z-R_x,\,Q_x-P_y)$, שדה וקטורי, מהדטרמיננטה עם $\hat\imath,\hat\jmath,\hat k$ בשורה הראשונה (שיעורים 1.4–1.5); שימו לב לסימן של הרכיב האמצעי, $P_z-R_x$. בדיקת סדר: $(-y,x,0)$ נותן $(0,0,2)$. ל-$(xy,\ yz,\ zx)$: $(-y,\ -z,\ -x)$. לשדה במישור, $(P,Q,0)$, הרוטור $(0,0,Q_x-P_y)$. גלגל שהציר שלו $\hat u$ מסתובב בקצב $\frac12\left(\nabla\times\vec F\right)\cdot\hat u$, הכי מהר כשהציר בכיוון הרוטור</LessonLink>.
+- **שני מספרים, שתי שאלות.** <LessonLink id="11.6" anchor="two-numbers">דיברגנץ שואל על מקור, רוטור על סיבוב. $(x,y)$: 2 ו-0. $(-y,x)$: 0 ו-2. $(x-y,\ x+y)$: 2 ו-2, ספירלה. $(x,-y)$: 0 ו-0. $(y,0)$: 0 ומינוס 1. המערבולת והמקור $\frac{(x,y)}{x^2+y^2}$: 0 ו-0 מחוץ לראשית</LessonLink>.
+- **שתי זהויות של אפס.** <LessonLink id="11.6" anchor="identities">לפונקציות ולשדות עם נגזרות חלקיות שניות רציפות, $\nabla\times\nabla f=\vec0$ ו-$\nabla\cdot\left(\nabla\times\vec F\right)=0$: הנגזרות המעורבות מתקזזות בזוגות (שיעור 10.2). לכן רוטור שונה מאפס אפילו בנקודה אחת פירושו שהשדה אינו שדה גרדיאנט; שלושת התנאים של שיעור 11.5 במרחב הם בדיוק $\nabla\times\vec F=\vec0$. ודיברגנץ שונה מאפס פירושו שהשדה אינו רוטור של שום שדה, כמו $(x,0,0)$. אחרי חישוב רוטור, הדיברגנץ שלו חייב לצאת 0: בדיקה</LessonLink>. <LessonLink id="11.6" anchor="laplacian">הלפלסיאן, $\nabla\cdot\nabla f=f_{xx}+f_{yy}+f_{zz}$, **אינו** אפס באופן כללי (אין בו נגזרות מעורבות): ל-$x^2+y^2$ במישור הוא 4. $x^2-y^2$ ו-$\frac12\ln\left(x^2+y^2\right)$ (מחוץ לראשית) הם פוטנציאלים עם לפלסיאן 0</LessonLink>.
+- **בפיזיקה.** <LessonLink id="11.6" anchor="physics">לזרימה שאינה נדחסת $\nabla\cdot\vec v=0$; לסיבוב קשיח $\vec v=(-\omega y,\ \omega x,\ 0)$ הרוטור $(0,0,2\omega)$, פעמיים המהירות הזוויתית; ומשוואות מקסוול כתובות בדיברגנץ וברוטור של $\vec E$ ושל $\vec B$: המטענים הם המקורות של $\vec E$, ול-$\vec B$ אין מקורות</LessonLink>.
+
+$$
+\nabla\cdot\vec F=P_x+Q_y+R_z
+$$
+
+$$
+\begin{gathered}
+\nabla\times\vec F=\begin{vmatrix}\hat\imath&\hat\jmath&\hat k\\ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\ P&Q&R\end{vmatrix}\\
+=\bigl(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y\bigr)
+\end{gathered}
+$$
+
+$$
+Q_x-P_y=\lim_{\rho\to0}\frac{1}{\pi\rho^2}\oint_{C_\rho}\vec F\cdot d\vec r,\qquad \omega=\tfrac12\left(Q_x-P_y\right)
+$$
+
+$$
+\begin{gathered}
+\nabla\times\nabla f=\vec0,\qquad \nabla\cdot\left(\nabla\times\vec F\right)=0\\
+\nabla\cdot\nabla f=f_{xx}+f_{yy}+f_{zz}
+\end{gathered}
+$$
+
+בבלוק הראשון: הדיברגנץ, מספר. בבלוק השני: הרוטור, וקטור, ובדטרמיננטה. בבלוק השלישי: במישור, הסירקולציה ליחידת שטח, וקצב הסיבוב של גלגל משוטים. בבלוק האחרון: שתי הזהויות של אפס, והלפלסיאן, שאינו אחת מהן.
+
+## טעויות נפוצות
+
+- **מנחשים את כיוון החצים בלי להציב.** ב-$(1,0)$ השדה $(-y,x)$ הוא $(0,1)$, נגד כיוון השעון, ו-$(y,-x)$ הוא $(0,-1)$, עם כיוון השעון. <LessonLink id="11.1" anchor="sketch-points">שרטוט שדה: מציבים נקודות על הצירים</LessonLink>.
+- **מחליפים בין רדיאלי לסיבובי.** $(x,y)$ הוא וקטור המקום, החוצה מהראשית; $(-y,x)$ מאונך לו, כי $(x,y)\cdot(-y,x)=0$, ומשיק למעגלים. <LessonLink id="11.1" anchor="basic-fields">שלושת השדות הבסיסיים: קבוע, רדיאלי וסיבובי</LessonLink>.
+- **מתעלמים מאורך החצים.** $(x,y)$ ו-$\frac{(x,y)}{\sqrt{x^2+y^2}}$ מצביעים לאותו כיוון, באורכים $r$ ו-1: שדות שונים. <LessonLink id="11.1" anchor="field-length">שדה וקטורי: כיוון וגם אורך בכל נקודה</LessonLink>.
+- **מחליפים את סדר הרכיבים של הגרדיאנט.** ל-$x^2y$: $(2xy,\ x^2)$; $(x^2,\ 2xy)$ אינו גרדיאנט של אף פונקציה, כי $P_y=0$ ו-$Q_x=2y$, והנגזרות המעורבות של פונקציה שוות (שיעור 10.2). <LessonLink id="11.1" anchor="grad-order">שדה הגרדיאנט: רכיב לכל משתנה</LessonLink>.
+- **חושבים ששדה קבוע יכול להסתובב.** $(-1,1)$ הוא אותו חץ בכל נקודה: החצים מקבילים וקווי הזרימה ישרים. כדי להסתובב סביב הראשית החץ חייב לשנות כיוון, כמו $(-y,x)$. <LessonLink id="11.1" anchor="basic-fields">שדה קבוע: אותו חץ בכל נקודה</LessonLink>.
+- **חושבים שכל קווי הזרימה המעגליים מסתיימים באותו זמן.** זמן הסיבוב הוא $\frac{2\pi R}{|\vec F|}$: ב-$(-y,x)$ הוא $2\pi$ בכל רדיוס, ובמערבולת $2\pi R^2$, כלומר $2\pi$ ב-$R=1$ ו-$8\pi$ ב-$R=2$. <LessonLink id="11.1" anchor="vortex-period">מערבולת: זמן הסיבוב תלוי ברדיוס</LessonLink>.
+- **חושבים שקווי הזרימה של $\nabla f$ הם קווי הגובה.** הם הולכים בכיוון השדה, ולכן **חוצים** את קווי הגובה בזווית ישרה. <LessonLink id="11.1" anchor="grad-flow">קווי זרימה: הולכים בכיוון השדה</LessonLink>.
+- **מסתפקים במהירות מקבילה לשדה.** $(\cos2t,\ \sin2t)$ עובר על מעגל של $(-y,x)$, אבל המהירות שלו $2\vec F$: בקו זרימה $\vec r\,'=\vec F(\vec r)$ בדיוק. <LessonLink id="11.1" anchor="flow-speed">הגדרת קו זרימה: המהירות שווה לשדה</LessonLink>.
+- **מחליפים את ערך הפונקציה באורך הגרדיאנט.** ל-$\sqrt{x^2+y^2}$ הערך ב-$(3,4)$ הוא 5, והגרדיאנט שם וקטור יחידה. <LessonLink id="11.1" anchor="grad-rate">שדה גרדיאנט: קצב שינוי, לא ערך</LessonLink>.
+- **מחליפים את תפקידי הזוויות בספירה.** בקורס $z=R\cos\theta$, עם $\theta$ מציר $z$; בסיכומי ההרצאות הזווית היא זווית רוחב. <LessonLink id="11.2" anchor="sphere-param">פרמטריזציה של ספירה לפי מוסכמת הקורס</LessonLink>.
+- **מבלבלים בין חרוט לגליל.** $(u\cos v,\ u\sin v,\ u)$ הוא החרוט $z=\sqrt{x^2+y^2}$: המרחק מהציר גדל עם הגובה. בגליל הוא קבוע. <LessonLink id="11.2" anchor="cone-param">גליל, חרוט ומשטחי סיבוב: מה קבוע ומה משתנה</LessonLink>.
+- **מניחים שהציר של כל גליל הוא ציר $z$.** הציר הוא הקואורדינטה שחסרה במשוואה: $x^2+z^2=4$ הוא $(2\cos u,\ v,\ 2\sin u)$. <LessonLink id="11.2" anchor="cylinder-param">גליל: הציר הוא המשתנה החופשי</LessonLink>.
+- **חושבים שסדר הגורמים בנורמל לא משנה.** $\vec r_v\times\vec r_u=-\,\vec r_u\times\vec r_v$: אותו ישר, כיוון הפוך. <LessonLink id="11.2" anchor="normal-direction">הנורמל למשטח והכיוון שלו</LessonLink>.
+- **מחשבים נורמל בלי מכפלה וקטורית.** $\vec r_u+\vec r_v$ משיק, ו-$\vec r_u\cdot\vec r_v$ מספר; הנורמל $\vec r_u\times\vec r_v$. <LessonLink id="11.2" anchor="normal">וקטורים משיקים ונורמל</LessonLink>.
+- **לוקחים וקטור משיק כנורמל של המישור המשיק.** $\vec r_u$ ו-$\vec r_v$ שוכבים במישור; מישור עם $\vec r_u$ כנורמל מאונך למשטח. <LessonLink id="11.2" anchor="tangent-plane-param">המישור המשיק למשטח בפרמטריזציה</LessonLink>.
+- **שוכחים את $\sin\theta$ בנורמל של הספירה.** $|\vec r_\theta\times\vec r_\varphi|=R^2\sin\theta$, והמשבצות קטנות ליד הקטבים. <LessonLink id="11.2" anchor="sphere-normal">הנורמל של הספירה</LessonLink>.
+- **מסתפקים בכך שהמישור עובר בנקודה.** דרכה עוברים אינסוף מישורים; צריך גם נורמל מקביל ל-$\vec r_u\times\vec r_v$. <LessonLink id="11.2" anchor="point-and-normal">מישור משיק: נקודה וגם נורמל</LessonLink>.
+- **חושבים שכש-$\vec r_u\times\vec r_v=\vec0$ אין מישור משיק.** התיאור מתנוון, לא בהכרח המשטח: בקוטב של הספירה $z=R$ משיק. <LessonLink id="11.2" anchor="degenerate">כשהנורמל מתאפס: הפרמטריזציה או המשטח</LessonLink>.
+- **מחליפים שורות ועמודות במטריצת הנגזרות.** השורה הראשונה היא $(x_u,x_v)$, הגרדיאנט של $x$; היא נותנת את השינוי של $x$. <LessonLink id="11.3" anchor="rows">מטריצת הנגזרות: שורה לכל רכיב</LessonLink>.
+- **מבלבלים בין מטריצת הנגזרות ליעקוביאן.** $J$ טבלה, ממנה הקירוב הלינארי; $\det J$ מספר, מקדם השטח. <LessonLink id="11.3" anchor="matrix-vs-det">מטריצה מול דטרמיננטה</LessonLink>.
+- **שוכחים את $r$ בקוטביות.** תא קוטבי קטן הוא $r\,\Delta r\,\Delta\theta$, לא $\Delta r\,\Delta\theta$: רחוק מהראשית אותה זווית מכסה יותר. <LessonLink id="11.3" anchor="polar">היעקוביאן של קוטביות: הגורם r</LessonLink>.
+- **שוכחים את $\sin\theta$ ביעקוביאן הכדורי.** $\frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}=r^2\sin\theta$: מעגל הרוחב ברדיוס $r\sin\theta$. <LessonLink id="11.3" anchor="spherical">היעקוביאן הכדורי</LessonLink>.
+- **חושבים שיעקוביאן שלילי נותן שטח שלילי.** יעקוביאן מינוס 3 בכל נקודה שולח תחום בשטח 2 לתחום בשטח 6, והופך את הכיוון. <LessonLink id="11.3" anchor="sign">היעקוביאן: גודל וסימן</LessonLink>.
+- **לוקחים את היעקוביאן בכיוון ההפוך.** ריבוע במישור $uv$ שעובר ל-$(2u-v,\ u+v)$ גדל פי $\frac{\partial(x,y)}{\partial(u,v)}=3$, לא פי $\frac13$. <LessonLink id="11.3" anchor="direction">איזה יעקוביאן: מאיפה לאן</LessonLink>.
+- **שוכחים את $|\vec r\,'(t)|$ באינטגרל לפי אורך.** $ds=|\vec r\,'(t)|\,dt$; עם $f=1$ צריך לצאת האורך. <LessonLink id="11.4" anchor="ds">אינטגרל לפי אורך: ds</LessonLink>.
+- **שוכחים את $\vec r\,'$ באינטגרל של שדה.** $\int_a^b\vec F\bigl(\vec r(t)\bigr)\cdot\vec r\,'(t)\,dt$, לא $\int_a^b\vec F\bigl(\vec r(t)\bigr)\,dt$. <LessonLink id="11.4" anchor="work">אינטגרל של שדה: F כפול r׳ סקלרית</LessonLink>.
+- **מחליפים $dz$ ב-$dt$.** על $(t,\ 3t,\ t^2)$, $dz=2t\,dt$, והערך הנכון $\frac{290}{3}$. <LessonLink id="11.4" anchor="differentials">כתיבה עם דיפרנציאלים</LessonLink>.
+- **לוקחים את העבודה כגודל כפול דרך.** רק הרכיב המשיק עובד: כוח מאונך לתנועה עושה 0, וכוח נגדה עבודה שלילית. <LessonLink id="11.4" anchor="tangential">עבודה: הרכיב המשיק בלבד</LessonLink>.
+- **חושבים שהעבודה לא תלויה בכיוון.** $\int_{-C}\vec F\cdot d\vec r=-\int_C\vec F\cdot d\vec r$: עם הרוח ונגד הרוח. <LessonLink id="11.4" anchor="reverse">כיוון העקום ואינטגרל של שדה</LessonLink>.
+- **הופכים סימן גם באינטגרל לפי אורך.** $\int_{-C}f\,ds=\int_Cf\,ds$: המסה של תיל לא תלויה בצד שממנו שוקלים. <LessonLink id="11.4" anchor="ds-direction">אינטגרל לפי אורך לא תלוי בכיוון</LessonLink>.
+- **חושבים שעל עקום סגור העבודה תמיד 0.** $(-y,x)$ על מעגל היחידה: $2\pi$. אפס לכל עקום סגור רק בשדה משמר. <LessonLink id="11.4" anchor="closed">עבודה על עקום סגור</LessonLink>.
+- **משווים את הנגזרות הלא נכונות.** התנאי הוא $P_y=Q_x$, לא $P_x=Q_y$. <LessonLink id="11.5" anchor="wrong-pair">תנאי הנגזרות המעורבות</LessonLink>.
+- **מחברים $\int P\,dx$ ו-$\int Q\,dy$.** איבר משותף נספר פעמיים; אחרי $\int P\,dx+g(y)$ מוסיפים רק את מה שחסר, ובודקים. <LessonLink id="11.5" anchor="overlap">מציאת פוטנציאל בשלבים</LessonLink>.
+- **שוכחים את $g(y)$.** ל-$\left(2xy+1,\ x^2+3y^2\right)$: $\int P\,dx=x^2y+x$, וחסר $y^3$. <LessonLink id="11.5" anchor="g-of-y">הפונקציה g(y) בבניית פוטנציאל</LessonLink>.
+- **מחסרים בסדר הפוך.** העבודה מ-$A$ ל-$B$ היא $\varphi(B)-\varphi(A)$, סוף פחות התחלה (ובפיזיקה $U(A)-U(B)$). <LessonLink id="11.5" anchor="ftli">המשפט היסודי לאינטגרלים קוויים</LessonLink>.
+- **חושבים שבשדה משמר מסלול ארוך עושה יותר עבודה.** העבודה $\varphi(B)-\varphi(A)$ בכל מסלול. <LessonLink id="11.5" anchor="path-independence">אי-תלות במסלול</LessonLink>.
+- **חושבים ש-$P_y=Q_x$ מספיק גם בתחום עם חור.** המערבולת מקיימת אותו מחוץ לראשית, ו-$\oint=2\pi$ סביבה. <LessonLink id="11.5" anchor="hole">שדה עם חור: התנאי לא מספיק</LessonLink>.
+- **חושבים ששדה שאינו מוגדר בנקודה לא יכול להיות משמר.** $\frac{(x,y)}{x^2+y^2}=\nabla\left(\frac12\ln\left(x^2+y^2\right)\right)$ משמר במישור בלי הראשית. <LessonLink id="11.5" anchor="hole-not-always">שדות בתחום עם חור</LessonLink>.
+- **גוזרים לפי המשתנים הלא נכונים בדיברגנץ.** $P$ לפי $x$, $Q$ לפי $y$, $R$ לפי $z$. <LessonLink id="11.6" anchor="div-compute">חישוב דיברגנץ</LessonLink>.
+- **חושבים שהדיברגנץ הוא וקטור.** הוא הסכום $P_x+Q_y+R_z$, מספר; הרוטור הוא הווקטור. <LessonLink id="11.6" anchor="div-scalar">דיברגנץ סקלרי, רוטור וקטורי</LessonLink>.
+- **הופכים את הסדר ברכיב של הרוטור.** הרכיב ה-$z$ הוא $Q_x-P_y$, ו-$(-y,x,0)$ חייב לתת לו 2. <LessonLink id="11.6" anchor="curl-3d">חישוב רוטור</LessonLink>.
+- **מבלבלים בין דיברגנץ לרוטור.** $(-y,x)$: דיברגנץ 0 ורוטור 2; $(x,y)$: דיברגנץ 2 ורוטור 0. <LessonLink id="11.6" anchor="two-numbers">דיברגנץ כמקור, רוטור כסיבוב</LessonLink>.
+- **מסיקים את הרוטור מצורת קווי הזרימה.** $(y,0)$, קווים ישרים, רוטור מינוס 1; המערבולת, מעגלים, רוטור 0 מחוץ לראשית. <LessonLink id="11.6" anchor="vortex">רוטור: גלגל משוטים קטן</LessonLink>.
+- **חושבים שגם $\nabla\cdot\nabla f$ תמיד אפס.** זה הלפלסיאן: ל-$x^2+y^2+z^2$ הוא 6. <LessonLink id="11.6" anchor="laplacian">הלפלסיאן אינו זהות של אפס</LessonLink>.
+- **לא משתמשים בזהויות.** $\nabla\times\nabla f=\vec0$ ו-$\nabla\cdot\left(\nabla\times\vec G\right)=0$: $(x,y,z)$, עם דיברגנץ 3, אינו רוטור של שום שדה. <LessonLink id="11.6" anchor="identities">הזהויות: מה תמיד אפס</LessonLink>.
+- **חושבים שהגלגל מסתובב בקצב הרוטור.** הקצב $\frac12\left(Q_x-P_y\right)$: ב-$(-y,x)$ הרוטור 2 והגלגל מסתובב בקצב 1, עם המים. <LessonLink id="11.6" anchor="paddle-wheel">גלגל המשוטים: חצי מהרוטור</LessonLink>.
+
+## איך פותרים
+
+### שרטוט וזיהוי של שדה
+
+- **מזהים:** "שרטטו את השדה", "האם השדה רדיאלי, סיבובי או קבוע", "לאן מסתובבים החצים", "באיזה פקטור להקטין".
+- **המתכון:** (1) מציבים נקודות, קודם על הצירים. (2) $\vec F\cdot(x,y)$: אפס בכל נקודה, משיק למעגלים; כפולה של $(x,y)$, רדיאלי, והסימן אומר החוצה או פנימה. (3) נקודה אחת על ציר מכריעה את כיוון הסיבוב. (4) האורך כפונקציה של $r$. (5) פקטור אחד לכל החצים, שהחץ הארוך יהיה קצר מהמרווח, וכותבים אותו.
+- **המלכודת:** כיוון "בעין"; לשכוח את האורך; לבלבל בין רדיאלי לסיבובי.
+- **דוגמאות פתורות:** <LessonLink id="11.1" anchor="ex-11-1-1">משרטטים שדה: הצבה בנקודות</LessonLink>, <LessonLink id="11.1" anchor="ex-11-1-2">רדיאלי, סיבובי או קבוע: זיהוי עם נימוק</LessonLink>.
+
+### שדה גרדיאנט
+
+- **מזהים:** "חשבו את שדה הגרדיאנט", "בדקו שהחץ מאונך לקו הגובה", "היכן החצים ארוכים", "מצאו את הטעות".
+- **המתכון:** (1) $f_x$ הוא הרכיב הראשון, $f_y$ השני ($f_z$ השלישי). (2) מציבים נקודות. (3) ניצבות: וקטור כיוון של קו הגובה (גזירה סתומה, שיעור 5.4) ומכפלה סקלרית אפס. (4) אורך: צפיפות קווי הגובה. (5) בדיקה במנת הפרשים.
+- **המלכודת:** רכיבים מוחלפים; וקטור משיק לקו הגובה בתפקיד הגרדיאנט; הערך במקום הקצב.
+- **דוגמאות פתורות:** <LessonLink id="11.1" anchor="ex-11-1-3">שדה גרדיאנט של קערה אליפטית</LessonLink>, <LessonLink id="11.1" anchor="ex-11-1-4">מצאו את הטעות: הרכיבים של הגרדיאנט</LessonLink>.
+
+### קווי זרימה
+
+- **מזהים:** "בדקו ש-$\vec r(t)$ הוא קו זרימה", "על איזה עקום הוא נמצא", "איפה החלקיק בזמן $t$", "למה קווי זרימה לא נחתכים".
+- **המתכון:** (1) גוזרים את המועמד רכיב-רכיב. (2) מציבים אותו בשדה. (3) משווים לכל $t$, ובודקים את נקודת ההתחלה. (4) הצורה: מסלקים את $t$, או $\frac{dy}{dx}=\frac QP$. (5) שדה גרדיאנט: קווי הזרימה ניצבים לקווי הגובה, ו-$f$ עולה לאורכם.
+- **המלכודת:** מהירות מקבילה ולא שווה; לנוע לאורך קו הגובה; לשכוח את נקודת ההתחלה.
+- **דוגמאות פתורות:** <LessonLink id="11.1" anchor="ex-11-1-5">קווי הזרימה של השדה (1, x)</LessonLink>, <LessonLink id="11.1" anchor="ex-11-1-6">שדה הגרדיאנט של xy וקווי הזרימה שלו</LessonLink>.
+
+### פרמטריזציה של משטח
+
+- **מזהים:** "כתבו פרמטריזציה", "איזה משטח זה", "כתבו את המשוואה שלו ב-$x,y,z$", מישור לפי נקודה ושני כיוונים.
+- **המתכון:** (1) מזהים את הסוג: מישור, גרף, ספירה, גליל (איזה ציר חסר), חרוט, משטח סיבוב. (2) לוקחים את הפרמטריזציה מהקטלוג, מזיזים למרכז או מותחים. (3) קובעים את תחום הפרמטרים. (4) בודקים בהצבה במשוואה; בכיוון ההפוך מסלקים את הפרמטרים, למשל $x^2+y^2=u^2$.
+- **המלכודת:** $\theta$ ו-$\varphi$ מוחלפות; ציר $z$ לגליל שהציר שלו אחר; חרוט כגליל; לשכוח את תחום הפרמטרים.
+- **דוגמאות פתורות:** <LessonLink id="11.2" anchor="ex-11-2-1">פרמטריזציה של שלושה משטחים</LessonLink>, <LessonLink id="11.2" anchor="ex-11-2-5">היפרבולואיד כמשטח סיבוב</LessonLink>.
+
+### וקטורים משיקים, נורמל ומישור משיק
+
+- **מזהים:** "חשבו את $\vec r_u$, $\vec r_v$ ואת הנורמל", "מצאו את המישור המשיק בנקודה שמתאימה ל-$(u_0,v_0)$", "איפה הפרמטריזציה מתנוונת", "לאן מצביע הנורמל".
+- **המתכון:** (1) $P=\vec r(u_0,v_0)$. (2) $\vec r_u$, $\vec r_v$, ומציבים. (3) $\vec n=\vec r_u\times\vec r_v$, ובודקים שאינו אפס. (4) $\vec n\cdot\bigl((x,y,z)-P\bigr)=0$. (5) בודקים: $P$ על המישור, $\vec n$ מאונך לשני הווקטורים; לגרף, השוואה ל-$z=z_0+f_x(x-x_0)+f_y(y-y_0)$, ולמשטח גובה, ל-$\nabla F$. (6) $\vec n=\vec0$: מתארים את המשטח אחרת ליד הנקודה.
+- **המלכודת:** $\vec r_u$ כנורמל; מישור שרק עובר בנקודה; "אין מישור משיק" בקוטב; סדר הפוך במכפלה.
+- **דוגמאות פתורות:** <LessonLink id="11.2" anchor="ex-11-2-2">הווקטורים המשיקים של גליל</LessonLink>, <LessonLink id="11.2" anchor="ex-11-2-3">מישור משיק לכיפה</LessonLink>, <LessonLink id="11.2" anchor="ex-11-2-4">מצאו את הטעות: מישור משיק לספירה</LessonLink>.
+
+### מטריצת הנגזרות וקירוב לינארי
+
+- **מזהים:** "חשבו את מטריצת הנגזרות בנקודה", "קרבו את התמונה של נקודה קרובה".
+- **המתכון:** (1) שורה ראשונה $x_u$, $x_v$; שנייה $y_u$, $y_v$. (2) מציבים את הנקודה. (3) התמונה של הנקודה עצמה. (4) כל שורה כפול הצעד $(\Delta u,\Delta v)$, ועוד הערך. (5) בודקים מול הערך המדויק.
+- **המלכודת:** שורות ועמודות מוחלפות; היעקוביאן במקום הטבלה.
+- **דוגמה פתורה:** <LessonLink id="11.3" anchor="ex-11-3-1">מטריצת הנגזרות והקירוב הלינארי</LessonLink>.
+
+### יעקוביאן: מקדם שטח ונפח
+
+- **מזהים:** "חשבו את $\frac{\partial(x,y)}{\partial(u,v)}$", "קרבו את השטח (הנפח) של התמונה של תא", "מה השטח של התמונה של ריבוע היחידה", "איפה היעקוביאן מתאפס".
+- **המתכון:** (1) $x$ ו-$y$ (ו-$z$) כפונקציות של המשתנים הישנים; אם נתון ההפך, פותרים. (2) $J$, שורה לכל רכיב. (3) הדטרמיננטה בנוסחה של שיעור 1.5; מסדר 3, פיתוח לפי השורה הראשונה. (4) תא קטן: $|\det J|$ בפינה כפול $\Delta u\,\Delta v$ (או $\Delta u\,\Delta v\,\Delta w$); בהעתקה לינארית, מדויק. (5) בודקים: מקבילית ישירה, או $r$, $r$, $r^2\sin\theta$.
+- **המלכודת:** יעקוביאן הכיוון ההפוך; שטח שלילי; $r$ או $\sin\theta$ שנשכחו.
+- **דוגמאות פתורות:** <LessonLink id="11.3" anchor="ex-11-3-2">תיבה קטנה בקואורדינטות גליליות</LessonLink>, <LessonLink id="11.3" anchor="ex-11-3-4">מצאו את הטעות: איזה יעקוביאן?</LessonLink>, <LessonLink id="11.3" anchor="ex-11-3-5">מסיכומי ההרצאות: u = y/x, v = xy</LessonLink>, <LessonLink id="11.3" anchor="ex-11-3-6">קואורדינטות כדוריות מתוחות והנפח של אליפסואיד</LessonLink>.
+
+### אינטגרל לפי אורך: אורך, מסה, ממוצע
+
+- **מזהים:** "$\int_Cf\,ds$", "המסה של תיל שהצפיפות האורכית שלו...", "הצפיפות הממוצעת", "האם התשובה תלויה בכיוון".
+- **המתכון:** (1) פרמטריזציה של כל חלק. (2) $|\vec r\,'(t)|$. (3) $f\bigl(\vec r(t)\bigr)$. (4) $\int_a^bf\bigl(\vec r(t)\bigr)|\vec r\,'(t)|\,dt$, וחלקים מחברים. (5) ממוצע: חלקי האורך. (6) בודקים: הממוצע בין הערך הקטן לגדול של $f$; הכיוון לא משנה.
+- **המלכודת:** $|\vec r\,'|$ שנשכח; סימן שהתהפך עם הכיוון.
+- **דוגמאות פתורות:** <LessonLink id="11.4" anchor="ex-11-4-1">המסה של תיל בצורת רבע מעגל</LessonLink>, <LessonLink id="11.4" anchor="ex-11-4-6">שפה של חצי עיגול: שדה ותיל</LessonLink>.
+
+### עבודה: אינטגרל של שדה, בדיפרנציאלים
+
+- **מזהים:** "$\int_C\vec F\cdot d\vec r$", "$\int_CP\,dx+Q\,dy+R\,dz$", "העבודה של הכוח לאורך...", "מה הערך כשיורדים בעקום".
+- **המתכון:** (1) פרמטריזציה **בכיוון הנתון**; לקטע, נקודת התחלה ועוד $t$ כפול וקטור הכיוון, $0\le t\le1$. (2) $dx=x'\,dt$, $dy=y'\,dt$, $dz=z'\,dt$. (3) מציבים בכל המקדמים. (4) אינטגרציה. (5) כיוון הפוך: מינוס. (6) בודקים בפרמטריזציה אחרת באותו כיוון, או איבר אחד שאפשר לחשב בלי פרמטר, כמו $\int z\,dz$, השינוי של $\frac{z^2}{2}$ בין הקצוות.
+- **המלכודת:** $dz$ בלי $z'$; איבר שנעלם בפישוט; $\vec F$ בלי $\vec r\,'$; "גודל כפול דרך".
+- **דוגמאות פתורות:** <LessonLink id="11.4" anchor="ex-11-4-2">עבודה לאורך קטע, בשתי פרמטריזציות</LessonLink>, <LessonLink id="11.4" anchor="ex-11-4-4">דיפרנציאלים במרחב: סליל</LessonLink>, <LessonLink id="11.4" anchor="ex-11-4-5">מצאו את הטעות: דיפרנציאלים במרחב</LessonLink>.
+
+### עקום סגור ועקום מכמה חלקים
+
+- **מזהים:** "$\oint_C$", "השפה של המשולש (חצי העיגול)", "עם כיוון השעון", "הדרך השבורה".
+- **המתכון:** (1) מפרקים ל-$C_1+\dots+C_n$, כל אחד בכיוון שהשפה עוברת בו, נגד כיוון השעון אם לא נאמר אחרת. (2) פרמטריזציה לכל חלק; על קטע אופקי $dy=0$, על אנכי $dx=0$. (3) מחברים. (4) עם כיוון השעון: מינוס. (5) לא מניחים שהתוצאה 0, אלא אם יש פוטנציאל.
+- **המלכודת:** חלק בכיוון הלא נכון; "עקום סגור, ולכן 0".
+- **דוגמה פתורה:** <LessonLink id="11.4" anchor="ex-11-4-6">שפה של חצי עיגול: שדה ותיל</LessonLink>.
+
+### משמר או לא, ומציאת פוטנציאל
+
+- **מזהים:** "האם השדה משמר", "מצאו פוטנציאל", "לאיזה ערך של $a$ השדה משמר", "מצאו את הטעות".
+- **המתכון:** (1) במישור $P_y$ מול $Q_x$; במרחב שלושת הזוגות. (2) שונים בנקודה אחת: לא משמר, ונקודה כזו היא הנימוק. (3) שווים בכל המישור (או בתחום בלי חורים): $\varphi=\int P\,dx+g(y)$ (במרחב $g(y,z)$). (4) גוזרים, משווים לרכיב הבא, ומוצאים את מה שחסר. (5) בודקים $\nabla\varphi=\vec F$.
+- **המלכודת:** $P_x=Q_y$; $g(y)$ שנשכח; חיבור של שלושה אינטגרלים.
+- **דוגמאות פתורות:** <LessonLink id="11.5" anchor="ex-11-5-1">משמר או לא, ואם כן: הפוטנציאל</LessonLink>, <LessonLink id="11.5" anchor="ex-11-5-3">מצאו את הטעות: פוטנציאל במרחב</LessonLink>, <LessonLink id="11.5" anchor="ex-11-5-5">שדה במרחב עם פרמטר, ועבודה לאורך עקום מסובך</LessonLink>.
+
+### עבודה בעזרת פוטנציאל
+
+- **מזהים:** עקום מסובך ושדה שהוא אולי גרדיאנט, "בלי לחשב את האינטגרל", "חזרה לנקודת המוצא", "מה העבודה בכל הסיבוב".
+- **המתכון:** (1) בודקים את התנאי ומוצאים $\varphi$. (2) נקודות הקצה: $A=\vec r(a)$, $B=\vec r(b)$. (3) $W=\varphi(B)-\varphi(A)$. (4) כיוון הפוך: $\varphi(A)-\varphi(B)$; עקום סגור: 0. (5) בודקים בהצבה ישירה כשהיא קלה.
+- **המלכודת:** $\varphi(A)-\varphi(B)$; פוטנציאל שלא נבדק; סימן הפיזיקה, $U=-\varphi$.
+- **דוגמאות פתורות:** <LessonLink id="11.5" anchor="ex-11-5-2">קפיץ: עבודה בחיסור אחד</LessonLink>, <LessonLink id="11.5" anchor="ex-11-5-5">שדה במרחב עם פרמטר, ועבודה לאורך עקום מסובך</LessonLink>.
+
+### שדה עם חור
+
+- **מזהים:** שדה שאינו מוגדר בנקודה, כמו $\frac{(-y,x)}{x^2+y^2}$ או $\frac{(x,y)}{x^2+y^2}$; "האם משמר במישור בלי הראשית"; עקומים שמקיפים את הראשית או לא.
+- **המתכון:** (1) $P_y=Q_x$ מחוץ לנקודה לא מכריע. (2) מחפשים פוטנציאל מפורש בכל התחום ($\frac12\ln\left(x^2+y^2\right)$), או עקום סגור סביב החור עם עבודה שונה מאפס (מעגל: $2\pi$). (3) בתחום בלי חורים (חצי מישור) יש למערבולת פוטנציאל, הזווית, והעבודה היא השינוי בזווית לאורך הדרך.
+- **המלכודת:** "התנאי מתקיים, ולכן משמר"; "לא מוגדר בנקודה, ולכן לא משמר"; 0 על עקום אחד כהוכחה.
+- **דוגמה פתורה:** <LessonLink id="11.5" anchor="ex-11-5-6">שדה המערבולת: העבודה היא שינוי הזווית</LessonLink>.
+
+### דיברגנץ ורוטור: חישוב ופירוש
+
+- **מזהים:** "חשבו את $\nabla\cdot\vec F$ ואת $\nabla\times\vec F$ בנקודה", "מקור או בור", "האם גלגל משוטים מסתובב, ולאיזה כיוון", "לאיזה $a$ הזרימה אינה נדחסת".
+- **המתכון:** (1) $P$, $Q$, $R$. (2) דיברגנץ: $P_x+Q_y+R_z$, מספר; הסימן: מקור או בור. (3) רוטור: $\bigl(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y\bigr)$; במישור $Q_x-P_y$, והגלגל בקצב חצי ממנו. (4) בודקים: הדיברגנץ של הרוטור 0, והסדר מול $(-y,x,0)$. (5) רוטור שונה מאפס: אין פוטנציאל.
+- **המלכודת:** נגזרת לפי המשתנה הלא נכון; דיברגנץ כווקטור; סדר הפוך ברכיב; סיבוב מצורת הקווים.
+- **דוגמאות פתורות:** <LessonLink id="11.6" anchor="ex-11-6-1">דיברגנץ ורוטור בנקודה</LessonLink>, <LessonLink id="11.6" anchor="ex-11-6-2">מקור, בור או סיבוב?</LessonLink>, <LessonLink id="11.6" anchor="ex-11-6-3">זרימה בלי מקורות ובלי סיבוב</LessonLink>.
+
+### שדות של $r$: סירקולציה, מקור ולפלסיאן
+
+- **מזהים:** שדות כמו $r^n(-y,x)$ או $\frac{(x,y,z)}{r^3}$, "הסירקולציה סביב המעגל $r=R$", "איפה המקורות", "הלפלסיאן של $\frac1r$".
+- **המתכון:** (1) $\left(r^k\right)_x=k\,x\,r^{k-2}$, בכלל השרשרת. (2) דיברגנץ ורוטור רכיב-רכיב, ומפשטים בעזרת $x^2+y^2(+z^2)=r^2$. (3) על מעגל סביב הראשית השדה משיק או ניצב, והאינטגרל הוא אורך כפול גודל. (4) אחרי פוטנציאל: הרוטור 0 מהזהות, והלפלסיאן שלו הוא הדיברגנץ של השדה. (5) מה שמתרכז בראשית רואים רק בעקום שמקיף אותה.
+- **המלכודת:** "רוטור 0, ולכן סירקולציה 0 סביב הראשית"; "דיברגנץ 0, ולכן אין מקור בכלל".
+- **דוגמאות פתורות:** <LessonLink id="11.6" anchor="ex-11-6-5">משפחה של זרימות מסתובבות</LessonLink>, <LessonLink id="11.6" anchor="ex-11-6-6">שדה הכבידה של מסה נקודתית</LessonLink>.
+
+### נכון או לא נכון
+
+- **מזהים:** טענה כללית על נורמל, יעקוביאן, אינטגרל קווי, שדה משמר, דיברגנץ או רוטור.
+- **המתכון:** (1) מחפשים את המשפט ואת ההנחות שלו: $\vec n\ne\vec0$, תחום בלי חורים, נגזרות שניות רציפות, **כל** עקום סגור. (2) להפרכה, דוגמה מהרשימה: קוטב הספירה (נורמל אפס, יש מישור משיק), $(u+v,\ u-v)$ (טבלה מול מספר), $(-y,x)$ על מעגל ($\oint=2\pi$), המערבולת ($P_y=Q_x$ ולא משמר), $\frac{(x,y)}{x^2+y^2}$ (חור ומשמר), $(y,0)$ (קווים ישרים ורוטור), $x^2y$ (לפלסיאן שונה מאפס). (3) להוכחה: נימוק כללי, לא דוגמה אחת.
+- **המלכודת:** להפוך את כיוון הגרירה של תנאי הכרחי; 0 על עקום אחד כהוכחה; לשכוח הנחה.
+- **דוגמאות פתורות:** <LessonLink id="11.2" anchor="ex-11-2-6">נכון או לא נכון: פרמטריזציות</LessonLink>, <LessonLink id="11.3" anchor="ex-11-3-3">נכון או לא נכון: יעקוביאן</LessonLink>, <LessonLink id="11.4" anchor="ex-11-4-3">נכון או לא נכון: אינטגרלים קוויים</LessonLink>, <LessonLink id="11.5" anchor="ex-11-5-4">נכון או לא נכון: שדות משמרים</LessonLink>, <LessonLink id="11.6" anchor="ex-11-6-4">נכון או לא נכון: זהויות ותמונות</LessonLink>.
+
+## רשימת בדיקה לפני מבחן
+
+בדקו שאתם יכולים, בלי להציץ:
+
+- לשרטט שדה במישור בהצבה של נקודות, עם פקטור אחד לכל החצים, ולזהות שדה קבוע, רדיאלי, סיבובי ומערבולת, עם כיוון ואורך.
+- לחשב שדה גרדיאנט עם הרכיבים בסדר הנכון, ולהראות שהוא מאונך לקווי הגובה וארוך במקום שבו הם צפופים.
+- לבדוק שעקום הוא קו זרימה, למצוא את הצורה שלו מ-$\frac{dy}{dx}=\frac QP$, ולכתוב את קווי הזרימה של השדות הבסיסיים, כולל זמן הסיבוב של המערבולת.
+- לכתוב פרמטריזציה למישור, לגרף, לספירה (עם $\theta$ מציר $z$), לגליל סביב כל ציר, לחרוט ולמשטח סיבוב, ולבדוק אותה בהצבה.
+- לחשב $\vec r_u$, $\vec r_v$ והנורמל $\vec r_u\times\vec r_v$, לכתוב את המישור המשיק ולבדוק אותו, ולהסביר מה קורה בנקודה שבה הנורמל אפס.
+- לכתוב מטריצת נגזרות, שורה לכל רכיב, ולקרב בעזרתה את התמונה של נקודה קרובה.
+- לחשב יעקוביאן מסדר 2 ומסדר 3, לקרב בעזרתו שטח או נפח של תמונה של תא קטן, ולהסביר את $r$, $r$ ו-$r^2\sin\theta$ מהצלעות של התא.
+- להבחין בין $\frac{\partial(x,y)}{\partial(u,v)}$ לבין $\frac{\partial(u,v)}{\partial(x,y)}$, ובין הערך המוחלט של היעקוביאן לבין הסימן שלו.
+- לחשב אינטגרל לפי אורך: אורך, מסה וממוצע, עם $ds=|\vec r\,'(t)|\,dt$.
+- לחשב עבודה של שדה בפרמטריזציה ובכתיבה עם דיפרנציאלים, על עקום חלק למקוטעין ועל עקום סגור, ולומר מה קורה לכל אחד משני האינטגרלים כשהופכים את הכיוון.
+- לבדוק אם שדה משמר בתנאי הנגזרות המעורבות, במישור ובמרחב, למצוא פוטנציאל בשלבים ולבדוק אותו, ולחשב עבודה בחיסור אחד.
+- להסביר למה המערבולת מקיימת $P_y=Q_x$ ואינה משמרת, ולמה $\frac{(x,y)}{x^2+y^2}$ משמר למרות החור.
+- לחשב דיברגנץ ורוטור, לפרש אותם כמקור וכסיבוב (וגלגל משוטים בחצי מהרוטור), ולתת דוגמה לכל שילוב.
+- להשתמש ב-$\nabla\times\nabla f=\vec0$ וב-$\nabla\cdot\left(\nabla\times\vec F\right)=0$ כדי לשלול פוטנציאל או רוטור, ולדעת שהלפלסיאן אינו זהות של אפס.
+- הפרק נשען על פרקים קודמים: המכפלה הסקלרית והמכפלה הווקטורית והדטרמיננטות של שיעורים 1.2–1.5, הקואורדינטות של שיעור 2.4, המהירות והאורך של שיעורים 9.2–9.3, והנגזרות החלקיות, הקירוב הלינארי, הגרדיאנט וכלל השרשרת של שיעורים 10.2–10.5. חזרו על הרשימות שבסיכומים שלהם.

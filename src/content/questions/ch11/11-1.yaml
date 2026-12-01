@@ -31,7 +31,7 @@ questions:
       - text: '$\vec F(x,y)=(-1,1)$'
         feedback: >-
           זה שדה קבוע: אותו חץ בכל נקודה. הוא לא תלוי בנקודה, ולכן אינו יכול להסתובב סביב הראשית.
-        misconception: MC-c11-field-point-check
+        misconception: MC-c11-constant-rotates
 
   - id: Q-11.1-value
     type: numeric
@@ -110,9 +110,9 @@ questions:
         misconception: MC-c11-flowline-is-level
       - text: 'החץ מאונך לקו הגובה ומצביע לכיוון שבו $f$ קטנה'
         feedback: >-
-          $D_{\hat u}f=\nabla f\cdot\hat u$ גדולה ביותר כש-$\hat u$ בכיוון $\nabla f$, ושם היא $|\nabla f|>0$: הגרדיאנט
-          מצביע לכיוון העלייה. הכיוון שבו $f$ קטנה הוא $-\nabla f$.
-        misconception: MC-c11-field-point-check
+          הנגזרת הכיוונית (שיעור 10.4) היא $D_{\hat u}f=\nabla f\cdot\hat u$. היא גדולה ביותר כש-$\hat u$ בכיוון $\nabla f$, ושם
+          היא $|\nabla f|>0$: הגרדיאנט מצביע לכיוון העלייה. הכיוון שבו $f$ קטנה הוא $-\nabla f$.
+        misconception: MC-c10-gradient-sign
 
   - id: Q-11.1-flow-def
     type: mc
@@ -280,7 +280,7 @@ questions:
   - id: Q-11.1-spiral-angle
     type: numeric
     objectives: [OBJ-11.1-1]
-    level: exam
+    level: mid
     prompt: >-
       $\vec F(x,y)=(x-y,\ x+y)$. מהי הזווית (ברדיאנים) בין $\vec F(x,y)$ לבין וקטור המקום $(x,y)$, בנקודה כלשהי
       $(x,y)\ne(0,0)$?
@@ -298,3 +298,37 @@ questions:
           $\frac{\pi}{2}$ הייתה נכונה לשדה הסיבובי $(-y,x)$ לבדו. כאן יש גם חלק רדיאלי $(x,y)$, והמכפלה הסקלרית
           $x^2+y^2$ אינה אפס.
         misconception: MC-c11-rotational-vs-radial
+
+  - id: Q-11.1-period
+    type: twotier
+    objectives: [OBJ-11.1-3, OBJ-11.1-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $\vec F(x,y)=(x^2+y^2)(-y,\ x)$. טענה: "קווי הזרימה של $\vec F$ הם מעגלים סביב הראשית, נגד כיוון השעון, וכל חלקיק
+      משלים סיבוב שלם בזמן $2\pi$, כמו בשדה $(-y,x)$." האם הטענה נכונה?
+    choices:
+      - text: 'לא'
+        correct: true
+        feedback: >-
+          נכון. המסלולים הם אכן מעגלים נגד כיוון השעון, אבל על המעגל ברדיוס $R$ גודל המהירות $|\vec F|=R^3$, ולכן זמן הסיבוב
+          $\frac{2\pi R}{R^3}=\frac{2\pi}{R^2}$. הוא $2\pi$ רק ב-$R=1$; ב-$R=2$ הוא $\frac{\pi}{2}$. בדיקה: $\vec r(t)=\left(R\cos R^2t,\ R\sin R^2t\right)$
+          מקיים $\vec r\,'=\vec F(\vec r)$.
+      - text: 'כן'
+        feedback: >-
+          $\vec F$ הוא $(-y,x)$ כפול $x^2+y^2$: הכיוון זהה, אבל האורך גדל פי $R^2$. חלקיק על מעגל גדול נע מהר יותר, ולכן מסיים
+          סיבוב מוקדם יותר.
+        misconception: MC-c11-same-period
+    reasons:
+      - text: 'זמן הסיבוב הוא $\frac{2\pi R}{R^3}=\frac{2\pi}{R^2}$, והוא תלוי ברדיוס'
+        correct: true
+        feedback: 'בדיוק: היקף חלקי גודל המהירות. ככל שהמעגל גדול יותר, הסיבוב קצר יותר.'
+      - text: 'קווי הזרימה אינם מעגלים, כי אורך החצים משתנה מנקודה לנקודה'
+        feedback: >-
+          על מעגל סביב הראשית $x^2+y^2=R^2$ קבוע, ולכן האורך $R^3$ קבוע לאורך המעגל. הכיוון משיק למעגל, כמו ב-$(-y,x)$: המסלולים
+          הם מעגלים.
+        misconception: MC-c11-field-length-ignored
+      - text: 'השדה מסתובב עם כיוון השעון'
+        feedback: >-
+          הציבו $(1,0)$: $\vec F=1\cdot(0,1)$, חץ למעלה. הסיבוב נגד כיוון השעון; הבעיה בטענה היא הזמן.
+        misconception: MC-c11-field-point-check

@@ -31,3 +31,43 @@
     עקום שנקודת הסוף שלו היא נקודת ההתחלה: $\vec r(a)=\vec r(b)$. אינטגרל קווי עליו נכתב $\oint_C$, ובלי הוראה אחרת
     עוברים עליו נגד כיוון השעון.
   lesson: '11.4'
+- id: linear-density
+  term: צפיפות אורכית
+  en: linear density
+  symbol: '\rho'
+  definition: >-
+    מסה ליחידת אורך של תיל דק, כפונקציה של המקום על התיל. קטע קצר באורך $\Delta s$ סביב נקודה $P$ שוקל בערך
+    $\rho(P)\,\Delta s$, ולכן המסה של התיל היא $\int_C\rho\,ds$.
+  lesson: '11.4'
+- id: reversed-curve
+  term: העקום ההפוך
+  en: the reversed curve
+  symbol: '-C'
+  definition: >-
+    אותו עקום, אותן נקודות, בכיוון ההפוך: מהנקודה שבה $C$ מסתיים אל הנקודה שבה הוא מתחיל. אם $C$ הוא
+    $\vec r(t)$, $a\le t\le b$, אז $\vec r(a+b-t)$, $a\le t\le b$, היא פרמטריזציה של $-C$.
+  lesson: '11.4'
+- id: smooth-curve
+  term: עקום חלק
+  en: smooth curve
+  definition: >-
+    עקום עם פרמטריזציה $\vec r(t)$, $a\le t\le b$, שהנגזרת שלה $\vec r\,'(t)$ רציפה ושונה מאפס בכל הקטע: לעקום יש
+    בכל נקודה ישר משיק, והוא בלי פינות וחודים.
+  lesson: '11.4'
+- id: piecewise-smooth-curve
+  term: עקום חלק למקוטעין
+  en: piecewise smooth curve
+  symbol: 'C=C_1+C_2+\dots+C_n'
+  definition: >-
+    עקום שמורכב מכמה עקומים חלקים, שכל אחד מתחיל בנקודה שבה הקודם נגמר, למשל מסלול שבור מקטעים ישרים. אינטגרל קווי
+    עליו הוא סכום האינטגרלים על החלקים.
+  lesson: '11.4'
+- id: tangential-component
+  term: הרכיב המשיק
+  en: tangential component of a vector field
+  symbol: '\vec F\cdot\vec T,\quad \vec T=\frac{\vec r\,''(t)}{|\vec r\,''(t)|}'
+  definition: >-
+    ההיטל של $\vec F$ על כיוון התנועה לאורך העקום: $\vec F\cdot\vec T$, כש-$\vec T$ וקטור היחידה בכיוון המהירות. רק
+    הוא עושה עבודה: $\vec F\cdot\vec r\,'=(\vec F\cdot\vec T)\,|\vec r\,'|$, ולכן
+    $\int_C\vec F\cdot d\vec r=\int_C\vec F\cdot\vec T\,ds$.
+  lesson: '11.4'

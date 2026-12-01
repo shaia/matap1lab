@@ -1,0 +1,29 @@
+# Videos of lesson 11.4 (line integrals). Both ids verified by oEmbed on 2026-11-30 (HTTP 200, title and channel as
+# below); durations from the watch page (lengthSeconds 1128 and 950), descriptions read there. No Hebrew video on the
+# topic was found (searches for Hebrew lectures on line integrals of the first and second kind and on the work of a
+# vector field).
+- id: v-11-4-khan-intro
+  youtubeId: _60sKaoRmhU
+  title: Introduction to the line integral | Multivariable Calculus | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 19
+  why: >-
+    לפי הכותרת ומקומו בסדרה של Khan Academy (הסרטון הראשון על אינטגרלים קוויים, ואחריו "line integral example 1"):
+    מבוא לאינטגרל הקווי של פונקציה לאורך עקום. השוו לסעיף "סכום לאורך עקום" ולגדר של איור 11.4א.
+  verified: '2026-11-30'
+- id: v-11-4-khan-direction
+  youtubeId: fuSOY9r1R6w
+  title: Vector field line integrals dependent on path direction | Multivariable Calculus | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 16
+  why: >-
+    לפי הכותרת והתיאור ("Showing that, unlike line integrals of scalar fields, line integrals over vector fields are
+    path direction dependent"): אינטגרל קווי של שדה וקטורי מחליף סימן כשהופכים את כיוון העקום, ואינטגרל לפי אורך
+    לא. השוו לסעיף "הכיוון של העקום" ולכפתור "היפוך הכיוון" באיור 11.4ב.
+  verified: '2026-11-30'

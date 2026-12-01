@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 11.3 figure: <Spread figure={JacobLab} figureProps={{ mode, f, … }}>.
+ * mode: linear, cell, sphere. The props, step keys, task ids and the data-* hooks for e2e specs are documented at the top
+ * of JacobLab.tsx; the map ids are those of the registry MP in src/math/jacobmap.ts.
+ */
+import JacobLab, { type JacobLabProps } from './JacobLab';
+type Props = JacobLabProps;
+---
+
+<JacobLab client:visible {...Astro.props} />

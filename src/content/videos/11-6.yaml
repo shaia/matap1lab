@@ -1,0 +1,32 @@
+# Videos of lesson 11.6 (divergence and curl). Both ids verified by oEmbed on 2026-11-30 (HTTP 200, title and channel
+# as below); durations from the watch page (lengthSeconds 942 and 233), descriptions read there. The 3Blue1Brown
+# description lists its chapters (0:00 vector fields, 2:15 what is divergence, 4:31 what is curl, 5:47 Maxwell's
+# equations, 7:36 dynamic systems, 10:37 explaining the notation, 13:28 sponsor messages), a correction at 4:55 and a
+# Hebrew translation credit. No Hebrew lecture on divergence and curl was found (a search for Hebrew lectures).
+- id: v-11-6-3b1b-divcurl
+  youtubeId: rB83DpBJQsE
+  title: "Divergence and curl:  The language of Maxwell's equations, fluid flow, and more"
+  channel: 3Blue1Brown
+  lang: en
+  captions: [he]
+  start: 0
+  end: 808
+  minutes: 14
+  why: >-
+    לפי רשימת הפרקים בתיאור: מה זה דיברגנץ (מ-2:15) ומה זה רוטור (מ-4:31) בתמונה של זורם, ואחר כך משוואות מקסוול (מ-5:47)
+    והסבר הסימון עם ∇ (מ-10:37). לפי התיאור יש לסרטון תרגום לעברית. שימו לב לתיקון שבתיאור: ב-4:55 הקריינות
+    מחליפה בטעות את הסימנים; הנכון הוא סיבוב נגד כיוון השעון = רוטור חיובי, כמו בשיעור ובאיור 11.6א.
+  verified: '2026-11-30'
+- id: v-11-6-khan-curl
+  youtubeId: eEwZeY51mT0
+  title: 2d curl intuition
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 4
+  why: >-
+    לפי הכותרת והתיאור ("A description of how vector fields relate to fluid rotation, laying the intuition for what the
+    operation of curl represents"): הקשר בין שדה במישור לבין סיבוב של הזורם, לפני הנוסחה. השוו לגלגל המשוטים באיור
+    11.6א ולסעיף "רוטור: כמה מסתובב".
+  verified: '2026-11-30'

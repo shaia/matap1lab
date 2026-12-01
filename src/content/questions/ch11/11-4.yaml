@@ -3,8 +3,9 @@
 #   OBJ-11.4-1  compute the line integral of a scalar function with respect to arc length
 #   OBJ-11.4-2  compute the line integral of a vector field, as work, also in differential notation
 #   OBJ-11.4-3  reversing the curve changes the sign of a field's line integral, and not of an arc-length integral
-# The two examples of notes p. 92 are recomputed: the first is 290/3 (the notes drop the factor dz = 2t dt), the
-# second 1. No Green's theorem here (lesson 12.8, enrichment). Keys recomputed in screens/tools/recompute-ch11.py.
+# The notes' first example of p. 92 (290/3) is the lesson's worked example ex-11-4-5, so Q-11.4-differentials uses the
+# curve (t, 2t, t^2), 0 <= t <= 1 (23/6); the second (1) is Q-11.4-differentials-ellipse. No Green's theorem here (lesson
+# 12.8, enrichment). Keys recomputed in screens/tools/recompute-ch11.py and screens/tools/lesson-11-4.py.
 chapter: 11
 questions:
   - id: Q-11.4-ds-segment
@@ -58,11 +59,12 @@ questions:
           נכון. $\vec F\cdot\Delta\vec r=|\vec F|\,|\Delta\vec r|\cos\alpha$: רק הרכיב המשיק לעקום עושה עבודה.
       - text: 'גודל הכוח כפול אורך הדרך'
         feedback: >-
-          זה נכון רק כשהכוח תמיד בכיוון התנועה. כוח מרכזי בתנועה מעגלית מאונך למהירות ועושה עבודה 0, למרות שהוא לא אפס.
+          זה נכון רק כשהכוח תמיד בכיוון התנועה ובגודל קבוע. כוח מרכזי בתנועה מעגלית מאונך למהירות ועושה עבודה 0, למרות
+          שהוא לא אפס.
         misconception: MC-c11-work-magnitude
       - text: 'הסכום של הרכיב של $\vec F$ **הניצב** לעקום כפול אורך כל קטע'
         feedback: >-
-          הרכיב הניצב לתנועה לא עושה עבודה: $\cos90^\circ=0$. הסכום של הרכיב הניצב הוא "שטף דרך העקום", מושג אחר.
+          הרכיב הניצב לתנועה לא עושה עבודה: $\cos90^\circ=0$. רק הרכיב שבכיוון התנועה נכנס לעבודה.
         misconception: MC-c11-work-magnitude
 
   - id: Q-11.4-work-param
@@ -95,7 +97,7 @@ questions:
     choices:
       - text: '$-5$'
         correct: true
-        feedback: 'נכון: הליכה הפוכה הופכת את כל $\Delta\vec r$, וכל מחובר $\vec F\cdot\Delta\vec r$ מחליף סימן.'
+        feedback: 'נכון: הליכה הפוכה הופכת את כל $\Delta\vec r$, וכל איבר $\vec F\cdot\Delta\vec r$ מחליף סימן.'
       - text: '$5$'
         feedback: >-
           העקום כקבוצת נקודות זהה, אבל הכיוון התהפך: אם הכוח עזר לתנועה בכיוון אחד, הוא מפריע לה בכיוון השני.
@@ -117,24 +119,22 @@ questions:
     objectives: [OBJ-11.4-2]
     level: mid
     prompt: >-
-      חשבו $\displaystyle\int_C(x+z)\,dx+xz\,dy+(z+y^2)\,dz$, כש-$C$ הוא $\vec r(t)=(t,\ 3t,\ t^2)$, $0\le t\le2$
-      (סיכומי ההרצאות, עמ׳ 92).
-    answer: 96.6666666666667
+      חשבו $\displaystyle\int_C(x+z)\,dx+xz\,dy+(z+y^2)\,dz$, כש-$C$ הוא $\vec r(t)=(t,\ 2t,\ t^2)$, $0\le t\le1$.
+    answer: 3.83333333333333
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac{290}{3}$. $dx=dt$, $dy=3\,dt$, $dz=2t\,dt$, ולכן האינטגרנד הוא
-      $(t+t^2)+t\cdot t^2\cdot3+(t^2+9t^2)\cdot2t=t+t^2+23t^3$, ו-$\int_0^2=2+\frac83+92$.
+      נכון, $\frac{23}{6}$. $dx=dt$, $dy=2\,dt$, $dz=2t\,dt$, ולכן האינטגרנד הוא
+      $(t+t^2)+t\cdot t^2\cdot2+(t^2+4t^2)\cdot2t=t+t^2+12t^3$, ו-$\int_0^1=\frac12+\frac13+3$.
     wrongFeedback: >-
-      כתבו $dx$, $dy$, $dz$ בעזרת $dt$ (כל אחד עם הנגזרת שלו), הציבו $x=t$, $y=3t$, $z=t^2$ בכל המקדמים, ואספו.
+      כתבו $dx$, $dy$, $dz$ בעזרת $dt$ (כל אחד עם הנגזרת שלו), הציבו $x=t$, $y=2t$, $z=t^2$ בכל המקדמים, ואספו.
     commonWrong:
-      - value: 43.3333333333333
+      - value: 3
         feedback: >-
-          $\frac{130}{3}$ מתקבל מ-$dz=dt$ במקום $dz=2t\,dt$. הנגזרת של $z=t^2$ היא $2t$. (בסיכומים נשמט כאן הגורם $2t$.)
+          $3$ מתקבל מ-$dz=dt$ במקום $dz=2t\,dt$: האינטגרנד יוצא $t+6t^2+2t^3$. הנגזרת של $z=t^2$ היא $2t$.
         misconception: MC-c11-differential-missing-factor
-      - value: 16.6666666666667
+      - value: 1.33333333333333
         feedback: >-
-          $\frac{50}{3}$ הוא $\int_0^2(t+t^2+3t^3)\,dt$: האיבר של $dz$ נשמט כולו (כמו בשורה האחרונה בסיכומים). גם
-          $(z+y^2)\,dz$ תורם.
+          $\frac43$ הוא $\int_0^1(t+t^2+2t^3)\,dt$: האיבר של $dz$ נשמט כולו. גם $(z+y^2)\,dz$ תורם.
         misconception: MC-c11-differential-missing-factor
 
   - id: Q-11.4-differentials-ellipse
@@ -142,7 +142,7 @@ questions:
     objectives: [OBJ-11.4-2]
     level: mid
     prompt: >-
-      חשבו $\int_Cx^2\,dx+xy\,dy$, כש-$C$ הוא $x=\cos t$, $y=2\sin t$, $0\le t\le\frac{\pi}{2}$ (סיכומי ההרצאות, עמ׳ 92).
+      חשבו $\int_Cx^2\,dx+xy\,dy$, כש-$C$ הוא $x=\cos t$, $y=2\sin t$, $0\le t\le\frac{\pi}{2}$.
     answer: 1
     tolerance: 0.001
     correctFeedback: >-
@@ -172,7 +172,7 @@ questions:
     order: [param, [deriv, subst], dot, integrate]
     correctFeedback: >-
       נכון. את $\vec r\,'(t)$ ואת $\vec F(\vec r(t))$ אפשר לחשב בכל סדר; את הכיוון קובעים כבר בפרמטריזציה, ולכן
-      האינטגרציה היא תמיד מ-$a$ ל-$b$.
+      האינטגרציה היא מ-$a$, ערך הפרמטר בנקודת ההתחלה, ל-$b$, ערכו בנקודת הסוף.
     wrongFeedback: >-
       הכול מתחיל בפרמטריזציה: בלעדיה אין $\vec r\,'(t)$ ואין מה להציב בשדה. האינטגרציה היא הצעד האחרון.
 
@@ -180,7 +180,7 @@ questions:
     type: mc
     objectives: [OBJ-11.4-3, OBJ-11.4-1]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       תיל בצורת עקום $C$, עם צפיפות $\rho(x,y)$, והמסה שלו $\int_C\rho\,ds=7$. מה $\int_{-C}\rho\,ds$?
     choices:
@@ -207,7 +207,7 @@ questions:
     tolerance: 0.001
     correctFeedback: >-
       נכון, $-\pi$. הליכה מ-$(-1,0)$ ל-$(1,0)$ דרך החלק העליון היא עם כיוון השעון, נגד השדה. עם $\vec r(t)=(\cos t,\sin t)$
-      מ-$t=\pi$ ל-$t=0$: $\int_\pi^0(\sin^2t+\cos^2t)\,dt=-\pi$.
+      והפרמטר רץ אחורה, מ-$t=\pi$ ל-$t=0$: $\int_\pi^0(\sin^2t+\cos^2t)\,dt=-\pi$.
     wrongFeedback: >-
       $\vec F$ משיק למעגל ומסתובב נגד כיוון השעון, באורך 1 על מעגל היחידה. באיזה כיוון אתם הולכים?
     commonWrong:
@@ -234,17 +234,37 @@ questions:
           $2\pi^2=\int_0^{2\pi}t\,dt$, בלי $|\vec r\,'|=\sqrt2$. הסליל עולה תוך כדי סיבוב, ולכן הוא ארוך יותר מהקטע של $t$.
         misconception: MC-c11-ds-forgot-speed
 
+  - id: Q-11.4-ds-parabola
+    type: numeric
+    objectives: [OBJ-11.4-1]
+    level: mid
+    prompt: >-
+      $C$ הוא הקשת של הפרבולה $y=\frac{x^2}{2}$ מ-$(0,0)$ ל-$\left(\sqrt3,\frac32\right)$. חשבו $\int_Cx\,ds$.
+    answer: 2.33333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac73$. עם $\vec r(t)=\left(t,\frac{t^2}{2}\right)$, $0\le t\le\sqrt3$: $|\vec r\,'(t)|=\sqrt{1+t^2}$, ובהצבה
+      $w=1+t^2$: $\int_0^{\sqrt3}t\sqrt{1+t^2}\,dt=\frac12\int_1^4\sqrt w\,dw=\frac13\left(8-1\right)$.
+    wrongFeedback: >-
+      כאן גודל המהירות לא קבוע: $|\vec r\,'(t)|=\sqrt{1+t^2}$. הכפילו בו, ומצאו הצבה שמבטלת את ה-$t$ שלפני השורש.
+    commonWrong:
+      - value: 1.5
+        feedback: >-
+          $\frac32=\int_0^{\sqrt3}t\,dt$, בלי $|\vec r\,'(t)|$. ליד $x=\sqrt3$ הפרבולה תלולה, ויש לה שם הרבה יותר אורך על כל יחידה
+          של $x$.
+        misconception: MC-c11-ds-forgot-speed
+
   - id: Q-11.4-wire
     type: numeric
     objectives: [OBJ-11.4-1]
-    level: exam
+    level: mid
     prompt: >-
       תיל בצורת חצי המעגל העליון $x^2+y^2=4$, $y\ge0$, עם צפיפות $\rho(x,y)=y$. חשבו את המסה שלו.
     answer: 8
     tolerance: 0.001
     correctFeedback: >-
       נכון. $\vec r(t)=(2\cos t,2\sin t)$, $0\le t\le\pi$, $|\vec r\,'|=2$, ו-$\int_0^\pi2\sin t\cdot2\,dt=8$. (מרכז המסה:
-      $\bar y=\frac{1}{8}\int_Cy^2\,ds=\frac{4\pi}{8}=\frac{\pi}{2}$.)
+      $\int_Cy^2\,ds=\int_0^\pi4\sin^2t\cdot2\,dt=4\pi$, ולכן $\bar y=\frac{4\pi}{8}=\frac{\pi}{2}$.)
     wrongFeedback: >-
       פרמטרו את חצי המעגל, $ds=|\vec r\,'(t)|\,dt$, והציבו $y=2\sin t$.
     commonWrong:

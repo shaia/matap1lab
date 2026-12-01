@@ -1,0 +1,11 @@
+---
+/**
+ * Chapter 11.4–11.5 figure: <Spread figure={LineIntLab} figureProps={{ mode, f, curve, … }}>.
+ * mode: scalar (11.4), work (11.4), paths (11.5). The props, step keys, task ids and the data-* hooks for e2e specs are
+ * documented at the top of LineIntLab.tsx; the preset ids are those of the registries LS, LF and LC in src/math/lineint.ts.
+ */
+import LineIntLab, { type LineIntLabProps } from './LineIntLab';
+type Props = LineIntLabProps;
+---
+
+<LineIntLab client:visible {...Astro.props} />

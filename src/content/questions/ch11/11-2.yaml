@@ -91,7 +91,7 @@ questions:
         misconception: MC-c11-normal-not-cross
       - text: 'כי אורכו $\vec r_u\cdot\vec r_v$'
         feedback: >-
-          $\vec r_u\cdot\vec r_v$ הוא מספר, ואינו קשור לאורך של המכפלה הווקטורית. האורך הוא שטח המקבילית ש-$\vec r_u$
+          $\vec r_u\cdot\vec r_v$ הוא מספר, ואינו האורך של המכפלה הווקטורית. האורך הוא שטח המקבילית ש-$\vec r_u$
           ו-$\vec r_v$ פורשים.
         misconception: MC-c11-normal-not-cross
 
@@ -108,7 +108,8 @@ questions:
       נכון. $\vec r_u=(1,0,2uv)$, $\vec r_v=(0,1,u^2)$, והרכיב הראשון של המכפלה הוא $0\cdot u^2-2uv\cdot1=-2uv$. לגרף
       $z=f(u,v)$ תמיד $\vec r_u\times\vec r_v=(-f_u,-f_v,1)$.
     wrongFeedback: >-
-      חשבו את $\vec r_u$ ואת $\vec r_v$, ואז את הרכיב הראשון $(r_u)_y(r_v)_z-(r_u)_z(r_v)_y$.
+      חשבו את $\vec r_u$ ואת $\vec r_v$. הרכיב הראשון של מכפלה וקטורית $\vec a\times\vec b$ הוא $a_2b_3-a_3b_2$ (שיעור 1.4); כאן
+      $\vec a=\vec r_u$ ו-$\vec b=\vec r_v$.
     commonWrong:
       - expr: '2*u*v'
         feedback: >-
@@ -123,14 +124,15 @@ questions:
       סדרו את שלבי המציאה של המישור המשיק למשטח $\vec r(u,v)$ בנקודה שמתאימה ל-$(u_0,v_0)$.
     help: 'גררו את השלבים לפי הסדר: הראשון למעלה.'
     items:
-      - { id: point, label: 'מחשבים את הנקודה $P=\vec r(u_0,v_0)$' }
       - { id: tangents, label: 'גוזרים ומציבים: $\vec r_u(u_0,v_0)$ ו-$\vec r_v(u_0,v_0)$' }
       - { id: normal, label: 'מחשבים את הנורמל $\vec n=\vec r_u\times\vec r_v$' }
-      - { id: plane, label: 'כותבים $\vec n\cdot\big((x,y,z)-P\big)=0$' }
+      - { id: nonzero, label: 'בודקים ש-$\vec n\ne\vec0$ (אחרת הפרמטריזציה מתנוונת בנקודה, והנוסחה לא נותנת מישור)' }
+      - { id: plane, label: 'מחשבים את $P=\vec r(u_0,v_0)$ וכותבים $\vec n\cdot\big((x,y,z)-P\big)=0$' }
       - { id: check, label: 'בודקים: $P$ על המישור, ו-$\vec n\cdot\vec r_u=\vec n\cdot\vec r_v=0$' }
-    order: [point, tangents, normal, plane, check]
+    order: [tangents, normal, nonzero, plane, check]
     correctFeedback: >-
-      נכון. נקודה ונורמל קובעים מישור; הנורמל מתקבל מהמכפלה הווקטורית של שני הווקטורים המשיקים.
+      נכון. נקודה ונורמל קובעים מישור; הנורמל מתקבל מהמכפלה הווקטורית של שני הווקטורים המשיקים, ורק כשהוא שונה
+      מאפס הוא קובע מישור.
     wrongFeedback: >-
       משוואת מישור צריכה נקודה ונורמל. הנורמל בא מהמכפלה הווקטורית, וזו צריכה את הווקטורים המשיקים בנקודה.
 
@@ -281,3 +283,38 @@ questions:
           זה המישור $-x+\left(z-\frac{\pi}{2}\right)=0$, עם $\vec r_v=(-1,0,1)$ בתפקיד הנורמל. $\vec r_v$ משיק למשטח;
           הנורמל הוא $\vec r_u\times\vec r_v$.
         misconception: MC-c11-tangent-vector-as-normal
+
+  - id: Q-11.2-degenerate
+    type: twotier
+    objectives: [OBJ-11.2-2, OBJ-11.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בפרמטריזציה הכדורית של הספירה ברדיוס $R$, בקוטב הצפוני ($\theta=0$) מתקבל
+      $\vec r_\theta\times\vec r_\varphi=\vec0$, ולכן לספירה אין מישור משיק בקוטב הצפוני.
+    choices:
+      - text: 'נכון'
+        feedback: >-
+          החישוב נכון: בקוטב $\vec r_\varphi=\vec0$, ולכן גם המכפלה הווקטורית. אבל המסקנה לא: המישור $z=R$ משיק לספירה
+          בקוטב. הבעיה בתיאור, לא בספירה.
+        misconception: MC-c11-degenerate-no-plane
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. $\vec r_\theta\times\vec r_\varphi=\vec0$ בקוטב, אבל זו תכונה של הפרמטריזציה: כל הצלע $\theta=0$ של המלבן
+          נשלחת לנקודה אחת. ליד הקוטב הספירה היא הגרף $z=\sqrt{R^2-x^2-y^2}$, שהנורמל שלו שם $(0,0,1)$, והמישור המשיק
+          $z=R$.
+    reasons:
+      - text: 'בקוטב מתנוון התיאור: כל קווי האורך נפגשים בנקודה אחת ו-$\vec r_\varphi=\vec0$, אבל הספירה חלקה שם, והמישור $z=R$ משיק לה'
+        correct: true
+        feedback: 'בדיוק: הנורמל מתאפס בגלל הפרמטריזציה. בתיאור אחר, כגרף, הנורמל בקוטב הוא $(0,0,1)$.'
+      - text: 'בקוטב הספירה חדה, כמו החרוט בקודקוד'
+        feedback: >-
+          לספירה אין חוד: כל נקודה שלה נראית אותו דבר, והקוטב הוא רק נקודה שבחרנו לשים על ציר $z$. אם מסובבים את הצירים,
+          הקוטב הופך לנקודה רגילה.
+        misconception: MC-c11-degenerate-no-plane
+      - text: 'בקוטב $\vec r_\theta=\vec0$, ולכן אין שם וקטור משיק'
+        feedback: >-
+          בקוטב דווקא $|\vec r_\theta|=R$: לאורך קו האורך הנקודה זזה כרגיל. הווקטור שמתאפס הוא $\vec r_\varphi$, כי שינוי של
+          $\varphi$ לא מזיז את הקוטב.
+        misconception: MC-c11-degenerate-no-plane

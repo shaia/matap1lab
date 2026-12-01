@@ -1,0 +1,553 @@
+# Workbook of lesson 11.5 — conservative fields and potentials.
+# Objectives (src/course.ts):
+#   OBJ-11.5-1  recognise a conservative field and find a potential for it
+#   OBJ-11.5-2  use the fundamental theorem for line integrals: the work of a gradient field depends only on the endpoints
+#   OBJ-11.5-3  check the cross-partials condition, and know a field that satisfies it and is not conservative on a domain with a hole
+# Order of knowledge: chapters 1–10 and 11.1–11.5 (no Green's theorem, no curl as a named operator, no multiple integrals).
+# Every number recomputed with sympy in screens/tools/lesson-11-5.py.
+lesson: '11.5'
+practice:
+  - id: W-11.5-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.5-3, OBJ-11.5-1]
+    prompt: >-
+      לכל אחד מהשדות הבאים במישור, קבעו בעזרת תנאי הנגזרות המעורבות אם הוא משמר בכל המישור. לשדה של (ב) מצאו גם
+      פוטנציאל.
+
+
+      (א) $\left(y\cos x,\ \sin x+2y\right)$
+
+
+      (ב) $\left(xy^2,\ x^2y\right)$
+
+
+      (ג) $\left(x^2y,\ xy^2\right)$
+
+
+      (ד) $\left(x-2y,\ 2x+y\right)$
+    answer: >-
+      (א) משמר. (ב) משמר, $\varphi=\frac{x^2y^2}{2}$. (ג) לא משמר. (ד) לא משמר.
+    solution:
+      - kind: idea
+        text: >-
+          משווים $P_y$ ל-$Q_x$: כל רכיב נגזר לפי המשתנה השני. אם הם שונים אפילו בנקודה אחת, אין פוטנציאל. אם הם שווים
+          בכל המישור, שאין בו חורים, יש.
+      - kind: computation
+        text: >-
+          (א) $P_y=\cos x$ ו-$Q_x=\cos x$: שווים בכל המישור, ולכן משמר. (פוטנציאל, אם תרצו לבדוק: $y\sin x+y^2$.)
+      - kind: computation
+        text: >-
+          (ב) $P_y=2xy$ ו-$Q_x=2xy$: משמר. $\varphi=\int xy^2\,dx=\frac{x^2y^2}{2}+g(y)$, ו-$\varphi_y=x^2y+g'(y)=x^2y$ נותן
+          $g'=0$. לכן $\varphi=\frac{x^2y^2}{2}$.
+      - kind: computation
+        text: >-
+          (ג) $P_y=x^2$ ו-$Q_x=y^2$. למשל ב-$(1,0)$: $1\ne0$. לא משמר.
+      - kind: computation
+        text: >-
+          (ד) $P_y=-2$ ו-$Q_x=2$: לא משמר. (שימו לב: $P_x=1=Q_y$, אבל זו לא הבדיקה.)
+      - kind: check
+        text: >-
+          גוזרים את הפוטנציאל של (ב): $\nabla\frac{x^2y^2}{2}=\left(xy^2,\ x^2y\right)$ ✓. וגם של (א): $\nabla\left(y\sin x+y^2\right)=\left(y\cos x,\ \sin x+2y\right)$ ✓.
+          ב-(ג) ההבדל בין השדות של (ב) ושל (ג) הוא רק אילו חזקות עומדות ליד $x$ וליד $y$, והתנאי מבחין ביניהם מיד.
+      - kind: result
+        text: >-
+          (א) ו-(ב) משמרים, ול-(ב) $\varphi=\frac{x^2y^2}{2}$; (ג) ו-(ד) אינם משמרים.
+
+  - id: W-11.5-02
+    level: basic
+    objectives: [OBJ-11.5-1]
+    prompt: >-
+      מצאו פוטנציאל לשדה $\vec F=\left(e^x\sin y+1,\ e^x\cos y\right)$, ובדקו את התשובה בגזירה.
+    answer: >-
+      $\varphi=e^x\sin y+x+C$.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים את התנאי, ואז אינטגרציה לפי $x$ ועוד פונקציה $g(y)$, שאותה קובעים מהרכיב השני.
+      - kind: computation
+        text: >-
+          $P_y=e^x\cos y$ ו-$Q_x=e^x\cos y$: שווים בכל המישור, ולכן יש פוטנציאל.
+      - kind: computation
+        text: >-
+          $\varphi=\int\left(e^x\sin y+1\right)dx=e^x\sin y+x+g(y)$.
+      - kind: computation
+        text: >-
+          $\varphi_y=e^x\cos y+g'(y)$, וצריך $e^x\cos y$: $g'(y)=0$, כלומר $g$ קבוע.
+      - kind: check
+        text: >-
+          $\varphi_x=e^x\sin y+1$ ✓ ו-$\varphi_y=e^x\cos y$ ✓. האיבר $x$ בא מה-1 שב-$P$: אינטגרציה של 1 לפי $x$ נותנת $x$, ולא 1.
+      - kind: result
+        text: >-
+          $\varphi=e^x\sin y+x+C$.
+
+  - id: W-11.5-03
+    level: basic
+    objectives: [OBJ-11.5-2]
+    prompt: >-
+      ילדה במסה 20 ק"ג גולשת במגלשה לולייניית מגובה 3 מטר לקרקע. המגלשה היא הסליל
+      $\vec r(t)=\left(2\cos t,\ 2\sin t,\ 3-\frac{3t}{4\pi}\right)$, $0\le t\le4\pi$ (במטרים), וכוח הכובד הוא
+      $\vec F=(0,0,-mg)$ עם $g=9.8$ מטר לשנייה בריבוע.
+
+
+      (א) מצאו פוטנציאל ל-$\vec F$, וחשבו בעזרתו את העבודה של כוח הכובד לאורך המגלשה.
+
+
+      (ב) בדקו את התשובה בהצבה של הסליל.
+    answer: >-
+      (א) $\varphi=-mgz=-196z$, והעבודה $588$ ג'ול. (ב) $\vec F\cdot\vec r\,'=\frac{147}{\pi}$, ו-$\frac{147}{\pi}\cdot4\pi=588$.
+    solution:
+      - kind: idea
+        text: >-
+          כוח קבוע $(0,0,-mg)$ הוא הגרדיאנט של $-mgz$. לכן העבודה היא $\varphi(B)-\varphi(A)$: רק הגבהים בהתחלה ובסוף משנים,
+          לא הצורה ולא האורך של המגלשה.
+      - kind: computation
+        text: >-
+          (א) $mg=20\cdot9.8=196$ ניוטון, ו-$\varphi=-196z$: $\nabla\varphi=(0,0,-196)$ ✓.
+      - kind: computation
+        text: >-
+          נקודות הקצה: $\vec r(0)=(2,0,3)$ ו-$\vec r(4\pi)=(2,0,0)$. העבודה: $\varphi(2,0,0)-\varphi(2,0,3)=0-(-588)=588$ ג'ול.
+      - kind: computation
+        text: >-
+          (ב) $\vec r\,'(t)=\left(-2\sin t,\ 2\cos t,\ -\frac{3}{4\pi}\right)$, ולכן
+          $\vec F\cdot\vec r\,'=-196\cdot\left(-\frac{3}{4\pi}\right)=\frac{147}{\pi}$, קבוע. האינטגרל מ-0 עד $4\pi$:
+          $\frac{147}{\pi}\cdot4\pi=588$ ✓.
+      - kind: check
+        text: >-
+          זו בדיוק $mgh=196\cdot3$ של הפיזיקה ✓, והסימן חיובי: הכובד מושך למטה והילדה יורדת. אורך המגלשה,
+          $\sqrt{9+64\pi^2}\approx25.3$ מטר, לא נכנס לחישוב.
+      - kind: result
+        text: >-
+          $588$ ג'ול, כמו $mgh$, בלי קשר לצורת המגלשה.
+
+  - id: W-11.5-04
+    level: mid
+    objectives: [OBJ-11.5-1, OBJ-11.5-3]
+    prompt: >-
+      $\vec F(x,y,z)=\left(y+z^2,\ x+2yz,\ y^2+2xz\right)$.
+
+
+      (א) בדקו את שלושת התנאים של הנגזרות המעורבות.
+
+
+      (ב) מצאו פוטנציאל.
+
+
+      (ג) חשבו את העבודה של $\vec F$ מ-$(0,0,0)$ ל-$(1,1,1)$.
+    answer: >-
+      (א) $P_y=Q_x=1$, $P_z=R_x=2z$, $Q_z=R_y=2y$. (ב) $\varphi=xy+y^2z+xz^2+C$. (ג) 3.
+    solution:
+      - kind: idea
+        text: >-
+          במרחב שלושה זוגות: $P_y=Q_x$, $P_z=R_x$, $Q_z=R_y$. אחר כך אינטגרציה לפי $x$, ו"הקבוע" הוא פונקציה $g(y,z)$, שאותה
+          קובעים בשני שלבים.
+      - kind: computation
+        text: >-
+          (א) $P_y=1=Q_x$; $P_z=2z=R_x$; $Q_z=2y=R_y$. שלושתם מתקיימים בכל המרחב, ולכן יש פוטנציאל.
+      - kind: computation
+        text: >-
+          (ב) $\varphi=\int\left(y+z^2\right)dx=xy+xz^2+g(y,z)$.
+      - kind: computation
+        text: >-
+          $\varphi_y=x+g_y$, וצריך $x+2yz$: $g_y=2yz$, ולכן $g=y^2z+h(z)$.
+      - kind: computation
+        text: >-
+          $\varphi_z=2xz+y^2+h'(z)$, וצריך $y^2+2xz$: $h'=0$. לכן $\varphi=xy+y^2z+xz^2$.
+      - kind: computation
+        text: >-
+          (ג) $\varphi(1,1,1)-\varphi(0,0,0)=(1+1+1)-0=3$, לאורך כל עקום.
+      - kind: check
+        text: >-
+          $\nabla\varphi=\left(y+z^2,\ x+2yz,\ y^2+2xz\right)$ ✓. ובשלב של $g$: אילו היה נשאר בו $x$, זה היה סימן לטעות.
+      - kind: result
+        text: >-
+          $\varphi=xy+y^2z+xz^2$, והעבודה 3.
+
+  - id: W-11.5-05
+    level: mid
+    objectives: [OBJ-11.5-3, OBJ-11.5-1]
+    prompt: >-
+      מצאו את הקבועים $a,b$ שעבורם השדה $\vec F=\left(axy+z^3,\ x^2+bz,\ 3xz^2+2y\right)$ משמר בכל המרחב, ומצאו לו
+      פוטנציאל. מה העבודה שלו מ-$(0,0,0)$ ל-$(1,1,1)$?
+    answer: >-
+      $a=2$, $b=2$, $\varphi=x^2y+xz^3+2yz$, והעבודה 4.
+    solution:
+      - kind: idea
+        text: >-
+          שלושת התנאים הם שלוש משוואות. כל אחד מהם צריך להתקיים בכל נקודה, ולכן משווים מקדמים.
+      - kind: computation
+        text: >-
+          $P_y=ax$ ו-$Q_x=2x$: צריך $a=2$.
+      - kind: computation
+        text: >-
+          $P_z=3z^2$ ו-$R_x=3z^2$: מתקיים תמיד. $Q_z=b$ ו-$R_y=2$: צריך $b=2$.
+      - kind: computation
+        text: >-
+          עם $a=b=2$: $\varphi=\int\left(2xy+z^3\right)dx=x^2y+xz^3+g(y,z)$. $\varphi_y=x^2+g_y=x^2+2z$, ולכן $g=2yz+h(z)$.
+          $\varphi_z=3xz^2+2y+h'(z)=3xz^2+2y$, ולכן $h'=0$.
+      - kind: computation
+        text: >-
+          $\varphi=x^2y+xz^3+2yz$, והעבודה $\varphi(1,1,1)-\varphi(0,0,0)=1+1+2=4$.
+      - kind: check
+        text: >-
+          $\nabla\varphi=\left(2xy+z^3,\ x^2+2z,\ 3xz^2+2y\right)$ ✓. ואם $a\ne2$, התנאי $P_y=Q_x$ נכשל למשל ב-$(1,0,0)$, ואז אין
+          פוטנציאל: לא מספיק שתנאי אחד או שניים מתקיימים.
+      - kind: result
+        text: >-
+          $a=b=2$, $\varphi=x^2y+xz^3+2yz$, והעבודה 4.
+
+  - id: W-11.5-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.5-2]
+    prompt: >-
+      $\vec F=\nabla\varphi$ בכל המישור. על מפת קווי הגובה של $\varphi$ הנקודה $A$ נמצאת על קו הגובה $\varphi=3$, והנקודה
+      $B$ על קו הגובה $\varphi=-1$.
+
+
+      (א) חלקיק עובר מ-$A$ ל-$B$ בדרך ארוכה, שבאמצע שלה הוא מגיע עד קו הגובה $\varphi=10$. מה העבודה של $\vec F$ לאורך כל
+      הדרך?
+
+
+      (ב) מה העבודה לאורך עקום מ-$A$ לנקודה $A'$ שונה מ-$A$ על אותו קו גובה, $\varphi=3$?
+
+
+      (ג) אם $\vec F$ כוח ו-$U=-\varphi$ האנרגיה הפוטנציאלית, בכמה השתנתה האנרגיה הפוטנציאלית של החלקיק ב-(א)?
+    answer: >-
+      (א) $-4$. (ב) 0. (ג) גדלה ב-4.
+    solution:
+      - kind: idea
+        text: >-
+          לפי המשפט היסודי לאינטגרלים קוויים העבודה היא הערך של $\varphi$ בנקודת הסוף פחות הערך שלה בנקודת ההתחלה. מה
+          שקרה באמצע הדרך לא משנה.
+      - kind: computation
+        text: >-
+          (א) $W=\varphi(B)-\varphi(A)=-1-3=-4$. בדרך מ-3 עד 10 החלקיק צבר עבודה 7, ובדרך מ-10 עד $-1$ הוא "החזיר" 11: סך הכול
+          $7-11=-4$.
+      - kind: computation
+        text: >-
+          (ב) $\varphi(A')-\varphi(A)=3-3=0$, אף שהעקום אינו סגור: מספיק שנקודות הקצה על אותו קו גובה.
+      - kind: computation
+        text: >-
+          (ג) $U(B)-U(A)=-\varphi(B)+\varphi(A)=1+3=4$: האנרגיה הפוטנציאלית גדלה ב-4, בדיוק העבודה של הכוח עם סימן הפוך.
+      - kind: check
+        text: >-
+          סימנים: מ-$A$ ל-$B$ $\varphi$ ירדה, כלומר החלקיק הלך בסך הכול "נגד" הגרדיאנט, ולכן העבודה שלילית ✓. ו-(ב) מתאים לשיעור
+          10.4: לאורך קו גובה השדה מאונך לתנועה ולא עושה עבודה; כאן העקום לא חייב ללכת על קו הגובה, ובכל זאת התוצאה 0.
+      - kind: result
+        text: >-
+          (א) $-4$; (ב) 0; (ג) $\Delta U=+4$.
+
+  - id: W-11.5-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.5-3, OBJ-11.5-1, OBJ-11.5-2]
+    prompt: >-
+      השדה $\vec F=\frac{(x,y)}{x^2+y^2}$ מוגדר במישור בלי הראשית.
+
+
+      (א) הראו ש-$P_y=Q_x$ מחוץ לראשית.
+
+
+      (ב) חשבו את $\oint_C\vec F\cdot d\vec r$ על המעגל ברדיוס $R$ סביב הראשית.
+
+
+      (ג) מצאו פוטנציאל, והסבירו למה החור בראשית לא מפריע כאן.
+
+
+      (ד) חשבו את העבודה מ-$(1,0)$ ל-$(3,4)$ לאורך עקום כלשהו שאינו עובר בראשית.
+    answer: >-
+      (א) שניהם $-\frac{2xy}{(x^2+y^2)^2}$. (ב) 0. (ג) $\varphi=\tfrac12\ln\left(x^2+y^2\right)$. (ד) $\ln5$.
+    solution:
+      - kind: idea
+        text: >-
+          בתחום עם חור התנאי לא מבטיח פוטנציאל, אבל גם לא שולל אותו. אם מוצאים פוטנציאל מפורש בכל התחום, השדה משמר שם.
+      - kind: computation
+        text: >-
+          (א) לפי כלל המנה: $P_y=\frac{\partial}{\partial y}\frac{x}{x^2+y^2}=-\frac{2xy}{(x^2+y^2)^2}$, ו-$Q_x=\frac{\partial}{\partial x}\frac{y}{x^2+y^2}=-\frac{2xy}{(x^2+y^2)^2}$.
+      - kind: computation
+        text: >-
+          (ב) $\vec r(t)=(R\cos t,R\sin t)$: $\vec F=\frac{(\cos t,\sin t)}{R}$ ו-$\vec r\,'=R(-\sin t,\cos t)$. המכפלה
+          $-\cos t\sin t+\sin t\cos t=0$: השדה רדיאלי ומאונך למעגל בכל נקודה. האינטגרל 0.
+      - kind: computation
+        text: >-
+          (ג) $\varphi=\tfrac12\ln\left(x^2+y^2\right)$: $\varphi_x=\frac{x}{x^2+y^2}$ ו-$\varphi_y=\frac{y}{x^2+y^2}$, בכל נקודה חוץ מהראשית.
+          הפוטנציאל מוגדר בכל התחום, ולכן השדה משמר בו, למרות החור. (לעומת שדה המערבולת, שהפוטנציאל המקומי שלו, הזווית,
+          אינו פונקציה אחת רציפה סביב הראשית.)
+      - kind: computation
+        text: >-
+          (ד) $\varphi(3,4)-\varphi(1,0)=\tfrac12\ln25-\tfrac12\ln1=\ln5\approx1.609$.
+      - kind: check
+        text: >-
+          הצבה ישירה של הקטע $\vec r(t)=(1+2t,\ 4t)$, $0\le t\le1$ (הוא לא עובר בראשית) נותנת גם היא $\ln5$ ✓. ו-(ב) מתאים
+          ל-(ג): לשדה משמר העבודה על כל עקום סגור היא 0 ✓.
+      - kind: result
+        text: >-
+          (ב) 0; (ג) $\varphi=\ln r=\tfrac12\ln\left(x^2+y^2\right)$, משמר במישור בלי הראשית; (ד) $\ln5$.
+
+  - id: W-11.5-08
+    level: exam
+    objectives: [OBJ-11.5-1, OBJ-11.5-2]
+    prompt: >-
+      $\vec F(x,y)=\left(ye^{xy}+1,\ xe^{xy}+2y\right)$, ו-$C$ העקום $\vec r(t)=\left(2t-t^2,\ te^{1-t}\right)$, $0\le t\le1$.
+
+
+      (א) הראו ש-$\vec F$ משמר בכל המישור ומצאו לו פוטנציאל.
+
+
+      (ב) חשבו $\int_C\vec F\cdot d\vec r$.
+
+
+      (ג) מה האינטגרל על העקום הסגור שעובר על $C$ ואחר כך חוזר בקו ישר לנקודת ההתחלה?
+    answer: >-
+      (א) $\varphi=e^{xy}+x+y^2$. (ב) $e+1\approx3.718$. (ג) 0.
+    solution:
+      - kind: given
+        text: >-
+          $P=ye^{xy}+1$, $Q=xe^{xy}+2y$, והעקום $C$.
+      - kind: goal
+        text: >-
+          פוטנציאל, העבודה לאורך $C$, והעבודה על עקום סגור.
+      - kind: idea
+        text: >-
+          הצבה של העקום הזה בשדה נותנת אינטגרל קשה. אם השדה משמר, מספיקים הפוטנציאל ונקודות הקצה.
+      - kind: computation
+        text: >-
+          (א) $P_y=e^{xy}+xye^{xy}$ ו-$Q_x=e^{xy}+xye^{xy}$ (כלל המכפלה): שווים בכל המישור, שאין בו חורים.
+      - kind: computation
+        text: >-
+          $\varphi=\int\left(ye^{xy}+1\right)dx=e^{xy}+x+g(y)$ (כי $\frac{\partial}{\partial x}e^{xy}=ye^{xy}$). $\varphi_y=xe^{xy}+g'(y)$,
+          וצריך $xe^{xy}+2y$: $g=y^2$. לכן $\varphi=e^{xy}+x+y^2$.
+      - kind: computation
+        text: >-
+          (ב) נקודות הקצה: $\vec r(0)=(0,0)$ ו-$\vec r(1)=(2-1,\ 1\cdot e^0)=(1,1)$. העבודה:
+          $\varphi(1,1)-\varphi(0,0)=(e+1+1)-(1+0+0)=e+1$.
+      - kind: computation
+        text: >-
+          (ג) עקום סגור בשדה משמר: 0. (על הקטע חזרה העבודה $-(e+1)$, והסכום 0.)
+      - kind: check
+        text: >-
+          $\nabla\varphi=\left(ye^{xy}+1,\ xe^{xy}+2y\right)$ ✓. וחישוב נומרי (סימפסון) של האינטגרל המוצב לאורך $C$ נותן
+          $3.71828\approx e+1$ ✓. שימו לב ש-$\varphi(0,0)=1$, לא 0: $e^0=1$.
+      - kind: result
+        text: >-
+          (א) $\varphi=e^{xy}+x+y^2$; (ב) $e+1$; (ג) 0.
+
+  - id: W-11.5-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-11.5-3, OBJ-11.5-2]
+    prompt: >-
+      $\vec F=\frac{(-y,\ x)}{x^2+y^2}$, שדה המערבולת.
+
+
+      (א) חשבו את העבודה לאורך הצלע הימנית של הריבוע שקודקודיו $(\pm1,\pm1)$, מ-$(1,-1)$ ל-$(1,1)$.
+
+
+      (ב) נמקו בעזרת סימטריה מה העבודה סביב כל הריבוע, נגד כיוון השעון.
+
+
+      (ג) מה העבודה סביב הריבוע שקודקודיו $(2,\pm1)$ ו-$(4,\pm1)$, נגד כיוון השעון? נמקו בלי לחשב ארבעה אינטגרלים.
+
+
+      (ד) למה (ב) ו-(ג) לא סותרים זה את זה, אף ש-$P_y=Q_x$ בכל נקודה של שני הריבועים?
+    answer: >-
+      (א) $\frac\pi2$. (ב) $2\pi$. (ג) 0. (ד) הראשון מקיף את החור בראשית, השני לא.
+    solution:
+      - kind: idea
+        text: >-
+          על הצלע ההצבה פשוטה. סיבוב ב-$90^\circ$ סביב הראשית מעביר צלע לצלע ואת השדה לעצמו. בחצי המישור $x>0$ יש לשדה
+          פוטנציאל, $\arctan\frac yx$.
+      - kind: computation
+        text: >-
+          (א) $\vec r(t)=(1,t)$, $-1\le t\le1$: $\vec F=\frac{(-t,1)}{1+t^2}$ ו-$\vec r\,'=(0,1)$, המכפלה $\frac{1}{1+t^2}$, ו-
+          $\int_{-1}^1\frac{dt}{1+t^2}=\arctan1-\arctan(-1)=\frac\pi2$.
+      - kind: computation
+        text: >-
+          (ב) סיבוב ב-$90^\circ$ נגד כיוון השעון סביב הראשית מעביר את הצלע הימנית לעליונה (מ-$(1,1)$ ל-$(-1,1)$), וכך הלאה.
+          בכל נקודה של הצלע הימנית ובנקודה המתאימה לה בצלע העליונה, גם החץ של השדה וגם כיוון התנועה $\vec r\,'$ מסובבים
+          באותם $90^\circ$ (שדה המערבולת נראה אותו דבר אחרי הסיבוב). סיבוב של שני וקטורים באותה זווית לא משנה את האורכים
+          שלהם ואת הזווית ביניהם, ולכן גם לא את המכפלה הסקלרית $\vec F\cdot\vec r\,'$ (שיעור 1.2). לכן העבודה על כל צלע
+          $\frac\pi2$, וסביב הריבוע $4\cdot\frac\pi2=2\pi$.
+      - kind: computation
+        text: >-
+          (ג) הריבוע השני נמצא כולו בחצי המישור $x>0$, תחום בלי חורים, ושם $\vec F=\nabla\arctan\frac yx$. עקום סגור בתחום שבו
+          יש פוטנציאל: העבודה 0.
+      - kind: step
+        text: >-
+          (ד) התנאי $P_y=Q_x$ מבטיח פוטנציאל רק בתחום בלי חורים. הריבוע הראשון מקיף את הראשית, שבה השדה לא מוגדר, ואין תחום
+          בלי חורים שמכיל אותו ובו השדה מוגדר. השני כן נמצא בתחום כזה.
+      - kind: check
+        text: >-
+          חישוב ישיר של ארבע הצלעות של הריבוע השני, בכל צלע עם $\int\frac{du}{1+u^2}=\arctan u$ כמו ב-(א): הימנית ($x=4$)
+          נותנת $2\arctan\frac14$; העליונה (מ-$x=4$ ל-$x=2$) $\arctan4-\arctan2$; השמאלית ($x=2$, למטה) $-2\arctan\frac12$;
+          והתחתונה (מ-$x=2$ ל-$x=4$) שוב $\arctan4-\arctan2$. הסכום $2\arctan\frac14+2\arctan4-2\arctan\frac12-2\arctan2$.
+          במשולש ישר זווית עם ניצבים 1 ו-$u$ שתי הזוויות החדות הן $\arctan u$ ו-$\arctan\frac1u$, וסכומן $\frac\pi2$. לכן
+          הסכום $2\cdot\frac\pi2-2\cdot\frac\pi2=0$ ✓. ו-(ב) מתאים לחישוב על מעגל בסעיף "שדה עם חור": $2\pi$
+          סביב הראשית, גם בלולאה שאינה מעגל, כשהיא מקיפה את הראשית פעם אחת.
+      - kind: result
+        text: >-
+          (א) $\frac\pi2$; (ב) $2\pi$; (ג) 0; (ד) רק הריבוע הראשון מקיף את החור.
+
+  - id: W-11.5-10
+    level: exam
+    objectives: [OBJ-11.5-1, OBJ-11.5-2]
+    prompt: >-
+      $\vec F(x,y)=\left(3x^2y+y^2,\ x^3+2xy+1\right)$.
+
+
+      (א) בדקו ש-$\vec F$ מקיים את תנאי הנגזרות המעורבות בכל המישור.
+
+
+      (ב) מצאו פוטנציאל בדרך אחרת מהמתכון של השיעור: $\varphi(x,y)$ היא העבודה מ-$(0,0)$ ל-$(x,y)$ לאורך המסלול
+      השבור $(0,0)\to(x,0)\to(x,y)$. חשבו את שני האינטגרלים.
+
+
+      (ג) נמקו למה מותר לבחור דווקא את המסלול הזה.
+
+
+      (ד) חשבו את העבודה של $\vec F$ מ-$(1,1)$ ל-$(2,-1)$.
+    answer: >-
+      (א) $P_y=Q_x=3x^2+2y$. (ב) $\varphi=x^3y+xy^2+y$. (ד) $-10$.
+    solution:
+      - kind: given
+        text: >-
+          $P=3x^2y+y^2$, $Q=x^3+2xy+1$.
+      - kind: goal
+        text: >-
+          לבדוק את התנאי, לבנות פוטנציאל כעבודה מהראשית, ולחשב עבודה.
+      - kind: idea
+        text: >-
+          כשהעבודה לא תלויה במסלול, העבודה מ-$(0,0)$ ל-$(x,y)$ היא פוטנציאל $\varphi(x,y)$ (הסעיף "ולהפך" בשיעור). מסלול
+          שבור מקטעים מקבילים לצירים הופך כל קטע לאינטגרל במשתנה אחד.
+      - kind: computation
+        text: >-
+          (א) $P_y=3x^2+2y$ ו-$Q_x=3x^2+2y$: שווים בכל המישור.
+      - kind: computation
+        text: >-
+          (ב) הקטע הראשון, מ-$(0,0)$ ל-$(x,0)$: $\vec r(u)=(u,0)$, כש-$u$ עובר מ-0 עד $x$, ו-$d\vec r=(du,0)$. שם $y=0$,
+          ולכן $P(u,0)=0$: העבודה 0.
+      - kind: computation
+        text: >-
+          הקטע השני, מ-$(x,0)$ ל-$(x,y)$: $\vec r(u)=(x,u)$, כש-$u$ עובר מ-0 עד $y$, ו-$d\vec r=(0,du)$. העבודה
+          $\int_0^y\left(x^3+2xu+1\right)du=x^3y+xy^2+y$. (הגבולות מ-0 עד $x$ ומ-0 עד $y$ נכונים גם כש-$x$ או $y$ שליליים:
+          האינטגרל הולך מההתחלה לסוף.)
+      - kind: computation
+        text: >-
+          לכן $\varphi(x,y)=x^3y+xy^2+y$.
+      - kind: step
+        text: >-
+          (ג) המישור הוא תחום בלי חורים ו-$P_y=Q_x$ בכולו, ולכן השדה משמר, והעבודה מ-$(0,0)$ ל-$(x,y)$ לא תלויה במסלול. כל
+          מסלול נותן את אותו $\varphi$, ובוחרים את הנוח.
+      - kind: computation
+        text: >-
+          (ד) $\varphi(2,-1)=-8+2-1=-7$ ו-$\varphi(1,1)=1+1+1=3$. העבודה $-7-3=-10$.
+      - kind: check
+        text: >-
+          $\nabla\varphi=\left(3x^2y+y^2,\ x^3+2xy+1\right)$ ✓. המסלול השבור בסדר ההפוך, $(0,0)\to(0,y)\to(x,y)$, נותן
+          $\int_0^y1\,du+\int_0^x\left(3u^2y+y^2\right)du=y+x^3y+xy^2$, אותו $\varphi$ ✓. והצבה ישירה של הקטע הישר
+          מ-$(1,1)$ ל-$(2,-1)$ נותנת גם היא $-10$ ✓.
+      - kind: result
+        text: >-
+          $\varphi=x^3y+xy^2+y$, והעבודה מ-$(1,1)$ ל-$(2,-1)$ היא $-10$.
+
+challenge:
+  - id: W-11.5-c1
+    stars: 1
+    objectives: [OBJ-11.5-2]
+    prompt: >-
+      $f(x,y)=\sin x\cos y$, ו-$\vec F=\nabla f$.
+
+
+      (א) חשבו את $\vec F$.
+
+
+      (ב) מה הערך הגדול ביותר ש-$\int_C\vec F\cdot d\vec r$ יכול לקבל, על פני כל העקומים $C$ במישור? תנו עקום שבו הערך
+      הזה מתקבל, ובדקו בהצבה.
+
+
+      (ג) ומה הערך הקטן ביותר?
+    answer: >-
+      (א) $\vec F=\left(\cos x\cos y,\ -\sin x\sin y\right)$. (ב) 2, למשל לאורך ציר $x$ מ-$\left(-\frac\pi2,0\right)$
+      ל-$\left(\frac\pi2,0\right)$. (ג) $-2$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי המשפט היסודי לאינטגרלים קוויים $\int_C\vec F\cdot d\vec r=f(B)-f(A)$. לכן השאלה היא כמה גדול יכול להיות הפרש של
+          שני ערכים של $f$.
+      - kind: computation
+        text: >-
+          (א) $f_x=\cos x\cos y$ ו-$f_y=-\sin x\sin y$.
+      - kind: computation
+        text: >-
+          (ב) $|\sin x|\le1$ ו-$|\cos y|\le1$, ולכן $-1\le f\le1$, וההפרש $f(B)-f(A)\le1-(-1)=2$. הערך 1 מתקבל ב-$\left(\frac\pi2,0\right)$
+          והערך $-1$ ב-$\left(-\frac\pi2,0\right)$, ולכן 2 מתקבל לאורך כל עקום מ-$\left(-\frac\pi2,0\right)$ ל-$\left(\frac\pi2,0\right)$.
+      - kind: computation
+        text: >-
+          הצבה: לאורך ציר $x$, $\vec r(t)=(t,0)$, $-\frac\pi2\le t\le\frac\pi2$: $\vec F=(\cos t,\ 0)$, $\vec r\,'=(1,0)$, ו-
+          $\int_{-\pi/2}^{\pi/2}\cos t\,dt=2$ ✓.
+      - kind: computation
+        text: >-
+          (ג) באותו אופן ההפרש לפחות $-1-1=-2$, למשל לאורך אותו קטע בכיוון ההפוך.
+      - kind: check
+        text: >-
+          המקסימום לא תלוי באורך העקום: עקום ארוך יותר שמתחיל ומסתיים באותן נקודות נותן אותו 2, ועקום סגור תמיד 0 ✓.
+      - kind: result
+        text: >-
+          הגדול ביותר 2 והקטן ביותר $-2$; 2 מתקבל למשל לאורך ציר $x$ מ-$\left(-\frac\pi2,0\right)$ ל-$\left(\frac\pi2,0\right)$.
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus, Supplementary Problems, Part 4 (Line Integrals in the Plane)'
+      year: 2010
+      problem: '4C-3 (section 4C, Gradient Fields and Exact Differentials); part (c) and the check by substitution added'
+      url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/6caaa9b374498e2231c0cee45f049a90_MIT18_02SC_SupProb4.pdf
+      verified: '2026-11-30'
+      adapted: true
+
+  - id: W-11.5-c2
+    stars: 1
+    objectives: [OBJ-11.5-2, OBJ-11.5-1]
+    prompt: >-
+      $f(x,y)=xe^{xy}$, ו-$C$ הענף של ההיפרבולה $y=\frac1x$ מ-$(1,1)$ "עד" $(0,\infty)$: כש-$x$ יורד מ-1 לכיוון 0, $y$
+      גדל בלי חסם.
+
+
+      (א) חשבו את $\vec F=\nabla f$.
+
+
+      (ב) חשבו את $\int_C\vec F\cdot d\vec r$ ישירות, בפרמטריזציה $x=t$, $y=\frac1t$.
+
+
+      (ג) חשבו אותו שוב בעזרת המשפט היסודי לאינטגרלים קוויים, כשה"ערך בנקודת הסוף" הוא גבול.
+    answer: >-
+      (א) $\vec F=\left((1+xy)e^{xy},\ x^2e^{xy}\right)$. (ב) ו-(ג) $-e$.
+    solution:
+      - kind: idea
+        text: >-
+          על ההיפרבולה $xy=1$, ולכן $e^{xy}=e$ קבוע, וההצבה פשוטה. העקום אינסופי, ולכן נקודת הסוף מוחלפת בגבול, כמו
+          באינטגרל לא אמיתי (שיעור 8.3).
+      - kind: computation
+        text: >-
+          (א) $f_x=e^{xy}+xye^{xy}=(1+xy)e^{xy}$ ו-$f_y=x\cdot xe^{xy}=x^2e^{xy}$.
+      - kind: computation
+        text: >-
+          (ב) $\vec r(t)=\left(t,\frac1t\right)$, כש-$t$ יורד מ-1 ל-0. על העקום $\vec F=\left(2e,\ t^2e\right)$, ו-$\vec r\,'=\left(1,-\frac{1}{t^2}\right)$,
+          ולכן $\vec F\cdot\vec r\,'=2e-e=e$.
+      - kind: computation
+        text: >-
+          $\int_1^0e\,dt=-e$. (האינטגרנד קבוע, והגבולות סופיים: האינסוף נמצא רק ב-$y$.)
+      - kind: computation
+        text: >-
+          (ג) על העקום $f=te$, ולכן $\lim_{t\to0^+}f\bigl(\vec r(t)\bigr)=0$. ההתחלה: $f(1,1)=e$. לכן האינטגרל $0-e=-e$ ✓.
+      - kind: check
+        text: >-
+          שתי הדרכים נותנות $-e$ ✓. והסימן: לאורך העקום $f=xe$ יורדת מ-$e$ ל-0, ולכן עבודה שלילית ✓.
+      - kind: result
+        text: >-
+          $\int_C\vec F\cdot d\vec r=-e$.
+    source:
+      name: 'MIT OpenCourseWare 18.02SC Multivariable Calculus, Supplementary Problems, Part 4 (Line Integrals in the Plane)'
+      year: 2010
+      problem: '4C-2 (section 4C, Gradient Fields and Exact Differentials)'
+      url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/6caaa9b374498e2231c0cee45f049a90_MIT18_02SC_SupProb4.pdf
+      verified: '2026-11-30'
+      adapted: true

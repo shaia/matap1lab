@@ -1,0 +1,572 @@
+# Workbook of lesson 11.2 — parametrised surfaces.
+# Objectives (src/course.ts):
+#   OBJ-11.2-1  parametrise a plane, a graph, a sphere, a cylinder and a cone
+#   OBJ-11.2-2  find the tangent vectors and the normal of a parametrised surface
+#   OBJ-11.2-3  find the tangent plane of a parametrised surface
+# Order of knowledge: chapters 1–10 and 11.1–11.2 (no Jacobian of 11.3, no surface area or surface integral: chapter 13).
+# Every number recomputed with sympy in screens/tools/lesson-11-2.py.
+lesson: '11.2'
+practice:
+  - id: W-11.2-01
+    level: basic
+    objectives: [OBJ-11.2-1]
+    prompt: >-
+      כתבו פרמטריזציה, עם תחום הפרמטרים, לכל משטח.
+
+
+      (א) המישור שעובר בנקודות $(2,0,0)$, $(0,3,0)$ ו-$(0,0,6)$. מצאו גם את המשוואה שלו.
+
+
+      (ב) חצי הספירה העליון של $x^2+y^2+z^2=16$ (הנקודות עם $z\ge0$).
+
+
+      (ג) החלק של הגליל $x^2+y^2=9$ שבין $z=0$ ל-$z=5$.
+    answer: >-
+      (א) $\vec r(u,v)=(2-2u-2v,\ 3u,\ 6v)$, $u,v\in\mathbb{R}$; המשוואה $3x+2y+z=6$. (ב) $(4\sin\theta\cos\varphi,\ 4\sin\theta\sin\varphi,\ 4\cos\theta)$,
+      $0\le\theta\le\frac{\pi}{2}$, $0\le\varphi\le2\pi$. (ג) $(3\cos\theta,\ 3\sin\theta,\ z)$, $0\le\theta\le2\pi$, $0\le z\le5$.
+    solution:
+      - kind: idea
+        text: >-
+          מישור: נקודה ועוד שני כיוונים שבתוכו, וכיוונים כאלה הם הפרשים של נקודות על המישור. ספירה וגליל: הפרמטריזציות
+          של הקטלוג, ומה שמגביל את המשטח עובר לתחום הפרמטרים.
+      - kind: computation
+        text: >-
+          (א) נקודה $A=(2,0,0)$, וכיוונים $B-A=(-2,3,0)$ ו-$C-A=(-2,0,6)$. לכן
+          $\vec r(u,v)=(2,0,0)+u\,(-2,3,0)+v\,(-2,0,6)=(2-2u-2v,\ 3u,\ 6v)$.
+      - kind: computation
+        text: >-
+          נורמל: $(-2,3,0)\times(-2,0,6)=\big(3\cdot6-0\cdot0,\ \ 0\cdot(-2)-(-2)\cdot6,\ \ (-2)\cdot0-3\cdot(-2)\big)=(18,12,6)$,
+          כלומר $(3,2,1)$ אחרי חלוקה ב-6. המישור: $3(x-2)+2y+z=0$, כלומר $3x+2y+z=6$.
+      - kind: computation
+        text: >-
+          (ב) הפרמטריזציה הכדורית עם $R=4$. $z=4\cos\theta\ge0$ פירושו $\cos\theta\ge0$, כלומר $0\le\theta\le\frac{\pi}{2}$ (הזווית
+          מציר $z$ החיובי לכל היותר ישרה). $\varphi$ עוברת על כל המעגל, $0\le\varphi\le2\pi$.
+      - kind: computation
+        text: >-
+          (ג) $\vec r(\theta,z)=(3\cos\theta,\ 3\sin\theta,\ z)$, עם $0\le\theta\le2\pi$, והגובה מוגבל: $0\le z\le5$.
+      - kind: check
+        text: >-
+          (א) $(u,v)=(0,0),(1,0),(0,1)$ נותנים את שלוש הנקודות, ושלושתן מקיימות $3x+2y+z=6$: $6$, $6$, $6$ ✓. ובנקודה כללית:
+          $3(2-2u-2v)+2\cdot3u+6v=6$ ✓. (ב) ב-$\theta=\frac{\pi}{2}$ מתקבל קו המשווה, $z=0$, וב-$\theta=0$ הקוטב $(0,0,4)$ ✓.
+      - kind: result
+        text: >-
+          (א) $(2-2u-2v,\ 3u,\ 6v)$, והמישור $3x+2y+z=6$. (ב) הכדורית עם $R=4$ ו-$0\le\theta\le\frac{\pi}{2}$. (ג)
+          $(3\cos\theta,\ 3\sin\theta,\ z)$, $0\le z\le5$.
+
+  - id: W-11.2-02
+    level: basic
+    objectives: [OBJ-11.2-2]
+    prompt: >-
+      $\vec r(u,v)=(u+v,\ u-v,\ u^2)$.
+
+
+      (א) חשבו את $\vec r_u$, $\vec r_v$ ואת $\vec n=\vec r_u\times\vec r_v$ בנקודה כללית, ואת שלושתם בנקודה שמתאימה
+      ל-$(u,v)=(1,2)$.
+
+
+      (ב) $\vec r_v$ אינו תלוי בנקודה. מה זה אומר על עקומי $v$ של המשטח? והאם הנורמל משתנה לאורך עקום $v$?
+    answer: >-
+      (א) $\vec r_u=(1,1,2u)$, $\vec r_v=(1,-1,0)$, $\vec n=(2u,\ 2u,\ -2)$; ב-$(1,2)$: $\vec r_u=(1,1,2)$, $\vec n=(2,2,-2)$,
+      בנקודה $(3,-1,1)$. (ב) $\vec r_v=(1,-1,0)$ קבוע: עקומי $v$ הם ישרים בכיוון הזה, והמשטח עשוי מישרים כאלה. $\vec n=(2u,2u,-2)$ תלוי רק
+      ב-$u$, ולכן לאורך כל ישר כזה הנורמל לא משתנה.
+    solution:
+      - kind: idea
+        text: >-
+          גוזרים כל רכיב לפי $u$ (כש-$v$ קבוע) ולפי $v$ (כש-$u$ קבוע), ומחשבים את המכפלה הווקטורית בנוסחה של שיעור 1.4.
+      - kind: computation
+        text: >-
+          (א) $\vec r_u=(1,\ 1,\ 2u)$ ו-$\vec r_v=(1,\ -1,\ 0)$.
+      - kind: computation
+        text: >-
+          $\vec n=\big(1\cdot0-2u\cdot(-1),\ \ 2u\cdot1-1\cdot0,\ \ 1\cdot(-1)-1\cdot1\big)=(2u,\ 2u,\ -2)$.
+      - kind: computation
+        text: >-
+          ב-$(u,v)=(1,2)$: הנקודה $\vec r=(3,\ -1,\ 1)$, $\vec r_u=(1,1,2)$, $\vec r_v=(1,-1,0)$, ו-$\vec n=(2,2,-2)$.
+      - kind: step
+        text: >-
+          (ב) עקום $v$, כש-$u=u_0$ קבוע, הוא $(u_0+v,\ u_0-v,\ u_0^2)=(u_0,u_0,u_0^2)+v\,(1,-1,0)$: ישר בכיוון $(1,-1,0)$,
+          כמו בהצגה הפרמטרית של ישר (שיעור 1.3). וקטור המהירות של ישר כזה קבוע, וזה $\vec r_v$. המשטח עשוי מישרים מקבילים,
+          אחד לכל $u_0$. הנורמל $(2u,2u,-2)$ תלוי רק ב-$u$, ולכן לאורך כל ישר כזה ($u=u_0$) הוא לא משתנה: כל הישר יושב
+          באותו מישור משיק.
+      - kind: check
+        text: >-
+          $\vec n\cdot\vec r_u=2u+2u-4u=0$ ✓ ו-$\vec n\cdot\vec r_v=2u-2u=0$ ✓. ובנקודה: $(2,2,-2)\cdot(1,1,2)=2+2-4=0$ ✓.
+      - kind: result
+        text: >-
+          $\vec n=(2u,\ 2u,\ -2)$, וב-$(1,2)$: $(2,2,-2)$ בנקודה $(3,-1,1)$. עקומי $v$ הם ישרים בכיוון $(1,-1,0)$, והנורמל
+          קבוע לאורך כל אחד מהם.
+
+  - id: W-11.2-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.2-1]
+    prompt: >-
+      זהו כל משטח: כתבו משוואה ב-$x,y,z$ שכל הנקודות שלו מקיימות, ותארו אותו במילים.
+
+
+      (א) $\vec r(u,v)=(u,\ u\cos v,\ u\sin v)$, $u\ge0$, $0\le v\le2\pi$.
+
+
+      (ב) $\vec r(u,v)=(2\sin u\cos v,\ 3\sin u\sin v,\ 4\cos u)$, $0\le u\le\pi$, $0\le v\le2\pi$.
+
+
+      (ג) $\vec r(u,v)=(u\cos v,\ u\sin v,\ u^2)$, $u\ge0$, $0\le v\le2\pi$.
+    answer: >-
+      (א) $y^2+z^2=x^2$, $x\ge0$: חרוט סביב ציר $x$, שנפתח לכיוון $x$ החיובי. (ב) $\frac{x^2}{4}+\frac{y^2}{9}+\frac{z^2}{16}=1$:
+      אליפסואיד. (ג) $z=x^2+y^2$: פרבולואיד.
+    solution:
+      - kind: idea
+        text: >-
+          מחפשים צירוף של הרכיבים שבו הזוויות נעלמות: $\cos^2v+\sin^2v=1$. מה שנשאר מחוץ לצירוף הוא, לרוב, הציר או הגובה.
+      - kind: computation
+        text: >-
+          (א) $y^2+z^2=u^2\left(\cos^2v+\sin^2v\right)=u^2=x^2$, ו-$x=u\ge0$. המרחק מציר $x$, $\sqrt{y^2+z^2}$, שווה ל-$x$:
+          חרוט סביב ציר $x$ (כמו $(u\cos v,u\sin v,u)$ סביב ציר $z$, עם התפקידים של הצירים מוחלפים).
+      - kind: computation
+        text: >-
+          (ב) $\frac{x^2}{4}+\frac{y^2}{9}=\sin^2u\left(\cos^2v+\sin^2v\right)=\sin^2u$, ו-$\frac{z^2}{16}=\cos^2u$. הסכום 1: אליפסואיד
+          עם חצאי צירים 2, 3, 4 (שיעור 2.5). זו "ספירה מתוחה": הפרמטריזציה הכדורית, עם מקדם אחר בכל רכיב.
+      - kind: computation
+        text: >-
+          (ג) $x^2+y^2=u^2=z$: הפרבולואיד $z=x^2+y^2$. זה משטח סיבוב: המרחק מהציר $u$ והגובה $u^2$.
+      - kind: check
+        text: >-
+          נקודה מכל משטח: (א) $(u,v)=(2,0)$ נותן $(2,2,0)$, ו-$4+0=4$ ✓. (ב) $(u,v)=\left(\frac{\pi}{2},0\right)$ נותן $(2,0,0)$, ו-$\frac44=1$ ✓.
+          (ג) $(u,v)=(1,\pi)$ נותן $(-1,0,1)$, ו-$1=1+0$ ✓.
+      - kind: result
+        text: >-
+          (א) חרוט $y^2+z^2=x^2$, $x\ge0$. (ב) אליפסואיד $\frac{x^2}{4}+\frac{y^2}{9}+\frac{z^2}{16}=1$. (ג) פרבולואיד $z=x^2+y^2$.
+
+  - id: W-11.2-04
+    level: mid
+    objectives: [OBJ-11.2-3]
+    prompt: >-
+      מצאו את המישור המשיק למשטח $\vec r(u,v)=(u^2,\ v^2,\ u+v)$ בנקודה $(1,1,2)$.
+    answer: >-
+      $x+y-2z=-2$ (הנקודה מתאימה ל-$(u,v)=(1,1)$).
+    solution:
+      - kind: idea
+        text: >-
+          הנקודה נתונה ב-$x,y,z$, ולכן קודם מוצאים את $(u,v)$ שנשלח אליה. אחר כך המתכון: וקטורים משיקים, מכפלה וקטורית,
+          מישור דרך הנקודה.
+      - kind: step
+        text: >-
+          $u^2=1$ ו-$v^2=1$ נותנים $u=\pm1$ ו-$v=\pm1$: ארבע אפשרויות. הרכיב השלישי מכריע: $u+v=2$ רק כש-$u=v=1$ (בשאר
+          האפשרויות $u+v$ הוא $0$ או $-2$).
+      - kind: computation
+        text: >-
+          $\vec r_u=(2u,\ 0,\ 1)=(2,0,1)$ ו-$\vec r_v=(0,\ 2v,\ 1)=(0,2,1)$ ב-$(1,1)$.
+      - kind: computation
+        text: >-
+          $\vec n=\big(0\cdot1-1\cdot2,\ \ 1\cdot0-2\cdot1,\ \ 2\cdot2-0\cdot0\big)=(-2,-2,4)$, כלומר $(1,1,-2)$ אחרי חלוקה ב-$-2$.
+      - kind: computation
+        text: >-
+          המישור: $(x-1)+(y-1)-2(z-2)=0$, כלומר $x+y-2z=-2$.
+      - kind: check
+        text: >-
+          הנקודה: $1+1-4=-2$ ✓. $(1,1,-2)\cdot(2,0,1)=0$ ✓ ו-$(1,1,-2)\cdot(0,2,1)=0$ ✓. ובחלוקה ב-$-2$ רק מקצרים את
+          הנורמל; כיוון הפוך נותן את אותו מישור.
+      - kind: result
+        text: >-
+          $x+y-2z=-2$.
+
+  - id: W-11.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.2-2, OBJ-11.2-1]
+    prompt: >-
+      הטורוס $\vec r(u,v)=\big((2+\cos u)\cos v,\ (2+\cos u)\sin v,\ \sin u\big)$, $0\le u,v\le2\pi$.
+
+
+      (א) מה הם עקומי $u$ ועקומי $v$?
+
+
+      (ב) חשבו את $\vec n=\vec r_u\times\vec r_v$, והראו ש-$\vec n=-(2+\cos u)\,(\cos u\cos v,\ \cos u\sin v,\ \sin u)$. האם יש
+      נקודה שבה הפרמטריזציה מתנוונת?
+
+
+      (ג) לאן מצביע $\vec n$: אל תוך הצינור או החוצה ממנו? בדקו בנקודות $(u,v)=(0,0)$ ו-$(\pi,0)$, והסבירו באופן כללי.
+    answer: >-
+      (א) עקומי $u$: מעגלים קטנים ברדיוס 1, חתכים של הצינור; עקומי $v$: מעגלים אופקיים סביב ציר $z$. (ב) $|\vec n|=2+\cos u\ge1$:
+      אף פעם לא אפס. (ג) אל תוך הצינור: ב-$(3,0,0)$, $\vec n=(-3,0,0)$; ב-$(1,0,0)$, $\vec n=(1,0,0)$.
+    solution:
+      - kind: idea
+        text: >-
+          זה משטח סיבוב: המעגל $\big(2+\cos u,\ \sin u\big)$ במישור $xz$ מסתובב סביב ציר $z$. הנורמל: גוזרים ומחשבים את
+          המכפלה הווקטורית רכיב-רכיב; הכיוון: משווים לווקטור שמחבר את מרכז הצינור לנקודה.
+      - kind: step
+        text: >-
+          (א) $v=v_0$ קבוע: $u$ עובר על המעגל הקטן ברדיוס 1 שמרכזו $(2\cos v_0,\ 2\sin v_0,\ 0)$, חתך של הצינור. $u=u_0$
+          קבוע: מעגל אופקי בגובה $\sin u_0$, ברדיוס $2+\cos u_0$, סביב ציר $z$.
+      - kind: computation
+        text: >-
+          (ב) $\vec r_u=(-\sin u\cos v,\ -\sin u\sin v,\ \cos u)$ ו-$\vec r_v=\big(-(2+\cos u)\sin v,\ (2+\cos u)\cos v,\ 0\big)$.
+      - kind: computation
+        text: >-
+          נסמן $a=2+\cos u$. $n_1=(-\sin u\sin v)\cdot0-\cos u\cdot a\cos v=-a\cos u\cos v$; $n_2=\cos u\cdot(-a\sin v)-0=-a\cos u\sin v$;
+          $n_3=(-\sin u\cos v)(a\cos v)-(-\sin u\sin v)(-a\sin v)=-a\sin u\left(\cos^2v+\sin^2v\right)=-a\sin u$.
+      - kind: computation
+        text: >-
+          לכן $\vec n=-a\,(\cos u\cos v,\ \cos u\sin v,\ \sin u)$. הווקטור בסוגריים הוא וקטור יחידה ($\cos^2u+\sin^2u=1$), ולכן
+          $|\vec n|=a=2+\cos u\ge1$: הפרמטריזציה לא מתנוונת בשום נקודה.
+      - kind: computation
+        text: >-
+          (ג) ב-$(0,0)$: הנקודה $(3,0,0)$, הצד החיצוני של הטבעת, ו-$\vec n=-3\,(1,0,0)=(-3,0,0)$, לכיוון $(2,0,0)$, מרכז
+          הצינור. ב-$(\pi,0)$: הנקודה $(1,0,0)$, הצד הפנימי, ו-$\vec n=-1\cdot(-1,0,0)=(1,0,0)$, שוב לכיוון $(2,0,0)$.
+      - kind: step
+        text: >-
+          באופן כללי: מרכז הצינור ליד הנקודה הוא $C=(2\cos v,\ 2\sin v,\ 0)$, ו-$\vec r-C=(\cos u\cos v,\ \cos u\sin v,\ \sin u)$, בדיוק
+          הווקטור בסוגריים. לכן $\vec n=-a\,(\vec r-C)$ מצביע מהנקודה אל מרכז הצינור: פנימה. מי שרוצה נורמל החוצה לוקח
+          $\vec r_v\times\vec r_u$.
+      - kind: check
+        text: >-
+          $\vec n\cdot\vec r_v=-a\cos u\cos v\cdot(-a\sin v)-a\cos u\sin v\cdot a\cos v=0$ ✓. ובנקודה $(u,v)=\left(\frac{\pi}{2},0\right)$,
+          החלק העליון $(2,0,1)$: $\vec n=(0,0,-2)$, כלפי מטה, אל $(2,0,0)$ ✓.
+      - kind: result
+        text: >-
+          (א) מעגלים קטנים (חתכי הצינור) ומעגלים אופקיים. (ב) $\vec n=-(2+\cos u)(\cos u\cos v,\ \cos u\sin v,\ \sin u)$, $|\vec n|=2+\cos u\ne0$.
+          (ג) אל תוך הצינור.
+
+  - id: W-11.2-06
+    level: mid
+    objectives: [OBJ-11.2-1]
+    prompt: >-
+      כתבו פרמטריזציה של כל משטח סיבוב, ומשוואה ב-$x,y,z$ שהוא מקיים.
+
+
+      (א) העקום $x=1+z^2$ במישור $xz$ מסתובב סביב ציר $z$.
+
+
+      (ב) הגרף $y=\sin x$, $0\le x\le\pi$, במישור $xy$, מסתובב סביב ציר $x$.
+    answer: >-
+      (א) $\big((1+u^2)\cos v,\ (1+u^2)\sin v,\ u\big)$, $x^2+y^2=(1+z^2)^2$. (ב) $(u,\ \sin u\cos v,\ \sin u\sin v)$, $0\le u\le\pi$,
+      $y^2+z^2=\sin^2x$.
+    solution:
+      - kind: idea
+        text: >-
+          בסיבוב סביב ציר, הקואורדינטה לאורך הציר לא משתנה, והמרחק מהציר עובר למעגל במישור שמאונך לציר:
+          המרחק כפול $\cos v$ ו-$\sin v$.
+      - kind: computation
+        text: >-
+          (א) הציר הוא ציר $z$. הגובה $z=u$, והמרחק מהציר $a(u)=1+u^2$. לכן $\vec r(u,v)=\big((1+u^2)\cos v,\ (1+u^2)\sin v,\ u\big)$,
+          $u\in\mathbb{R}$, $0\le v\le2\pi$. המשוואה: $\sqrt{x^2+y^2}=1+z^2$, או $x^2+y^2=(1+z^2)^2$.
+      - kind: computation
+        text: >-
+          (ב) הציר הוא ציר $x$. הקואורדינטה $x=u$ נשארת, והמרחק מהציר הוא $\sin u\ge0$ (כש-$0\le u\le\pi$). המעגל בגובה $x=u$
+          הוא במישור $yz$: $\vec r(u,v)=(u,\ \sin u\cos v,\ \sin u\sin v)$, $0\le u\le\pi$, $0\le v\le2\pi$. המשוואה:
+          $y^2+z^2=\sin^2x$.
+      - kind: check
+        text: >-
+          (א) $(u,v)=(1,0)$ נותן $(2,0,1)$, על העקום המקורי: $x=1+1=2$ ✓. (ב) $(u,v)=\left(\frac{\pi}{2},0\right)$ נותן $\left(\frac{\pi}{2},1,0\right)$,
+          על הגרף המקורי $y=\sin\frac{\pi}{2}=1$ ✓, ו-$(u,v)=\left(\frac{\pi}{2},\frac{\pi}{2}\right)$ נותן $\left(\frac{\pi}{2},0,1\right)$, אותה
+          נקודה אחרי רבע סיבוב ✓.
+      - kind: result
+        text: >-
+          (א) $\big((1+u^2)\cos v,\ (1+u^2)\sin v,\ u\big)$, $x^2+y^2=(1+z^2)^2$. (ב) $(u,\ \sin u\cos v,\ \sin u\sin v)$, $y^2+z^2=\sin^2x$.
+
+  - id: W-11.2-07
+    level: mid
+    objectives: [OBJ-11.2-3, OBJ-11.2-2]
+    prompt: >-
+      $\vec r(u,v)=(u,\ v,\ uv^2)$.
+
+
+      (א) מצאו את המישור המשיק בנקודה שמתאימה ל-$(u,v)=(2,1)$, בעזרת $\vec r_u\times\vec r_v$.
+
+
+      (ב) בדקו את התשובה בנוסחה של שיעור 10.3 לגרף $z=xy^2$. האם הנורמל מ-(א) מצביע כלפי מעלה או כלפי מטה?
+    answer: >-
+      (א) $z=x+4y-4$ (הנורמל $(-1,-4,1)$, בנקודה $(2,1,2)$). (ב) אותו מישור; הנורמל מצביע כלפי מעלה.
+    solution:
+      - kind: idea
+        text: >-
+          זה גרף בפרמטריזציה $(u,v,f(u,v))$ עם $f=uv^2$, ולכן $\vec r_u\times\vec r_v=(-f_u,-f_v,1)$. שתי הדרכים חייבות לתת אותו
+          מישור.
+      - kind: computation
+        text: >-
+          (א) $P=(2,\ 1,\ 2\cdot1)=(2,1,2)$. $\vec r_u=(1,\ 0,\ v^2)=(1,0,1)$ ו-$\vec r_v=(0,\ 1,\ 2uv)=(0,1,4)$.
+      - kind: computation
+        text: >-
+          $\vec n=\big(0\cdot4-1\cdot1,\ \ 1\cdot0-1\cdot4,\ \ 1\cdot1-0\cdot0\big)=(-1,-4,1)$.
+      - kind: computation
+        text: >-
+          המישור: $-(x-2)-4(y-1)+(z-2)=0$, כלומר $z=x+4y-4$.
+      - kind: computation
+        text: >-
+          (ב) $f_x=y^2=1$ ו-$f_y=2xy=4$ ב-$(2,1)$, ולפי שיעור 10.3: $z=2+1\cdot(x-2)+4(y-1)=x+4y-4$. אותו מישור. הרכיב השלישי של
+          $(-1,-4,1)$ חיובי: הנורמל מצביע כלפי מעלה (והנורמל של שיעור 10.3, $(1,4,-1)$, כלפי מטה).
+      - kind: check
+        text: >-
+          הנקודה: $2+4-4=2$ ✓. $(-1,-4,1)\cdot(1,0,1)=0$ ✓ ו-$(-1,-4,1)\cdot(0,1,4)=-4+4=0$ ✓.
+      - kind: result
+        text: >-
+          $z=x+4y-4$; הנורמל $(-1,-4,1)$ מצביע כלפי מעלה.
+
+  - id: W-11.2-08
+    level: exam
+    objectives: [OBJ-11.2-2, OBJ-11.2-3]
+    prompt: >-
+      הספירה $x^2+y^2+z^2=16$ בפרמטריזציה הכדורית $\vec r(\theta,\varphi)=(4\sin\theta\cos\varphi,\ 4\sin\theta\sin\varphi,\ 4\cos\theta)$.
+
+
+      (א) מצאו את $(\theta,\varphi)$ של הנקודה $P=\left(2,\ 2,\ 2\sqrt2\right)$.
+
+
+      (ב) חשבו את $\vec r_\theta$, $\vec r_\varphi$ ואת $\vec n$ ב-$P$, ובדקו ש-$\vec n$ מקביל לווקטור המקום של $P$.
+
+
+      (ג) מצאו את המישור המשיק ב-$P$, ואת הזווית בינו לבין המישור $xy$.
+    answer: >-
+      (א) $\theta=\varphi=\frac{\pi}{4}$. (ב) $\vec r_\theta=\left(2,2,-2\sqrt2\right)$, $\vec r_\varphi=(-2,2,0)$, $\vec n=\left(4\sqrt2,4\sqrt2,8\right)=2\sqrt2\,P$.
+      (ג) $x+y+\sqrt2\,z=8$, בזווית $45^\circ$ למישור $xy$.
+    solution:
+      - kind: idea
+        text: >-
+          את $\theta$ מוצאים מהגובה, $z=4\cos\theta$, ואת $\varphi$ מהזווית של $(x,y)$ במישור. אחר כך המתכון, והזווית בין שני מישורים
+          היא הזווית בין הנורמלים שלהם.
+      - kind: computation
+        text: >-
+          (א) $4\cos\theta=2\sqrt2$, ולכן $\cos\theta=\frac{\sqrt2}{2}$ ו-$\theta=\frac{\pi}{4}$ (זה הפתרון היחיד בין 0 ל-$\pi$). אז
+          $4\sin\theta=2\sqrt2$, ו-$x=2\sqrt2\cos\varphi=2$ נותן $\cos\varphi=\frac{1}{\sqrt2}$; עם $y=2>0$: $\varphi=\frac{\pi}{4}$.
+      - kind: computation
+        text: >-
+          (ב) $\vec r_\theta=(4\cos\theta\cos\varphi,\ 4\cos\theta\sin\varphi,\ -4\sin\theta)=\left(2,\ 2,\ -2\sqrt2\right)$ ו-
+          $\vec r_\varphi=(-4\sin\theta\sin\varphi,\ 4\sin\theta\cos\varphi,\ 0)=(-2,\ 2,\ 0)$.
+      - kind: computation
+        text: >-
+          $\vec n=\big(2\cdot0-(-2\sqrt2)\cdot2,\ \ (-2\sqrt2)(-2)-2\cdot0,\ \ 2\cdot2-2\cdot(-2)\big)=\left(4\sqrt2,\ 4\sqrt2,\ 8\right)$.
+          וזה $2\sqrt2\cdot\left(2,2,2\sqrt2\right)=2\sqrt2\,P$, בהתאם לנוסחה $\vec n=R\sin\theta\,\vec r=4\cdot\frac{\sqrt2}{2}\,\vec r$.
+      - kind: computation
+        text: >-
+          (ג) מחלקים את הנורמל ב-$4\sqrt2$: $\left(1,\ 1,\ \sqrt2\right)$. המישור: $(x-2)+(y-2)+\sqrt2\left(z-2\sqrt2\right)=0$, כלומר
+          $x+y+\sqrt2\,z=8$.
+      - kind: computation
+        text: >-
+          כשמסובבים מישור, הנורמל שלו מסתובב איתו באותה זווית, ולכן הזווית בין שני מישורים שווה לזווית בין הנורמלים שלהם
+          (כשלוקחים את הזווית החדה). הנורמל של המישור $xy$ הוא $(0,0,1)$, באורך 1, ולפי נוסחת הזווית של שיעור 1.2:
+          $\cos\alpha=\frac{\left(1,1,\sqrt2\right)\cdot(0,0,1)}{\left|\left(1,1,\sqrt2\right)\right|\cdot1}=\frac{\sqrt2}{2}$, ולכן $\alpha=45^\circ$.
+      - kind: check
+        text: >-
+          $P$ על הספירה: $4+4+8=16$ ✓, ועל המישור: $2+2+4=8$ ✓. וגיאומטרית: הזווית בין המישור המשיק למישור $xy$ שווה לזווית
+          בין הרדיוס לציר $z$, כלומר ל-$\theta=\frac{\pi}{4}$ ✓.
+      - kind: result
+        text: >-
+          (א) $\left(\frac{\pi}{4},\frac{\pi}{4}\right)$. (ב) $\vec n=\left(4\sqrt2,4\sqrt2,8\right)\parallel P$. (ג) $x+y+\sqrt2\,z=8$, בזווית $45^\circ$.
+
+  - id: W-11.2-09
+    level: exam
+    objectives: [OBJ-11.2-1, OBJ-11.2-2, OBJ-11.2-3]
+    prompt: >-
+      המשטח הבורגי $\vec r(u,v)=(u\cos v,\ u\sin v,\ v)$, עם $-2\le u\le2$ ו-$0\le v\le4\pi$ (מדרגות לולייניות, שני סיבובים).
+
+
+      (א) תארו את קווי הרשת: מה הם עקומי $u$ ועקומי $v$?
+
+
+      (ב) חשבו את $\vec n=\vec r_u\times\vec r_v$ ואת $|\vec n|$. האם הפרמטריזציה מתנוונת באיזו נקודה?
+
+
+      (ג) הראו שבכל נקודה על ציר $z$ ($u=0$) המישור המשיק אנכי ומכיל את ציר $z$. מה עוד הוא מכיל?
+
+
+      (ד) באילו נקודות המישור המשיק נוטה בזווית של $45^\circ$ למישור האופקי?
+    answer: >-
+      (א) עקומי $u$: ישרים אופקיים דרך ציר $z$; עקומי $v$: סלילים. (ב) $\vec n=(\sin v,\ -\cos v,\ u)$, $|\vec n|=\sqrt{1+u^2}\ge1$: לא
+      מתנוונת. (ג) $x\sin v-y\cos v=0$: מכיל את ציר $z$ ואת המדרגה (הישר בכיוון $(\cos v,\sin v,0)$). (ד) לאורך $u=\pm1$.
+    solution:
+      - kind: idea
+        text: >-
+          קווי רשת: מקבעים פרמטר אחד. הנורמל: רכיב-רכיב. מישור אנכי פירושו נורמל אופקי; והזווית בין המישור המשיק לאופקי
+          היא הזווית בין $\vec n$ ל-$(0,0,1)$.
+      - kind: step
+        text: >-
+          (א) $v=v_0$: $(u\cos v_0,\ u\sin v_0,\ v_0)$, ישר אופקי בגובה $v_0$ שחותך את ציר $z$ (מדרגה). $u=u_0$: $(u_0\cos v,\ u_0\sin v,\ v)$,
+          סליל ברדיוס $|u_0|$ שעולה $2\pi$ בכל סיבוב (שיעור 9.1).
+      - kind: computation
+        text: >-
+          (ב) $\vec r_u=(\cos v,\ \sin v,\ 0)$, $\vec r_v=(-u\sin v,\ u\cos v,\ 1)$. $n_1=\sin v\cdot1-0=\sin v$,
+          $n_2=0-\cos v\cdot1=-\cos v$, $n_3=u\cos^2v+u\sin^2v=u$. לכן $\vec n=(\sin v,\ -\cos v,\ u)$, ו-$|\vec n|=\sqrt{1+u^2}\ge1$: לא
+          מתנוונת בשום נקודה, גם לא על ציר $z$.
+      - kind: computation
+        text: >-
+          (ג) ב-$u=0$: $P=(0,0,v)$ ו-$\vec n=(\sin v,\ -\cos v,\ 0)$, אופקי. המישור: $x\sin v-y\cos v=0$ (בלי $z$), אנכי. כל
+          נקודה $(0,0,z)$ מקיימת אותו: הוא מכיל את ציר $z$. הוא מכיל גם את הכיוון $(\cos v,\sin v,0)$, כי
+          $\sin v\cos v-\cos v\sin v=0$: את המדרגה שבגובה $v$.
+      - kind: computation
+        text: >-
+          (ד) $\cos\alpha=\frac{|\vec n\cdot(0,0,1)|}{|\vec n|}=\frac{|u|}{\sqrt{1+u^2}}$. $45^\circ$ פירושו $\frac{u^2}{1+u^2}=\frac12$, כלומר
+          $u^2=1$: לאורך שני הסלילים $u=\pm1$, במרחק 1 מהציר.
+      - kind: check
+        text: >-
+          $\vec n\cdot\vec r_u=\sin v\cos v-\cos v\sin v=0$ ✓, $\vec n\cdot\vec r_v=-u\sin^2v-u\cos^2v+u=0$ ✓. ובהיגיון: על הציר המישור
+          אנכי ($\alpha=90^\circ$), רחוק מהציר $\frac{|u|}{\sqrt{1+u^2}}\to1$ והמישור כמעט אופקי, כמו מדרגה רחבה. $45^\circ$ באמצע ✓.
+      - kind: result
+        text: >-
+          (א) ישרים אופקיים וסלילים. (ב) $\vec n=(\sin v,-\cos v,u)$, $|\vec n|=\sqrt{1+u^2}$, לא מתנוונת. (ג) $x\sin v-y\cos v=0$, מכיל
+          את ציר $z$ ואת המדרגה. (ד) $u=\pm1$.
+
+  - id: W-11.2-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-11.2-1, OBJ-11.2-2]
+    prompt: >-
+      חצי הספירה העליון $x^2+y^2+z^2=4$, $z\ge0$, בשתי פרמטריזציות: כגרף, $\vec g(u,v)=\left(u,\ v,\ \sqrt{4-u^2-v^2}\right)$, וכדורית,
+      $\vec s(\theta,\varphi)=(2\sin\theta\cos\varphi,\ 2\sin\theta\sin\varphi,\ 2\cos\theta)$ עם $0\le\theta\le\frac{\pi}{2}$.
+
+
+      (א) חשבו את הנורמל של כל אחת בנקודה $\left(1,\ 1,\ \sqrt2\right)$. מה הקשר ביניהם?
+
+
+      (ב) מה נותן הנורמל של כל אחת בקוטב $(0,0,2)$?
+
+
+      (ג) מה קורה לנורמל של כל אחת על קו המשווה, $z=0$?
+
+
+      (ד) מה אפשר ללמוד מזה על הקשר בין פרמטריזציה לבין המשטח?
+    answer: >-
+      (א) $\left(\frac{1}{\sqrt2},\frac{1}{\sqrt2},1\right)$ ו-$\left(\sqrt2,\sqrt2,2\right)$: מקבילים, השני פי 2. (ב) בגרף $(0,0,1)$; בכדורית
+      $\vec0$. (ג) בגרף $\vec g_u$ לא מוגדר (הנגזרת אינסופית); בכדורית $\vec n=2\,\vec r$, אופקי. (ד) כל פרמטריזציה מתנוונת במקום
+      אחר; למשטח יש מישור משיק בכל נקודה.
+    solution:
+      - kind: idea
+        text: >-
+          בגרף $\vec n=(-f_u,-f_v,1)$, ובכדורית $\vec n=R\sin\theta\,\vec r$. שני הנורמלים מאונכים לאותו מישור משיק, ולכן כשאינם
+          אפס הם על אותו ישר. היכן שאחד מהם נכשל, בודקים את האחר.
+      - kind: computation
+        text: >-
+          (א) $f=\sqrt{4-u^2-v^2}$, $f_u=-\frac{u}{\sqrt{4-u^2-v^2}}$, $f_v=-\frac{v}{\sqrt{4-u^2-v^2}}$. ב-$(1,1)$: $\sqrt{4-2}=\sqrt2$, ו-$\vec n_g=\left(\frac{1}{\sqrt2},\ \frac{1}{\sqrt2},\ 1\right)$.
+      - kind: computation
+        text: >-
+          הנקודה בכדורית: $2\cos\theta=\sqrt2$ נותן $\theta=\frac{\pi}{4}$, ו-$\varphi=\frac{\pi}{4}$. $\vec n_s=2\sin\frac{\pi}{4}\cdot\left(1,1,\sqrt2\right)=\left(\sqrt2,\ \sqrt2,\ 2\right)$.
+          והוא $2\,\vec n_g$: אותו כיוון, אורך כפול.
+      - kind: computation
+        text: >-
+          (ב) בקוטב $(u,v)=(0,0)$: $f_u=f_v=0$, ו-$\vec n_g=(0,0,1)$, והמישור המשיק $z=2$. בכדורית הקוטב הוא $\theta=0$, ושם
+          $\vec n_s=2\sin0\cdot\vec r=\vec0$: הפרמטריזציה הכדורית מתנוונת.
+      - kind: computation
+        text: >-
+          (ג) על קו המשווה $u^2+v^2=4$, והמכנה $\sqrt{4-u^2-v^2}$ אפס: $f_u$ לא מוגדרת, ו-$\vec g$ לא נותנת נורמל (המשטח שם
+          אנכי, ושיפוע של גרף לא יכול להיות אנכי). בכדורית $\theta=\frac{\pi}{2}$: $\vec n_s=2\,\vec r$, אופקי, והמישור המשיק
+          אנכי, למשל $x=2$ ב-$(2,0,0)$.
+      - kind: step
+        text: >-
+          (ד) הגרף נכשל על קו המשווה, הכדורית בקוטב. אבל לחצי הספירה יש מישור משיק בכל נקודה: כשהנורמל של פרמטריזציה
+          מתאפס או לא מוגדר, זה אומר משהו על התיאור, ומשתמשים בתיאור אחר.
+      - kind: check
+        text: >-
+          (א) $\vec n_g\cdot\vec g_u=\frac{1}{\sqrt2}\cdot1+1\cdot\left(-\frac{1}{\sqrt2}\right)=0$ ✓, כי $\vec g_u=\left(1,0,f_u\right)=\left(1,0,-\frac{1}{\sqrt2}\right)$. ושני
+          הנורמלים מצביעים החוצה (רכיב $z$ חיובי, בכיוון הרדיוס) ✓.
+      - kind: result
+        text: >-
+          (א) $\vec n_s=2\,\vec n_g$. (ב) בקוטב: $(0,0,1)$ בגרף, $\vec0$ בכדורית. (ג) על קו המשווה: הגרף נכשל, בכדורית $\vec n=2\,\vec r$.
+          (ד) הכשל הוא של התיאור, לא של חצי הספירה.
+
+challenge:
+  - id: W-11.2-c1
+    stars: 1
+    objectives: [OBJ-11.2-3, OBJ-11.2-2]
+    prompt: >-
+      מצאו את המישור המשיק למשטח $\vec r(u,v)=\left(e^{6-2v},\ u^2-15,\ 1-uv^2\right)$ בנקודה $(1,-11,19)$.
+
+
+      (א) לאיזה $(u,v)$ מתאימה הנקודה? שימו לב: רכיב אחד לבדו לא מכריע.
+
+
+      (ב) מצאו את המישור המשיק, ובדקו שהנורמל שלו מאונך ל-$\vec r_u$ ול-$\vec r_v$.
+    answer: >-
+      (א) $(u,v)=(-2,3)$. (ב) $24x-9y+4z=199$.
+    solution:
+      - kind: idea
+        text: >-
+          כמו תמיד: נקודה, שני וקטורים משיקים, מכפלה וקטורית. הקושי הוא בשלב הראשון: הרכיב השני נותן את $u$ רק עד כדי סימן,
+          והרכיב השלישי מכריע.
+      - kind: computation
+        text: >-
+          (א) $e^{6-2v}=1$ נותן $6-2v=0$, כלומר $v=3$. $u^2-15=-11$ נותן $u^2=4$, $u=\pm2$. הרכיב השלישי: $1-u\cdot9=19$, כלומר
+          $u=-2$. (עם $u=2$ היה מתקבל $1-18=-17\ne19$.)
+      - kind: computation
+        text: >-
+          (ב) $\vec r_u=(0,\ 2u,\ -v^2)=(0,-4,-9)$ ו-$\vec r_v=\left(-2e^{6-2v},\ 0,\ -2uv\right)=(-2,\ 0,\ 12)$ ב-$(-2,3)$.
+      - kind: computation
+        text: >-
+          $\vec n=\big((-4)\cdot12-(-9)\cdot0,\ \ (-9)(-2)-0\cdot12,\ \ 0\cdot0-(-4)(-2)\big)=(-48,\ 18,\ -8)=-2\,(24,\ -9,\ 4)$.
+      - kind: computation
+        text: >-
+          המישור: $24(x-1)-9(y+11)+4(z-19)=0$, כלומר $24x-9y+4z=24+99+76=199$.
+      - kind: check
+        text: >-
+          $(24,-9,4)\cdot(0,-4,-9)=36-36=0$ ✓ ו-$(24,-9,4)\cdot(-2,0,12)=-48+48=0$ ✓. והנקודה: $24+99+76=199$ ✓.
+      - kind: result
+        text: >-
+          $(u,v)=(-2,3)$, והמישור $24x-9y+4z=199$.
+    source:
+      name: 'Paul Dawkins, Paul''s Online Notes, Calculus III, Section 17.2 Parametric Surfaces (Assignment Problems)'
+      year: 2026
+      problem: 'Problem 10; part (b) check added'
+      url: https://tutorial.math.lamar.edu/ProblemsNS/CalcIII/ParametricSurfaces.aspx
+      verified: '2026-11-30'
+      adapted: true
+
+  - id: W-11.2-c2
+    stars: 1
+    objectives: [OBJ-11.2-1, OBJ-11.2-2]
+    prompt: >-
+      נתונים שני משטחים:
+      $S_1:\ \vec r(u,v)=\left(v\cos u,\ v\sin u,\ v^2\right)$, $0\le u\le\pi$, $0\le v\le2$, ו-$S_2:\ \vec q(u,v)=(v\cos2u,\ v\sin2u,\ v)$,
+      $0\le u\le\frac{\pi}{2}$, $0\le v\le4$.
+
+
+      (א) נכון או לא נכון: $S_1$ ו-$S_2$ הם אותו משטח. נמקו.
+
+
+      (ב) חשבו את הנורמל $\vec r_u\times\vec r_v$ של $S_1$ ואת $\vec q_u\times\vec q_v$ של $S_2$. היכן כל אחד מהם מתאפס?
+
+
+      (ג) בנקודה שבה הנורמל מתאפס: האם למשטח עצמו יש שם מישור משיק? ענו לכל משטח לחוד.
+    answer: >-
+      (א) לא נכון: $S_1$ הוא חצי פרבולואיד $z=x^2+y^2$, $S_2$ חצי חרוט $z=\sqrt{x^2+y^2}$ (שניהם עם $y\ge0$ ו-$0\le z\le4$). (ב)
+      $\left(2v^2\cos u,\ 2v^2\sin u,\ -v\right)$ ו-$(2v\cos2u,\ 2v\sin2u,\ -2v)$; שניהם מתאפסים רק ב-$v=0$, הראשית. (ג) לפרבולואיד יש
+      ($z=0$); לחרוט אין.
+    solution:
+      - kind: idea
+        text: >-
+          מזהים כל משטח לפי הקשר בין המרחק מציר $z$ לבין הגובה. שתי פרמטריזציות שנראות דומות (קוסינוס, סינוס ופרמטר) יכולות
+          לתאר משטחים שונים. ואחרי שהנורמל מתאפס, בודקים את המשטח בתיאור אחר: כגרף.
+      - kind: computation
+        text: >-
+          (א) ב-$S_1$: $x^2+y^2=v^2$ ו-$z=v^2$, ולכן $z=x^2+y^2$, פרבולואיד; $0\le u\le\pi$ פירושו $y=v\sin u\ge0$, חצי ממנו, עד
+          הגובה $z=4$. ב-$S_2$: $x^2+y^2=v^2$ ו-$z=v\ge0$, ולכן $z=\sqrt{x^2+y^2}$, חרוט; $0\le2u\le\pi$ פירושו שוב $y\ge0$, עד $z=4$.
+      - kind: step
+        text: >-
+          הם לא אותו משטח: הנקודה $(0,2,4)$ על $S_1$ ($u=\frac{\pi}{2}$, $v=2$), אבל לא על $S_2$, כי שם $\sqrt{0+4}=2\ne4$. (שניהם
+          מכילים את חצי המעגל $x^2+y^2=1$ בגובה 1: שם הפרבולואיד והחרוט נחתכים.)
+      - kind: computation
+        text: >-
+          (ב) $S_1$: $\vec r_u=(-v\sin u,\ v\cos u,\ 0)$, $\vec r_v=(\cos u,\ \sin u,\ 2v)$, ו-
+          $\vec r_u\times\vec r_v=\left(2v^2\cos u,\ 2v^2\sin u,\ -v\sin^2u-v\cos^2u\right)=\left(2v^2\cos u,\ 2v^2\sin u,\ -v\right)$.
+          האורך $v\sqrt{4v^2+1}$: אפס רק כש-$v=0$.
+      - kind: computation
+        text: >-
+          $S_2$: $\vec q_u=(-2v\sin2u,\ 2v\cos2u,\ 0)$, $\vec q_v=(\cos2u,\ \sin2u,\ 1)$, ו-$\vec q_u\times\vec q_v=(2v\cos2u,\ 2v\sin2u,\ -2v)$.
+          האורך $2\sqrt2\,v$: אפס רק כש-$v=0$. בשני המשטחים $v=0$ היא הראשית: כל הצלע $v=0$ של המלבן נשלחת אליה.
+      - kind: step
+        text: >-
+          (ג) $S_1$: ליד הראשית הוא הגרף $z=x^2+y^2$, עם $f_x=2x=0$ ו-$f_y=2y=0$ שם. לכן יש לו מישור משיק, $z=0$: הפרמטריזציה
+          מתנוונת, לא המשטח. $S_2$: בחתך $y=0$ החרוט הוא $z=|x|$ (עם $2u=0$ מתקבל $x=v\ge0$, ועם $2u=\pi$ מתקבל $x=-v$), עם
+          פינה ב-$x=0$. אין מישור משיק בקודקוד.
+      - kind: check
+        text: >-
+          $(2v^2\cos u,\ 2v^2\sin u,\ -v)\cdot(-v\sin u,\ v\cos u,\ 0)=0$ ✓ ו-$\cdot(\cos u,\ \sin u,\ 2v)=2v^2-2v^2=0$ ✓. ושני הנורמלים
+          מצביעים כלפי מטה (רכיב $z$ שלילי), כלומר אל מחוץ לקערה: $\vec r_v\times\vec r_u$ היה מצביע פנימה ✓.
+      - kind: result
+        text: >-
+          (א) לא נכון: חצי פרבולואיד וחצי חרוט. (ב) שני הנורמלים מתאפסים רק בראשית. (ג) לפרבולואיד יש שם מישור משיק, $z=0$;
+          לחרוט אין.
+    source:
+      name: 'G. Strang, E. Herman, Calculus Volume 3 (OpenStax)'
+      year: 2016
+      problem: 'Section 6.6 (Surface Integrals), exercise 271 is part (a); parts (b) and (c) added'
+      url: https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals
+      verified: '2026-11-30'
+      adapted: true

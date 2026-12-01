@@ -1,0 +1,104 @@
+/* PatchLab: two panels (the parameter rectangle, the surface), the readout and the controls. Colours from tokens.css only. */
+
+/* two panels, each its own canvas, side by side on desktop and stacked on a phone */
+.pl-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.pl-panel {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+}
+.pl-panel + .pl-panel {
+  box-shadow: inset 1px 0 0 var(--rule);
+}
+.pl-panel canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.pl-panel canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.sim:fullscreen .pl-panel {
+  aspect-ratio: auto;
+}
+
+@media (max-width: 640px) {
+  .pl-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pl-panel + .pl-panel {
+    box-shadow: inset 0 1px 0 var(--rule);
+  }
+}
+
+.sim-readout .q bdi,
+.sim-readout .rtl-row bdi {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.2em;
+  vertical-align: bottom;
+}
+.sim-readout .q sub,
+.sim-readout .rtl-row sub {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* a slider wrapped for its data-control hook takes the full row, like a bare slider */
+.pl-ctl {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.pl-hint {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.85rem;
+}
+
+.pl-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.pl-lab {
+  color: var(--ink-2);
+}
+.pl-select select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+.pl-select select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Hebrew sentences in the readout: the global .q is an LTR quantity; here a row is a Hebrew sentence with
+   LTR islands (<bdi dir="ltr">), so it runs right to left and may wrap. */
+.rtl-q {
+  display: contents;
+}
+.rtl-row {
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.rtl-q .q,
+.rtl-q .rtl-row {
+  direction: rtl;
+  white-space: normal;
+}
